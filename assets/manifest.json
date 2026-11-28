@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "0.9.30",
-  "sourceSha256": "f8148ea31f134fee61cbc8a8a5bf7f69b761a63e160f23f80a3c661297aff328",
+  "sourceVersion": "0.9.31",
+  "sourceSha256": "a8a6c922ef65dd9b4495307af5f947058f33390581a9e24a16fd9ba0e1e17761",
   "assets": [
     {
       "group": "symbols",
@@ -4511,6 +4511,186 @@
           566.4285714285714
         ],
         "rule": "B05-03"
+      }
+    },
+    {
+      "group": "components",
+      "key": "ship-concept-transport.webp",
+      "path": "/components/ship-concept-transport.webp",
+      "bytes": 3356,
+      "sha256": "bef18cd0f5bd507994a774d3b1f81f634af9093628d894b242d6e79eec05b824",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          33.333333333333336,
+          394.6666666666667,
+          92,
+          445.3333333333333
+        ],
+        "rule": "B10-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "ship-concept-fighter.webp",
+      "path": "/components/ship-concept-fighter.webp",
+      "bytes": 3242,
+      "sha256": "6bef94cc88134fd917634ee98a9c6ee3c3782e2fe96ea3064903288816376dac",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          110,
+          332.6666666666667,
+          144,
+          390
+        ],
+        "rule": "B10-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "ship-concept-science.webp",
+      "path": "/components/ship-concept-science.webp",
+      "bytes": 4600,
+      "sha256": "f48120f3dbf684f13d48042d0b810f7cde93c2613400d5a77c6d10d07ffb868b",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          176.66666666666666,
+          387.3333333333333,
+          218,
+          456
+        ],
+        "rule": "B10-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "ship-concept-cruiser.webp",
+      "path": "/components/ship-concept-cruiser.webp",
+      "bytes": 4408,
+      "sha256": "75690d758236438898d67ade6a6871fad917b67077cf5a13a0eb39635fb26ba1",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          248.66666666666666,
+          308.6666666666667,
+          289.3333333333333,
+          387.3333333333333
+        ],
+        "rule": "B10-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "ship-concept-targeting.webp",
+      "path": "/components/ship-concept-targeting.webp",
+      "bytes": 1924,
+      "sha256": "6a0051c9b8197044bd05726eae9331a57f624455ea466835e8b6e0a5ce503214",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          316.6666666666667,
+          113.33333333333333,
+          406,
+          141.33333333333334
+        ],
+        "rule": "B10-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "ship-concept-voyage.webp",
+      "path": "/components/ship-concept-voyage.webp",
+      "bytes": 1366,
+      "sha256": "1102a0908870e37f907fb5358775f47ab0acd9bcacb8bba46dc13404c76e8527",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          316.6666666666667,
+          144,
+          406,
+          171.33333333333334
+        ],
+        "rule": "B10-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "ship-concept-attack.webp",
+      "path": "/components/ship-concept-attack.webp",
+      "bytes": 1556,
+      "sha256": "699ccce230a3274b1bde9de16844ce217953e9b512590da5be030fc259345269",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          316.6666666666667,
+          174,
+          406,
+          201.33333333333334
+        ],
+        "rule": "B10-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "ship-concept-jump.webp",
+      "path": "/components/ship-concept-jump.webp",
+      "bytes": 2310,
+      "sha256": "db000680c7877c137b6bd4b0fc8f50bb7c64d959e0dd87a0d78a07fcb5dd2c63",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          316.6666666666667,
+          204,
+          406,
+          232
+        ],
+        "rule": "B10-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "ship-concept-populate.webp",
+      "path": "/components/ship-concept-populate.webp",
+      "bytes": 2030,
+      "sha256": "fbc342e6b2bb6239e6ef231060905305713ec498ccbe7fc1909666840d1e982c",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          316.6666666666667,
+          234,
+          406,
+          262
+        ],
+        "rule": "B10-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "ship-concept-custom.webp",
+      "path": "/components/ship-concept-custom.webp",
+      "bytes": 810,
+      "sha256": "71823f85f4b8dc3c1aeedbe4ea987a2876c31e1b63b923475c410aa3be43c628",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          316.6666666666667,
+          264.6666666666667,
+          406,
+          292
+        ],
+        "rule": "B10-01"
       }
     }
   ]
