@@ -330,5 +330,48 @@
   "limitations": [
     "Base rulebook pp.4–6 text reviewed, exact image paths referenced by original source, image decoding/visual quality and actual setup popup interactions pending",
     "Existing 26 pilot terms preserved. Expanded inline to setup and B02 rule routes. No production deployment of this batch."
-  ]
+  ],
+  "productionBaseline": {
+    "version": "v0.9.46",
+    "deployment": "9c095895-4b62-44a1-9412-ef5f0afb17ca",
+    "deployed": "2026-11-28T05:08:40.043555Z",
+    "productionBrowser": {
+      "viewport": 390,
+      "launchHeading": "발사",
+      "inlineCount": 2,
+      "popupElement": 1
+    }
+  },
+  "preview": {
+    "worker": "andromedas-edge-glossary-pilot-review-v0945",
+    "url": "https://andromedas-edge-glossary-pilot-review-v0945.purewater198.workers.dev/#setup",
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "passed": 14,
+      "total": 14,
+      "clicked": "term-event-deck",
+      "errors": [],
+      "checks": [
+        "setup route",
+        "event board trigger",
+        "original popup",
+        "setup inline term",
+        "term popup",
+        "central detail",
+        "return route",
+        "original popup restored",
+        "발전 트랙",
+        "종료 표식",
+        "B02-02",
+        "발견토큰",
+        "패권 토큰",
+        "width"
+      ]
+    },
+    "desktop": "initial request HTTP 429; pending retry",
+    "imageDecode": "not tested"
+  }
 }
