@@ -400,7 +400,22 @@
       "clicked": "term-primary-reactor",
       "errors": []
     },
-    "desktop": "pending",
-    "assetCheck": "pending"
+    "desktop": {
+      "viewport": [
+        1280,
+        900
+      ],
+      "flowPassed": 14,
+      "flowTotal": 14,
+      "individualPassed": 60,
+      "individualTotal": 60,
+      "clicked": "term-primary-reactor",
+      "errors": []
+    },
+    "assetCheck": {
+      "previousDistinctFiles": 53,
+      "additionalDistinctFiles": 5,
+      "pending": "HTTP 429; retry needed"
+    }
   }
 }
