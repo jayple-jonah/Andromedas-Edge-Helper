@@ -385,5 +385,22 @@
     "Base pp.12–13,16–17 reviewed; expansion and card-specific exceptions remain",
     "Independent search index checked, browser tests pending",
     "No production deployment"
-  ]
+  ],
+  "preview": {
+    "url": "https://andromedas-edge-glossary-pilot-review-v0945.purewater198.workers.dev/#recall",
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "flowPassed": 14,
+      "flowTotal": 14,
+      "individualPassed": 60,
+      "individualTotal": 60,
+      "clicked": "term-primary-reactor",
+      "errors": []
+    },
+    "desktop": "pending",
+    "assetCheck": "pending"
+  }
 }
