@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "0.9.21",
-  "sourceSha256": "2da4854586b82f4920e86a531e909767fbc05aa7fcc8357f6f74fcdd7d791d76",
+  "sourceVersion": "0.9.22",
+  "sourceSha256": "1c36975f910cf8ad75c3b28117aeadbbb6a00b5e7e9f091c14948a79370cf3c6",
   "assets": [
     {
       "group": "symbols",
@@ -3165,6 +3165,13 @@
       "path": "/components/appendix-commander-08.webp",
       "bytes": 32566,
       "sha256": "b8cc80df36eeeb06e06626f502f5ffea73c0879e5091846cdfd037e1f7cbac58"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-92.webp",
+      "path": "/components/appendix-tactics-92.webp",
+      "bytes": 60922,
+      "sha256": "019dbd5495cacdcb3d71ba058ba19a1262c84afc5741453e58f28e6fb076be8b"
     }
   ]
 }

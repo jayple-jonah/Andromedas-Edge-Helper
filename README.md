@@ -3,11 +3,11 @@
 비공식 한글 규칙 도우미. 운영: https://andromedas-edge-helper.pages.dev/
 
 ## 기준 버전
-- v0.9.21 (2026-11-28)
-- Cloudflare Pages production deployment: f89514f8-0ff4-4ca5-9568-445c703ddcc2
-- 전체 운영 Worker SHA-256: 2da4854586b82f4920e86a531e909767fbc05aa7fcc8357f6f74fcdd7d791d76
-- 원본 Worker 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0921
-- 규칙 381개, 구성물 이미지 203개, 심볼 52개(기본 44개 포함), 전체 자산 452개
+- v0.9.22 (2026-11-28)
+- Cloudflare Pages production deployment: 8d31e280-6e24-418b-b6cc-9ae8f6d509cb
+- 전체 운영 Worker SHA-256: 1c36975f910cf8ad75c3b28117aeadbbb6a00b5e7e9f091c14948a79370cf3c6
+- 원본 Worker 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0922
+- 규칙 381개, 구성물 이미지 203개, 심볼 52개(기본 44개 포함), 전체 자산 453개
 
 공개 저장소에는 앱 코드와 자산 목록만 저장합니다. 원본 규칙서 PDF 및 추출 이미지 바이너리는 포함하지 않습니다. 완전한 운영 빌드에는 권한 있는 Cloudflare 소스 보관소의 자산이 필요합니다.
 
@@ -59,3 +59,5 @@ GitHub는 코드 버전 관리용입니다. 기존 Cloudflare Pages 직접 업�
 세력 삽화 누락 수정: 공식 부록 p3–8의 18종 삽화를 개별 추출·이름 대조, 목록 및 상세 연결. 기존 257개 자산에 18개 추가(총 275개). 파일 SHA-256 일치 확인. 실제 운영 브라우저 검수는 외부 브라우저 접근 제한으로 미완료. 원문 실물 세력 카드 전체 앞면은 별도 확보 대상. 향후 텍스트 및 이미지 연결과 실제 화면 표시를 구분 검수.
 
 부록 이미지 연결 v0.9.21: 177개 신규 추가, 기존 포함 208/209. 실제 390px 모바일 및 1280px PC 목록/상세 브라우저 이미지 디코딩 208개씩 통과. Refurbishment A06-92는 부록 미수록·실물 카드 앞면 미확보, R11 판정만 유지. 임의 대체 금지. 텍스트 정밀 감수 및 PWA 별도.
+
+부록 이미지 v0.9.22: 사용자 제공 한국어 부록 사진에서 재정비(A06-92) 카드 직접 추출·등재, 카드 본문 및 R11 판정 반영. 부록 209/209 이미지 연결. 모바일 상세 및 전술/분쟁 목록 87개 로딩 확인. 이전 이력의 미확보 상태 해소.
