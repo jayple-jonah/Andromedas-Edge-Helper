@@ -3,13 +3,13 @@
 비공식 한글 규칙 도우미. 운영: https://andromedas-edge-helper.pages.dev/
 
 ## 기준 버전
-- v0.9.45 (2026-11-28)
-- Cloudflare Pages production deployment: 5df2cf27-f459-4113-ac87-a75c24729375
-- 운영 소스 Worker SHA-256: d5a071978644dc2826a64ff161a70ccd4103364317a657cc4dae179e77234506
+- v0.9.46 (2026-11-28)
+- Cloudflare Pages production deployment: 9c095895-4b62-44a1-9412-ef5f0afb17ca
+- 운영 소스 Worker SHA-256: bf5956dd541032ded458e42e2ad8b8a0a379902f3adab219cc8ed9943d421eb1
 - 원본 자산 보관 Worker SHA-256 (v0.9.34): 311f8be3645232580055b844ca6cad4f7465adf1b9c9e06821bcd8b00055691a
-- 운영 소스 Worker: andromedas-edge-helper-source-v0945 (ORIGINAL_ASSETS → andromedas-edge-helper-source-v0934)
+- 운영 소스 Worker: andromedas-edge-helper-source-v0946 (ORIGINAL_ASSETS → andromedas-edge-helper-source-v0934)
 - 기존 원본 자산 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0934 (변경 금지)
-- Pages 직접 업로드 Worker는 AE_SOURCE 서비스 바인딩으로 v0945를 호출합니다. scripts/build-delegated.mjs로 운영 코드를 재현합니다. 기존 inline build 스크립트와 자산 원장 유지.
+- Pages 직접 업로드 Worker는 AE_SOURCE 서비스 바인딩으로 v0946을 호출합니다. scripts/build-delegated.mjs로 운영 코드를 재현합니다. 기존 inline build 스크립트와 자산 원장 유지.
 - 규칙 381개 + 아이콘 용어 52개 = 433개 항목, 구성물 69종(그림 190개 및 부록 약탈자 삽화 13개), 심볼 52개(기본 44개 포함), 전체 자산 547개
 
 공개 저장소에는 앱 코드와 자산 목록만 저장합니다. 원본 규칙서 PDF 및 추출 이미지 바이너리는 포함하지 않습니다. 완전한 운영 빌드에는 권한 있는 Cloudflare 소스 보관소의 자산이 필요합니다.
@@ -112,3 +112,6 @@ v0.9.43: 설정 버튼을 상단 바 오른쪽 끝에 고정했습니다. 앱 �
 v0.9.44: 진행 세부 규칙을 핵심, 원본 그림, 처리 방법, 예외, 사례, 공식 문답, 관련 규칙, 근거 위치로 재구성했습니다. 왼쪽 목록의 발사·지역 활성화·약탈자 공습·전투에 세부 링크를 연결했으며 회수·전투 처리 단계의 이전/다음 이동을 추가했습니다. 기본판·확장 조합에서 상세 경로 97개 검수, 연결 원본 그림 54개 해시 확인. 운영 배포 106610ce-47fc-44da-b6de-c09e1dfb68e3.
 
 v0.9.45: 왼쪽 발사 목록을 함선 발사·지역 활성화·약탈자 공습·전투 네 단계로 정리했습니다. 설정의 앱 관리에 운영 앱 주소 복사 버튼을 추가했습니다. 운영 배포 5df2cf27-f459-4113-ac87-a75c24729375.
+
+
+v0.9.46: 독립 용어 26개(발사·지역 활성화) 및 통합 명칭 검색/본문 검색 분리, 본문 밑줄과 공통 팝업, 중앙 상세 용어 화면, 이전 화면·팝업 복귀 시범 적용. 기존 433개 규칙·아이콘, 구성물·부록·공유 JPEG 유지. 분리 검수 환경 모바일 390px/PC 1440px 각 16/16 동작 검사 통과. 실제 운영 390px 발사 화면 밑줄 및 팝업 요소, v0.9.46 확인. 모든 이미지 디코딩, 개별 26개 팝업 전수, 확장판 상세 및 전체 용어 검수는 미완료. 개발 원장과 모듈은 glossary-search-foundation-v0944 브랜치에 보존. 기존 배포 f6ced720-a035-4ec5-b54c-4dce5f3e40d2 보존.
