@@ -330,5 +330,22 @@
     "Individual card and Genesis/expansion source revalidation pending; not treated as complete",
     "Independent name/alias index tested; browser checks pending",
     "No production deployment"
-  ]
+  ],
+  "preview": {
+    "url": "https://andromedas-edge-glossary-pilot-review-v0945.purewater198.workers.dev/#raider",
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "flowPassed": 11,
+      "flowTotal": 11,
+      "individualPassed": 48,
+      "individualTotal": 48,
+      "clicked": "term-activate-region",
+      "errors": []
+    },
+    "desktop": "pending",
+    "assetCheck": "pending"
+  }
 }
