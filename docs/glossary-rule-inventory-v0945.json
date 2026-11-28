@@ -1,0 +1,5010 @@
+{
+  "schema": 2,
+  "source": {
+    "version": "0.9.45",
+    "blob": "cb4d24b8ad1e0bc217a576b9b8834ec5aa3c91d3"
+  },
+  "method": "Static extraction of direct constructors, generated arrays, FAQ, five G03 grade records, R00 correction, icon registrations; title overrides applied. Not runtime evaluation.",
+  "counts": {
+    "rule": 144,
+    "appendix-common": 11,
+    "appendix-card": 209,
+    "faq": 17,
+    "icon": 52
+  },
+  "unique": 433,
+  "unresolvedExactIdLiterals": [],
+  "rows": [
+    {
+      "id": "A01-00",
+      "title": "세력 공통 안내",
+      "en": "Factions",
+      "kind": "appendix-common",
+      "line": 262,
+      "route": "A01-00",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-01",
+      "title": "연합 부족",
+      "en": "Allied Tribes",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-01",
+      "page": 3,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-02",
+      "title": "아르카노안 조선공",
+      "en": "Arkanoan Shipwrights",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-02",
+      "page": 3,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-03",
+      "title": "아스트로드라쿠스",
+      "en": "Astrodrakus",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-03",
+      "page": 3,
+      "category": "세력",
+      "group": "2등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-04",
+      "title": "다크스타 수행자",
+      "en": "Darkstar Acolytes",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-04",
+      "page": 4,
+      "category": "세력",
+      "group": "2등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-05",
+      "title": "드라카나란 불꽃지기",
+      "en": "Drakanaran Flamekeepers",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-05",
+      "page": 4,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-06",
+      "title": "드웰레논 장로",
+      "en": "Elders of Dwellenon",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-06",
+      "page": 4,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-07",
+      "title": "펀기나르 포자족",
+      "en": "Funginar Sporegots",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-07",
+      "page": 5,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-08",
+      "title": "젤룰로이드 테크노블롭",
+      "en": "Jelluloid Technoblorps",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-08",
+      "page": 5,
+      "category": "세력",
+      "group": "2등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-09",
+      "title": "크롤른",
+      "en": "Krawln",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-09",
+      "page": 5,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-10",
+      "title": "메카론 신스본",
+      "en": "Mecharon Synthborn",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-10",
+      "page": 6,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-11",
+      "title": "네뷸론 구름족",
+      "en": "Nebulon Cloudpeople",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-11",
+      "page": 6,
+      "category": "세력",
+      "group": "2등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-12",
+      "title": "플루토니안 제국",
+      "en": "Plutonian Empire",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-12",
+      "page": 6,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-13",
+      "title": "펄스워 난민",
+      "en": "Pulsewar Refugees",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-13",
+      "page": 7,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-14",
+      "title": "악몽 만의 우주 해적",
+      "en": "Spacepirates of Nightmare Cove",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-14",
+      "page": 7,
+      "category": "세력",
+      "group": "2등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-15",
+      "title": "톨지드 운반족",
+      "en": "Tolzeed Porters",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-15",
+      "page": 7,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-16",
+      "title": "웰든 대장장이족",
+      "en": "Welden Forgefolk",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-16",
+      "page": 8,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-17",
+      "title": "울프가디언 하울러",
+      "en": "Wolfguardian Howlers",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-17",
+      "page": 8,
+      "category": "세력",
+      "group": "2등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A01-18",
+      "title": "조디안 전쟁광",
+      "en": "Zodian Warmongers",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A01-18",
+      "page": 8,
+      "category": "세력",
+      "group": "1등급",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A02-00",
+      "title": "연합 공통 판정",
+      "en": "Unity as a Player",
+      "kind": "appendix-common",
+      "line": 263,
+      "route": "A02-00",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A02-01",
+      "title": "스카이",
+      "en": "Sky",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A02-01",
+      "page": 9,
+      "category": "연합지휘관",
+      "group": "1단계 · 대위",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A02-02",
+      "title": "아스타우리온",
+      "en": "Astaurion",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A02-02",
+      "page": 9,
+      "category": "연합지휘관",
+      "group": "1단계 · 대위",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A02-03",
+      "title": "피어스",
+      "en": "Fearce",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A02-03",
+      "page": 9,
+      "category": "연합지휘관",
+      "group": "1단계 · 대위",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A02-04",
+      "title": "해벅",
+      "en": "Havoc",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A02-04",
+      "page": 10,
+      "category": "연합지휘관",
+      "group": "2단계 · 소령",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A02-05",
+      "title": "키",
+      "en": "Key",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A02-05",
+      "page": 10,
+      "category": "연합지휘관",
+      "group": "2단계 · 소령",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A02-06",
+      "title": "톰",
+      "en": "Tom",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A02-06",
+      "page": 10,
+      "category": "연합지휘관",
+      "group": "2단계 · 소령",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A02-07",
+      "title": "프레이크스",
+      "en": "Frakes",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A02-07",
+      "page": 11,
+      "category": "연합지휘관",
+      "group": "3단계 · 지휘관",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A02-08",
+      "title": "쿠싱",
+      "en": "Cushing",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A02-08",
+      "page": 11,
+      "category": "연합지휘관",
+      "group": "3단계 · 지휘관",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A02-09",
+      "title": "올모스",
+      "en": "Olmos",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A02-09",
+      "page": 11,
+      "category": "연합지휘관",
+      "group": "3단계 · 지휘관",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-00",
+      "title": "약탈자 공통 규칙",
+      "en": "Raiders",
+      "kind": "appendix-common",
+      "line": 275,
+      "route": "A03-00",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-01",
+      "title": "보티콘 스트라이커",
+      "en": "Vorticon Striker",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-01",
+      "page": 12,
+      "category": "약탈자",
+      "group": "군집형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-02",
+      "title": "슬래셔",
+      "en": "Slasher",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-02",
+      "page": 12,
+      "category": "약탈자",
+      "group": "군집형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-03",
+      "title": "고대 두뇌",
+      "en": "Ancient Brain",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-03",
+      "page": 12,
+      "category": "약탈자",
+      "group": "전역 효과형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-04",
+      "title": "추파 뱀프라",
+      "en": "Chupa Vampra",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-04",
+      "page": 12,
+      "category": "약탈자",
+      "group": "전역 효과형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-05",
+      "title": "코루간 밀수단",
+      "en": "Korrugan Smugglers",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-05",
+      "page": 12,
+      "category": "약탈자",
+      "group": "전역 효과형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-06",
+      "title": "페릴론 라이플러",
+      "en": "Perilon Rifler",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-06",
+      "page": 13,
+      "category": "약탈자",
+      "group": "장거리형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-07",
+      "title": "소서리안 납치자",
+      "en": "Saucerian Abductor",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-07",
+      "page": 13,
+      "category": "약탈자",
+      "group": "장거리형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-08",
+      "title": "얼음 해적",
+      "en": "Ice Pirates",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-08",
+      "page": 13,
+      "category": "약탈자",
+      "group": "방패형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-09",
+      "title": "은하 크라켄",
+      "en": "Galactic Kraken",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-09",
+      "page": 13,
+      "category": "약탈자",
+      "group": "방패형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-10",
+      "title": "보이드 드레이크",
+      "en": "Void Drake",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-10",
+      "page": 13,
+      "category": "약탈자",
+      "group": "방패형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-11",
+      "title": "하이브와 호넷",
+      "en": "Hive & Hornets",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-11",
+      "page": 13,
+      "category": "약탈자",
+      "group": "강력형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-12",
+      "title": "이온 폭풍",
+      "en": "Ion Storm",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-12",
+      "page": 13,
+      "category": "약탈자",
+      "group": "강력형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A03-13",
+      "title": "죽음의 구체",
+      "en": "Mortality Sphere",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A03-13",
+      "page": 13,
+      "category": "약탈자",
+      "group": "강력형",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-00",
+      "title": "이벤트 덱과 공통 판정",
+      "en": "Events",
+      "kind": "appendix-common",
+      "line": 264,
+      "route": "A04-00",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-01",
+      "title": "조류 하늘",
+      "en": "ALGAE SKY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-01",
+      "page": 14,
+      "category": "이벤트",
+      "group": "은하의 새벽",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-02",
+      "title": "오벨리스크의 부름",
+      "en": "CALL OF THE OBELISK",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-02",
+      "page": 14,
+      "category": "이벤트",
+      "group": "은하의 새벽",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-03",
+      "title": "함대에 온 것을 환영한다",
+      "en": "WELCOME TO THE FLEET",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-03",
+      "page": 14,
+      "category": "이벤트",
+      "group": "은하의 새벽",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-04",
+      "title": "조우",
+      "en": "CLOSE ENCOUNTER",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-04",
+      "page": 14,
+      "category": "이벤트",
+      "group": "은하의 새벽",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-05",
+      "title": "엔트로피 역전",
+      "en": "ENTROPIC REVERSAL",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-05",
+      "page": 14,
+      "category": "이벤트",
+      "group": "은하의 새벽",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-06",
+      "title": "분열된 유물",
+      "en": "FRAGMENTED RELIC",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-06",
+      "page": 15,
+      "category": "이벤트",
+      "group": "은하의 새벽",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-07",
+      "title": "에너지 쇄도",
+      "en": "ENERGY SURGE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-07",
+      "page": 15,
+      "category": "이벤트",
+      "group": "은하의 새벽",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-08",
+      "title": "위성 쟁탈전",
+      "en": "LUNAR RUSH",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-08",
+      "page": 15,
+      "category": "이벤트",
+      "group": "은하의 새벽",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-09",
+      "title": "은하의 르네상스",
+      "en": "GALACTIC RENAISSANCE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-09",
+      "page": 15,
+      "category": "이벤트",
+      "group": "은하의 새벽",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-10",
+      "title": "혜성 폭풍",
+      "en": "COMET STORM",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-10",
+      "page": 15,
+      "category": "이벤트",
+      "group": "은하의 새벽",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-11",
+      "title": "파국적 붕괴",
+      "en": "CATASTROPHIC COLLAPSE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-11",
+      "page": 15,
+      "category": "이벤트",
+      "group": "우주의 황혼",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-12",
+      "title": "전면 침공",
+      "en": "FULL-SCALE INVASION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-12",
+      "page": 15,
+      "category": "이벤트",
+      "group": "우주의 황혼",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-13",
+      "title": "피할 수 없는 파멸",
+      "en": "INEVITABLE DOOM",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-13",
+      "page": 15,
+      "category": "이벤트",
+      "group": "우주의 황혼",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-14",
+      "title": "시간 이상",
+      "en": "TEMPORAL ANOMALY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-14",
+      "page": 16,
+      "category": "이벤트",
+      "group": "우주의 황혼",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-15",
+      "title": "배신자",
+      "en": "TRAITOR",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-15",
+      "page": 16,
+      "category": "이벤트",
+      "group": "우주의 황혼",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-16",
+      "title": "비밀의 방주",
+      "en": "ARK OF SECRETS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-16",
+      "page": 16,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-17",
+      "title": "메카파지 감염",
+      "en": "MECHAPHAGE INFESTATION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-17",
+      "page": 16,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-18",
+      "title": "분자 해체",
+      "en": "MOLECULAR DECONSTRUCTION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-18",
+      "page": 16,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-19",
+      "title": "방사능 분화구",
+      "en": "RADIOACTIVE CRATERS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-19",
+      "page": 16,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-20",
+      "title": "도난 화물",
+      "en": "STOLEN SHIPMENT",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-20",
+      "page": 16,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-21",
+      "title": "초신성",
+      "en": "SUPERNOVA",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-21",
+      "page": 16,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-22",
+      "title": "어둠의 책",
+      "en": "BOOK OF DARKNESS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-22",
+      "page": 17,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-23",
+      "title": "어둠의 복원",
+      "en": "DARK RESTORATION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-23",
+      "page": 17,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-24",
+      "title": "위험한 관문",
+      "en": "PERILOUS GATE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-24",
+      "page": 17,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-25",
+      "title": "힘의 주입",
+      "en": "POWER INFUSION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-25",
+      "page": 17,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-26",
+      "title": "재조립된 세계",
+      "en": "REASSEMBLED WORLD",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-26",
+      "page": 17,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-27",
+      "title": "그림자에서 솟아오르다",
+      "en": "RISING FROM THE SHADOWS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-27",
+      "page": 17,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-28",
+      "title": "중력자 쇄도",
+      "en": "GRAVITON SURGE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-28",
+      "page": 17,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-29",
+      "title": "분쇄하는 유성",
+      "en": "SUNDERING METEORS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-29",
+      "page": 17,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A04-30",
+      "title": "기화",
+      "en": "VAPORIZATION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A04-30",
+      "page": 17,
+      "category": "이벤트",
+      "group": "공허의 그림자",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-00",
+      "title": "모듈 종류와 획득",
+      "en": "Module Categories",
+      "kind": "appendix-common",
+      "line": 265,
+      "route": "A05-00",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-01",
+      "title": "문화 기록보관소",
+      "en": "Cultural Archive",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-01",
+      "page": 19,
+      "category": "모듈",
+      "group": "모듈 획득",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-02",
+      "title": "차원문",
+      "en": "Dimension Door",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-02",
+      "page": 19,
+      "category": "모듈",
+      "group": "모듈 획득",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-03",
+      "title": "은하 고속도로",
+      "en": "Galactic Freeway",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-03",
+      "page": 19,
+      "category": "모듈",
+      "group": "모듈 획득",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-04",
+      "title": "모듈 조립기",
+      "en": "Module Assembler",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-04",
+      "page": 19,
+      "category": "모듈",
+      "group": "모듈 획득",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-05",
+      "title": "연구 기록보관소",
+      "en": "Research Archive",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-05",
+      "page": 19,
+      "category": "모듈",
+      "group": "모듈 획득",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-06",
+      "title": "솔 브링어의 신전",
+      "en": "Sol Bringer’s Shrine",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-06",
+      "page": 19,
+      "category": "모듈",
+      "group": "모듈 획득",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-07",
+      "title": "기술 기록보관소",
+      "en": "Tech Archive",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-07",
+      "page": 19,
+      "category": "모듈",
+      "group": "모듈 획득",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-08",
+      "title": "11단계 조립기",
+      "en": "Tier 11 Assembler",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-08",
+      "page": 19,
+      "category": "모듈",
+      "group": "모듈 획득",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-09",
+      "title": "보물 금고",
+      "en": "Vault of Treasures",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-09",
+      "page": 19,
+      "category": "모듈",
+      "group": "모듈 획득",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-10",
+      "title": "민중 법정",
+      "en": "Court of the People",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-10",
+      "page": 19,
+      "category": "모듈",
+      "group": "진보트랙 전진",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-11",
+      "title": "세관",
+      "en": "Customs Office",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-11",
+      "page": 19,
+      "category": "모듈",
+      "group": "진보트랙 전진",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-12",
+      "title": "회오리 회전기",
+      "en": "Cyclonic Rotator",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-12",
+      "page": 19,
+      "category": "모듈",
+      "group": "진보트랙 전진",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-13",
+      "title": "원소 구체",
+      "en": "Elemental Orb",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-13",
+      "page": 19,
+      "category": "모듈",
+      "group": "진보트랙 전진",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-14",
+      "title": "은하간 대사관",
+      "en": "Intergalactic Embassy",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-14",
+      "page": 19,
+      "category": "모듈",
+      "group": "진보트랙 전진",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-15",
+      "title": "과학 재단",
+      "en": "Science Foundation",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-15",
+      "page": 19,
+      "category": "모듈",
+      "group": "진보트랙 전진",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-16",
+      "title": "나선 배열",
+      "en": "Spiral Array",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-16",
+      "page": 19,
+      "category": "모듈",
+      "group": "진보트랙 전진",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-17",
+      "title": "전략 시뮬레이터",
+      "en": "Strategic Simulator",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-17",
+      "page": 19,
+      "category": "모듈",
+      "group": "진보트랙 전진",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-18",
+      "title": "작전실",
+      "en": "War Room",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-18",
+      "page": 19,
+      "category": "모듈",
+      "group": "진보트랙 전진",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-19",
+      "title": "도량형 관리소",
+      "en": "Weights and Measures",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-19",
+      "page": 19,
+      "category": "모듈",
+      "group": "진보트랙 전진",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-20",
+      "title": "진실의 신호기",
+      "en": "Beacon of Truth",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-20",
+      "page": 20,
+      "category": "모듈",
+      "group": "고유 효과",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-21",
+      "title": "카보나이트 섬유",
+      "en": "Carbonite Fiber",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-21",
+      "page": 20,
+      "category": "모듈",
+      "group": "고유 효과",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-22",
+      "title": "변형 포드",
+      "en": "Changeling Pods",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-22",
+      "page": 20,
+      "category": "모듈",
+      "group": "고유 효과",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-23",
+      "title": "암흑물질 장치",
+      "en": "Dark Matter Device",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-23",
+      "page": 20,
+      "category": "모듈",
+      "group": "고유 효과",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-24",
+      "title": "리토포터",
+      "en": "Lithoporter",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-24",
+      "page": 20,
+      "category": "모듈",
+      "group": "고유 효과",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-25",
+      "title": "개조 상점",
+      "en": "Mod Shop",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-25",
+      "page": 20,
+      "category": "모듈",
+      "group": "고유 효과",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-26",
+      "title": "재활용기",
+      "en": "Recycler",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-26",
+      "page": 20,
+      "category": "모듈",
+      "group": "고유 효과",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-27",
+      "title": "우주 엘리베이터",
+      "en": "Space Elevator",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-27",
+      "page": 20,
+      "category": "모듈",
+      "group": "고유 효과",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-28",
+      "title": "기술 금고 열쇠",
+      "en": "Techvault Key",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-28",
+      "page": 20,
+      "category": "모듈",
+      "group": "고유 효과",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-29",
+      "title": "순간이동기",
+      "en": "Teleporter",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-29",
+      "page": 20,
+      "category": "모듈",
+      "group": "고유 효과",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-30",
+      "title": "삼위 관측기",
+      "en": "Trinity Scope",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-30",
+      "page": 20,
+      "category": "모듈",
+      "group": "고유 효과",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-31",
+      "title": "산소 분출구",
+      "en": "Oxygen Vents",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-31",
+      "page": 20,
+      "category": "모듈",
+      "group": "개발시설 보너스",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-32",
+      "title": "영구 동력기",
+      "en": "Perpetual Motivator",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-32",
+      "page": 20,
+      "category": "모듈",
+      "group": "개발시설 보너스",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-33",
+      "title": "양자 렌즈",
+      "en": "Quantum Lens",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-33",
+      "page": 20,
+      "category": "모듈",
+      "group": "개발시설 보너스",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-34",
+      "title": "급유 장치",
+      "en": "Refueling Apparatus",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-34",
+      "page": 21,
+      "category": "모듈",
+      "group": "개발시설 보너스",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-35",
+      "title": "태양 지대",
+      "en": "Solar Field",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-35",
+      "page": 21,
+      "category": "모듈",
+      "group": "개발시설 보너스",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-36",
+      "title": "천문학자 길드",
+      "en": "Astronomers Guild",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-36",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-37",
+      "title": "전투에 닳은 격벽",
+      "en": "Battleworn Bulkheads",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-37",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-38",
+      "title": "인지 집단",
+      "en": "Cognition Collective",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-38",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-39",
+      "title": "통신 인터페이스",
+      "en": "Communications Interface",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-39",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-40",
+      "title": "나눔의 샘",
+      "en": "Font of Giving",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-40",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-41",
+      "title": "영광의 전당",
+      "en": "Hall of Glory",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-41",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-42",
+      "title": "토지부",
+      "en": "Land Ministry",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-42",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-43",
+      "title": "기계공 길드",
+      "en": "Machinists Guild",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-43",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-44",
+      "title": "시장 회의",
+      "en": "Mayoral Conference",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-44",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-45",
+      "title": "상업부",
+      "en": "Ministry of Commerce",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-45",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-46",
+      "title": "산업부",
+      "en": "Ministry of Industry",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-46",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-47",
+      "title": "공공복지부",
+      "en": "Ministry of Public Welfare",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-47",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-48",
+      "title": "과학부",
+      "en": "Ministry of Science",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-48",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-49",
+      "title": "위성 재산 관리국",
+      "en": "Office of Lunar Property",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-49",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-50",
+      "title": "특허청",
+      "en": "Patent Office",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-50",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-51",
+      "title": "탑 수호자 길드",
+      "en": "Tower Keepers Guild",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-51",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-52",
+      "title": "무역 길드",
+      "en": "Trade Guild",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A05-52",
+      "page": 21,
+      "category": "모듈",
+      "group": "종료 점수",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-90",
+      "title": "모듈의 출력·입력·위성 슬롯",
+      "en": "Module Concepts",
+      "kind": "appendix-common",
+      "line": 276,
+      "route": "A05-90",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-91",
+      "title": "모듈 획득 효과 공통",
+      "en": "Modules That Gain Modules",
+      "kind": "appendix-common",
+      "line": 277,
+      "route": "A05-91",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A05-92",
+      "title": "개발 보너스 및 종료 점수 모듈",
+      "en": "Development Bonus / Game End Modules",
+      "kind": "appendix-common",
+      "line": 278,
+      "route": "A05-92",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-01",
+      "title": "에이스 조종사",
+      "en": "ACE PILOT",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-01",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-02",
+      "title": "대체 현실",
+      "en": "ALTERNATE REALITY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-02",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-03",
+      "title": "지휘권 인수",
+      "en": "ASSUME COMMAND",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-03",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-04",
+      "title": "편향 방패",
+      "en": "DEFLECTOR SHIELD",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-04",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-05",
+      "title": "데자뷔",
+      "en": "DEJA VU",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-05",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-06",
+      "title": "중력 우물",
+      "en": "GRAVITY WELL",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-06",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-07",
+      "title": "유해 나노봇",
+      "en": "HARMFUL NANITES",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-07",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-08",
+      "title": "위험한 개조",
+      "en": "HAZARDOUS MODIFICATIONS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-08",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-09",
+      "title": "홀로그래프",
+      "en": "HOLOGRAPH",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-09",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-10",
+      "title": "사냥꾼",
+      "en": "HUNTER",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-10",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-11",
+      "title": "산업 스파이",
+      "en": "INDUSTRIAL ESPIONAGE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-11",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-12",
+      "title": "도약 장치",
+      "en": "JUMP DRIVE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-12",
+      "page": 22,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-13",
+      "title": "탁월한 플레이",
+      "en": "OUTSTANDING PLAY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-13",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-14",
+      "title": "강력한 플레이",
+      "en": "POWER PLAY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-14",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-15",
+      "title": "예지",
+      "en": "PRECOGNITION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-15",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-16",
+      "title": "선견",
+      "en": "PRESCIENCE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-16",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-17",
+      "title": "양자 합치",
+      "en": "QUANTUM CONGRUENCY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-17",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-18",
+      "title": "지진파",
+      "en": "SEISMIC WAVE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-18",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-19",
+      "title": "은밀한 기동",
+      "en": "STEALTH MANEUVER",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-19",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-20",
+      "title": "전략 전환",
+      "en": "STRATEGIC SHIFT",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-20",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-21",
+      "title": "중첩",
+      "en": "SUPERPOSITION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-21",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-22",
+      "title": "적시 회수",
+      "en": "TIMELY SALVAGE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-22",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-23",
+      "title": "추적 장치",
+      "en": "TRACKING DEVICE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-23",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-24",
+      "title": "불청객",
+      "en": "UNWELCOME VISITOR",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-24",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-25",
+      "title": "기묘한 연금술",
+      "en": "WEIRD ALCHEMY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-25",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "행동 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-26",
+      "title": "자동화",
+      "en": "AUTOMATION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-26",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-27",
+      "title": "암시장",
+      "en": "BLACK MARKET",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-27",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-28",
+      "title": "부탁하기",
+      "en": "CALL IN A FAVOR",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-28",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-29",
+      "title": "비열한 책략",
+      "en": "DASTARDLY PLOY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-29",
+      "page": 23,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-30",
+      "title": "필사적인 수리",
+      "en": "DESPERATE REPAIRS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-30",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-31",
+      "title": "잊힌 위성",
+      "en": "FORGOTTEN MOON",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-31",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-32",
+      "title": "긴급 수리",
+      "en": "FRANTIC REPAIRS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-32",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-33",
+      "title": "완전 가동",
+      "en": "FULLY OPERATIONAL",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-33",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-34",
+      "title": "월식",
+      "en": "LUNAR ECLIPSE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-34",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-35",
+      "title": "임무 참사",
+      "en": "MISSION CATASTROPHE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-35",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-36",
+      "title": "예비 동력으로",
+      "en": "ON RESERVE POWER",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-36",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-37",
+      "title": "산개",
+      "en": "SCATTER",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-37",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-38",
+      "title": "비밀 회동",
+      "en": "SECRET MEETING",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-38",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-39",
+      "title": "시스템 과부하",
+      "en": "SYSTEM OVERLOAD",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-39",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-40",
+      "title": "시스템 점검",
+      "en": "SYSTEMS CHECK",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-40",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "이벤트 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-41",
+      "title": "비밀 중개인",
+      "en": "BROKER OF SECRETS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-41",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "지속 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-42",
+      "title": "구름 신호기",
+      "en": "CLOUD BEACON",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-42",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "지속 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-43",
+      "title": "피해 복구 가속",
+      "en": "DAMCON ACCELERATION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-43",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "지속 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-44",
+      "title": "강화 레이저",
+      "en": "ENHANCED LASERS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-44",
+      "page": 24,
+      "category": "전술 카드",
+      "group": "지속 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-45",
+      "title": "정보 수집",
+      "en": "GATHERING INTEL",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-45",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "지속 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-46",
+      "title": "조준 컴퓨터",
+      "en": "TARGETING COMPUTERS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-46",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "지속 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-47",
+      "title": "외계 연료",
+      "en": "XENOFUEL",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-47",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "지속 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-48",
+      "title": "초소 포기",
+      "en": "ABANDON POST",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-48",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-49",
+      "title": "안전 통행 협상",
+      "en": "BARGAIN FOR SAFE PASSAGE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-49",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-50",
+      "title": "휴전",
+      "en": "CEASE FIRE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-50",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-51",
+      "title": "교묘한 배치",
+      "en": "CLEVER POSITIONING",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-51",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-52",
+      "title": "값비싼 실수",
+      "en": "COSTLY MISTAKE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-52",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-53",
+      "title": "외교 면책",
+      "en": "DIPLOMATIC IMMUNITY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-53",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-54",
+      "title": "통신 주파수",
+      "en": "HAILING FREQUENCIES",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-54",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-55",
+      "title": "함정이다",
+      "en": "IT’S A TRAP",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-55",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-56",
+      "title": "수적 열세 화력 열세",
+      "en": "OUTNUMBERED OUTGUNNED",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-56",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-57",
+      "title": "순수한 의도",
+      "en": "PURE INTENTIONS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-57",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-58",
+      "title": "위험한 승부",
+      "en": "RISKY GAMBIT",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-58",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-59",
+      "title": "상대 파악",
+      "en": "SIZING THEM UP",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-59",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-60",
+      "title": "항복",
+      "en": "SURRENDER",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-60",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-61",
+      "title": "전술 정보",
+      "en": "TACTICAL INFORMATION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-61",
+      "page": 25,
+      "category": "전술 카드",
+      "group": "외교 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-62",
+      "title": "감수할 손실",
+      "en": "ACCEPTABLE LOSS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-62",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-63",
+      "title": "반물질 광선",
+      "en": "ANTIMATTER RAY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-63",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-64",
+      "title": "어둠의 동맹",
+      "en": "DARK ALLIANCE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-64",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-65",
+      "title": "함대 도약",
+      "en": "JUMP THE FLEET",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-65",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-66",
+      "title": "레이저 저격수",
+      "en": "LASER SNIPER",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-66",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-67",
+      "title": "패배 보상",
+      "en": "PAID TO LOSE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-67",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-68",
+      "title": "완벽한 사격",
+      "en": "PERFECT SHOT",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-68",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-69",
+      "title": "죽은 척하기",
+      "en": "PLAYING DEAD",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-69",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-70",
+      "title": "레일건",
+      "en": "RAILGUN",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-70",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-71",
+      "title": "비밀 무기",
+      "en": "SECRET WEAPON",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-71",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-72",
+      "title": "어뢰 집중 포격",
+      "en": "TORPEDO BARRAGE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-72",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-73",
+      "title": "보이지 않는 동맹",
+      "en": "UNSEEN ALLY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A06-73",
+      "page": 26,
+      "category": "전술 카드",
+      "group": "전투 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-90",
+      "title": "이벤트 전술 카드 공통",
+      "en": "Event Cards",
+      "kind": "appendix-common",
+      "line": 279,
+      "route": "A06-90",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-91",
+      "title": "지속 카드 공통",
+      "en": "Sustain Cards",
+      "kind": "appendix-common",
+      "line": 280,
+      "route": "A06-91",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A06-92",
+      "title": "재정비",
+      "en": "REFURBISHMENT",
+      "kind": "appendix-card",
+      "line": 292,
+      "route": "A06-92",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-00",
+      "title": "분쟁 카드 공통",
+      "en": "Conflict Cards",
+      "kind": "appendix-common",
+      "line": 281,
+      "route": "A07-00",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-01",
+      "title": "열린 길",
+      "en": "A CLEARED PATH",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-01",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-02",
+      "title": "정거장 공격",
+      "en": "ATTACK ON THE STATION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-02",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-03",
+      "title": "우월성 과시",
+      "en": "DEMONSTRATION OF SUPERIORITY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-03",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-04",
+      "title": "폭발 지뢰",
+      "en": "EXPLOSIVE MINES",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-04",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-05",
+      "title": "노출된 약점",
+      "en": "EXPOSED WEAKNESS",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-05",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-06",
+      "title": "유도 어뢰",
+      "en": "HOMING TORPEDOES",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-06",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-07",
+      "title": "압도적 존재감",
+      "en": "OVERWHELMING PRESENCE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-07",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-08",
+      "title": "전투 준비 완료",
+      "en": "READY FOR BATTLE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-08",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-09",
+      "title": "끊임없는 포격",
+      "en": "RELENTLESS BARRAGE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-09",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-10",
+      "title": "복원",
+      "en": "RESTORATION",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-10",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-11",
+      "title": "현역 복귀",
+      "en": "RETURN TO ACTIVE DUTY",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-11",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-12",
+      "title": "전투 중지",
+      "en": "STAND DOWN",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-12",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A07-13",
+      "title": "뒤틀린 공간",
+      "en": "WARPED SPACE",
+      "kind": "appendix-card",
+      "line": 273,
+      "route": "A07-13",
+      "page": 27,
+      "category": "분쟁 카드",
+      "group": "분쟁 카드",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-01",
+      "title": "마지막 턴 이후 발견 토큰 사용",
+      "en": "Free Actions",
+      "kind": "faq",
+      "line": 240,
+      "route": "A08-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-02",
+      "title": "발견·패권 토큰 사용 시점",
+      "en": "Free Actions",
+      "kind": "faq",
+      "line": 241,
+      "route": "A08-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-03",
+      "title": "지도자를 모집할 수 있는 지역",
+      "en": "Free Actions",
+      "kind": "faq",
+      "line": 242,
+      "route": "A08-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-04",
+      "title": "위성 교체 시 승점",
+      "en": "Free Actions",
+      "kind": "faq",
+      "line": 243,
+      "route": "A08-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-05",
+      "title": "동맹 기지의 행동 가능 조건",
+      "en": "Regions and Development",
+      "kind": "faq",
+      "line": 244,
+      "route": "A08-05",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-06",
+      "title": "지도자가 부족한 개발 사무소 발사",
+      "en": "Regions and Development",
+      "kind": "faq",
+      "line": 245,
+      "route": "A08-06",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-07",
+      "title": "수리 대신 승점 선택 제한",
+      "en": "Repair",
+      "kind": "faq",
+      "line": 246,
+      "route": "A08-07",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-08",
+      "title": "피해 중순양함 업그레이드",
+      "en": "Repair",
+      "kind": "faq",
+      "line": 247,
+      "route": "A08-08",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-09",
+      "title": "전술 작전 횟수",
+      "en": "Battle",
+      "kind": "faq",
+      "line": 248,
+      "route": "A08-09",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-10",
+      "title": "전술 작전의 수리 위성",
+      "en": "Battle",
+      "kind": "faq",
+      "line": 249,
+      "route": "A08-10",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-11",
+      "title": "외교 카드로 전투 종료",
+      "en": "Battle",
+      "kind": "faq",
+      "line": 250,
+      "route": "A08-11",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-12",
+      "title": "회수 턴에 사용한 지속 카드",
+      "en": "Battle / Sustain",
+      "kind": "faq",
+      "line": 251,
+      "route": "A08-12",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-13",
+      "title": "토피도 홀러 사용 조건",
+      "en": "Neutral Ship Upgrades / Torpedo Hauler",
+      "kind": "faq",
+      "line": 252,
+      "route": "A08-13",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-14",
+      "title": "전투 주사위 최대치",
+      "en": "Neutral Ship Upgrades / Torpedo Hauler",
+      "kind": "faq",
+      "line": 253,
+      "route": "A08-14",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-15",
+      "title": "트랜스포머 사용 시점",
+      "en": "Neutral Ship Upgrades / Transformer",
+      "kind": "faq",
+      "line": 254,
+      "route": "A08-15",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-16",
+      "title": "성운에서 트랜스포머 교환",
+      "en": "Neutral Ship Upgrades / Transformer",
+      "kind": "faq",
+      "line": 255,
+      "route": "A08-16",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "A08-17",
+      "title": "로그 수송선 조준",
+      "en": "Neutral Ship Upgrades / Rogue Transports",
+      "kind": "faq",
+      "line": 256,
+      "route": "A08-17",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B01-01",
+      "title": "게임 소개",
+      "en": "Introduction",
+      "kind": "rule",
+      "line": 310,
+      "route": "B01-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B01-02",
+      "title": "기본판 구성물 수량",
+      "en": "Components",
+      "kind": "rule",
+      "line": 311,
+      "route": "B01-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-01",
+      "title": "메인 보드",
+      "en": "Main Board",
+      "kind": "rule",
+      "line": 18,
+      "route": "B02-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-02",
+      "title": "이벤트 보드",
+      "en": "Event Board",
+      "kind": "rule",
+      "line": 19,
+      "route": "B02-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-03",
+      "title": "폐기장",
+      "en": "Scrapyard",
+      "kind": "rule",
+      "line": 20,
+      "route": "B02-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-04",
+      "title": "시작 지역",
+      "en": "Starting Regions",
+      "kind": "rule",
+      "line": 22,
+      "route": "B02-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-04a",
+      "title": "특수 지역 선배치",
+      "en": "Special Regions",
+      "kind": "rule",
+      "line": 21,
+      "route": "B02-04a",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-04b",
+      "title": "신전 배치",
+      "en": "Shrines",
+      "kind": "rule",
+      "line": 23,
+      "route": "B02-04b",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-05",
+      "title": "위성 토큰",
+      "en": "Moon Tokens",
+      "kind": "rule",
+      "line": 24,
+      "route": "B02-05",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-06",
+      "title": "시작 약탈자",
+      "en": "Starting Raiders",
+      "kind": "rule",
+      "line": 25,
+      "route": "B02-06",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-07",
+      "title": "게임 길이",
+      "en": "Game Length",
+      "kind": "rule",
+      "line": 26,
+      "route": "B02-07",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-08",
+      "title": "모듈 시장",
+      "en": "Modules",
+      "kind": "rule",
+      "line": 27,
+      "route": "B02-08",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-09",
+      "title": "발전 트랙",
+      "en": "Progress Tracks",
+      "kind": "rule",
+      "line": 28,
+      "route": "B02-09",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B02-10",
+      "title": "공용 공급처",
+      "en": "General Supply",
+      "kind": "rule",
+      "line": 29,
+      "route": "B02-10",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B03-01",
+      "title": "개인 구성물 받기",
+      "en": "Player Materials",
+      "kind": "rule",
+      "line": 37,
+      "route": "B03-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B03-02",
+      "title": "정거장 준비",
+      "en": "Station Mat",
+      "kind": "rule",
+      "line": 38,
+      "route": "B03-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B03-03",
+      "title": "진영 선택 및 시작 자원",
+      "en": "Factions",
+      "kind": "rule",
+      "line": 39,
+      "route": "B03-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B03-04",
+      "title": "함선 업그레이드 받기",
+      "en": "Ship Upgrades",
+      "kind": "rule",
+      "line": 40,
+      "route": "B03-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B03-05",
+      "title": "발전 트랙 시작 위치",
+      "en": "Progress Tracks",
+      "kind": "rule",
+      "line": 41,
+      "route": "B03-05",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B03-06",
+      "title": "지도자 배치",
+      "en": "Leaders",
+      "kind": "rule",
+      "line": 42,
+      "route": "B03-06",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B03-07",
+      "title": "선 플레이어 결정",
+      "en": "Start Player",
+      "kind": "rule",
+      "line": 43,
+      "route": "B03-07",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B03-08",
+      "title": "자원과 사용처",
+      "en": "Resources",
+      "kind": "rule",
+      "line": 44,
+      "route": "B03-08",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B04-01",
+      "title": "턴 진행과 행동 선택",
+      "en": "Game Overview / Taking Your Turn",
+      "kind": "rule",
+      "line": 51,
+      "route": "B04-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B04-02",
+      "title": "활성 플레이어와 동시 효과",
+      "en": "Active Player",
+      "kind": "rule",
+      "line": 52,
+      "route": "B04-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B04-03",
+      "title": "지역",
+      "en": "Regions of the Edge",
+      "kind": "rule",
+      "line": 53,
+      "route": "B04-03",
+      "status": "source-extracted; semantic and runtime verification pending",
+      "declaredTitle": "지역의 종류와 역할"
+    },
+    {
+      "id": "B04-04",
+      "title": "특수 지역의 진입 제한",
+      "en": "Special Regions",
+      "kind": "rule",
+      "line": 54,
+      "route": "B04-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B04-05",
+      "title": "턴 종료",
+      "en": "End of Turn / Game End",
+      "kind": "rule",
+      "line": 55,
+      "route": "B04-05",
+      "status": "source-extracted; semantic and runtime verification pending",
+      "declaredTitle": "턴 종료와 이벤트·게임 종료"
+    },
+    {
+      "id": "B05-01",
+      "title": "발사 단계와 활성 지역",
+      "en": "Launching / Active Region",
+      "kind": "rule",
+      "line": 58,
+      "route": "B05-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B05-02",
+      "title": "첫 발사",
+      "en": "First Launch",
+      "kind": "rule",
+      "line": 59,
+      "route": "B05-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B05-03",
+      "title": "후속 발사와 사거리",
+      "en": "Subsequent Launches / Range",
+      "kind": "rule",
+      "line": 60,
+      "route": "B05-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B05-04",
+      "title": "공통 발사 조건과 예외",
+      "en": "Additional Launch Requirements",
+      "kind": "rule",
+      "line": 61,
+      "route": "B05-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B05-05",
+      "title": "진영·카드의 발사 관련 예외",
+      "en": "Faction Abilities / Tactics",
+      "kind": "rule",
+      "line": 62,
+      "route": "B05-05",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-01",
+      "title": "지역 활성화",
+      "en": "Activate Region",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-02",
+      "title": "행성 활성화",
+      "en": "Activating a Planet",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-03",
+      "title": "성운 활성화",
+      "en": "Activating a Nebula",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-04",
+      "title": "위성 획득과 보유 한도",
+      "en": "Claiming Moons",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-05",
+      "title": "고대인의 모놀리스",
+      "en": "Monolith of Ancients",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-05",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-06",
+      "title": "무역 기지",
+      "en": "Trade Hub",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-06",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-07",
+      "title": "막시무스 필드",
+      "en": "Maximus Field",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-07",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-08",
+      "title": "오데사 필드",
+      "en": "Odessa Field",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-08",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-09",
+      "title": "조선소",
+      "en": "Shipyard",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-09",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-10",
+      "title": "개발 사무소",
+      "en": "Development Office",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-10",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-11",
+      "title": "보텍스 활성화",
+      "en": "Using a Vortex",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-11",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-12",
+      "title": "혁신 기지",
+      "en": "Innovation Hub",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-12",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-13",
+      "title": "오염된 별 복원",
+      "en": "Corrupted Stars",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-13",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B06-14",
+      "title": "신전 복원",
+      "en": "Shrines",
+      "kind": "rule",
+      "line": 65,
+      "route": "B06-14",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B07-01",
+      "title": "약탈자 기본 규칙",
+      "en": "Raiders",
+      "kind": "rule",
+      "line": 66,
+      "route": "B07-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B07-02",
+      "title": "새 약탈자 등장",
+      "en": "Placing New Raiders",
+      "kind": "rule",
+      "line": 66,
+      "route": "B07-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B07-03",
+      "title": "공습 확인 순서",
+      "en": "Raider Strike",
+      "kind": "rule",
+      "line": 66,
+      "route": "B07-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B07-04",
+      "title": "S급 군집 공습",
+      "en": "Swarm / S-Class Raiders",
+      "kind": "rule",
+      "line": 66,
+      "route": "B07-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B07-05",
+      "title": "공습 특수 능력",
+      "en": "Raider Strike Exceptions",
+      "kind": "rule",
+      "line": 66,
+      "route": "B07-05",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B07-06",
+      "title": "특수 지역과 공습",
+      "en": "Special Regions / Raider Strike",
+      "kind": "rule",
+      "line": 66,
+      "route": "B07-06",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B07-07",
+      "title": "전투 발생 판정",
+      "en": "Battle Trigger",
+      "kind": "rule",
+      "line": 66,
+      "route": "B07-07",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B07-08",
+      "title": "약탈자 보상과 재등장",
+      "en": "Raider Reward",
+      "kind": "rule",
+      "line": 66,
+      "route": "B07-08",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B07-09",
+      "title": "지배 약탈자와 공습",
+      "en": "Commandeered Raiders",
+      "kind": "rule",
+      "line": 66,
+      "route": "B07-09",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B08-01",
+      "title": "모듈 활성화",
+      "en": "Activate Modules",
+      "kind": "rule",
+      "line": 126,
+      "route": "B08-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B08-02",
+      "title": "모든 함선 회수",
+      "en": "Return All Ships",
+      "kind": "rule",
+      "line": 127,
+      "route": "B08-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B08-03",
+      "title": "사용한 에너지 제거",
+      "en": "Discard Energy",
+      "kind": "rule",
+      "line": 128,
+      "route": "B08-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B09-01",
+      "title": "위성 장착",
+      "en": "Slot a Moon Token",
+      "kind": "rule",
+      "line": 131,
+      "route": "B09-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B09-02",
+      "title": "전술 카드 사용",
+      "en": "Play Tactics Cards",
+      "kind": "rule",
+      "line": 132,
+      "route": "B09-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B09-03",
+      "title": "개발 카드 사용",
+      "en": "Use Development Card",
+      "kind": "rule",
+      "line": 133,
+      "route": "B09-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B09-04",
+      "title": "발견·패권 토큰 사용",
+      "en": "Discard a Discovery or Supremacy Token",
+      "kind": "rule",
+      "line": 134,
+      "route": "B09-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B09-05",
+      "title": "지도자 모집",
+      "en": "Recruit Leaders",
+      "kind": "rule",
+      "line": 135,
+      "route": "B09-05",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B09-06",
+      "title": "위성 버리기",
+      "en": "Abandon a Moon Token",
+      "kind": "rule",
+      "line": 136,
+      "route": "B09-06",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B09-07",
+      "title": "보너스 자원 획득",
+      "en": "Collect Bonus Resources",
+      "kind": "rule",
+      "line": 137,
+      "route": "B09-07",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B09-08",
+      "title": "진영 능력 사용",
+      "en": "Use Faction Abilities",
+      "kind": "rule",
+      "line": 138,
+      "route": "B09-08",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B10-01",
+      "title": "함선",
+      "en": "Starships",
+      "kind": "rule",
+      "line": 141,
+      "route": "B10-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B11-01",
+      "title": "모듈",
+      "en": "Modules",
+      "kind": "rule",
+      "line": 142,
+      "route": "B11-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B12-01",
+      "title": "개발시설",
+      "en": "Developments",
+      "kind": "rule",
+      "line": 143,
+      "route": "B12-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B13-01",
+      "title": "진보트랙",
+      "en": "Progress Tracks",
+      "kind": "rule",
+      "line": 144,
+      "route": "B13-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B14-01",
+      "title": "이벤트트랙",
+      "en": "The Event Track",
+      "kind": "rule",
+      "line": 145,
+      "route": "B14-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B15-01",
+      "title": "전투",
+      "en": "Battle",
+      "kind": "rule",
+      "line": 146,
+      "route": "B15-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B15-02",
+      "title": "전투 사례",
+      "en": "Battle Example",
+      "kind": "rule",
+      "line": 182,
+      "route": "B15-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B15-03",
+      "title": "1. 확전",
+      "en": "Escalation",
+      "kind": "rule",
+      "line": 529,
+      "route": "B15-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B15-04",
+      "title": "2. 외교",
+      "en": "Diplomacy",
+      "kind": "rule",
+      "line": 534,
+      "route": "B15-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B15-05",
+      "title": "3. 전투 준비",
+      "en": "Battle Preparations",
+      "kind": "rule",
+      "line": 539,
+      "route": "B15-05",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B15-06",
+      "title": "4. 주사위 굴림",
+      "en": "Roll Dice",
+      "kind": "rule",
+      "line": 546,
+      "route": "B15-06",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B15-07",
+      "title": "5. 결과",
+      "en": "Outcome",
+      "kind": "rule",
+      "line": 552,
+      "route": "B15-07",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B15-08",
+      "title": "6. 함선 피해",
+      "en": "Damage Ships",
+      "kind": "rule",
+      "line": 558,
+      "route": "B15-08",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B16-01",
+      "title": "피해",
+      "en": "Damage",
+      "kind": "rule",
+      "line": 563,
+      "route": "B16-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B16-02",
+      "title": "수리",
+      "en": "Repair",
+      "kind": "rule",
+      "line": 569,
+      "route": "B16-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B17-01",
+      "title": "게임 종료 발동",
+      "en": "Game End",
+      "kind": "rule",
+      "line": 192,
+      "route": "B17-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B17-02",
+      "title": "최종 점수 계산",
+      "en": "Final Scoring",
+      "kind": "rule",
+      "line": 197,
+      "route": "B17-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B17-03",
+      "title": "최종 점수 사례",
+      "en": "Scoring Example",
+      "kind": "rule",
+      "line": 207,
+      "route": "B17-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B18-01",
+      "title": "특수 지역: 퀘이사·보텍스",
+      "en": "Special Regions",
+      "kind": "rule",
+      "line": 216,
+      "route": "B18-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B18-02",
+      "title": "운명 카드",
+      "en": "Destiny Cards",
+      "kind": "rule",
+      "line": 223,
+      "route": "B18-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B18-03",
+      "title": "2대2 팀전",
+      "en": "2v2 Mode",
+      "kind": "rule",
+      "line": 228,
+      "route": "B18-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B18-destiny",
+      "title": "운명 카드 준비",
+      "en": "Destiny Cards",
+      "kind": "rule",
+      "line": 32,
+      "route": "B18-destiny",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B18-team",
+      "title": "2대2 준비",
+      "en": "2v2 Mode",
+      "kind": "rule",
+      "line": 33,
+      "route": "B18-team",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "B19-01",
+      "title": "아이콘 규칙 안내",
+      "en": "Icon Reference",
+      "kind": "rule",
+      "line": 647,
+      "route": "B19-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E01",
+      "title": "5인 및 확장 준비 확인",
+      "en": "5-Player Setup",
+      "kind": "rule",
+      "line": 31,
+      "route": "E01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E01-01",
+      "title": "에스컬레이션 소개",
+      "en": "Introduction",
+      "kind": "rule",
+      "line": 658,
+      "route": "E01-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E01-02",
+      "title": "에스컬레이션 추가 구성물",
+      "en": "Expansion Components",
+      "kind": "rule",
+      "line": 663,
+      "route": "E01-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E01-03",
+      "title": "유니티 및 추가 색상 구성물",
+      "en": "Struggle Against Unity Components",
+      "kind": "rule",
+      "line": 670,
+      "route": "E01-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E01-04",
+      "title": "새로운 세력 3종",
+      "en": "New Factions",
+      "kind": "rule",
+      "line": 677,
+      "route": "E01-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E02-01",
+      "title": "공허의 그림자 이벤트 덱 준비",
+      "en": "Shadows of the Void",
+      "kind": "rule",
+      "line": 683,
+      "route": "E02-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E02-02",
+      "title": "네더보이드 지역 행동",
+      "en": "The Nethervoid Action",
+      "kind": "rule",
+      "line": 714,
+      "route": "E02-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E02-03",
+      "title": "고대 성운 위성과 유물 점수",
+      "en": "Ancient Moons & Relic Modules",
+      "kind": "rule",
+      "line": 721,
+      "route": "E02-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E03-01",
+      "title": "유니티 대항전 준비",
+      "en": "The Struggle Against Unity / Setup",
+      "kind": "rule",
+      "line": 728,
+      "route": "E03-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E03-02",
+      "title": "유니티 턴 순서와 지휘권",
+      "en": "Turn Order and the Unity Conn",
+      "kind": "rule",
+      "line": 741,
+      "route": "E03-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E03-03",
+      "title": "유니티 자원·전술 카드·위성",
+      "en": "Unity Differences / Resources and Tactics Cards / Moons",
+      "kind": "rule",
+      "line": 747,
+      "route": "E03-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E03-04",
+      "title": "유니티 함선 및 업그레이드",
+      "en": "Unity Differences / Ships / Upgrades",
+      "kind": "rule",
+      "line": 753,
+      "route": "E03-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E03-05",
+      "title": "유니티 피해와 수리",
+      "en": "Unity Differences / Damage and Repair",
+      "kind": "rule",
+      "line": 759,
+      "route": "E03-05",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E03-06",
+      "title": "유니티 모듈 획득",
+      "en": "Unity Differences / Modules",
+      "kind": "rule",
+      "line": 789,
+      "route": "E03-06",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E03-07",
+      "title": "유니티 발사와 이동 제한",
+      "en": "Unity Differences / Launching and Moving Starships",
+      "kind": "rule",
+      "line": 794,
+      "route": "E03-07",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E03-08",
+      "title": "유니티 진보트랙",
+      "en": "Unity Differences / Progress Tracks",
+      "kind": "rule",
+      "line": 800,
+      "route": "E03-08",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E03-09",
+      "title": "유니티 개발시설 건설",
+      "en": "Unity Differences / Developments",
+      "kind": "rule",
+      "line": 808,
+      "route": "E03-09",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E04-01",
+      "title": "유니티 턴 개요와 탐사선",
+      "en": "Unity Turn Sequence / Unity Probe",
+      "kind": "rule",
+      "line": 822,
+      "route": "E04-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E04-02",
+      "title": "유니티 발사 1~3단계",
+      "en": "Unity Launch / Steps 1–3",
+      "kind": "rule",
+      "line": 828,
+      "route": "E04-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E04-03",
+      "title": "유니티 발사 4~8단계",
+      "en": "Unity Launch / Steps 4–8",
+      "kind": "rule",
+      "line": 836,
+      "route": "E04-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E04-04",
+      "title": "유니티 회수 4단계",
+      "en": "Unity Return to Station",
+      "kind": "rule",
+      "line": 843,
+      "route": "E04-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E05-01",
+      "title": "유니티 대체 이벤트",
+      "en": "Unity Differences / Events",
+      "kind": "rule",
+      "line": 815,
+      "route": "E05-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E05-02",
+      "title": "유니티 전투",
+      "en": "Unity in Battle",
+      "kind": "rule",
+      "line": 867,
+      "route": "E05-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E05-03",
+      "title": "유니티의 마지막 턴",
+      "en": "Unity’s Final Turn",
+      "kind": "rule",
+      "line": 876,
+      "route": "E05-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E05-04",
+      "title": "유니티 최종 점수",
+      "en": "Unity Scoring",
+      "kind": "rule",
+      "line": 882,
+      "route": "E05-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "E06-01",
+      "title": "에스컬레이션 아이콘 안내",
+      "en": "Escalation Icon Reference",
+      "kind": "rule",
+      "line": 892,
+      "route": "E06-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G01-01",
+      "title": "제네시스 소개",
+      "en": "Genesis Introduction",
+      "kind": "rule",
+      "line": 914,
+      "route": "G01-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G01-02",
+      "title": "제네시스 추가 구성물",
+      "en": "Genesis Components",
+      "kind": "rule",
+      "line": 920,
+      "route": "G01-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G01-03",
+      "title": "진화한 유니티 — 고난도 솔로",
+      "en": "Unity Evolved: Hard Solo Mode",
+      "kind": "rule",
+      "line": 928,
+      "route": "G01-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G01-exo",
+      "title": "엑소테크 덱",
+      "en": "Exotech Cards",
+      "kind": "rule",
+      "line": 30,
+      "route": "G01-exo",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G02-01",
+      "title": "엑소테크 카드 사용",
+      "en": "Exotech Cards / Gameplay",
+      "kind": "rule",
+      "line": 939,
+      "route": "G02-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G02-02",
+      "title": "약탈자 승리 보상 — 엑소테크",
+      "en": "Exotech Cards / Raider Rewards",
+      "kind": "rule",
+      "line": 946,
+      "route": "G02-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G02-03",
+      "title": "엑소테크 덱과 전술 덱 구분",
+      "en": "Exotech / Tactics Decks",
+      "kind": "rule",
+      "line": 952,
+      "route": "G02-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G03-01",
+      "title": "우주 개구리 (B급)",
+      "en": "The Cosmic Frog",
+      "kind": "rule",
+      "line": 976,
+      "route": "G03-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G03-02",
+      "title": "큐브 (C급)",
+      "en": "The Cube",
+      "kind": "rule",
+      "line": 982,
+      "route": "G03-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G03-03",
+      "title": "약탈자 지배 — 획득과 사용",
+      "en": "Commandeering Raiders",
+      "kind": "rule",
+      "line": 988,
+      "route": "G03-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G03-04",
+      "title": "약탈자 지배 — 피해와 해제",
+      "en": "Commandeering / Damage & Defeat",
+      "kind": "rule",
+      "line": 995,
+      "route": "G03-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G03-05",
+      "title": "S급 지배 능력",
+      "en": "S-Class Raiders",
+      "kind": "rule",
+      "line": 1003,
+      "route": "G03-05",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G03-06",
+      "title": "A급 지배 능력",
+      "en": "A-Class Raiders",
+      "kind": "rule",
+      "line": 1006,
+      "route": "G03-06",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G03-07",
+      "title": "B급 지배 능력",
+      "en": "B-Class Raiders",
+      "kind": "rule",
+      "line": 1010,
+      "route": "G03-07",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G03-08",
+      "title": "C급 지배 능력",
+      "en": "C-Class Raiders",
+      "kind": "rule",
+      "line": 1014,
+      "route": "G03-08",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G03-09",
+      "title": "D급 지배 능력",
+      "en": "D-Class Raiders",
+      "kind": "rule",
+      "line": 1019,
+      "route": "G03-09",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G04-01",
+      "title": "제네시스 신규 세력 3종",
+      "en": "New Factions",
+      "kind": "rule",
+      "line": 1049,
+      "route": "G04-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G04-02",
+      "title": "신규 개발 능력 카드 15장",
+      "en": "New Development Cards",
+      "kind": "rule",
+      "line": 1055,
+      "route": "G04-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G05-01",
+      "title": "기억의 지속 이벤트 덱",
+      "en": "Persistence of Memory",
+      "kind": "rule",
+      "line": 1063,
+      "route": "G05-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G06-01",
+      "title": "오염된 별 복원 완료",
+      "en": "Restoration Complete",
+      "kind": "rule",
+      "line": 1120,
+      "route": "G06-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G06-02",
+      "title": "오염된 별 종료 점수",
+      "en": "Corrupted Stars Scoring",
+      "kind": "rule",
+      "line": 1126,
+      "route": "G06-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G07-01",
+      "title": "우주 잔해 변형 준비",
+      "en": "Cosmic Debris Setup Variant",
+      "kind": "rule",
+      "line": 1137,
+      "route": "G07-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G07-02",
+      "title": "신전 봉헌과 지도자",
+      "en": "Enshrine Leader",
+      "kind": "rule",
+      "line": 1153,
+      "route": "G07-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G07-03",
+      "title": "신전 종료 점수",
+      "en": "Shrines Scoring",
+      "kind": "rule",
+      "line": 1182,
+      "route": "G07-03",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G07-04",
+      "title": "신전 복원 사례",
+      "en": "Restoring to a Shrine Example",
+      "kind": "rule",
+      "line": 1188,
+      "route": "G07-04",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G08-01",
+      "title": "우주 늪 준비",
+      "en": "The Cosmic Swamp / Setup",
+      "kind": "rule",
+      "line": 1197,
+      "route": "G08-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "G08-02",
+      "title": "우주 늪 지역 행동",
+      "en": "The Cosmic Swamp Action",
+      "kind": "rule",
+      "line": 1203,
+      "route": "G08-02",
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-01",
+      "title": "또는",
+      "en": "OR",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-01",
+      "aliases": [
+        "선택",
+        "or"
+      ],
+      "group": "효과·자원",
+      "related": [
+        "B11-01",
+        "B09-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-02",
+      "title": "비용 → 보상",
+      "en": "Input Output",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-02",
+      "aliases": [
+        "입력 출력",
+        "교환"
+      ],
+      "group": "효과·자원",
+      "related": [
+        "B09-01",
+        "B11-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-03",
+      "title": "모든 플레이어",
+      "en": "All Players",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-03",
+      "aliases": [
+        "all players",
+        "전원"
+      ],
+      "group": "효과·자원",
+      "related": [
+        "B14-01",
+        "A04-00"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-04",
+      "title": "피해",
+      "en": "Damage",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-04",
+      "aliases": [
+        "damage",
+        "파손"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B16-01",
+        "B15-08"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-05",
+      "title": "아무 자원",
+      "en": "Any Resource",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-05",
+      "aliases": [
+        "자유 자원",
+        "any resource"
+      ],
+      "group": "효과·자원",
+      "related": [
+        "B03-08",
+        "B09-02"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-06",
+      "title": "사거리",
+      "en": "Range",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-06",
+      "aliases": [
+        "이동 거리",
+        "range"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B10-01",
+        "B05-01",
+        "B15-03",
+        "B07-03"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-07",
+      "title": "사거리 +1",
+      "en": "Range +1",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-07",
+      "aliases": [
+        "거리 증가"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B10-01",
+        "E03-04"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-08",
+      "title": "방패",
+      "en": "Shields",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-08",
+      "aliases": [
+        "shield",
+        "보호막"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B15-08",
+        "B16-01",
+        "B16-02"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-09",
+      "title": "과학 모듈 구매",
+      "en": "Science Module",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-09",
+      "aliases": [
+        "과학 모듈",
+        "유료 구매"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B11-01",
+        "A05-00"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-10",
+      "title": "무료 과학 모듈 획득",
+      "en": "Any Module",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-10",
+      "aliases": [
+        "무료 모듈",
+        "모듈 획득"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B11-01",
+        "A05-00"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-11",
+      "title": "과학 트랙 전진",
+      "en": "Science Track",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-11",
+      "aliases": [
+        "과학 발전",
+        "과학 진보"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-12",
+      "title": "진보트랙 전진",
+      "en": "Progress Track",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-12",
+      "aliases": [
+        "진보 트랙",
+        "발전 트랙",
+        "progress"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-13",
+      "title": "이벤트트랙 전진",
+      "en": "Event Track",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-13",
+      "aliases": [
+        "이벤트 표식",
+        "event marker"
+      ],
+      "group": "이벤트·특수",
+      "related": [
+        "B14-01",
+        "B13-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-14",
+      "title": "이벤트 카드",
+      "en": "Event Card",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-14",
+      "aliases": [
+        "이벤트 덱",
+        "event card"
+      ],
+      "group": "이벤트·특수",
+      "related": [
+        "B14-01",
+        "B02-02"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-15",
+      "title": "이벤트 카드 확인",
+      "en": "Look at Event Cards",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-15",
+      "aliases": [
+        "덱 조작",
+        "이벤트 확인"
+      ],
+      "group": "이벤트·특수",
+      "related": [
+        "B14-01",
+        "B09-02"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-16",
+      "title": "함선 건조 / 함선",
+      "en": "Build a Ship",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-16",
+      "aliases": [
+        "건조",
+        "build a ship"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B10-01",
+        "B15-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-17",
+      "title": "수리",
+      "en": "Repair",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-17",
+      "aliases": [
+        "repair",
+        "수리 바지선"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B16-02",
+        "B16-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-18",
+      "title": "개발",
+      "en": "Development",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-18",
+      "aliases": [
+        "건설",
+        "development"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-19",
+      "title": "진입 금지",
+      "en": "No Entry",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-19",
+      "aliases": [
+        "진입 불가",
+        "no entry"
+      ],
+      "group": "이벤트·특수",
+      "related": [
+        "B10-01",
+        "B18-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-20",
+      "title": "관측소",
+      "en": "Observatory",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-20",
+      "aliases": [
+        "천문대",
+        "관측소",
+        "observatory"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-21",
+      "title": "공장",
+      "en": "Factory",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-21",
+      "aliases": [
+        "factory"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-22",
+      "title": "우주항",
+      "en": "Spaceport",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-22",
+      "aliases": [
+        "spaceport"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-23",
+      "title": "발견 토큰",
+      "en": "Discovery Token",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-23",
+      "aliases": [
+        "discovery"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01",
+        "B09-04"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-24",
+      "title": "패권 토큰",
+      "en": "Supremacy Token",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-24",
+      "aliases": [
+        "supremacy"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01",
+        "B09-04"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-25",
+      "title": "유물",
+      "en": "Relic",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-25",
+      "aliases": [
+        "relic",
+        "확장 유물"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "E02-03",
+        "A05-00",
+        "B17-02"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-26",
+      "title": "발견 토큰 칸",
+      "en": "Discovery Token Space",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-26",
+      "aliases": [
+        "발견 더미",
+        "관측소 발견"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01",
+        "B12-01",
+        "B02-09"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-27",
+      "title": "함선 업그레이드",
+      "en": "Ship Upgrade",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-27",
+      "aliases": [
+        "강화",
+        "upgrade"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B10-01",
+        "B13-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-28",
+      "title": "승점 1점",
+      "en": "VP",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-28",
+      "aliases": [
+        "VP",
+        "승점"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B17-01",
+        "B17-02"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-29",
+      "title": "금고 보너스",
+      "en": "Vault Bonus",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-29",
+      "aliases": [
+        "vault",
+        "금고"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01",
+        "B17-02"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-30",
+      "title": "전술 카드 한도 증가",
+      "en": "Hand Limit",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-30",
+      "aliases": [
+        "손패",
+        "hand limit"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01",
+        "B09-02"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-31",
+      "title": "개발 카드 앞면",
+      "en": "Flip Development Face Up",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-31",
+      "aliases": [
+        "flip up",
+        "개발 카드"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-32",
+      "title": "개발 카드 뒷면",
+      "en": "Flip Development Face Down",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-32",
+      "aliases": [
+        "flip down",
+        "개발 카드"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-33",
+      "title": "위성 장착 승점",
+      "en": "Moon Slot VP",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-33",
+      "aliases": [
+        "moon slot VP"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B09-01",
+        "B11-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-34",
+      "title": "반쪽 위성 칸",
+      "en": "Half Moon Slot",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-34",
+      "aliases": [
+        "half moon slot",
+        "반쪽 슬롯"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B11-01",
+        "B09-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-35",
+      "title": "위성 토큰",
+      "en": "Moon Token",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-35",
+      "aliases": [
+        "moon token",
+        "위성"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B06-01",
+        "B09-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-36",
+      "title": "성운 위성 토큰",
+      "en": "Nebula Moon Token",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-36",
+      "aliases": [
+        "nebula moon",
+        "성운 위성"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B06-02",
+        "E01-04"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-37",
+      "title": "비용 없음",
+      "en": "Null",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-37",
+      "aliases": [
+        "null",
+        "무료"
+      ],
+      "group": "효과·자원",
+      "related": [
+        "B09-01",
+        "B11-01",
+        "E06-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-38",
+      "title": "지도자",
+      "en": "Leader",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-38",
+      "aliases": [
+        "leader",
+        "모집"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B06-01",
+        "B12-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-39",
+      "title": "개발시설 전투 보너스",
+      "en": "Development Battle Die",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-39",
+      "aliases": [
+        "개발시설 지원",
+        "전투 주사위"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B15-05",
+        "B12-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-40",
+      "title": "특수 지역 개발 점수",
+      "en": "Quasar/Vortex Scoring",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-40",
+      "aliases": [
+        "특수 지역 점수",
+        "퀘이사",
+        "보텍스"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B18-01",
+        "B17-02"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-41",
+      "title": "조준 +2",
+      "en": "Targeting +2",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-41",
+      "aliases": [
+        "조준",
+        "타게팅",
+        "재굴림",
+        "targeting"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B15-05",
+        "B15-06"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-42",
+      "title": "전투 주사위 +1",
+      "en": "Battle Die",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-42",
+      "aliases": [
+        "전투 주사위",
+        "dice"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B15-05",
+        "B15-06"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-43",
+      "title": "오벨리스크",
+      "en": "Obelisk",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-43",
+      "aliases": [
+        "obelisk"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-44",
+      "title": "도시",
+      "en": "City",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-44",
+      "aliases": [
+        "city"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-45",
+      "title": "획득 위성 보관 칸",
+      "en": "Claimed Moon Space",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-45",
+      "aliases": [
+        "위성 보관",
+        "claimed moon"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B04-05",
+        "B09-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-46",
+      "title": "위성 장착 슬롯",
+      "en": "Moon Slot",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-46",
+      "aliases": [
+        "위성 슬롯",
+        "moon slot"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B09-01",
+        "B11-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-47",
+      "title": "주사위 눈 / 등장 위치",
+      "en": "Die Result / Raider Placement",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-47",
+      "aliases": [
+        "주사위",
+        "약탈자 등장"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B07-02",
+        "B15-06"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-48",
+      "title": "네더보이드",
+      "en": "Nethervoid",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-48",
+      "aliases": [
+        "nethervoid",
+        "공허"
+      ],
+      "group": "이벤트·특수",
+      "related": [
+        "E02-01",
+        "E02-02"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-49",
+      "title": "유니티",
+      "en": "Unity",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-49",
+      "aliases": [
+        "AI",
+        "연합",
+        "unity"
+      ],
+      "group": "유니티",
+      "related": [
+        "E03-01",
+        "E04-01",
+        "E05-02"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-50",
+      "title": "탐사선 위치",
+      "en": "Location of Probe",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-50",
+      "aliases": [
+        "probe",
+        "탐사선"
+      ],
+      "group": "유니티",
+      "related": [
+        "E04-01"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-51",
+      "title": "유니티 함선 발사",
+      "en": "Launch Unity Ship Here",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-51",
+      "aliases": [
+        "unity launch",
+        "발사"
+      ],
+      "group": "유니티",
+      "related": [
+        "E04-02",
+        "E04-03"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "I01-52",
+      "title": "유니티 왼쪽 미개발 행성 발사",
+      "en": "Unity Launch to Leftmost Undeveloped Planet",
+      "kind": "icon",
+      "line": 2437,
+      "route": "I01-52",
+      "aliases": [
+        "미개발 행성",
+        "leftmost"
+      ],
+      "group": "유니티",
+      "related": [
+        "E04-02",
+        "E04-03"
+      ],
+      "status": "source-extracted; semantic and runtime verification pending"
+    },
+    {
+      "id": "R00-01",
+      "title": "2판 공식 수정사항 16개",
+      "en": "2.0 Revisions v3.1",
+      "kind": "rule",
+      "line": 1253,
+      "route": "R00-01",
+      "status": "source-extracted; semantic and runtime verification pending"
+    }
+  ]
+}
