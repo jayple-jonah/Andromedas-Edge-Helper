@@ -276,5 +276,16 @@
     "Independent name/alias index tested, not full live index",
     "Browser tests pending",
     "No production deployment"
-  ]
+  ],
+  "preview": {
+    "url": "https://andromedas-edge-glossary-pilot-review-v0945.purewater198.workers.dev/#turn",
+    "assetCheck": {
+      "distinctFiles": 40,
+      "passed": 40,
+      "bytes": 802078,
+      "method": "Preview Worker fetch from original assets, HTTP success and RIFF/WEBP signature; not browser decoding or visual inspection"
+    },
+    "mobile": "initial 429; retry pending",
+    "desktop": "pending"
+  }
 }
