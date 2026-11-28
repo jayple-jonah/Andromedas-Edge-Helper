@@ -2110,7 +2110,7 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
       next:reference('end','종료')
     },
     end:{
-      title:'종료', lead:'매 턴의 마무리와 종료 점수에 도달했을 때의 절차를 구분해 확인합니다.',
+      title:'종료', lead:'턴 종료와 게임 종료 발동을 구분하고, 마지막 턴 이후 최종 점수 계산을 진행합니다.',
       stages:[
         {title:'매 턴 끝에 확인',items:[
           playRule('B04-05','보유 한도 · 예약된 이벤트 해결','concept-event-resolution'),
@@ -2621,8 +2621,8 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
  function drawTerms(){
    const list=pilotIndex.list();const r=pilotIndex.get(selected);
    const section=document.createElement('section');section.id='aeGlossaryPilotTerms';
-   section.innerHTML='<h3>통합 용어 · 시범 '+list.length+'개</h3><p class="ae-gloss-meta">발사·지역 활성화 · 기존 규칙 색인은 아래에 유지됩니다.</p>'+(r?'<button type="button" data-ae-gloss-return>‹ 이전 화면</button><article class="ae-gloss-detail" tabindex="-1"><h2>'+e(r.name)+'</h2><p class="ae-gloss-meta">'+e(r.en)+' · '+e(r.category)+'</p><p class="ae-gloss-summary">'+e(r.summary)+'</p>'+figure(r)+'<h3>상세 설명</h3><p>'+e(r.detail)+'</p><h3>관련 규칙</h3>'+related(r)+'<div class="source"><strong>원문 근거</strong>'+refs(r)+'</div></article>':'')+'<details '+(r?'':'open')+'><summary>시범 용어 목록 '+list.length+'개</summary><div class="ae-gloss-list">'+list.map(termButton).join('')+'</div></details>';
-   const old=main.querySelector('h2');if(old)old.insertAdjacentElement('afterend',section);else main.prepend(section);
+   section.innerHTML='<h3>통합 용어 · 시범 '+list.length+'개</h3><p class="ae-gloss-meta">검수 중인 전문 용어 · 기존 규칙 색인은 아래에 유지됩니다.</p>'+(r?'<button type="button" data-ae-gloss-return>‹ 이전 화면</button><article class="ae-gloss-detail" tabindex="-1"><h2>'+e(r.name)+'</h2><p class="ae-gloss-meta">'+e(r.en)+' · '+e(r.category)+'</p><p class="ae-gloss-summary">'+e(r.summary)+'</p>'+figure(r)+'<h3>상세 설명</h3><p>'+e(r.detail)+'</p><h3>관련 규칙</h3>'+related(r)+'<div class="source"><strong>원문 근거</strong>'+refs(r)+'</div></article>':'')+'<details open><summary>시범 용어 목록 '+list.length+'개</summary><div class="ae-gloss-list">'+list.map(termButton).join('')+'</div></details>';
+   const old=main.querySelector('h2');if(old)old.insertAdjacentElement('afterend',section);else main.prepend(section);if(r){const listBox=section.querySelector('.ae-gloss-list'),current=listBox?.querySelector('[aria-current="true"]');if(current){listBox.scrollTop=Math.max(0,current.getBoundingClientRect().top-listBox.getBoundingClientRect().top+listBox.scrollTop-listBox.clientHeight/2+current.offsetHeight/2);}}
  }
  function showDetail(id){
    if(!pilotIndex.get(id))return;
