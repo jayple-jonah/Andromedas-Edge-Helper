@@ -1,0 +1,389 @@
+{
+  "main": "ca935ba31ba963e729e670d1315388b2dde492a6",
+  "previousBranch": "388f4d07821377a8df11de66dd2813cc8d28146e",
+  "html": "21b0b838363ea0d4e63bf3d0bacadcc0550291ce",
+  "added": [
+    {
+      "id": "term-module",
+      "name": "모듈",
+      "en": "Module",
+      "aliases": [
+        "Modules",
+        "정거장 모듈"
+      ],
+      "summary": "정거장에 설치하여 회수 시 자원이나 행동을 얻는 기술 타일입니다.",
+      "detail": "과학·산업·상업·문명 네 종류입니다. 획득할 때 대응하는 줄에 놓고 해당 진보트랙을 전진합니다. 종료 점수 전용 문명 모듈은 일반 활성화 대상이 아닙니다.",
+      "relatedRules": [
+        "B11-01",
+        "B08-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "12,16",
+          "section": "Modules / Activate Modules"
+        }
+      ],
+      "image": "/components/concept-module-anatomy.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-module-activation",
+      "name": "모듈 활성화",
+      "en": "Activate Modules",
+      "aliases": [
+        "모듈활성화",
+        "Module Activation"
+      ],
+      "summary": "회수 첫 단계에서 조건을 충족하는 모듈의 인쇄된 효과를 수행하는 행동입니다.",
+      "detail": "지도 또는 수리 바지선의 함선 한 기를 놓거나 같은 줄에서 이미 함선으로 활성화한 경우 에너지 한 개를 놓습니다. 피해·기존 점유·빈 필수 입력 슬롯을 확인합니다. 과학 모듈에는 주 반응로 규칙을 적용합니다.",
+      "relatedRules": [
+        "B08-01",
+        "B11-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "12–13",
+          "section": "Activate Modules"
+        }
+      ],
+      "image": "/components/concept-science-activation.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-core-module",
+      "name": "핵심 모듈",
+      "en": "Core Module",
+      "aliases": [
+        "Core Modules",
+        "기본 모듈"
+      ],
+      "summary": "처음부터 정거장에 인쇄된 네 가지 모듈입니다.",
+      "detail": "주 반응로, 조선공, 재무부, 설계자로 구성됩니다. 일반 피해 및 수리 규칙의 대상이며 각 모듈의 활성화 조건과 선택 행동을 적용합니다.",
+      "relatedRules": [
+        "B08-01",
+        "B16-01",
+        "B16-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "12,23",
+          "section": "Core Modules / Damage & Repair"
+        }
+      ],
+      "image": "/components/concept-core-modules.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-primary-reactor",
+      "name": "주 반응로",
+      "en": "Primary Reactor",
+      "aliases": [
+        "주반응로"
+      ],
+      "summary": "과학 줄의 핵심 모듈로, 에너지와 과학 모듈 효과를 얻습니다.",
+      "detail": "함선으로만 활성화합니다. 에너지 2개를 얻고 활성화 가능한 다른 과학 모듈을 원하는 수만큼 작동시킵니다.",
+      "relatedRules": [
+        "B08-01",
+        "B11-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "12",
+          "section": "Core Modules / Science Modules"
+        }
+      ],
+      "image": "/components/concept-core-modules.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-shipwright",
+      "name": "조선공",
+      "en": "Shipwright",
+      "aliases": [],
+      "summary": "산업 줄의 핵심 모듈로 함선 건조 또는 수리를 수행합니다.",
+      "detail": "건조 비용을 내고 함선 한 기를 발사 구역에 놓거나 수리 행동 한 번을 선택합니다. 두 행동을 동시에 얻는 것은 아닙니다.",
+      "relatedRules": [
+        "B08-01",
+        "B10-01",
+        "B16-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "12",
+          "section": "Core Modules"
+        }
+      ],
+      "image": "/components/concept-core-modules.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-treasury",
+      "name": "재무부",
+      "en": "Treasury",
+      "aliases": [],
+      "summary": "상업 줄의 핵심 모듈입니다.",
+      "detail": "활성화하면 크레딧 한 개를 얻습니다.",
+      "relatedRules": [
+        "B08-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "12",
+          "section": "Core Modules"
+        }
+      ],
+      "image": "/components/concept-core-modules.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-architect",
+      "name": "설계자",
+      "en": "Architect",
+      "aliases": [],
+      "summary": "문명 줄의 핵심 모듈로 전술 카드 획득 또는 개발 행동을 제공합니다.",
+      "detail": "전술 카드 한 장을 뽑거나 자기 수송선이 있는 미개발 행성에 자원·지도자 비용을 지불하여 개발시설을 건설합니다. 두 행동 중 하나를 선택합니다.",
+      "relatedRules": [
+        "B08-01",
+        "B12-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "12,17",
+          "section": "Core Modules / Building a Development"
+        }
+      ],
+      "image": "/components/concept-core-modules.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-science-module",
+      "name": "과학 모듈",
+      "en": "Science Module",
+      "aliases": [
+        "과학모듈",
+        "Science Modules"
+      ],
+      "summary": "과학 줄에 배치하는 모듈입니다.",
+      "detail": "회수 중 각각 함선이나 에너지를 놓아 활성화하지 않습니다. 주 반응로를 함선으로 작동시켜 사용 가능한 과학 모듈의 효과를 얻습니다.",
+      "relatedRules": [
+        "B08-01",
+        "B11-01",
+        "A05-00"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "12,16",
+          "section": "Science Modules / Modules"
+        }
+      ],
+      "image": "/components/concept-science-activation.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-module-row",
+      "name": "모듈 줄",
+      "en": "Module Row",
+      "aliases": [
+        "정거장 모듈 줄"
+      ],
+      "summary": "정거장에서 같은 종류의 모듈이 배치되는 가로줄입니다.",
+      "detail": "회수 시 에너지로 모듈을 활성화하려면 같은 줄에서 먼저 함선으로 모듈을 활성화해야 합니다. 시장의 세로 열과 정거장의 줄은 구분합니다.",
+      "relatedRules": [
+        "B08-01",
+        "B11-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "12,16",
+          "section": "Activate Modules / Modules"
+        }
+      ],
+      "image": "/components/station-01.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-damaged-module",
+      "name": "피해 모듈",
+      "en": "Damaged Module",
+      "aliases": [
+        "손상된 모듈",
+        "피해를 입은 모듈"
+      ],
+      "summary": "피해 표식이 놓인 모듈입니다.",
+      "detail": "일반적으로 활성화할 수 없습니다. 수리 행동 한 번에 피해 표식 하나를 제거합니다. 종료 점수에서는 피해 표식 수가 아니라 피해 모듈 수를 기준으로 감점합니다.",
+      "relatedRules": [
+        "B08-01",
+        "B16-01",
+        "B16-02",
+        "B17-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "12,23,25",
+          "section": "Activate Modules / Damage & Repair / Final Scoring"
+        }
+      ],
+      "image": "/components/concept-module-inactive.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-moon-input",
+      "name": "입력 위성 슬롯",
+      "en": "Moon Input",
+      "aliases": [
+        "입력 위성",
+        "입력 슬롯"
+      ],
+      "summary": "모듈의 비용 쪽에 있는 위성 장착 공간입니다.",
+      "detail": "빈 입력 슬롯의 모듈은 활성화할 수 없습니다. 장착한 위성의 자원이 활성화 비용이 되며 수리 아이콘이 있는 위성은 입력 슬롯에 장착할 수 없습니다.",
+      "relatedRules": [
+        "B08-01",
+        "B11-01",
+        "B09-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "12,16",
+          "section": "Moon Inputs / Moon Input"
+        }
+      ],
+      "image": "/components/concept-moon-input.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-return-all-ships",
+      "name": "모든 함선 회수",
+      "en": "Return All Ships",
+      "aliases": [
+        "함선 회수"
+      ],
+      "summary": "모듈 활성화 이후 지도와 모듈, 폐기장의 자기 함선을 발사 구역으로 돌려보내는 회수 두 번째 단계입니다.",
+      "detail": "함선의 방패 피해 표식을 제거합니다. 특별한 효과가 없으면 함선을 남겨둘 수 없습니다. 개발시설에 영구 편입된 수송선은 회수할 수 없습니다.",
+      "relatedRules": [
+        "B08-02",
+        "B12-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "13,17",
+          "section": "Return All Ships / Populating Developments"
+        }
+      ],
+      "image": "/components/concept-repair-barge.webp",
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-discard-energy",
+      "name": "사용한 에너지 제거",
+      "en": "Discard Energy",
+      "aliases": [
+        "에너지 제거",
+        "사용 에너지 제거"
+      ],
+      "summary": "회수 마지막 단계에서 모듈 활성화에 사용한 에너지를 공급처로 반환하는 절차입니다.",
+      "detail": "보관 공간의 미사용 에너지는 그대로 유지합니다. 사용해 둔 지속 능력 전술 카드도 이때 버립니다.",
+      "relatedRules": [
+        "B08-03"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "13",
+          "section": "Discard Energy"
+        }
+      ],
+      "image": null,
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    },
+    {
+      "id": "term-sustain",
+      "name": "지속 능력",
+      "en": "Sustain",
+      "aliases": [
+        "지속 전술 카드",
+        "지속 카드"
+      ],
+      "summary": "전술 카드에 표시되어 일정 기간 유지되는 효과입니다.",
+      "detail": "사용한 지속 능력 전술 카드는 회수 마지막 단계에 버립니다. 일반 즉시 해결 카드와 구분하며 개별 카드에 명시된 효과를 따릅니다.",
+      "relatedRules": [
+        "B08-03",
+        "B09-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "13",
+          "section": "Discard Energy / Play Tactics Cards"
+        }
+      ],
+      "image": null,
+      "category": "회수",
+      "status": "base rulebook pp.12–13,16–17 and existing detailed rules checked; expansion/card exceptions pending"
+    }
+  ],
+  "updated": [
+    {
+      "id": "term-return",
+      "name": "회수",
+      "en": "Return to Station",
+      "aliases": [
+        "정거장 귀환",
+        "귀환"
+      ],
+      "summary": "발사 대신 지도·폐기장의 함선을 정거장으로 되돌리는 턴 행동입니다.",
+      "detail": "턴 시작 시 발사 구역에 함선이 없으면 반드시 회수합니다. 모듈 활성화→모든 함선 회수와 방패 피해 제거→사용 에너지 및 지속 전술 카드 제거 순으로 처리합니다.",
+      "relatedRules": [
+        "B08-01",
+        "B08-02",
+        "B08-03"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "9,12–13",
+          "section": "Taking Your Turn / Return to Station"
+        }
+      ],
+      "image": "/components/station-01.webp",
+      "category": "발사·함선",
+      "status": "base rulebook pp.9,12–13 checked; expansion exceptions pending"
+    }
+  ],
+  "totalTerms": 109,
+  "reverseSearch": {
+    "total": 375,
+    "failed": [],
+    "collisions": []
+  },
+  "previousRaiderCorrectionPreserved": true,
+  "limitations": [
+    "Base pp.12–13,16–17 reviewed; expansion and card-specific exceptions remain",
+    "Independent search index checked, browser tests pending",
+    "No production deployment"
+  ]
+}
