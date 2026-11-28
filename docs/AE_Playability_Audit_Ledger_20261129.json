@@ -2,7 +2,7 @@
   "design": "docs/AE_Playability_Master_Design_rev1.md",
   "baselineMain": "bef1fd48d6f148e0f5db6aec66a78fb92143f182",
   "preservedGlossary": "2a0bad459c0ac8ed933de53365397a37484646dd",
-  "sourceCommit": "3f79fce73ebacad8123957c571121274a1e2cfc1",
+  "sourceCommit": "5a6605be8e1de168b2b84bce0c164d1b4b0d4a01",
   "pagesTotal": 80,
   "pages": [
     {
@@ -1645,10 +1645,10 @@
     "scripts": 42,
     "syntaxErrors": 0,
     "registeredAssetKeysPresent": true,
-    "browser": "pending; previous HTTP 429, do not retry before allowed",
-    "production": "Cloudflare Worker version dd0be213-0c18-4f17-b55e-61d6f16e77f3 active at 100%; public URL responded; actual route rendering and screen capture pending",
+    "browser": "2026-11-29 latest screenshot request to production #recall at 390x844 failed HTTP 429; Retry-After 206 s, no early retry. 320/390/1280 visual and interactive tests remain pending.",
+    "production": "Reconfirmed Cloudflare Worker version dd0be213-0c18-4f17-b55e-61d6f16e77f3 active at 100%, deployment df2e112f-4173-4347-8aaf-d52dcf336ec8; new source change not deployed.",
     "complete": false,
-    "sourceHashes": "B1/B2/A/E/G all exact SHA-256 match",
+    "sourceHashes": "B1/B2/A/E/G all five exact SHA-256 matches independently reconfirmed",
     "sourceTextReviewed": [
       "B1 p9,12–13",
       "B2 p14,16,23",
@@ -1657,14 +1657,17 @@
       "G p5 (recall text scan across Genesis)"
     ],
     "sourcePageVisualReviewed": [
-      "B1 p12–13"
+      "B1 p12–13",
+      "B2 printed p23",
+      "A p18",
+      "E p10"
     ],
-    "sourceAssetCrop": "pending",
-    "search": "15 curated situation answer groups implemented; actual ranking/click test pending",
+    "sourceAssetCrop": "Original B2 p23 repair barge diagram (top to bottom arrow), E p10 Unity development/command/return and A p18 module examples visually inspected; existing extracted assets not compared, no pass claimed.",
+    "search": "15 curated groups retained; recall-obligation now targets lead; direct result carries matching decision ID and scrolls to matching row; source checked, runtime ranking/click/return not tested.",
     "cache": "ae-helper-0.9.46-playability-20261129-1",
     "overview": "shared direct-rule rendering applied to 10 preparation/play routes; recall unchanged from prior patch; each route still requires individual source/visual review"
   },
-  "next": "Continue individual screen audits from recall; no screen is marked complete on first-pass release.",
+  "next": "Continue recall: compare exact crop files to B1 p12–13/B2 p23, examine R/F and faction/card exceptions, verify 320/390/1280 visual, search, popup, return and settings, then safely merge latest main and deploy.",
   "reviewHistory": [
     {
       "date": "2026-11-29",
@@ -1700,6 +1703,35 @@
       "traffic": 100,
       "cache": "ae-helper-0.9.46-playability-20261129-1",
       "verification": "Cloudflare deployment and bindings confirmed; public page reachable, returned text extraction does not establish actual route rendering."
+    },
+    {
+      "date": "2026-11-29",
+      "sourceCommit": "5a6605be8e1de168b2b84bce0c164d1b4b0d4a01",
+      "baselineMain": "6fd57067eabe2f163260ed1c733f3013416298e9",
+      "preservedGlossary": "2a0bad459c0ac8ed933de53365397a37484646dd",
+      "scope": "recall only",
+      "sourceEvidence": [
+        "B1 p12–13 return steps, science, core modules",
+        "B2 p16 input and half slots; p23 repair and shields",
+        "A p18 new science exception; p28 repair and sustain FAQ",
+        "E p10 Unity return",
+        "G p5 commandeered raider"
+      ],
+      "changes": [
+        "Explicit start-of-turn recall requirement and explicit launch-bay location",
+        "Science individual activation expressly prohibited; Architect draws 1 tactics card",
+        "Search results carry decision ID and scroll to matching row; lead has independent ID",
+        "Recall rule popup displays shared practical decisions; active expansion summary and Genesis commandeered raider note"
+      ],
+      "designReview": "No unrelated route/data/asset writes. Shared decision rows reused in screen/search/popup; popup duplication and live scroll/navigation/expansion display need visual test. Source hashes match; not full official errata/faction/card cross-check. No new deployment because required runtime checks incomplete.",
+      "validation": {
+        "scripts": 42,
+        "syntaxErrors": 0,
+        "browser": "HTTP 429; required retry delay 206 seconds",
+        "assetComparison": "pending",
+        "deployment": "not attempted"
+      },
+      "next": "Continue recall: compare exact crop files to B1 p12–13/B2 p23, examine R/F and faction/card exceptions, verify 320/390/1280 visual, search, popup, return and settings, then safely merge latest main and deploy."
     }
   ]
 }
