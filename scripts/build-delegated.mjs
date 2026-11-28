@@ -1,0 +1,14 @@
+import { readFile,writeFile,mkdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const [h,m,s]=await Promise.all(['src/index.html','src/manifest.webmanifest','src/sw.js'].map(p=>readFile(p,'utf8')));
+const worker=`const html=${JSON.stringify(h)};const manifest=${JSON.stringify(m)};const sw=${JSON.stringify(s)};
+export default {async fetch(request,env){const p=new URL(request.url).pathname;if(request.method!=='GET'&&request.method!=='HEAD')return new Response('Method not allowed',{status:405});let body,type;if(p==='/'||p==='/index.html'){body=html;type='text/html; charset=utf-8'}else if(p==='/manifest.webmanifest'){body=manifest;type='application/manifest+json'}else if(p==='/sw.js'){body=sw;type='application/javascript; charset=utf-8'}else if(/^\\/symbols\\/\\d{2}\\.webp$/.test(p)||/^\\/components\\/[a-zA-Z0-9_.-]+\\.webp$/.test(p)||p==='/icon-192.png'||p==='/icon-512.png'){return env.ORIGINAL_ASSETS.fetch(request)}else{return new Response('Not found',{status:404})}return new Response(request.method==='HEAD'?null:body,{headers:{'Content-Type':type,'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Service-Worker-Allowed':'/'}})}};`;
+const wrapper='export default {fetch(request,env){return env.AE_SOURCE.fetch(request)}};';
+const metadata={main_module:'worker.js',compatibility_date:'2026-11-27',bindings:[{type:'service',name:'ORIGINAL_ASSETS',service:'andromedas-edge-helper-source-v0934',environment:'production'}]};
+await mkdir('dist',{recursive:true});
+await writeFile('dist/worker.js',worker);
+await writeFile('dist/_worker.js',wrapper);
+await writeFile('dist/worker-metadata.json',JSON.stringify(metadata,null,2));
+console.log('Source worker SHA256:',sha(worker));
+console.log('Pages wrapper SHA256:',sha(wrapper));
