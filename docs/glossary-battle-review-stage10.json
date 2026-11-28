@@ -482,7 +482,18 @@
       "clicked": "term-targeting",
       "errors": []
     },
-    "desktop": "pending",
+    "desktop": {
+      "viewport": [
+        1280,
+        900
+      ],
+      "flowPassed": 14,
+      "flowTotal": 14,
+      "individualPassed": 72,
+      "individualTotal": 72,
+      "clicked": "term-targeting",
+      "errors": []
+    },
     "assetCheck": "pending"
   }
 }
