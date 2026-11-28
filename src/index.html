@@ -161,7 +161,7 @@ const prepGroups=()=>GROUPS.filter(g=>!g.category);
 function stepRows(items,id){return items.map(r=>'<button class="rail-item '+(r.id===id?'active':'')+'" data-go="'+r.id+'">'+esc(r.title)+'</button>').join('');}
 function block(key,title,rows,id){const open=!collapsed.has(key);return '<div class="rail-group rail-group-'+key+'"><div class="rail-branch '+(open?'open':'')+'"><button data-go="'+key+'" class="'+(id===key?'active':'')+'">'+esc(title)+'</button><button data-ae-expand="'+key+'" aria-expanded="'+open+'" aria-label="'+esc(title)+' 목록 '+(open?'접기':'펼치기')+'">'+(open?'−':'+')+'</button></div>'+(!folded&&open?'<div class="rail-items">'+rows+'</div>':'')+'</div>';}
 const launchSteps=[{id:'launch',title:'1. 함선 발사'},{id:'region',title:'2. 지역 활성화'},{id:'raider',title:'3. 약탈자 공습'},{id:'B15-01',title:'4. 전투'}];
-drawRail=function(id){let s='';if(mode==='prepare'){for(const g of prepGroups())s+=block(g.id,g.title,stepRows(g.ids().filter(active),id),id);}else{s+=block('turn','개요',stepRows(TURN.filter(r=>['B04-01','B04-02'].includes(r.id)),id),id);s+=block('launch','발사',stepRows(launchSteps,id),id);s+=block('recall','회수',stepRows(ret.map((r,i)=>({id:r.id,title:(i+1)+'. '+r.title})),id),id);s+=block('free','자유 행동',stepRows(free,id),id);s+=block('end','종료',stepRows(ALL_RULES.filter(r=>['B04-05','B17-01','B17-02','B17-03'].includes(r.id)),id),id);}
+drawRail=function(id){let s='';if(mode==='prepare'){for(const g of prepGroups()){const selected=id===g.id||g.ids().some(r=>r.id===id);s+='<div class="rail-group"><div class="rail-branch"><button data-go="'+g.id+'" class="'+(selected?'active':'')+'">'+esc(g.title)+'</button></div></div>';}}else{s+=block('turn','개요',stepRows(TURN.filter(r=>['B04-01','B04-02'].includes(r.id)),id),id);s+=block('launch','발사',stepRows(launchSteps,id),id);s+=block('recall','회수',stepRows(ret.map((r,i)=>({id:r.id,title:(i+1)+'. '+r.title})),id),id);s+=block('free','자유 행동',stepRows(free,id),id);s+=block('end','종료',stepRows(ALL_RULES.filter(r=>['B04-05','B17-01','B17-02','B17-03'].includes(r.id)),id),id);}
 $('railList').innerHTML=s;$('desk').classList.toggle('folded',folded);};
 $('railList').addEventListener('click',e=>{const b=e.target.closest('[data-ae-expand]');if(!b)return;const k=b.dataset.aeExpand;collapsed.has(k)?collapsed.delete(k):collapsed.add(k);drawRail(location.hash.slice(1)||'play');});
 const prevRender=render;
@@ -1727,4 +1727,296 @@ function rule(id,x){const r=get(id);if(!r)return '';const c={...cfg,...x.opts},s
 function show(k,back=false){const x=data[k];if(!x)return;if(!back)stack.push(k);const event=x.event?ALL_RULES.find(r=>String(r.en).toUpperCase()===x.event):null,ids=[...new Set([...x.rules,...(event?[event.id]:[])])],doc=x.doc||'기본판 p.19';d.innerHTML='<div class="dialog-bar">'+(stack.length>1?'<button type="button" data-progress-back>‹ 이전</button>':'')+'<h3 id="aeProgressDialogTitle">'+e(x.t)+'</h3><button type="button" data-progress-close>닫기 ×</button></div><p>'+e(x.intro)+'</p>'+(x.img?fig(x.img,x.t,doc):'')+'<ul>'+x.points.map(t=>'<li>'+e(t)+'</li>').join('')+'</ul>'+(x.figs?'<div class="progress-figs">'+x.figs.map(([im,t])=>fig(im,t)).join('')+'</div>':'')+(x.links?'<div class="rg-popuplinks">'+x.links.map(k=>'<button type="button" class="rg-link" data-progress="'+k+'">'+mini(k)+e(data[k].t)+'</button>').join('')+'</div>':'')+'<h4>상세 규칙 · 조건과 예외</h4>'+ids.map(id=>rule(id,x)).join('')+(x.routes?'<div class="rg-popuplinks">'+x.routes.map(([id,t])=>'<button type="button" class="rg-link" data-progress-go="'+e(id)+'">'+e(t)+' ›</button>').join('')+'</div>':'')+'<p class="rg-source">'+e(doc)+'</p>';if(!d.open)d.showModal();d.scrollTop=0;}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-progress]');if(b){if(!d.open)stack=[];show(b.dataset.progress);return;}if(!d.open)return;if(ev.target===d||ev.target.closest('[data-progress-close]')){d.close();stack=[];}else if(ev.target.closest('[data-progress-back]')){stack.pop();show(stack.at(-1),true);}else if(ev.target.closest('[data-progress-zoom]')){ev.target.closest('.rg-figure').classList.toggle('zoom');}else{const g=ev.target.closest('[data-progress-go]');if(g){d.close();stack=[];go(g.dataset.progressGo);}}});
 function apply(){if(location.hash!=='#B13-01')return;const oldTitle=main.querySelector('h2 .ae-concept-title-info');main.innerHTML='<section id="aeProgressHome"><h2>진보트랙</h2><p class="rg-intro">5개 트랙에서 칸별 보상을 얻고, 이벤트·개발시설·종료 점수에 연결합니다.</p><h3>5개 트랙 · 고유 보상</h3><div class="progress-types">'+types.map(primary).join('')+'</div><h3>꼭 알아둘 규칙</h3><div class="rg-essentials">'+essentials.map(btn).join('')+'</div><h3>특수 규칙 · 확장판</h3><div class="rg-special">'+specials.map(special).join('')+'</div><p class="rg-source">기본판 p.5–7,14–20,22,25 · 에스컬레이션 p.8,12<br>그림·밑줄 항목을 눌러 상세 판정을 확인합니다.</p></section>';if(oldTitle)main.querySelector('h2').replaceChildren(oldTitle);}
-const prior=render;render=function(){prior();apply();};render();})();</script></body></html>
+const prior=render;render=function(){prior();apply();};render();})();</script>
+<style>
+#main:has(.ae-setup){height:auto;min-height:100%;overflow:visible;display:block}
+.ae-setup{color:#24433e;padding:2px}
+.ae-setup h2{margin:3px 0 5px}
+.ae-setup .setup-config,.ae-setup .setup-switch{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:6px;border-color:#c7d9d1;background:#f1f7f3;padding:6px 8px}
+.ae-setup .setup-config small{font-size:10px;line-height:1.35;color:#31594c}
+.ae-setup .setup-config strong{font-size:11px;white-space:nowrap}
+.setup-stage{border-top:1px solid #dce7e0;margin-top:7px;padding-top:5px}
+.setup-stage h3{display:flex;gap:5px;align-items:center;font-size:13px;margin:0 0 4px}
+.setup-stage h3 span{display:grid;place-items:center;min-width:19px;height:19px;border-radius:5px;background:#dfeee5;color:#285a49;font-size:11px}
+.setup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.setup-item{position:relative;min-width:0;min-height:42px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:1px;border:1px solid #d8e4dd;background:#fff;padding:4px 5px;border-radius:6px;line-height:1.2}
+.setup-item strong{font-size:11px;color:#254f42;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.setup-item small{font-size:10px;color:#49645b;overflow-wrap:anywhere}
+.setup-item img{width:15px;height:11px;object-fit:contain;vertical-align:baseline;margin-left:3px}
+.setup-before>small{font-size:10px;color:#49645b}
+.setup-before{margin-bottom:4px}
+.setup-options{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.setup-option{display:inline-flex;align-items:center;min-height:28px;padding:3px 6px;border-color:#d6e2dc;border-radius:5px;background:#fafcfb;color:#365a4d;font-size:10px;line-height:1.25}
+.setup-option.is-applied{background:#e1f1e7;border-color:#88b6a0;font-weight:700}
+.setup-option img{width:13px;height:10px;object-fit:contain;margin-left:3px}
+.ae-setup .setup-switch{margin-top:7px;font-size:12px;font-weight:700}
+.setup-hub{display:grid;gap:6px;margin-top:7px}
+.setup-hub .setup-switch{display:grid;gap:2px;margin-top:0}
+.setup-hub small{color:#36594e}
+.ae-setup-dialog{width:min(94vw,500px);max-height:86dvh;padding:0;border:1px solid #abc3b7;border-radius:12px;color:#203a35;background:#fff;overflow:auto}
+.ae-setup-dialog::backdrop{background:#11251e80}
+.ae-setup-dialog .setup-dialog-header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;color:#fff;background:#234e42;z-index:1}
+.ae-setup-dialog .setup-dialog-header h3{margin:0}
+.ae-setup-dialog .setup-dialog-header button{padding:4px 8px;white-space:nowrap}
+.setup-dialog-content{padding:8px 10px 12px}
+.setup-dialog-content h4{font-size:13px;margin:7px 0 4px}
+.setup-dialog-content ul{margin:4px 0 8px;padding-left:19px}
+.setup-dialog-content li{margin:3px 0}
+.setup-dialog-content .setup-core{margin:4px 0 8px;padding:7px;background:#eaf5ee;color:#244b3d;font-weight:700;border-radius:6px}
+.setup-dialog-content .setup-figure{display:inline-flex;align-items:center;gap:6px;text-align:left;margin:2px 0 5px;padding:4px 7px}
+.setup-figure img{width:40px;height:28px;object-fit:contain}
+.setup-large-image{display:block;max-width:100%;max-height:66dvh;margin:auto;object-fit:contain}
+.setup-dialog-content .source{margin-bottom:7px}
+</style><script>
+(() => {
+  const item = (id, hint, figure, title) => ({id, hint, figure, title});
+  const option = (id, title, applies, preview, figure, setupSteps) => ({id, title, applies, preview, figure, setupSteps});
+  const shadow = c => c.esc && !c.genesisDeck && c.eventDeck === 'shadows';
+  const special = (key, title, figure) => option(
+    'B02-04a', title, c => c.special === key,
+    key === 'stars' ? {gen:true, special:key} : {special:key}, figure
+  );
+  const sections = {
+    setup: [
+      {title:'보드와 종료 기준', items:[
+        item('B02-01','테이블 중앙','board-main-01'),
+        item('B02-02',c => total(c)+'인 시작 칸 · 덱 1개','board-event-01'),
+        item('B02-03','메인 보드 옆','board-scrap-01'),
+        item('B02-07',c => c.length+'점 칸에 종료 표식','vp-marker-01')
+      ], options:[
+        option('E01','5인 준비',c => c.esc && total(c) === 5,{esc:true,unity:false,players:5,length:60}),
+        option('G05-01','기억의 지속 덱',c => c.gen && c.genesisDeck,{gen:true,genesisDeck:true},'concept-gen-event')
+      ]},
+      {title:'시작 지역과 위성·약탈자', items:[
+        item('B02-04',c => '행성 '+total(c)*2+'개 · 동맹 기지 6개','concept-planet'),
+        item('B02-05',c => '성운 '+(c.esc && c.nebulaMoons === 'both' ? 2 : 1)+'개씩 · 행성 3개씩','moon-planet-01'),
+        item('B02-06','S급 2기 배치 · A~D급 각 1종','raider-standees-01')
+      ], before:[
+        special('quasar','퀘이사','concept-quasar'),
+        special('vortex','보텍스','concept-vortex'),
+        special('stars','오염된 별','concept-corrupted-star'),
+        option('E02-01','공허의 그림자',shadow,{esc:true,genesisDeck:false,eventDeck:'shadows'},'concept-nethervoid'),
+        option('G07-01','우주 잔해',c => c.gen && c.shrine && c.cosmicDebris,{gen:true,shrine:true,cosmicDebris:true,cosmicSwamp:false,eventDeck:'dawn'},'concept-shrine'),
+        option('G08-01','우주 늪',c => c.gen && c.cosmicSwamp,{gen:true,cosmicSwamp:true,cosmicDebris:false,eventDeck:'dawn'},'concept-cosmic-swamp')
+      ], options:[
+        option('B02-04b','외곽 신전',c => c.gen && c.shrine,{gen:true,shrine:true},'concept-shrine'),
+        option('E02-03','고대 성운 위성',c => c.esc && c.nebulaMoons !== 'orphaned',{esc:true,nebulaMoons:'ancient'},'e-moon-01', c => [
+          c.nebulaMoons === 'both' ? '두 종류를 모두 섞어 성운마다 2개씩 배치합니다.' : '고대 성운 위성 6개를 섞어 성운마다 1개씩 배치합니다.',
+          '놓는 위성은 모두 앞면입니다. 두 종류를 쓰더라도 발사로는 한 번에 1개만 획득합니다.'
+        ]),
+        option('B06-12','혁신 기지',c => c.gen && c.innovation,{gen:true,innovation:true},'concept-innovation-hub', () => [
+          '조선소를 상자에 두고 혁신 기지를 다른 시작 지역과 함께 섞습니다.',
+          '동맹 기지는 총 6개입니다. 개인 준비 때 다른 기지와 마찬가지로 자기 지도자 1개를 놓습니다.'
+        ])
+      ]},
+      {title:'시장과 공용 공급처', items:[
+        item('B02-08','모듈 4종 · 종류별 3개','module-01'),
+        item('B02-09','발견 5개씩 · 패권 1개씩','concept-track-science','진보트랙'),
+        item('B02-10','전술·개발·자원·피해 표식','tactics-01')
+      ], options:[
+        option('E02-03','유물 모듈',c => c.esc,{esc:true},'concept-relic', () => [
+          '유물 모듈은 별도 모듈 종류가 아닙니다. 과학·산업·상업·문명 중 해당 종류의 공급에 넣습니다.',
+          '유물 아이콘은 게임 종료 시 유물 점수에 합산합니다.'
+        ]),
+        option('G01-exo','엑소테크 덱',c => c.gen && c.exotech,{gen:true,exotech:true},'g-exotech-01'),
+        option('G04-02','제네시스 개발 카드',c => c.gen,{gen:true},'development-card-01')
+      ]}
+    ],
+    personal: [
+      {title:'개인 구성물과 정거장', items:[
+        item('B03-01','자기 색 함선·지도자·주사위·표식','leader-01'),
+        item('B03-02','발사 구역에 수송선 3기','station-01')
+      ], options:[
+        option('E03-01','유니티 전용 준비',c => c.esc && c.unity,{esc:true,unity:true},'e-unity-station-01'),
+        option('G01-03','유니티 고난도',c => c.esc && c.gen && c.unity,{esc:true,gen:true,unity:true},'concept-unity-tracks')
+      ]},
+      {title:'세력·시작 자원·업그레이드', items:[
+        item('B03-03','카드 3장 중 1장 · 뒷면 자원 받기','faction-01','세력 선택'),
+        item('B03-04','고유 1개 · 중립 4개, 개인 공급처에','upgrade-neutral-01','함선 업그레이드'),
+        item('B03-08','자원 종류와 보관 한도',null,'자원과 사용처')
+      ], options:[
+        option('E01-04','에스컬레이션 세력',c => c.esc,{esc:true}),
+        option('G04-01','제네시스 세력',c => c.gen,{gen:true}),
+        option('B18-02','운명 카드',c => c.destiny,{destiny:true},'destiny-01')
+      ]},
+      {title:'시작 위치와 첫 플레이어', items:[
+        item('B03-05','5개 트랙에 표식 · 세력 보너스 적용','track-marker-01','진보트랙 시작 위치'),
+        item('B03-06',c => '기지마다 1개 · 성운 2개 · 정거장 '+(c.gen && c.shrine ? 2 : 1)+'개','leader-01'),
+        item('B03-07',c => c.team?'팀별 결과 비교 · 승리 팀 왼쪽부터':'주사위 6개 비교 · 승점은 1점부터','dice-player-01','선 플레이어·초기 승점')
+      ], options:[
+        option('B18-03','2대2 팀전',c => c.team,{players:4,unity:false,team:true}),
+        option('E03-02','유니티 지휘권·승점',c => c.esc && c.unity,{esc:true,unity:true},'e-unity-conn-01')
+      ]}
+    ]
+  };
+  const entries = new Map();
+  for (const [group, stages] of Object.entries(sections)) {
+    stages.forEach((stage, index) => {
+      for (const [kind, list] of Object.entries({items:stage.items,before:stage.before,options:stage.options})) {
+        (list || []).forEach((entry, i) => {
+          entry.key = group+'-'+index+'-'+kind+'-'+i;
+          entry.rule = ALL_RULES.find(r => r.id === entry.id);
+          entries.set(entry.key, entry);
+        });
+      }
+    });
+  }
+  const dialog = document.createElement('dialog');
+  dialog.className = 'ae-setup-dialog';
+  dialog.setAttribute('aria-labelledby','aeSetupDialogTitle');
+  document.body.append(dialog);
+  let opener, currentEntry, setupDetail;
+
+  function figurePath(entry) {
+    return '/components/'+entry.figure+'.webp';
+  }
+
+  function picture(entry) {
+    return entry.figure ? `<img src="${esc(figurePath(entry))}" alt="" loading="lazy">` : '';
+  }
+
+  function setupButton(entry) {
+    const title = entry.title || entry.rule.title;
+    const hint = typeof entry.hint === 'function' ? entry.hint(cfg) : entry.hint;
+    const applied = entry.applies?.(cfg);
+    const label = entry.applies
+      ? ` aria-label="${esc(title)} · ${applied ? '적용 중' : '참고'}"`
+      : '';
+    return `<button type="button" class="${entry.applies ? 'setup-option' : 'setup-item'}${applied ? ' is-applied' : ''}"
+      aria-haspopup="dialog" data-setup-open="${entry.key}"${label}>
+      ${entry.applies ? (applied ? '<span aria-hidden="true">✓&nbsp;</span>' : '')+esc(title)+picture(entry) : `<strong>${esc(title)}${picture(entry)}</strong><small>${esc(hint)}</small>`}
+    </button>`;
+  }
+
+  function optionsRow(items, label) {
+    return items?.length
+      ? `<div class="setup-options" role="group" aria-label="${label}">${items.map(setupButton).join('')}</div>`
+      : '';
+  }
+
+  function configButton() {
+    const deck = cfg.genesisDeck ? '기억의 지속' : ({dawn:'은하의 새벽',twilight:'우주의 황혼',shadows:'공허의 그림자'})[cfg.eventDeck];
+    const players = cfg.unity ? `인간 ${cfg.players}인 + 유니티` : `${cfg.players}인`;
+    return `<button type="button" class="setup-config" data-setup-open="settings" aria-haspopup="dialog">
+      <small>${esc(players)} · ${cfg.length}점 · ${esc(deck)}</small><strong>설정 ›</strong>
+    </button>`;
+  }
+
+  function setupOverview(group) {
+    const next = group === 'setup' ? ['personal','개인 준비'] : ['turn','턴 개요'];
+    return `<section class="ae-setup">
+      <h2>${group === 'setup' ? '공용 준비' : '개인 준비'}</h2>${configButton()}
+      ${sections[group].map((stage,i) => `<section class="setup-stage">
+        <h3><span>${i+1}</span>${stage.title}</h3>
+        ${stage.before ? `<div class="setup-before"><small>선택 시 시작 지역보다 먼저</small>${optionsRow(stage.before,'시작 지역 전에 놓는 선택 구성물')}</div>` : ''}
+        <div class="setup-grid">${stage.items.map(setupButton).join('')}</div>
+        ${optionsRow(stage.options,'이 단계에 적용하는 확장·선택 규칙')}
+      </section>`).join('')}
+      <button class="setup-switch" data-go="${next[0]}">다음 · ${next[1]} ›</button>
+    </section>`;
+  }
+
+  function dialogHeader(title, action, label) {
+    return `<div class="setup-dialog-header"><h3 id="aeSetupDialogTitle">${esc(title)}</h3>
+      <button type="button" data-setup-action="${action}">${label}</button></div>`;
+  }
+
+  function rulePopup(entry) {
+    const {rule} = entry;
+    const applies = !entry.applies || entry.applies(cfg);
+    const viewConfig = applies ? cfg : {...cfg,...entry.preview};
+    const title = entry.title || rule.title;
+    const [summary,...details] = entry.setupSteps?.(viewConfig) || [rule.core(viewConfig), ...rule.details(viewConfig)];
+    const supplement = RULE_SUPPLEMENTS[rule.id] || {};
+    const refs = rule.refs.filter(([doc]) => (doc !== G || viewConfig.gen) && (doc !== E || viewConfig.esc));
+    return dialogHeader(title,'close','닫기 ×')+`<div class="setup-dialog-content">
+      ${entry.applies ? `<span class="tag">${applies ? '현재 설정 적용 중' : '참고용 · 설정 유지'}</span>` : ''}
+      <p class="setup-core">${esc(summary)}</p>
+      ${details.length ? `<h4>배치·처리 방법</h4><ul>${details.filter(line => line !== summary).map(line => `<li>${esc(line)}</li>`).join('')}</ul>` : ''}
+      ${supplement.exceptions?.length ? `<h4>예외 및 주의사항</h4><ul>${supplement.exceptions.map(line => `<li>${esc(line)}</li>`).join('')}</ul>` : ''}
+      ${entry.figure ? `<button type="button" class="setup-figure" data-setup-action="figure"><img src="${esc(figurePath(entry))}" alt="">관련 원본 그림 확대 ›</button>` : ''}
+      ${refs.length ? `<div class="source"><strong>원문 근거</strong>${refs.map(ref => `<div>${ref.map(esc).join(' · ')}</div>`).join('')}</div>` : ''}
+      ${applies && active(rule) ? `<button type="button" data-setup-action="detail">상세 규칙 보기 ›</button>` : ''}
+    </div>`;
+  }
+
+  function showDialog() {
+    dialog.innerHTML = currentEntry ? rulePopup(currentEntry)
+      : dialogHeader('게임 설정','close','닫기 ×')+`<div class="setup-dialog-content">${settings()}</div>`;
+    dialog.scrollTop = 0;
+  }
+
+  main.addEventListener('click', e => {
+    const button = e.target.closest('[data-setup-open]');
+    if (!button) return;
+    opener = button.dataset.setupOpen;
+    currentEntry = entries.get(opener);
+    showDialog();
+    dialog.showModal();
+  });
+
+  dialog.addEventListener('click', e => {
+    const button = e.target.closest('[data-setup-action]');
+    if (e.target === dialog) {
+      const bounds = dialog.getBoundingClientRect();
+      if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) dialog.close();
+    }
+    if (!button) return;
+    if (button.dataset.setupAction === 'close') dialog.close();
+    if (button.dataset.setupAction === 'detail') {
+      setupDetail = {from:location.hash.slice(1), to:currentEntry.id};
+      dialog.close();
+      go(currentEntry.id);
+      main.querySelector('h2')?.scrollIntoView({block:'start'});
+    }
+    if (button.dataset.setupAction === 'figure') {
+      const title = currentEntry.title || currentEntry.rule.title;
+      dialog.innerHTML = dialogHeader(title+' · 원본 그림','return','‹ 규칙')+
+        `<div class="setup-dialog-content"><img class="setup-large-image" src="${esc(figurePath(currentEntry))}" alt="${esc(title)} 관련 원본 그림"></div>`;
+      dialog.scrollTop = 0;
+      dialog.querySelector('button').focus();
+    }
+    if (button.dataset.setupAction === 'return') {
+      showDialog();
+      dialog.querySelector('.setup-figure').focus();
+    }
+  });
+
+  dialog.addEventListener('close', () => {
+    main.querySelector(`[data-setup-open="${opener}"]`)?.focus({preventScroll:true});
+  });
+
+  document.addEventListener('change', e => {
+    if (!dialog.open || !dialog.contains(e.target) || !e.target.dataset.cfg) return;
+    const key = e.target.dataset.cfg;
+    const scroll = dialog.scrollTop;
+    showDialog();
+    dialog.scrollTop = scroll;
+    (dialog.querySelector(`[data-cfg="${key}"]`) || dialog.querySelector('button')).focus({preventScroll:true});
+  });
+
+  const prior = render;
+  render = function () {
+    prior();
+    const route = location.hash.slice(1);
+    if (Object.hasOwn(sections,route)) main.innerHTML = setupOverview(route);
+    if (route === setupDetail?.to) {
+      const back = main.querySelector('.back');
+      if (back) {
+        back.dataset.go = setupDetail.from;
+        back.textContent = setupDetail.from === 'setup' ? '‹ 공용 준비' : '‹ 개인 준비';
+      }
+    }
+    if (route === 'preparation') {
+      main.innerHTML = `<section class="ae-setup">
+        <h2>게임 준비</h2>${configButton()}<div class="setup-hub">
+          <button class="setup-switch" data-go="setup"><strong>1. 공용 준비 ›</strong><small>보드 → 시작 지역 → 시장·공급처</small></button>
+          <button class="setup-switch" data-go="personal"><strong>2. 개인 준비 ›</strong><small>정거장 → 세력·자원 → 시작 위치</small></button>
+        </div><div class="group-links">${menu('B01-01','게임 소개')}${menu('B01-02','기본판 구성물 수량')}${cfg.esc ? menu('E01-02','에스컬레이션 구성물')+menu('E01-03','유니티 및 추가 색상 구성물') : ''}${cfg.gen ? menu('G01-01','제네시스 소개')+menu('G01-02','제네시스 구성물') : ''}</div>
+      </section>`;
+    }
+  };
+  render();
+})();
+</script>
+</body></html>
