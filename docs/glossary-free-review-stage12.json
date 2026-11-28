@@ -536,9 +536,17 @@
       "errors": []
     },
     "assetCheck": {
+      "distinctFiles": 60,
+      "passed": 60,
       "previouslyVerified": 58,
       "newFiles": 2,
-      "pending": "429 initial limit"
+      "newFilesPassed": 2,
+      "retryOffset40": {
+        "passed": 20,
+        "total": 20
+      },
+      "initialRateLimitResolved": true,
+      "method": "Cumulative HTTP response and RIFF/WEBP signature checks; browser decoding and visual quality not established"
     }
   }
 }
