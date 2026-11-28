@@ -3,10 +3,10 @@
 비공식 한글 규칙 도우미. 운영: https://andromedas-edge-helper.pages.dev/
 
 ## 기준 버전
-- v0.9.26 (2026-11-28)
-- Cloudflare Pages production deployment: ee4ed1f8-dc0c-4837-8723-7f7411a094a5
-- 전체 운영 Worker SHA-256: af40a8563d93ba287bbf3ee28ecd8d9eb3666840ac349e11cc763b597f29b24a
-- 원본 Worker 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0926
+- v0.9.27 (2026-11-28)
+- Cloudflare Pages production deployment: 3d05c03b-7454-4b8c-8b38-d0c70cfc6d45
+- 전체 운영 Worker SHA-256: 3fc6ad6ea72bb91f933751647cda122e9cd0839298503cc8860446b155554da2
+- 원본 Worker 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0927
 - 규칙 381개, 구성물 이미지 203개, 심볼 52개(기본 44개 포함), 전체 자산 453개
 
 공개 저장소에는 앱 코드와 자산 목록만 저장합니다. 원본 규칙서 PDF 및 추출 이미지 바이너리는 포함하지 않습니다. 완전한 운영 빌드에는 권한 있는 Cloudflare 소스 보관소의 자산이 필요합니다.
@@ -69,3 +69,5 @@ v0.9.24: 부록 6개 목록 3열 카드 이미지/한글 제목, 분류 버튼·
 v0.9.25: 부록 화면 제목과 공통 판정 밑줄 링크 통합. 제목 터치 시 팝업 및 개별 자세히 보기, 별도 링크행 제거. 모바일 6개 목록과 재정비 상세 동작 검증. 이미지·규칙 유지.
 
 v0.9.26: 부록 하단 페이지 번호 삭제, 기본 전체 분류 스크롤, 분류 버튼 선택/재선택 해제, 상단 필터 고정, 전술/분쟁 카드 4열(내용 폭 360px 이상 5열), 나머지 3열. 모바일/PC 209개 전체 목록 이미지·마지막 항목 도달 확인. 현재 PC도 기존 모바일 폭 유지로 4열. 팝업 유지.
+
+v0.9.27: 전술/분쟁카드 상단 명칭을 전술카드 한 줄로 변경. 부록 육각 버튼 28→23px, 분류 버튼 세로 패딩 4→2px. 모바일 390px 실제 표시·87개 목록·6개 분류 유지 확인.
