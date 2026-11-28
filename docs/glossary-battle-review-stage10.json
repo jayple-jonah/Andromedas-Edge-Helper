@@ -1,0 +1,471 @@
+{
+  "main": "046e81bcc093bfb6697bfa5bf8bbe0b9b28ca42c",
+  "previousBranch": "dd273806df7524b04d2baa5f9dd53e4609a3910a",
+  "html": "388f4d07821377a8df11de66dd2813cc8d28146e",
+  "added": [
+    {
+      "id": "term-battle",
+      "name": "전투",
+      "en": "Battle",
+      "aliases": [],
+      "summary": "발사 턴의 마지막 단계에서 활성 지역의 적대 참가자 둘 이상이 충돌하는 절차입니다.",
+      "detail": "확전→외교→전투 준비→주사위 굴림→결과→함선 피해 순으로 진행합니다. 적대 참가자가 하나 이하만 남으면 전투를 종료합니다.",
+      "relatedRules": [
+        "B15-01",
+        "B07-07"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "21",
+          "section": "Battle"
+        }
+      ],
+      "image": "/components/concept-battle-order.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-escalation",
+      "name": "확전",
+      "en": "Escalation",
+      "aliases": [
+        "전투 합류"
+      ],
+      "summary": "사거리 내 자기 함선을 활성 지역으로 이동시켜 전투에 합류시키는 첫 단계입니다.",
+      "detail": "활성 플레이어부터 턴 순서대로 각자 한 번의 선택 기회를 얻습니다. 기존 비참가자도 합류할 수 있으며 성운에는 항해 능력이 필요합니다.",
+      "relatedRules": [
+        "B15-03",
+        "B05-03"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "21",
+          "section": "Escalation"
+        }
+      ],
+      "image": "/components/concept-battle-escalation.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-diplomacy",
+      "name": "외교",
+      "en": "Diplomacy",
+      "aliases": [
+        "외교 단계"
+      ],
+      "summary": "전투 참가 플레이어가 외교 전술 카드를 사용할 수 있는 두 번째 단계입니다.",
+      "detail": "활성 플레이어부터 턴 순서대로 각 참가 플레이어는 최대 한 장을 사용하고 즉시 해결합니다. 카드 효과로 전투가 끝나면 이후 단계를 진행하지 않습니다.",
+      "relatedRules": [
+        "B15-04",
+        "B09-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "21",
+          "section": "Diplomacy"
+        }
+      ],
+      "image": "/components/concept-battle-diplomacy.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-battle-prep",
+      "name": "전투 준비",
+      "en": "Battle Preparations",
+      "aliases": [
+        "전투준비"
+      ],
+      "summary": "전투 주사위 수와 조준값을 결정하는 세 번째 단계입니다.",
+      "detail": "함선 무기값과 해당·인접 개발시설, 추가 효과를 계산하고 순서대로 에너지를 소비할 수 있습니다. 일반 굴림 주사위 최대 6개, 조준 최대 5입니다.",
+      "relatedRules": [
+        "B15-05"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "21",
+          "section": "Battle Preparations"
+        }
+      ],
+      "image": "/components/concept-battle-dice-count.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-weapons",
+      "name": "무장",
+      "en": "Weapons Value",
+      "aliases": [
+        "무기값",
+        "무기 수치",
+        "무장 수치",
+        "Weapons"
+      ],
+      "summary": "함선이 전투 주사위 수에 기여하는 수치입니다.",
+      "detail": "참가 함선마다 무장 수치를 합산합니다. 조준은 재굴림 기준이므로 무장과 다릅니다.",
+      "relatedRules": [
+        "B15-05",
+        "B10-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "21",
+          "section": "Ship Weapons"
+        }
+      ],
+      "image": "/components/concept-battle-dice-count.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-development-bonus",
+      "name": "개발시설 전투 보너스",
+      "en": "Development Battle Die",
+      "aliases": [
+        "시설 전투 보너스",
+        "인접 개발시설 보너스"
+      ],
+      "summary": "활성 지역 또는 그 인접 지역에 있는 자기 개발시설마다 주사위 1개를 추가하는 효과입니다.",
+      "detail": "전투에 참가하는 플레이어에게 적용하며 일반 주사위 굴림 한도를 지킵니다.",
+      "relatedRules": [
+        "B15-05",
+        "B12-01",
+        "I01-39"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "21",
+          "section": "Developments"
+        }
+      ],
+      "image": "/components/concept-battle-dice-count.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-battle-dice",
+      "name": "전투 주사위",
+      "en": "Battle Dice",
+      "aliases": [
+        "전투 주사위 수"
+      ],
+      "summary": "전투 결과를 결정하기 위해 참가자가 굴리는 주사위입니다.",
+      "detail": "함선 무장과 개발시설·에너지 등으로 개수를 정합니다. 일반적으로 최대 6개를 굴리며, 카드가 결과값 자체를 추가하는 특수 효과는 구분합니다.",
+      "relatedRules": [
+        "B15-05",
+        "B15-06"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "21–22",
+          "section": "Battle Preparations / Roll Dice"
+        }
+      ],
+      "image": "/components/concept-battle-dice-count.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-targeting",
+      "name": "조준",
+      "en": "Targeting Value",
+      "aliases": [
+        "조준값",
+        "조준 수치",
+        "Targeting"
+      ],
+      "summary": "전투 주사위를 다시 굴려야 하는 최소 결과 기준입니다.",
+      "detail": "플레이어는 참가 함선 수와 보너스를 합산해 최대 5를 적용합니다. S급 약탈자는 참가 개체 수, 그 외 약탈자는 기본 1에 해당 보너스를 적용합니다. 에너지 소비로 주사위를 추가해도 조준은 증가하지 않습니다.",
+      "relatedRules": [
+        "B15-05",
+        "B15-06"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "21–22",
+          "section": "Targeting Value"
+        }
+      ],
+      "image": "/components/concept-battle-reroll.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-reroll",
+      "name": "재굴림",
+      "en": "Reroll",
+      "aliases": [
+        "다시 굴림",
+        "주사위 재굴림",
+        "Rerolls"
+      ],
+      "summary": "조준값보다 낮게 나온 주사위를 다시 굴리는 처리입니다.",
+      "detail": "조준값 이상이 될 때까지 해당 주사위만 반복해 굴립니다. 조준값 이상인 결과는 일반 조준 규칙으로 다시 굴리지 않습니다.",
+      "relatedRules": [
+        "B15-06"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "22",
+          "section": "Roll Dice / Targeting Value"
+        }
+      ],
+      "image": "/components/concept-battle-reroll.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-roll-dice",
+      "name": "주사위 굴림",
+      "en": "Roll Dice",
+      "aliases": [
+        "전투 굴림"
+      ],
+      "summary": "모든 전투 참가자가 동시에 주사위를 굴리고 재굴림을 처리하는 네 번째 단계입니다.",
+      "detail": "약탈자의 주사위도 함께 굴립니다. 조준값 미만의 결과는 조건을 만족할 때까지 다시 굴립니다.",
+      "relatedRules": [
+        "B15-06"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "22",
+          "section": "Roll Dice"
+        }
+      ],
+      "image": "/components/concept-battle-reroll.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-battle-outcome",
+      "name": "전투 결과",
+      "en": "Outcome",
+      "aliases": [
+        "전투 승패 판정",
+        "승패 판정"
+      ],
+      "summary": "완료한 주사위 결과를 큰 눈부터 비교해 승패와 보상을 결정하는 다섯 번째 단계입니다.",
+      "detail": "합계로 비교하지 않습니다. 동률이면 다음 높은 눈을 비교하며, 비교할 주사위가 남은 쪽이 남지 않은 쪽을 이깁니다. 끝까지 같으면 승자 없이 모두 패배합니다.",
+      "relatedRules": [
+        "B15-07"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "22",
+          "section": "Outcome"
+        }
+      ],
+      "image": "/components/concept-battle-outcome.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-tactical-operations",
+      "name": "전술 작전",
+      "en": "Tactical Operations",
+      "aliases": [
+        "전술작전"
+      ],
+      "summary": "전투에서 패배한 플레이어가 정거장에서 사용할 수 있는 보상 행동입니다.",
+      "detail": "전술 카드 한 장을 뽑거나 장착 위성의 혜택을 얻습니다. 2판 R05에 따라 결과 단계에서 처리하고 나서 함선 피해 단계로 넘어갑니다.",
+      "relatedRules": [
+        "B15-07",
+        "B15-08",
+        "B09-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "22",
+          "section": "Outcome / Tactical Operations"
+        },
+        {
+          "document": "2판 수정사항 v3.1 (기존 검증 원장 참조)",
+          "page": "1",
+          "section": "R05"
+        }
+      ],
+      "image": "/components/concept-battle-tactical.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-ship-damage",
+      "name": "함선 피해",
+      "en": "Damage Ships",
+      "aliases": [
+        "함선피해"
+      ],
+      "summary": "전투의 여섯 번째 단계에서 패배한 함선에 피해를 적용하는 절차입니다.",
+      "detail": "패배한 플레이어의 참가 함선은 각각 피해를 받습니다. 패배한 약탈자는 한 기만 피해를 받습니다. 사용 가능한 방패가 없으면 플레이어 함선은 폐기장으로, 일반 약탈자는 카드로 돌아갑니다.",
+      "relatedRules": [
+        "B15-08",
+        "B16-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "23",
+          "section": "Damage Ships"
+        }
+      ],
+      "image": "/components/concept-battle-example-damage.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-shields",
+      "name": "방패",
+      "en": "Shields",
+      "aliases": [
+        "보호막",
+        "Shield"
+      ],
+      "summary": "함선이 피해를 받아도 지역에 남을 수 있게 하는 방어 수치입니다.",
+      "detail": "비어 있는 방패 아이콘에 피해 표식 하나를 놓습니다. 모든 방패가 소진된 상태에서 다시 피해를 받으면 폐기장 또는 약탈자 카드로 이동합니다.",
+      "relatedRules": [
+        "B16-01",
+        "B16-02",
+        "I01-08"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "23",
+          "section": "Shields"
+        }
+      ],
+      "image": "/components/concept-ship-shields.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-damage",
+      "name": "피해",
+      "en": "Damage",
+      "aliases": [
+        "손상"
+      ],
+      "summary": "게임 효과로 함선 또는 모듈에 손상을 적용하는 규칙입니다.",
+      "detail": "함선은 남은 방패 여부에 따라 처리합니다. 2판 R04에 따라 일반 모듈 피해는 실제 피해 표식이 없는 자기 모듈에 적용합니다. 모듈 획득 시 인쇄 피해 아이콘에 따라 표식을 놓는 것과 구분합니다.",
+      "relatedRules": [
+        "B16-01",
+        "I01-04"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "23",
+          "section": "Damage & Repair"
+        },
+        {
+          "document": "2판 수정사항 v3.1 (기존 검증 원장 참조)",
+          "page": "1",
+          "section": "R04"
+        }
+      ],
+      "image": "/components/damage-01.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-damage-marker",
+      "name": "피해 표식",
+      "en": "Damage Marker",
+      "aliases": [
+        "피해표식",
+        "Damage Markers"
+      ],
+      "summary": "방패나 모듈의 피해 상태를 표시하는 기물입니다.",
+      "detail": "방패 아이콘이 표식으로 덮이면 소진됩니다. 모듈은 일반적으로 피해 표식이 있으면 활성화할 수 없습니다. 해당 피해는 수리로 제거할 수 있습니다.",
+      "relatedRules": [
+        "B16-01",
+        "B16-02",
+        "B08-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "23",
+          "section": "Damage & Repair"
+        }
+      ],
+      "image": "/components/damage-01.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-repair",
+      "name": "수리",
+      "en": "Repair",
+      "aliases": [
+        "수리 행동"
+      ],
+      "summary": "폐기장 함선, 방패 또는 모듈의 피해를 처리하는 행동입니다.",
+      "detail": "한 번의 수리로 폐기장 위쪽 함선 한 기를 수리 바지선으로 옮기거나, 방패 또는 모듈의 피해 표식 한 개를 제거합니다. 수리 대상이 전혀 없을 때만 승점 1점을 얻습니다.",
+      "relatedRules": [
+        "B16-02",
+        "I01-17"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "23",
+          "section": "Repair"
+        }
+      ],
+      "image": "/components/concept-repair-barge.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    },
+    {
+      "id": "term-repair-barge",
+      "name": "수리 바지선",
+      "en": "Repair Barge",
+      "aliases": [
+        "수리바지선"
+      ],
+      "summary": "폐기장 아래쪽의 수리된 함선 보관 공간입니다.",
+      "detail": "수리된 함선은 바로 발사할 수 없지만 회수 턴에 모듈 활성화에 사용할 수 있습니다. 폐기장 위쪽 함선은 모듈을 활성화할 수 없습니다.",
+      "relatedRules": [
+        "B16-02",
+        "B08-01",
+        "B08-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "23",
+          "section": "Repair a Ship in the Scrapyard"
+        }
+      ],
+      "image": "/components/concept-repair-barge.webp",
+      "category": "전투",
+      "status": "base rulebook pp.21–23 and R04/R05 revision register checked; expansion and specific card exceptions remain"
+    }
+  ],
+  "totalTerms": 95,
+  "reverseSearch": {
+    "total": 328,
+    "failed": [],
+    "collisions": []
+  },
+  "previousRaiderCorrectionPreserved": true,
+  "limitations": [
+    "Base pp.21–23 and prior revision register R04/R05 checked; expansion and specific card exceptions not exhaustively checked",
+    "Independent name/alias index tested; full app browser checks pending",
+    "No production deployment"
+  ]
+}
