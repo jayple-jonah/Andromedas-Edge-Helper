@@ -424,5 +424,22 @@
   "limitations": [
     "Personal setup text, references and asset filenames checked; browser execution pending",
     "No production deployment. Existing HTML outside glossary embed preserved."
-  ]
+  ],
+  "preview": {
+    "worker": "andromedas-edge-glossary-pilot-review-v0945",
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "flowChecks": 9,
+      "flowPassed": 9,
+      "individualChecks": 64,
+      "individualPassed": 64,
+      "clicked": "term-transport",
+      "errors": []
+    },
+    "desktop": "pending",
+    "imageDecode": "initial request HTTP 429; pending retry"
+  }
 }
