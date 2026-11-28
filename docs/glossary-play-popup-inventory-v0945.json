@@ -1,0 +1,2501 @@
+{
+  "schema": 1,
+  "source": {
+    "version": "0.9.45",
+    "blob": "cb4d24b8ad1e0bc217a576b9b8834ec5aa3c91d3"
+  },
+  "scope": "All statically defined prepare/play entries, including 5 dynamically expanded grade options. Exact runtime key derived using actual stage/item index algorithm. Route-only references retained separately.",
+  "counts": {
+    "setup": 24,
+    "personal": 15,
+    "play": 0,
+    "turn": 7,
+    "launch": 9,
+    "region": 21,
+    "raider": 19,
+    "play-battle": 13,
+    "recall": 7,
+    "free": 13,
+    "end": 14
+  },
+  "popupCount": 142,
+  "navigationCount": 16,
+  "uniqueRuleIds": 125,
+  "missing": [],
+  "entries": [
+    {
+      "key": "setup-0-items-0",
+      "group": "setup",
+      "stage": 0,
+      "stageTitle": "보드와 종료 기준",
+      "kind": "items",
+      "ruleId": "B02-01",
+      "title": "메인 보드",
+      "hint": "테이블 중앙",
+      "figure": "board-main-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-0-items-0"
+      }
+    },
+    {
+      "key": "setup-0-items-1",
+      "group": "setup",
+      "stage": 0,
+      "stageTitle": "보드와 종료 기준",
+      "kind": "items",
+      "ruleId": "B02-02",
+      "title": "이벤트 보드",
+      "hint": null,
+      "figure": "board-event-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-0-items-1"
+      }
+    },
+    {
+      "key": "setup-0-items-2",
+      "group": "setup",
+      "stage": 0,
+      "stageTitle": "보드와 종료 기준",
+      "kind": "items",
+      "ruleId": "B02-03",
+      "title": "폐기장",
+      "hint": "메인 보드 옆",
+      "figure": "board-scrap-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-0-items-2"
+      }
+    },
+    {
+      "key": "setup-0-items-3",
+      "group": "setup",
+      "stage": 0,
+      "stageTitle": "보드와 종료 기준",
+      "kind": "items",
+      "ruleId": "B02-07",
+      "title": "게임 길이",
+      "hint": null,
+      "figure": "vp-marker-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-0-items-3"
+      }
+    },
+    {
+      "key": "setup-0-options-0",
+      "group": "setup",
+      "stage": 0,
+      "stageTitle": "보드와 종료 기준",
+      "kind": "options",
+      "ruleId": "E01",
+      "title": "5인 준비",
+      "condition": "c => c.esc && total(c) === 5",
+      "preview": "{esc:true,unity:false,players:5,length:60}",
+      "figure": null,
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-0-options-0"
+      }
+    },
+    {
+      "key": "setup-0-options-1",
+      "group": "setup",
+      "stage": 0,
+      "stageTitle": "보드와 종료 기준",
+      "kind": "options",
+      "ruleId": "G05-01",
+      "title": "기억의 지속 덱",
+      "condition": "c => c.gen && c.genesisDeck",
+      "preview": "{gen:true,genesisDeck:true}",
+      "figure": "concept-gen-event",
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-0-options-1"
+      }
+    },
+    {
+      "key": "setup-1-items-0",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "items",
+      "ruleId": "B02-04",
+      "title": "시작 지역",
+      "hint": null,
+      "figure": "concept-planet",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-items-0"
+      }
+    },
+    {
+      "key": "setup-1-items-1",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "items",
+      "ruleId": "B02-05",
+      "title": "위성 토큰",
+      "hint": null,
+      "figure": "moon-planet-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-items-1"
+      }
+    },
+    {
+      "key": "setup-1-items-2",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "items",
+      "ruleId": "B02-06",
+      "title": "시작 약탈자",
+      "hint": "S급 2기 배치 · A~D급 각 1종",
+      "figure": "raider-standees-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-items-2"
+      }
+    },
+    {
+      "key": "setup-1-before-0",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "before",
+      "ruleId": "B02-04a",
+      "title": "퀘이사",
+      "figure": "concept-quasar",
+      "helper": "special",
+      "condition": "special=quasar",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-before-0"
+      }
+    },
+    {
+      "key": "setup-1-before-1",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "before",
+      "ruleId": "B02-04a",
+      "title": "보텍스",
+      "figure": "concept-vortex",
+      "helper": "special",
+      "condition": "special=vortex",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-before-1"
+      }
+    },
+    {
+      "key": "setup-1-before-2",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "before",
+      "ruleId": "B02-04a",
+      "title": "오염된 별",
+      "figure": "concept-corrupted-star",
+      "helper": "special",
+      "condition": "special=stars",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-before-2"
+      }
+    },
+    {
+      "key": "setup-1-before-3",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "before",
+      "ruleId": "E02-01",
+      "title": "공허의 그림자",
+      "condition": "shadow",
+      "preview": "{esc:true,genesisDeck:false,eventDeck:'shadows'}",
+      "figure": "concept-nethervoid",
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-before-3"
+      }
+    },
+    {
+      "key": "setup-1-before-4",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "before",
+      "ruleId": "G07-01",
+      "title": "우주 잔해",
+      "condition": "c => c.gen && c.shrine && c.cosmicDebris",
+      "preview": "{gen:true,shrine:true,cosmicDebris:true,cosmicSwamp:false,eventDeck:'dawn'}",
+      "figure": "concept-shrine",
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-before-4"
+      }
+    },
+    {
+      "key": "setup-1-before-5",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "before",
+      "ruleId": "G08-01",
+      "title": "우주 늪",
+      "condition": "c => c.gen && c.cosmicSwamp",
+      "preview": "{gen:true,cosmicSwamp:true,cosmicDebris:false,eventDeck:'dawn'}",
+      "figure": "concept-cosmic-swamp",
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-before-5"
+      }
+    },
+    {
+      "key": "setup-1-options-0",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "options",
+      "ruleId": "B02-04b",
+      "title": "외곽 신전",
+      "condition": "c => c.gen && c.shrine",
+      "preview": "{gen:true,shrine:true}",
+      "figure": "concept-shrine",
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-options-0"
+      }
+    },
+    {
+      "key": "setup-1-options-1",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "options",
+      "ruleId": "E02-03",
+      "title": "고대 성운 위성",
+      "condition": "c => c.esc && c.nebulaMoons !== 'orphaned'",
+      "preview": "{esc:true,nebulaMoons:'ancient'}",
+      "figure": "e-moon-01",
+      "customSetupSteps": true,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-options-1"
+      }
+    },
+    {
+      "key": "setup-1-options-2",
+      "group": "setup",
+      "stage": 1,
+      "stageTitle": "시작 지역과 위성·약탈자",
+      "kind": "options",
+      "ruleId": "B06-12",
+      "title": "혁신 기지",
+      "condition": "c => c.gen && c.innovation",
+      "preview": "{gen:true,innovation:true}",
+      "figure": "concept-innovation-hub",
+      "customSetupSteps": true,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-1-options-2"
+      }
+    },
+    {
+      "key": "setup-2-items-0",
+      "group": "setup",
+      "stage": 2,
+      "stageTitle": "시장과 공용 공급처",
+      "kind": "items",
+      "ruleId": "B02-08",
+      "title": "모듈 시장",
+      "hint": "모듈 4종 · 종류별 3개",
+      "figure": "module-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-2-items-0"
+      }
+    },
+    {
+      "key": "setup-2-items-1",
+      "group": "setup",
+      "stage": 2,
+      "stageTitle": "시장과 공용 공급처",
+      "kind": "items",
+      "ruleId": "B02-09",
+      "title": "진보트랙",
+      "hint": "발견 5개씩 · 패권 1개씩",
+      "figure": "concept-track-science",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-2-items-1"
+      }
+    },
+    {
+      "key": "setup-2-items-2",
+      "group": "setup",
+      "stage": 2,
+      "stageTitle": "시장과 공용 공급처",
+      "kind": "items",
+      "ruleId": "B02-10",
+      "title": "공용 공급처",
+      "hint": "전술·개발·자원·피해 표식",
+      "figure": "tactics-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-2-items-2"
+      }
+    },
+    {
+      "key": "setup-2-options-0",
+      "group": "setup",
+      "stage": 2,
+      "stageTitle": "시장과 공용 공급처",
+      "kind": "options",
+      "ruleId": "E02-03",
+      "title": "유물 모듈",
+      "condition": "c => c.esc",
+      "preview": "{esc:true}",
+      "figure": "concept-relic",
+      "customSetupSteps": true,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-2-options-0"
+      }
+    },
+    {
+      "key": "setup-2-options-1",
+      "group": "setup",
+      "stage": 2,
+      "stageTitle": "시장과 공용 공급처",
+      "kind": "options",
+      "ruleId": "G01-exo",
+      "title": "엑소테크 덱",
+      "condition": "c => c.gen && c.exotech",
+      "preview": "{gen:true,exotech:true}",
+      "figure": "g-exotech-01",
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-2-options-1"
+      }
+    },
+    {
+      "key": "setup-2-options-2",
+      "group": "setup",
+      "stage": 2,
+      "stageTitle": "시장과 공용 공급처",
+      "kind": "options",
+      "ruleId": "G04-02",
+      "title": "제네시스 개발 카드",
+      "condition": "c => c.gen",
+      "preview": "{gen:true}",
+      "figure": "development-card-01",
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "setup-2-options-2"
+      }
+    },
+    {
+      "key": "personal-0-items-0",
+      "group": "personal",
+      "stage": 0,
+      "stageTitle": "개인 구성물과 정거장",
+      "kind": "items",
+      "ruleId": "B03-01",
+      "title": "개인 구성물 받기",
+      "hint": "자기 색 함선·지도자·주사위·표식",
+      "figure": "leader-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-0-items-0"
+      }
+    },
+    {
+      "key": "personal-0-items-1",
+      "group": "personal",
+      "stage": 0,
+      "stageTitle": "개인 구성물과 정거장",
+      "kind": "items",
+      "ruleId": "B03-02",
+      "title": "정거장 준비",
+      "hint": "발사 구역에 수송선 3기",
+      "figure": "station-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-0-items-1"
+      }
+    },
+    {
+      "key": "personal-0-options-0",
+      "group": "personal",
+      "stage": 0,
+      "stageTitle": "개인 구성물과 정거장",
+      "kind": "options",
+      "ruleId": "E03-01",
+      "title": "유니티 전용 준비",
+      "condition": "c => c.esc && c.unity",
+      "preview": "{esc:true,unity:true}",
+      "figure": "e-unity-station-01",
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-0-options-0"
+      }
+    },
+    {
+      "key": "personal-0-options-1",
+      "group": "personal",
+      "stage": 0,
+      "stageTitle": "개인 구성물과 정거장",
+      "kind": "options",
+      "ruleId": "G01-03",
+      "title": "유니티 고난도",
+      "condition": "c => c.esc && c.gen && c.unity",
+      "preview": "{esc:true,gen:true,unity:true}",
+      "figure": "concept-unity-tracks",
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-0-options-1"
+      }
+    },
+    {
+      "key": "personal-1-items-0",
+      "group": "personal",
+      "stage": 1,
+      "stageTitle": "세력·시작 자원·업그레이드",
+      "kind": "items",
+      "ruleId": "B03-03",
+      "title": "세력 선택",
+      "hint": "카드 3장 중 1장 · 뒷면 자원 받기",
+      "figure": "faction-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-1-items-0"
+      }
+    },
+    {
+      "key": "personal-1-items-1",
+      "group": "personal",
+      "stage": 1,
+      "stageTitle": "세력·시작 자원·업그레이드",
+      "kind": "items",
+      "ruleId": "B03-04",
+      "title": "함선 업그레이드",
+      "hint": "고유 1개 · 중립 4개, 개인 공급처에",
+      "figure": "upgrade-neutral-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-1-items-1"
+      }
+    },
+    {
+      "key": "personal-1-items-2",
+      "group": "personal",
+      "stage": 1,
+      "stageTitle": "세력·시작 자원·업그레이드",
+      "kind": "items",
+      "ruleId": "B03-08",
+      "title": "자원과 사용처",
+      "hint": "자원 종류와 보관 한도",
+      "figure": null,
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-1-items-2"
+      }
+    },
+    {
+      "key": "personal-1-options-0",
+      "group": "personal",
+      "stage": 1,
+      "stageTitle": "세력·시작 자원·업그레이드",
+      "kind": "options",
+      "ruleId": "E01-04",
+      "title": "에스컬레이션 세력",
+      "condition": "c => c.esc",
+      "preview": "{esc:true}",
+      "figure": null,
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-1-options-0"
+      }
+    },
+    {
+      "key": "personal-1-options-1",
+      "group": "personal",
+      "stage": 1,
+      "stageTitle": "세력·시작 자원·업그레이드",
+      "kind": "options",
+      "ruleId": "G04-01",
+      "title": "제네시스 세력",
+      "condition": "c => c.gen",
+      "preview": "{gen:true}",
+      "figure": null,
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-1-options-1"
+      }
+    },
+    {
+      "key": "personal-1-options-2",
+      "group": "personal",
+      "stage": 1,
+      "stageTitle": "세력·시작 자원·업그레이드",
+      "kind": "options",
+      "ruleId": "B18-02",
+      "title": "운명 카드",
+      "condition": "c => c.destiny",
+      "preview": "{destiny:true}",
+      "figure": "destiny-01",
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-1-options-2"
+      }
+    },
+    {
+      "key": "personal-2-items-0",
+      "group": "personal",
+      "stage": 2,
+      "stageTitle": "시작 위치와 첫 플레이어",
+      "kind": "items",
+      "ruleId": "B03-05",
+      "title": "진보트랙 시작 위치",
+      "hint": "5개 트랙에 표식 · 세력 보너스 적용",
+      "figure": "track-marker-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-2-items-0"
+      }
+    },
+    {
+      "key": "personal-2-items-1",
+      "group": "personal",
+      "stage": 2,
+      "stageTitle": "시작 위치와 첫 플레이어",
+      "kind": "items",
+      "ruleId": "B03-06",
+      "title": "지도자 배치",
+      "hint": null,
+      "figure": "leader-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-2-items-1"
+      }
+    },
+    {
+      "key": "personal-2-items-2",
+      "group": "personal",
+      "stage": 2,
+      "stageTitle": "시작 위치와 첫 플레이어",
+      "kind": "items",
+      "ruleId": "B03-07",
+      "title": "선 플레이어·초기 승점",
+      "hint": null,
+      "figure": "dice-player-01",
+      "helper": "item",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-2-items-2"
+      }
+    },
+    {
+      "key": "personal-2-options-0",
+      "group": "personal",
+      "stage": 2,
+      "stageTitle": "시작 위치와 첫 플레이어",
+      "kind": "options",
+      "ruleId": "B18-03",
+      "title": "2대2 팀전",
+      "condition": "c => c.team",
+      "preview": "{players:4,unity:false,team:true}",
+      "figure": null,
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-2-options-0"
+      }
+    },
+    {
+      "key": "personal-2-options-1",
+      "group": "personal",
+      "stage": 2,
+      "stageTitle": "시작 위치와 첫 플레이어",
+      "kind": "options",
+      "ruleId": "E03-02",
+      "title": "유니티 지휘권·승점",
+      "condition": "c => c.esc && c.unity",
+      "preview": "{esc:true,unity:true}",
+      "figure": "e-unity-conn-01",
+      "customSetupSteps": false,
+      "helper": "option",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "personal-2-options-1"
+      }
+    },
+    {
+      "key": "turn-0-items-0",
+      "group": "turn",
+      "stage": 0,
+      "stageTitle": "턴 순서와 우선권",
+      "kind": "items",
+      "ruleId": "B04-01",
+      "title": "턴 진행과 행동 선택",
+      "hint": "턴 순서 · 발사 또는 회수",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "turn-0-items-0"
+      }
+    },
+    {
+      "key": "turn-0-items-1",
+      "group": "turn",
+      "stage": 0,
+      "stageTitle": "턴 순서와 우선권",
+      "kind": "items",
+      "ruleId": "B04-02",
+      "title": "활성 플레이어와 동시 효과",
+      "hint": "동시 효과는 활성 플레이어가 결정",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "turn-0-items-1"
+      }
+    },
+    {
+      "key": "turn-0-options-0",
+      "group": "turn",
+      "stage": 0,
+      "stageTitle": "턴 순서와 우선권",
+      "kind": "options",
+      "ruleId": "E03-02",
+      "title": "유니티 턴 순서·지휘권",
+      "condition": "unityRule",
+      "figure": "e-unity-conn-01",
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "turn-0-options-0"
+      }
+    },
+    {
+      "key": "turn-0-options-1",
+      "group": "turn",
+      "stage": 0,
+      "stageTitle": "턴 순서와 우선권",
+      "kind": "options",
+      "ruleId": "E04-01",
+      "title": "유니티 턴 개요·탐사선",
+      "condition": "unityRule",
+      "figure": null,
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "turn-0-options-1"
+      }
+    },
+    {
+      "key": "turn-0-options-2",
+      "group": "turn",
+      "stage": 0,
+      "stageTitle": "턴 순서와 우선권",
+      "kind": "options",
+      "ruleId": "B18-03",
+      "title": "2대2 팀전",
+      "helper": "teamRule",
+      "condition": "team",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "turn-0-options-2"
+      }
+    },
+    {
+      "key": "turn-1-items-0",
+      "group": "turn",
+      "stage": 1,
+      "stageTitle": "턴 시작에 확인할 규칙",
+      "kind": "items",
+      "ruleId": "B04-04",
+      "title": "특수 지역의 진입 제한",
+      "hint": "지역별 진입·행동 조건",
+      "figure": "concept-quasar",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "turn-1-items-0"
+      }
+    },
+    {
+      "key": "turn-1-options-0",
+      "group": "turn",
+      "stage": 1,
+      "stageTitle": "턴 시작에 확인할 규칙",
+      "kind": "options",
+      "ruleId": "B18-01",
+      "title": "퀘이사·보텍스",
+      "helper": "specialRegions",
+      "condition": "specialRegions",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "turn-1-options-0"
+      }
+    },
+    {
+      "key": "launch-0-items-0",
+      "group": "launch",
+      "stage": 0,
+      "stageTitle": "1. 함선 발사",
+      "kind": "items",
+      "ruleId": "B05-01",
+      "title": "발사 단계와 활성 지역",
+      "hint": "발사 위치와 활성 지역",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "launch-0-items-0"
+      }
+    },
+    {
+      "key": "launch-0-items-1",
+      "group": "launch",
+      "stage": 0,
+      "stageTitle": "1. 함선 발사",
+      "kind": "items",
+      "ruleId": "B05-02",
+      "title": "첫 발사",
+      "hint": "지도에 내 함선이 없을 때",
+      "figure": "region-first-launch",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "launch-0-items-1"
+      }
+    },
+    {
+      "key": "launch-0-items-2",
+      "group": "launch",
+      "stage": 0,
+      "stageTitle": "1. 함선 발사",
+      "kind": "items",
+      "ruleId": "B05-03",
+      "title": "후속 발사·사거리",
+      "hint": "새 함선의 사거리로 계산",
+      "figure": "region-next-launch",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "launch-0-items-2"
+      }
+    },
+    {
+      "key": "launch-0-items-3",
+      "group": "launch",
+      "stage": 0,
+      "stageTitle": "1. 함선 발사",
+      "kind": "items",
+      "ruleId": "B05-04",
+      "title": "공통 발사 조건과 예외",
+      "hint": "진입 제한 · 기지 행동 조건",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "launch-0-items-3"
+      }
+    },
+    {
+      "key": "launch-0-items-4",
+      "group": "launch",
+      "stage": 0,
+      "stageTitle": "1. 함선 발사",
+      "kind": "items",
+      "ruleId": "B05-05",
+      "title": "세력·카드 예외",
+      "hint": "발사와 단순 이동 구분",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "launch-0-items-4"
+      }
+    },
+    {
+      "key": "launch-0-options-0",
+      "group": "launch",
+      "stage": 0,
+      "stageTitle": "1. 함선 발사",
+      "kind": "options",
+      "ruleId": "E03-07",
+      "title": "유니티 발사·이동",
+      "condition": "unityRule",
+      "figure": null,
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "launch-0-options-0"
+      }
+    },
+    {
+      "key": "launch-0-options-1",
+      "group": "launch",
+      "stage": 0,
+      "stageTitle": "1. 함선 발사",
+      "kind": "options",
+      "ruleId": "E03-04",
+      "title": "유니티 함선·업그레이드",
+      "condition": "unityRule",
+      "figure": null,
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "launch-0-options-1"
+      }
+    },
+    {
+      "key": "launch-0-options-2",
+      "group": "launch",
+      "stage": 0,
+      "stageTitle": "1. 함선 발사",
+      "kind": "options",
+      "ruleId": "E04-02",
+      "title": "유니티 발사 1~3단계",
+      "condition": "unityRule",
+      "figure": null,
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "launch-0-options-2"
+      }
+    },
+    {
+      "key": "launch-0-options-3",
+      "group": "launch",
+      "stage": 0,
+      "stageTitle": "1. 함선 발사",
+      "kind": "options",
+      "ruleId": "E04-03",
+      "title": "유니티 발사 4~8단계",
+      "condition": "unityRule",
+      "figure": null,
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "launch-0-options-3"
+      }
+    },
+    {
+      "key": "region-0-items-0",
+      "group": "region",
+      "stage": 0,
+      "stageTitle": "공통 처리·위성",
+      "kind": "items",
+      "ruleId": "B06-01",
+      "title": "지역 활성화",
+      "hint": "처음 발사한 곳의 행동 처리",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-0-items-0"
+      }
+    },
+    {
+      "key": "region-0-items-1",
+      "group": "region",
+      "stage": 0,
+      "stageTitle": "공통 처리·위성",
+      "kind": "items",
+      "ruleId": "B06-04",
+      "title": "위성 획득과 보유 한도",
+      "hint": "미장착 위성은 턴 끝에 최대 4개",
+      "figure": "region-moons",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-0-items-1"
+      }
+    },
+    {
+      "key": "region-0-items-2",
+      "group": "region",
+      "stage": 0,
+      "stageTitle": "공통 처리·위성",
+      "kind": "items",
+      "ruleId": "B06-02",
+      "title": "행성 활성화",
+      "hint": "위성 또는 자원",
+      "figure": "concept-planet",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-0-items-2"
+      }
+    },
+    {
+      "key": "region-0-items-3",
+      "group": "region",
+      "stage": 0,
+      "stageTitle": "공통 처리·위성",
+      "kind": "items",
+      "ruleId": "B06-03",
+      "title": "성운 활성화",
+      "hint": "위성 · 이벤트 덱 위 2장 확인",
+      "figure": "concept-nebula",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-0-items-3"
+      }
+    },
+    {
+      "key": "region-1-items-0",
+      "group": "region",
+      "stage": 1,
+      "stageTitle": "동맹 기지 6곳",
+      "kind": "items",
+      "ruleId": "B06-05",
+      "title": "고대인의 모놀리스",
+      "hint": "자원 2개 → 전술 카드 3장",
+      "figure": "region-base-monolith",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-1-items-0"
+      }
+    },
+    {
+      "key": "region-1-items-1",
+      "group": "region",
+      "stage": 1,
+      "stageTitle": "동맹 기지 6곳",
+      "kind": "items",
+      "ruleId": "B06-06",
+      "title": "무역 기지",
+      "hint": "자원 2개 → 크레딧 2개",
+      "figure": "region-base-trade",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-1-items-1"
+      }
+    },
+    {
+      "key": "region-1-items-2",
+      "group": "region",
+      "stage": 1,
+      "stageTitle": "동맹 기지 6곳",
+      "kind": "items",
+      "ruleId": "B06-07",
+      "title": "막시무스 필드",
+      "hint": "과학·산업 모듈",
+      "figure": "region-base-maximus",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-1-items-2"
+      }
+    },
+    {
+      "key": "region-1-items-3",
+      "group": "region",
+      "stage": 1,
+      "stageTitle": "동맹 기지 6곳",
+      "kind": "items",
+      "ruleId": "B06-08",
+      "title": "오데사 필드",
+      "hint": "상업·문명 모듈",
+      "figure": "region-base-odessa",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-1-items-3"
+      }
+    },
+    {
+      "key": "region-1-items-4",
+      "group": "region",
+      "stage": 1,
+      "stageTitle": "동맹 기지 6곳",
+      "kind": "items",
+      "ruleId": "B06-09",
+      "title": "조선소",
+      "hint": "함선 건조 또는 수리",
+      "figure": "region-base-shipyard",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-1-items-4"
+      }
+    },
+    {
+      "key": "region-1-items-5",
+      "group": "region",
+      "stage": 1,
+      "stageTitle": "동맹 기지 6곳",
+      "kind": "items",
+      "ruleId": "B06-10",
+      "title": "개발 사무소",
+      "hint": "개발시설 건설",
+      "figure": "region-base-development",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-1-items-5"
+      }
+    },
+    {
+      "key": "region-2-options-0",
+      "group": "region",
+      "stage": 2,
+      "stageTitle": "특수·확장 지역",
+      "kind": "options",
+      "ruleId": "B18-01",
+      "title": "퀘이사·보텍스",
+      "helper": "specialRegions",
+      "condition": "specialRegions",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-2-options-0"
+      }
+    },
+    {
+      "key": "region-2-options-1",
+      "group": "region",
+      "stage": 2,
+      "stageTitle": "특수·확장 지역",
+      "kind": "options",
+      "ruleId": "B06-11",
+      "title": "보텍스",
+      "condition": "c => c.special==='vortex'",
+      "preview": "{special:'vortex'}",
+      "figure": "concept-vortex",
+      "customSetupSteps": false,
+      "helper": "playOption",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-2-options-1"
+      }
+    },
+    {
+      "key": "region-2-options-2",
+      "group": "region",
+      "stage": 2,
+      "stageTitle": "특수·확장 지역",
+      "kind": "options",
+      "ruleId": "E02-02",
+      "title": "네더보이드",
+      "condition": "shadow",
+      "preview": "{esc:true,genesisDeck:false,eventDeck:'shadows'}",
+      "figure": "concept-nethervoid",
+      "customSetupSteps": false,
+      "helper": "playOption",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-2-options-2"
+      }
+    },
+    {
+      "key": "region-2-options-3",
+      "group": "region",
+      "stage": 2,
+      "stageTitle": "특수·확장 지역",
+      "kind": "options",
+      "ruleId": "B06-12",
+      "title": "혁신 기지",
+      "condition": "c => c.gen&&c.innovation",
+      "preview": "{gen:true,innovation:true}",
+      "figure": "concept-innovation-hub",
+      "customSetupSteps": false,
+      "helper": "playOption",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-2-options-3"
+      }
+    },
+    {
+      "key": "region-2-options-4",
+      "group": "region",
+      "stage": 2,
+      "stageTitle": "특수·확장 지역",
+      "kind": "options",
+      "ruleId": "B06-13",
+      "title": "오염된 별 행동",
+      "condition": "starRule",
+      "figure": null,
+      "helper": "starRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-2-options-4"
+      }
+    },
+    {
+      "key": "region-2-options-5",
+      "group": "region",
+      "stage": 2,
+      "stageTitle": "특수·확장 지역",
+      "kind": "options",
+      "ruleId": "G06-01",
+      "title": "별 복원 완료",
+      "condition": "starRule",
+      "figure": null,
+      "helper": "starRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-2-options-5"
+      }
+    },
+    {
+      "key": "region-2-options-6",
+      "group": "region",
+      "stage": 2,
+      "stageTitle": "특수·확장 지역",
+      "kind": "options",
+      "ruleId": "B06-14",
+      "title": "신전 복원",
+      "condition": "shrineRule",
+      "figure": null,
+      "helper": "shrineRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-2-options-6"
+      }
+    },
+    {
+      "key": "region-2-options-7",
+      "group": "region",
+      "stage": 2,
+      "stageTitle": "특수·확장 지역",
+      "kind": "options",
+      "ruleId": "G07-02",
+      "title": "신전 봉헌",
+      "condition": "shrineRule",
+      "figure": null,
+      "helper": "shrineRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-2-options-7"
+      }
+    },
+    {
+      "key": "region-2-options-8",
+      "group": "region",
+      "stage": 2,
+      "stageTitle": "특수·확장 지역",
+      "kind": "options",
+      "ruleId": "G07-04",
+      "title": "신전 복원 사례",
+      "condition": "shrineRule",
+      "figure": null,
+      "helper": "shrineRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-2-options-8"
+      }
+    },
+    {
+      "key": "region-2-options-9",
+      "group": "region",
+      "stage": 2,
+      "stageTitle": "특수·확장 지역",
+      "kind": "options",
+      "ruleId": "G08-02",
+      "title": "우주 늪",
+      "condition": "c => c.gen&&c.cosmicSwamp",
+      "preview": "{gen:true,cosmicSwamp:true,eventDeck:'dawn'}",
+      "figure": "concept-cosmic-swamp",
+      "customSetupSteps": false,
+      "helper": "playOption",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-2-options-9"
+      }
+    },
+    {
+      "key": "region-2-options-10",
+      "group": "region",
+      "stage": 2,
+      "stageTitle": "특수·확장 지역",
+      "kind": "options",
+      "ruleId": "E03-09",
+      "title": "유니티 개발",
+      "condition": "unityRule",
+      "figure": "concept-unity-develop",
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "region-2-options-10"
+      }
+    },
+    {
+      "key": "raider-0-items-0",
+      "group": "raider",
+      "stage": 0,
+      "stageTitle": "공습 판단 순서",
+      "kind": "items",
+      "ruleId": "B07-03",
+      "title": "공습 확인 순서",
+      "hint": "점유 → 사거리 → 이동",
+      "figure": "dice-raider-01",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-0-items-0"
+      }
+    },
+    {
+      "key": "raider-0-items-1",
+      "group": "raider",
+      "stage": 0,
+      "stageTitle": "공습 판단 순서",
+      "kind": "items",
+      "ruleId": "B07-04",
+      "title": "S급 군집 공습",
+      "hint": "S급은 단독·군집 모두 가능",
+      "figure": "raider-standees-01",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-0-items-1"
+      }
+    },
+    {
+      "key": "raider-0-items-2",
+      "group": "raider",
+      "stage": 0,
+      "stageTitle": "공습 판단 순서",
+      "kind": "items",
+      "ruleId": "B07-05",
+      "title": "공습 특수 능력",
+      "hint": "카드의 공습 조건 먼저 확인",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-0-items-2"
+      }
+    },
+    {
+      "key": "raider-0-items-3",
+      "group": "raider",
+      "stage": 0,
+      "stageTitle": "공습 판단 순서",
+      "kind": "items",
+      "ruleId": "B07-06",
+      "title": "특수 지역과 공습",
+      "hint": "지역 제한과 복원 완료 확인",
+      "figure": "concept-quasar",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-0-items-3"
+      }
+    },
+    {
+      "key": "raider-0-items-4",
+      "group": "raider",
+      "stage": 0,
+      "stageTitle": "공습 판단 순서",
+      "kind": "items",
+      "ruleId": "B07-07",
+      "title": "전투 발생 판정",
+      "hint": "서로 적대하는 두 세력 이상",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-0-items-4"
+      }
+    },
+    {
+      "key": "raider-1-items-0",
+      "group": "raider",
+      "stage": 1,
+      "stageTitle": "약탈자 등장과 전투 보상",
+      "kind": "items",
+      "ruleId": "B07-01",
+      "title": "약탈자 기본 규칙",
+      "hint": "독립된 상대 · 지역 점유 조건",
+      "figure": "raider-card-01",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-1-items-0"
+      }
+    },
+    {
+      "key": "raider-1-items-1",
+      "group": "raider",
+      "stage": 1,
+      "stageTitle": "약탈자 등장과 전투 보상",
+      "kind": "items",
+      "ruleId": "B07-02",
+      "title": "새 약탈자 등장",
+      "hint": "등급 공개 → 카드 지시대로 배치",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-1-items-1"
+      }
+    },
+    {
+      "key": "raider-1-items-2",
+      "group": "raider",
+      "stage": 1,
+      "stageTitle": "약탈자 등장과 전투 보상",
+      "kind": "items",
+      "ruleId": "B07-08",
+      "title": "약탈자 보상과 재등장",
+      "hint": "승리한 플레이어의 보상",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-1-items-2"
+      }
+    },
+    {
+      "key": "raider-1-options-0",
+      "group": "raider",
+      "stage": 1,
+      "stageTitle": "약탈자 등장과 전투 보상",
+      "kind": "options",
+      "ruleId": "G02-02",
+      "title": "엑소테크 승리 보상",
+      "condition": "exoRule",
+      "figure": null,
+      "helper": "exoRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-1-options-0"
+      }
+    },
+    {
+      "key": "raider-2-options-0",
+      "group": "raider",
+      "stage": 2,
+      "stageTitle": "제네시스 약탈자",
+      "kind": "options",
+      "ruleId": "B07-09",
+      "title": "지배 약탈자와 공습",
+      "condition": "genRule",
+      "figure": null,
+      "helper": "genRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-2-options-0"
+      }
+    },
+    {
+      "key": "raider-2-options-1",
+      "group": "raider",
+      "stage": 2,
+      "stageTitle": "제네시스 약탈자",
+      "kind": "options",
+      "ruleId": "G03-01",
+      "title": "우주 개구리",
+      "condition": "genRule",
+      "figure": null,
+      "helper": "genRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-2-options-1"
+      }
+    },
+    {
+      "key": "raider-2-options-2",
+      "group": "raider",
+      "stage": 2,
+      "stageTitle": "제네시스 약탈자",
+      "kind": "options",
+      "ruleId": "G03-02",
+      "title": "큐브",
+      "condition": "genRule",
+      "figure": null,
+      "helper": "genRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-2-options-2"
+      }
+    },
+    {
+      "key": "raider-2-options-3",
+      "group": "raider",
+      "stage": 2,
+      "stageTitle": "제네시스 약탈자",
+      "kind": "options",
+      "ruleId": "G03-03",
+      "title": "지배 획득",
+      "condition": "genRule",
+      "figure": null,
+      "helper": "genRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-2-options-3"
+      }
+    },
+    {
+      "key": "raider-2-options-4",
+      "group": "raider",
+      "stage": 2,
+      "stageTitle": "제네시스 약탈자",
+      "kind": "options",
+      "ruleId": "G03-04",
+      "title": "지배 피해·해제",
+      "condition": "genRule",
+      "figure": null,
+      "helper": "genRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-2-options-4"
+      }
+    },
+    {
+      "key": "raider-2-options-5",
+      "group": "raider",
+      "stage": 2,
+      "stageTitle": "제네시스 약탈자",
+      "kind": "options",
+      "ruleId": "G03-05",
+      "title": "S급 지배 능력",
+      "helper": "genRule",
+      "condition": "genesis",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-2-options-5"
+      }
+    },
+    {
+      "key": "raider-2-options-6",
+      "group": "raider",
+      "stage": 2,
+      "stageTitle": "제네시스 약탈자",
+      "kind": "options",
+      "ruleId": "G03-06",
+      "title": "A급 지배 능력",
+      "helper": "genRule",
+      "condition": "genesis",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-2-options-6"
+      }
+    },
+    {
+      "key": "raider-2-options-7",
+      "group": "raider",
+      "stage": 2,
+      "stageTitle": "제네시스 약탈자",
+      "kind": "options",
+      "ruleId": "G03-07",
+      "title": "B급 지배 능력",
+      "helper": "genRule",
+      "condition": "genesis",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-2-options-7"
+      }
+    },
+    {
+      "key": "raider-2-options-8",
+      "group": "raider",
+      "stage": 2,
+      "stageTitle": "제네시스 약탈자",
+      "kind": "options",
+      "ruleId": "G03-08",
+      "title": "C급 지배 능력",
+      "helper": "genRule",
+      "condition": "genesis",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-2-options-8"
+      }
+    },
+    {
+      "key": "raider-2-options-9",
+      "group": "raider",
+      "stage": 2,
+      "stageTitle": "제네시스 약탈자",
+      "kind": "options",
+      "ruleId": "G03-09",
+      "title": "D급 지배 능력",
+      "helper": "genRule",
+      "condition": "genesis",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "raider-2-options-9"
+      }
+    },
+    {
+      "key": "play-battle-0-items-0",
+      "group": "play-battle",
+      "stage": 0,
+      "stageTitle": "전투 6단계",
+      "kind": "items",
+      "ruleId": "B15-03",
+      "title": "1. 확전",
+      "hint": "사거리 내 지원 함선 합류",
+      "figure": "concept-battle-escalation",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-0-items-0"
+      }
+    },
+    {
+      "key": "play-battle-0-items-1",
+      "group": "play-battle",
+      "stage": 0,
+      "stageTitle": "전투 6단계",
+      "kind": "items",
+      "ruleId": "B15-04",
+      "title": "2. 외교",
+      "hint": "외교 카드 최대 1장",
+      "figure": "concept-battle-diplomacy",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-0-items-1"
+      }
+    },
+    {
+      "key": "play-battle-0-items-2",
+      "group": "play-battle",
+      "stage": 0,
+      "stageTitle": "전투 6단계",
+      "kind": "items",
+      "ruleId": "B15-05",
+      "title": "3. 전투 준비",
+      "hint": "주사위 수·조준·에너지",
+      "figure": "concept-battle-dice-count",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-0-items-2"
+      }
+    },
+    {
+      "key": "play-battle-0-items-3",
+      "group": "play-battle",
+      "stage": 0,
+      "stageTitle": "전투 6단계",
+      "kind": "items",
+      "ruleId": "B15-06",
+      "title": "4. 주사위 굴림",
+      "hint": "조준값 미만 재굴림",
+      "figure": "concept-battle-reroll",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-0-items-3"
+      }
+    },
+    {
+      "key": "play-battle-0-items-4",
+      "group": "play-battle",
+      "stage": 0,
+      "stageTitle": "전투 6단계",
+      "kind": "items",
+      "ruleId": "B15-07",
+      "title": "5. 결과",
+      "hint": "최고 눈부터 비교 · 전술 작전",
+      "figure": "concept-battle-outcome",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-0-items-4"
+      }
+    },
+    {
+      "key": "play-battle-0-items-5",
+      "group": "play-battle",
+      "stage": 0,
+      "stageTitle": "전투 6단계",
+      "kind": "items",
+      "ruleId": "B15-08",
+      "title": "6. 함선 피해",
+      "hint": "패배한 함선과 약탈자의 피해",
+      "figure": "concept-battle-example-damage",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-0-items-5"
+      }
+    },
+    {
+      "key": "play-battle-1-items-0",
+      "group": "play-battle",
+      "stage": 1,
+      "stageTitle": "피해·수리·전투 사례",
+      "kind": "items",
+      "ruleId": "B16-01",
+      "title": "피해",
+      "hint": "방패 · 함선·모듈 피해",
+      "figure": "concept-ship-shields",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-1-items-0"
+      }
+    },
+    {
+      "key": "play-battle-1-items-1",
+      "group": "play-battle",
+      "stage": 1,
+      "stageTitle": "피해·수리·전투 사례",
+      "kind": "items",
+      "ruleId": "B16-02",
+      "title": "수리",
+      "hint": "수리 대상 선택 · 수리 바지선",
+      "figure": "concept-repair-barge",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-1-items-1"
+      }
+    },
+    {
+      "key": "play-battle-1-items-2",
+      "group": "play-battle",
+      "stage": 1,
+      "stageTitle": "피해·수리·전투 사례",
+      "kind": "items",
+      "ruleId": "B15-02",
+      "title": "전투 사례",
+      "hint": "원문 24쪽 전투 사례",
+      "figure": "concept-battle-example-start",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-1-items-2"
+      }
+    },
+    {
+      "key": "play-battle-1-options-0",
+      "group": "play-battle",
+      "stage": 1,
+      "stageTitle": "피해·수리·전투 사례",
+      "kind": "options",
+      "ruleId": "E05-02",
+      "title": "유니티 전투",
+      "condition": "unityRule",
+      "figure": "concept-unity-battle-order",
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-1-options-0"
+      }
+    },
+    {
+      "key": "play-battle-1-options-1",
+      "group": "play-battle",
+      "stage": 1,
+      "stageTitle": "피해·수리·전투 사례",
+      "kind": "options",
+      "ruleId": "E03-05",
+      "title": "유니티 피해·수리",
+      "condition": "unityRule",
+      "figure": null,
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-1-options-1"
+      }
+    },
+    {
+      "key": "play-battle-1-options-2",
+      "group": "play-battle",
+      "stage": 1,
+      "stageTitle": "피해·수리·전투 사례",
+      "kind": "options",
+      "ruleId": "B18-03",
+      "title": "2대2 팀전",
+      "helper": "teamRule",
+      "condition": "team",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-1-options-2"
+      }
+    },
+    {
+      "key": "play-battle-1-options-3",
+      "group": "play-battle",
+      "stage": 1,
+      "stageTitle": "피해·수리·전투 사례",
+      "kind": "options",
+      "ruleId": "G02-02",
+      "title": "엑소테크 승리 보상",
+      "condition": "exoRule",
+      "figure": null,
+      "helper": "exoRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "play-battle-1-options-3"
+      }
+    },
+    {
+      "key": "recall-0-items-0",
+      "group": "recall",
+      "stage": 0,
+      "stageTitle": "회수 3단계",
+      "kind": "items",
+      "ruleId": "B08-01",
+      "title": "모듈 활성화",
+      "hint": "1. 함선으로 활성화 · 같은 줄에서 에너지 사용",
+      "figure": "concept-science-activation",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "recall-0-items-0"
+      }
+    },
+    {
+      "key": "recall-0-items-1",
+      "group": "recall",
+      "stage": 0,
+      "stageTitle": "회수 3단계",
+      "kind": "items",
+      "ruleId": "B08-02",
+      "title": "모든 함선 회수",
+      "hint": "2. 지도·모듈·폐기장의 함선을 발사 구역으로",
+      "figure": "concept-repair-barge",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "recall-0-items-1"
+      }
+    },
+    {
+      "key": "recall-0-items-2",
+      "group": "recall",
+      "stage": 0,
+      "stageTitle": "회수 3단계",
+      "kind": "items",
+      "ruleId": "B08-03",
+      "title": "사용한 에너지 제거",
+      "hint": "3. 놓은 에너지와 지속 전술 카드 제거",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "recall-0-items-2"
+      }
+    },
+    {
+      "key": "recall-0-options-0",
+      "group": "recall",
+      "stage": 0,
+      "stageTitle": "회수 3단계",
+      "kind": "options",
+      "ruleId": "E04-04",
+      "title": "유니티 회수 4단계",
+      "condition": "unityRule",
+      "figure": "concept-unity-develop",
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "recall-0-options-0"
+      }
+    },
+    {
+      "key": "recall-0-options-1",
+      "group": "recall",
+      "stage": 0,
+      "stageTitle": "회수 3단계",
+      "kind": "options",
+      "ruleId": "E03-06",
+      "title": "유니티 모듈 획득",
+      "condition": "unityRule",
+      "figure": null,
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "recall-0-options-1"
+      }
+    },
+    {
+      "key": "recall-0-options-2",
+      "group": "recall",
+      "stage": 0,
+      "stageTitle": "회수 3단계",
+      "kind": "options",
+      "ruleId": "E03-08",
+      "title": "유니티 진보트랙",
+      "condition": "unityRule",
+      "figure": "concept-unity-tracks",
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "recall-0-options-2"
+      }
+    },
+    {
+      "key": "recall-0-options-3",
+      "group": "recall",
+      "stage": 0,
+      "stageTitle": "회수 3단계",
+      "kind": "options",
+      "ruleId": "E05-03",
+      "title": "유니티 마지막 턴",
+      "condition": "unityRule",
+      "figure": null,
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "recall-0-options-3"
+      }
+    },
+    {
+      "key": "free-0-items-0",
+      "group": "free",
+      "stage": 0,
+      "stageTitle": "어느 턴이든 또는 카드에 지정된 때",
+      "kind": "items",
+      "ruleId": "B09-01",
+      "title": "위성 장착",
+      "hint": "어느 플레이어의 턴이든",
+      "figure": "concept-moon-input",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-0-items-0"
+      }
+    },
+    {
+      "key": "free-0-items-1",
+      "group": "free",
+      "stage": 0,
+      "stageTitle": "어느 턴이든 또는 카드에 지정된 때",
+      "kind": "items",
+      "ruleId": "B09-02",
+      "title": "전술 카드 사용",
+      "hint": "카드 종류·문구의 시점 확인",
+      "figure": "tactics-01",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-0-items-1"
+      }
+    },
+    {
+      "key": "free-0-options-0",
+      "group": "free",
+      "stage": 0,
+      "stageTitle": "어느 턴이든 또는 카드에 지정된 때",
+      "kind": "options",
+      "ruleId": "G02-01",
+      "title": "엑소테크 사용",
+      "condition": "exoRule",
+      "figure": null,
+      "helper": "exoRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-0-options-0"
+      }
+    },
+    {
+      "key": "free-0-options-1",
+      "group": "free",
+      "stage": 0,
+      "stageTitle": "어느 턴이든 또는 카드에 지정된 때",
+      "kind": "options",
+      "ruleId": "G02-03",
+      "title": "엑소테크 덱·버림 더미",
+      "condition": "exoRule",
+      "figure": null,
+      "helper": "exoRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-0-options-1"
+      }
+    },
+    {
+      "key": "free-1-items-0",
+      "group": "free",
+      "stage": 1,
+      "stageTitle": "자신의 턴에 사용",
+      "kind": "items",
+      "ruleId": "B09-03",
+      "title": "개발 카드 사용",
+      "hint": "1회 능력 사용 후 뒤집기",
+      "figure": "concept-development-card",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-1-items-0"
+      }
+    },
+    {
+      "key": "free-1-items-1",
+      "group": "free",
+      "stage": 1,
+      "stageTitle": "자신의 턴에 사용",
+      "kind": "items",
+      "ruleId": "B09-04",
+      "title": "발견·패권 토큰 사용",
+      "hint": "토큰을 버리고 효과 적용",
+      "figure": "discovery-01",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-1-items-1"
+      }
+    },
+    {
+      "key": "free-1-items-2",
+      "group": "free",
+      "stage": 1,
+      "stageTitle": "자신의 턴에 사용",
+      "kind": "items",
+      "ruleId": "B09-05",
+      "title": "지도자 모집",
+      "hint": "자기 함선이 있는 지역",
+      "figure": "leader-01",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-1-items-2"
+      }
+    },
+    {
+      "key": "free-1-items-3",
+      "group": "free",
+      "stage": 1,
+      "stageTitle": "자신의 턴에 사용",
+      "kind": "items",
+      "ruleId": "B09-06",
+      "title": "위성 버리기",
+      "hint": "미장착 위성만 사용",
+      "figure": "region-moons",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-1-items-3"
+      }
+    },
+    {
+      "key": "free-1-items-4",
+      "group": "free",
+      "stage": 1,
+      "stageTitle": "자신의 턴에 사용",
+      "kind": "items",
+      "ruleId": "B09-07",
+      "title": "보너스 자원 획득",
+      "hint": "자기 함선이 있는 지역",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-1-items-4"
+      }
+    },
+    {
+      "key": "free-1-items-5",
+      "group": "free",
+      "stage": 1,
+      "stageTitle": "자신의 턴에 사용",
+      "kind": "items",
+      "ruleId": "B09-08",
+      "title": "진영 능력 사용",
+      "hint": "세력 능력에 명시된 시점 우선",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-1-items-5"
+      }
+    },
+    {
+      "key": "free-1-options-0",
+      "group": "free",
+      "stage": 1,
+      "stageTitle": "자신의 턴에 사용",
+      "kind": "options",
+      "ruleId": "G04-01",
+      "title": "제네시스 세력",
+      "condition": "genRule",
+      "figure": null,
+      "helper": "genRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-1-options-0"
+      }
+    },
+    {
+      "key": "free-1-options-1",
+      "group": "free",
+      "stage": 1,
+      "stageTitle": "자신의 턴에 사용",
+      "kind": "options",
+      "ruleId": "G04-02",
+      "title": "제네시스 개발 카드",
+      "condition": "genRule",
+      "figure": "concept-gen-dev-cards",
+      "helper": "genRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-1-options-1"
+      }
+    },
+    {
+      "key": "free-1-options-2",
+      "group": "free",
+      "stage": 1,
+      "stageTitle": "자신의 턴에 사용",
+      "kind": "options",
+      "ruleId": "E03-03",
+      "title": "유니티 자원·카드·위성",
+      "condition": "unityRule",
+      "figure": null,
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "free-1-options-2"
+      }
+    },
+    {
+      "key": "end-0-items-0",
+      "group": "end",
+      "stage": 0,
+      "stageTitle": "매 턴 끝에 확인",
+      "kind": "items",
+      "ruleId": "B04-05",
+      "title": "턴 종료",
+      "hint": "보유 한도 · 예약된 이벤트 해결",
+      "figure": "concept-event-resolution",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-0-items-0"
+      }
+    },
+    {
+      "key": "end-0-options-0",
+      "group": "end",
+      "stage": 0,
+      "stageTitle": "매 턴 끝에 확인",
+      "kind": "options",
+      "ruleId": "E05-01",
+      "title": "유니티 대체 이벤트",
+      "condition": "unityRule",
+      "figure": null,
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-0-options-0"
+      }
+    },
+    {
+      "key": "end-0-options-1",
+      "group": "end",
+      "stage": 0,
+      "stageTitle": "매 턴 끝에 확인",
+      "kind": "options",
+      "ruleId": "G05-01",
+      "title": "기억의 지속",
+      "condition": "c => c.gen&&c.genesisDeck",
+      "preview": "{gen:true,genesisDeck:true}",
+      "figure": "concept-gen-event",
+      "customSetupSteps": false,
+      "helper": "playOption",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-0-options-1"
+      }
+    },
+    {
+      "key": "end-1-items-0",
+      "group": "end",
+      "stage": 1,
+      "stageTitle": "종료 점수 도달 이후",
+      "kind": "items",
+      "ruleId": "B17-01",
+      "title": "게임 종료 발동",
+      "hint": null,
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-1-items-0"
+      }
+    },
+    {
+      "key": "end-1-items-1",
+      "group": "end",
+      "stage": 1,
+      "stageTitle": "종료 점수 도달 이후",
+      "kind": "items",
+      "ruleId": "B17-02",
+      "title": "최종 점수 계산",
+      "hint": "기본 점수 7단계 · 동점 처리",
+      "figure": "concept-development-score",
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-1-items-1"
+      }
+    },
+    {
+      "key": "end-1-items-2",
+      "group": "end",
+      "stage": 1,
+      "stageTitle": "종료 점수 도달 이후",
+      "kind": "items",
+      "ruleId": "B17-03",
+      "title": "최종 점수 사례",
+      "hint": "62점에서 165점 계산 예시",
+      "figure": null,
+      "helper": "playRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-1-items-2"
+      }
+    },
+    {
+      "key": "end-1-options-0",
+      "group": "end",
+      "stage": 1,
+      "stageTitle": "종료 점수 도달 이후",
+      "kind": "options",
+      "ruleId": "B18-01",
+      "title": "퀘이사·보텍스",
+      "helper": "specialRegions",
+      "condition": "specialRegions",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-1-options-0"
+      }
+    },
+    {
+      "key": "end-1-options-1",
+      "group": "end",
+      "stage": 1,
+      "stageTitle": "종료 점수 도달 이후",
+      "kind": "options",
+      "ruleId": "B18-02",
+      "title": "운명 카드",
+      "condition": "destiny",
+      "preview": "{destiny:true}",
+      "figure": "destiny-01",
+      "customSetupSteps": false,
+      "helper": "playOption",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-1-options-1"
+      }
+    },
+    {
+      "key": "end-1-options-2",
+      "group": "end",
+      "stage": 1,
+      "stageTitle": "종료 점수 도달 이후",
+      "kind": "options",
+      "ruleId": "B18-03",
+      "title": "2대2 팀전",
+      "helper": "teamRule",
+      "condition": "team",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-1-options-2"
+      }
+    },
+    {
+      "key": "end-1-options-3",
+      "group": "end",
+      "stage": 1,
+      "stageTitle": "종료 점수 도달 이후",
+      "kind": "options",
+      "ruleId": "E02-03",
+      "title": "유물 점수",
+      "condition": "c => c.esc",
+      "preview": "{esc:true}",
+      "figure": "concept-relic",
+      "customSetupSteps": false,
+      "helper": "playOption",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-1-options-3"
+      }
+    },
+    {
+      "key": "end-1-options-4",
+      "group": "end",
+      "stage": 1,
+      "stageTitle": "종료 점수 도달 이후",
+      "kind": "options",
+      "ruleId": "E05-03",
+      "title": "유니티 마지막 턴",
+      "condition": "unityRule",
+      "figure": null,
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-1-options-4"
+      }
+    },
+    {
+      "key": "end-1-options-5",
+      "group": "end",
+      "stage": 1,
+      "stageTitle": "종료 점수 도달 이후",
+      "kind": "options",
+      "ruleId": "E05-04",
+      "title": "유니티 최종 점수",
+      "condition": "unityRule",
+      "figure": "concept-unity-tracks",
+      "helper": "unityRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-1-options-5"
+      }
+    },
+    {
+      "key": "end-1-options-6",
+      "group": "end",
+      "stage": 1,
+      "stageTitle": "종료 점수 도달 이후",
+      "kind": "options",
+      "ruleId": "G06-02",
+      "title": "오염된 별 점수",
+      "condition": "starRule",
+      "figure": null,
+      "helper": "starRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-1-options-6"
+      }
+    },
+    {
+      "key": "end-1-options-7",
+      "group": "end",
+      "stage": 1,
+      "stageTitle": "종료 점수 도달 이후",
+      "kind": "options",
+      "ruleId": "G07-03",
+      "title": "봉헌·신전 점수",
+      "condition": "shrineRule",
+      "figure": null,
+      "helper": "shrineRule",
+      "trigger": {
+        "attribute": "data-setup-open",
+        "value": "end-1-options-7"
+      }
+    }
+  ],
+  "navigation": [
+    {
+      "key": "play-0-items-0",
+      "group": "play",
+      "stage": 0,
+      "stageTitle": "턴 시작",
+      "kind": "items",
+      "route": "turn",
+      "title": "개요",
+      "helper": "reference"
+    },
+    {
+      "key": "play-1-items-0",
+      "group": "play",
+      "stage": 1,
+      "stageTitle": "자기 턴 행동",
+      "kind": "items",
+      "route": "launch",
+      "title": "발사",
+      "helper": "reference"
+    },
+    {
+      "key": "play-1-items-1",
+      "group": "play",
+      "stage": 1,
+      "stageTitle": "자기 턴 행동",
+      "kind": "items",
+      "route": "recall",
+      "title": "회수",
+      "helper": "reference"
+    },
+    {
+      "key": "play-2-items-0",
+      "group": "play",
+      "stage": 2,
+      "stageTitle": "행동 중과 턴 끝",
+      "kind": "items",
+      "route": "free",
+      "title": "자유 행동",
+      "helper": "reference"
+    },
+    {
+      "key": "play-2-items-1",
+      "group": "play",
+      "stage": 2,
+      "stageTitle": "행동 중과 턴 끝",
+      "kind": "items",
+      "route": "end",
+      "title": "종료",
+      "helper": "reference"
+    },
+    {
+      "key": "turn-1-items-1",
+      "group": "turn",
+      "stage": 1,
+      "stageTitle": "턴 시작에 확인할 규칙",
+      "kind": "items",
+      "route": "B04-03",
+      "title": "지역",
+      "helper": "reference"
+    },
+    {
+      "key": "turn-2-items-0",
+      "group": "turn",
+      "stage": 2,
+      "stageTitle": "이어서 확인",
+      "kind": "items",
+      "route": "launch",
+      "title": "발사",
+      "helper": "reference"
+    },
+    {
+      "key": "turn-2-items-1",
+      "group": "turn",
+      "stage": 2,
+      "stageTitle": "이어서 확인",
+      "kind": "items",
+      "route": "recall",
+      "title": "회수",
+      "helper": "reference"
+    },
+    {
+      "key": "turn-2-items-2",
+      "group": "turn",
+      "stage": 2,
+      "stageTitle": "이어서 확인",
+      "kind": "items",
+      "route": "free",
+      "title": "자유 행동",
+      "helper": "reference"
+    },
+    {
+      "key": "turn-2-items-3",
+      "group": "turn",
+      "stage": 2,
+      "stageTitle": "이어서 확인",
+      "kind": "items",
+      "route": "end",
+      "title": "종료",
+      "helper": "reference"
+    },
+    {
+      "key": "launch-1-items-0",
+      "group": "launch",
+      "stage": 1,
+      "stageTitle": "2~4. 활성 지역에서 처리",
+      "kind": "items",
+      "route": "region",
+      "title": "2. 지역 활성화",
+      "helper": "reference"
+    },
+    {
+      "key": "launch-1-items-1",
+      "group": "launch",
+      "stage": 1,
+      "stageTitle": "2~4. 활성 지역에서 처리",
+      "kind": "items",
+      "route": "raider",
+      "title": "3. 약탈자 공습",
+      "helper": "reference"
+    },
+    {
+      "key": "launch-1-items-2",
+      "group": "launch",
+      "stage": 1,
+      "stageTitle": "2~4. 활성 지역에서 처리",
+      "kind": "items",
+      "route": "play-battle",
+      "title": "4. 전투",
+      "helper": "reference"
+    },
+    {
+      "key": "recall-1-items-0",
+      "group": "recall",
+      "stage": 1,
+      "stageTitle": "회수 중 확인",
+      "kind": "items",
+      "route": "B11-01",
+      "title": "모듈",
+      "helper": "reference"
+    },
+    {
+      "key": "recall-1-items-1",
+      "group": "recall",
+      "stage": 1,
+      "stageTitle": "회수 중 확인",
+      "kind": "items",
+      "route": "free",
+      "title": "자유 행동",
+      "helper": "reference"
+    },
+    {
+      "key": "end-0-items-1",
+      "group": "end",
+      "stage": 0,
+      "stageTitle": "매 턴 끝에 확인",
+      "kind": "items",
+      "route": "B14-01",
+      "title": "이벤트트랙",
+      "helper": "reference"
+    }
+  ],
+  "status": "Static reconstruction; browser opening and runtime data not yet verified."
+}
