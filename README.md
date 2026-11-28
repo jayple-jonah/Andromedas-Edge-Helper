@@ -3,10 +3,10 @@
 비공식 한글 규칙 도우미. 운영: https://andromedas-edge-helper.pages.dev/
 
 ## 기준 버전
-- v0.9.25 (2026-11-28)
-- Cloudflare Pages production deployment: be2cd305-e65b-4970-8ae4-5569bd54f167
-- 전체 운영 Worker SHA-256: 9fb70a9c0d1d7216ea327bda129834e6e20ff522b9c8c0d5072f3e4a418e79e2
-- 원본 Worker 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0925
+- v0.9.26 (2026-11-28)
+- Cloudflare Pages production deployment: ee4ed1f8-dc0c-4837-8723-7f7411a094a5
+- 전체 운영 Worker SHA-256: af40a8563d93ba287bbf3ee28ecd8d9eb3666840ac349e11cc763b597f29b24a
+- 원본 Worker 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0926
 - 규칙 381개, 구성물 이미지 203개, 심볼 52개(기본 44개 포함), 전체 자산 453개
 
 공개 저장소에는 앱 코드와 자산 목록만 저장합니다. 원본 규칙서 PDF 및 추출 이미지 바이너리는 포함하지 않습니다. 완전한 운영 빌드에는 권한 있는 Cloudflare 소스 보관소의 자산이 필요합니다.
@@ -67,3 +67,5 @@ GitHub는 코드 버전 관리용입니다. 기존 Cloudflare Pages 직접 업�
 v0.9.24: 부록 6개 목록 3열 카드 이미지/한글 제목, 분류 버튼·페이지 전환, 검색·안내 제거, 공통 판정 밑줄 팝업 및 자세히 보기. 분류·페이지 복귀 유지. 390px 모바일/1280px PC 209개 전체 목록 이미지 및 넘침 검사 통과, 모바일 팝업/상세 전환 확인. 기존 규칙 및 자산 유지. 상세 본문 스크롤 허용.
 
 v0.9.25: 부록 화면 제목과 공통 판정 밑줄 링크 통합. 제목 터치 시 팝업 및 개별 자세히 보기, 별도 링크행 제거. 모바일 6개 목록과 재정비 상세 동작 검증. 이미지·규칙 유지.
+
+v0.9.26: 부록 하단 페이지 번호 삭제, 기본 전체 분류 스크롤, 분류 버튼 선택/재선택 해제, 상단 필터 고정, 전술/분쟁 카드 4열(내용 폭 360px 이상 5열), 나머지 3열. 모바일/PC 209개 전체 목록 이미지·마지막 항목 도달 확인. 현재 PC도 기존 모바일 폭 유지로 4열. 팝업 유지.
