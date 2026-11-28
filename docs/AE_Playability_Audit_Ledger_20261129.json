@@ -1646,7 +1646,7 @@
     "syntaxErrors": 0,
     "registeredAssetKeysPresent": true,
     "browser": "pending; previous HTTP 429, do not retry before allowed",
-    "production": "release authorized by user; deployment pending",
+    "production": "Cloudflare Worker version dd0be213-0c18-4f17-b55e-61d6f16e77f3 active at 100%; public URL responded; actual route rendering and screen capture pending",
     "complete": false,
     "sourceHashes": "B1/B2/A/E/G all exact SHA-256 match",
     "sourceTextReviewed": [
@@ -1690,6 +1690,16 @@
       ],
       "status": "first-pass implementation, not individual audit completion",
       "designReview": "Direct rule core and selected existing details, one-column 13px body, 14px headings, selected existing figures, active expansion summaries; retains routes and popup data. Source text selection and actual viewport tests pending. User explicitly authorized operating release before completion."
+    },
+    {
+      "date": "2026-11-29",
+      "status": "production deployment successful; visual and source audit pending",
+      "mainRelease": "57bcf4b4d26c5d3d0072c442f5f05b217003d732",
+      "workerVersion": "dd0be213-0c18-4f17-b55e-61d6f16e77f3",
+      "workerDeployment": "df2e112f-4173-4347-8aaf-d52dcf336ec8",
+      "traffic": 100,
+      "cache": "ae-helper-0.9.46-playability-20261129-1",
+      "verification": "Cloudflare deployment and bindings confirmed; public page reachable, returned text extraction does not establish actual route rendering."
     }
   ]
 }
