@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "0.9.29",
-  "sourceSha256": "dad25ce08456ee828f034b6a8f51113e5d29cf1f8a2ccf56c13d789401762b91",
+  "sourceVersion": "0.9.30",
+  "sourceSha256": "f8148ea31f134fee61cbc8a8a5bf7f69b761a63e160f23f80a3c661297aff328",
   "assets": [
     {
       "group": "symbols",
@@ -4349,6 +4349,168 @@
         ],
         "rule": "B04-03",
         "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "region-base-monolith.webp",
+      "path": "/components/region-base-monolith.webp",
+      "bytes": 19454,
+      "sha256": "e00bd61a7ca056bd7b878192353557bd33d0de19d6a17af50c4b10d2be9e243e",
+      "source": {
+        "doc": "B1",
+        "page": 10,
+        "box": [
+          20,
+          67.85714285714286,
+          161.42857142857144,
+          173.57142857142858
+        ],
+        "rule": "B06-05"
+      }
+    },
+    {
+      "group": "components",
+      "key": "region-base-trade.webp",
+      "path": "/components/region-base-trade.webp",
+      "bytes": 19760,
+      "sha256": "928eca38dea57f8f631b47a785c2568ced04c0c89af6f7e10cf6db8bf38860bb",
+      "source": {
+        "doc": "B1",
+        "page": 10,
+        "box": [
+          20,
+          179.2857142857143,
+          161.42857142857144,
+          284.2857142857143
+        ],
+        "rule": "B06-06"
+      }
+    },
+    {
+      "group": "components",
+      "key": "region-base-maximus.webp",
+      "path": "/components/region-base-maximus.webp",
+      "bytes": 21286,
+      "sha256": "d2e40af53f3d629951f23e8d25adeb5aef770c92e7286667ae14114c441c0592",
+      "source": {
+        "doc": "B1",
+        "page": 10,
+        "box": [
+          24.28571428571429,
+          298.5714285714286,
+          158.57142857142858,
+          396.42857142857144
+        ],
+        "rule": "B06-07"
+      }
+    },
+    {
+      "group": "components",
+      "key": "region-base-odessa.webp",
+      "path": "/components/region-base-odessa.webp",
+      "bytes": 23508,
+      "sha256": "961f4d60cfce86dd86a9dda33b462526bf9fc5922f1745b3a76d47d25e3c190b",
+      "source": {
+        "doc": "B1",
+        "page": 10,
+        "box": [
+          20,
+          406.42857142857144,
+          161.42857142857144,
+          511.42857142857144
+        ],
+        "rule": "B06-08"
+      }
+    },
+    {
+      "group": "components",
+      "key": "region-base-shipyard.webp",
+      "path": "/components/region-base-shipyard.webp",
+      "bytes": 19398,
+      "sha256": "2e0a78af6a79b8d536e77099fbca39ff772819cbe251e9ec0a90af11e398993a",
+      "source": {
+        "doc": "B1",
+        "page": 10,
+        "box": [
+          20.714285714285715,
+          517.8571428571429,
+          161.42857142857144,
+          622.1428571428572
+        ],
+        "rule": "B06-09"
+      }
+    },
+    {
+      "group": "components",
+      "key": "region-base-development.webp",
+      "path": "/components/region-base-development.webp",
+      "bytes": 19034,
+      "sha256": "fdf102bcffa0b096540a920402762d690d1e22a3c239c44e692176d774ee9ed8",
+      "source": {
+        "doc": "B1",
+        "page": 10,
+        "box": [
+          20.714285714285715,
+          629.2857142857143,
+          161.42857142857144,
+          734.2857142857143
+        ],
+        "rule": "B06-10"
+      }
+    },
+    {
+      "group": "components",
+      "key": "region-moons.webp",
+      "path": "/components/region-moons.webp",
+      "bytes": 14166,
+      "sha256": "291889069ac305d01a6a5667059249b7b16447f15a7b27665d5e483822a31d9e",
+      "source": {
+        "doc": "B1",
+        "page": 10,
+        "box": [
+          522.1428571428572,
+          305.7142857142857,
+          595.7142857142858,
+          473.5714285714286
+        ],
+        "rule": "B06-04"
+      }
+    },
+    {
+      "group": "components",
+      "key": "region-first-launch.webp",
+      "path": "/components/region-first-launch.webp",
+      "bytes": 29584,
+      "sha256": "a40a7f5408f6bbb2d8e187128939afdf38ec28c9a4cdd983a120b49890bdd1c8",
+      "source": {
+        "doc": "B1",
+        "page": 9,
+        "box": [
+          35,
+          554.2857142857143,
+          277.8571428571429,
+          676.4285714285714
+        ],
+        "rule": "B05-02"
+      }
+    },
+    {
+      "group": "components",
+      "key": "region-next-launch.webp",
+      "path": "/components/region-next-launch.webp",
+      "bytes": 32142,
+      "sha256": "677994c2a0ed3995aba82028fd2ddfdadcee39c558510c8967f123f14487976a",
+      "source": {
+        "doc": "B1",
+        "page": 9,
+        "box": [
+          327.14285714285717,
+          470.00000000000006,
+          566.4285714285714,
+          566.4285714285714
+        ],
+        "rule": "B05-03"
       }
     }
   ]
