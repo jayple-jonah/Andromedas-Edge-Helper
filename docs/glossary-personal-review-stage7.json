@@ -439,7 +439,18 @@
       "clicked": "term-transport",
       "errors": []
     },
-    "desktop": "pending",
+    "desktop": {
+      "viewport": [
+        1280,
+        900
+      ],
+      "flowChecks": 9,
+      "flowPassed": 9,
+      "individualChecks": 64,
+      "individualPassed": 64,
+      "clicked": "term-transport",
+      "errors": []
+    },
     "imageDecode": {
       "requested": 48,
       "confirmed": 0,
