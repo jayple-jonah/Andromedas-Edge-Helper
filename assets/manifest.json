@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "0.9.27",
-  "sourceSha256": "3fc6ad6ea72bb91f933751647cda122e9cd0839298503cc8860446b155554da2",
+  "sourceVersion": "0.9.28",
+  "sourceSha256": "87df8ae97d0259e1969f28deff95dce484a1f080bb137d40ac531cfd7614a0d0",
   "assets": [
     {
       "group": "symbols",
@@ -3172,6 +3172,1184 @@
       "path": "/components/appendix-tactics-92.webp",
       "bytes": 60922,
       "sha256": "019dbd5495cacdcb3d71ba058ba19a1262c84afc5741453e58f28e6fb076be8b"
+    },
+    {
+      "group": "components",
+      "key": "concept-planet.webp",
+      "path": "/components/concept-planet.webp",
+      "bytes": 26454,
+      "sha256": "a263f95c33d473d65dabd1f805f659b233276e7c6db7316d674298b7eda7ac4b",
+      "source": {
+        "doc": "B1",
+        "page": 8,
+        "box": [
+          321.07,
+          263.11,
+          555.2,
+          424.23
+        ],
+        "rule": "B04-03",
+        "section": "행성:"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-alliance.webp",
+      "path": "/components/concept-alliance.webp",
+      "bytes": 23880,
+      "sha256": "b41b4b2b767024ff90efa5cc81c190c5d6e42183569d33d9ac9883657cd8cd6c",
+      "source": {
+        "doc": "B1",
+        "page": 8,
+        "box": [
+          321.07,
+          434.66,
+          551.73,
+          580.7
+        ],
+        "rule": "B04-03",
+        "section": "동맹 기지:"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-nebula.webp",
+      "path": "/components/concept-nebula.webp",
+      "bytes": 25940,
+      "sha256": "68177518f560c917324eba1dd06d068d8f16903557d2df33b2e0d5feb8e764d1",
+      "source": {
+        "doc": "B1",
+        "page": 8,
+        "box": [
+          319.91,
+          585.34,
+          557.52,
+          738.34
+        ],
+        "rule": "B04-03",
+        "section": "성운:"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-ship-types.webp",
+      "path": "/components/concept-ship-types.webp",
+      "bytes": 24150,
+      "sha256": "26b5e685f3fa5e47006351c97c9e17cffa28ce6216699264f0f95fb246f4dcc6",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          23.18,
+          302.52,
+          296.73,
+          454.36
+        ],
+        "rule": "B10-01",
+        "section": "기본 수송선"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-ship-specs.webp",
+      "path": "/components/concept-ship-specs.webp",
+      "bytes": 40092,
+      "sha256": "858aa8572d182722a85a4377e1a2810c0255cc185e3d39282b4474bc85ca985c",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          300.2,
+          552.89,
+          600.41,
+          741.82
+        ],
+        "rule": "B10-01",
+        "section": "함선 표시 정보"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-ship-abilities.webp",
+      "path": "/components/concept-ship-abilities.webp",
+      "bytes": 6202,
+      "sha256": "9ef262e619ff7a2548198815901eebb527659396d6b4557ae02c3f1e0c7e1c78",
+      "source": {
+        "doc": "B2",
+        "page": 15,
+        "box": [
+          311.8,
+          110.11,
+          410.32,
+          292.09
+        ],
+        "rule": "B10-01",
+        "section": "조준(Targeting)"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-module-buy.webp",
+      "path": "/components/concept-module-buy.webp",
+      "bytes": 10494,
+      "sha256": "e58e8d1b5d96aa9dd0d7c049a7cda47b52b0cc8ec35fd67d3cbb44a4b8ee0ff0",
+      "source": {
+        "doc": "B2",
+        "page": 16,
+        "box": [
+          33.61,
+          338.45,
+          294.41,
+          413.8
+        ],
+        "rule": "B11-01",
+        "section": "획득 1단계"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-moon-input.webp",
+      "path": "/components/concept-moon-input.webp",
+      "bytes": 14112,
+      "sha256": "8beadfdf01bb1e05f257368b816b1808a819c7570b3df64741e3eca2fb8aa989",
+      "source": {
+        "doc": "B2",
+        "page": 16,
+        "box": [
+          340.77,
+          215.59,
+          556.36,
+          297.89
+        ],
+        "rule": "B11-01",
+        "section": "입력 위성 슬롯"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-moon-output.webp",
+      "path": "/components/concept-moon-output.webp",
+      "bytes": 14778,
+      "sha256": "7dd709298b497ced167b159e5fdfcb132ff8a882fc44852784ac2c44684f11fb",
+      "source": {
+        "doc": "B2",
+        "page": 16,
+        "box": [
+          325.7,
+          303.68,
+          576.07,
+          384.82
+        ],
+        "rule": "B11-01",
+        "section": "출력 위성 슬롯"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-moon-half.webp",
+      "path": "/components/concept-moon-half.webp",
+      "bytes": 21154,
+      "sha256": "d1c67132e7b483b3070ccbd4a9cad78b331ef2e2503a796c0e5730a4930f5bd2",
+      "source": {
+        "doc": "B2",
+        "page": 16,
+        "box": [
+          345.41,
+          542.45,
+          549.41,
+          657.2
+        ],
+        "rule": "B11-01",
+        "section": "산업 모듈의 반쪽 슬롯"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-development-leaders.webp",
+      "path": "/components/concept-development-leaders.webp",
+      "bytes": 14700,
+      "sha256": "b02063e8792eed98a20120b2e44b63ee64ac0bef3bf8e0cb67644ed9c6da0ec2",
+      "source": {
+        "doc": "B2",
+        "page": 17,
+        "box": [
+          318.75,
+          322.23,
+          584.18,
+          401.05
+        ],
+        "rule": "B12-01",
+        "section": "건설 1단계"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-development-populate.webp",
+      "path": "/components/concept-development-populate.webp",
+      "bytes": 6670,
+      "sha256": "2b2c44471464d41be853018de261cc9995c2fd353dcb81e9225b8f35cefa8a68",
+      "source": {
+        "doc": "B2",
+        "page": 17,
+        "box": [
+          510,
+          419.59,
+          595.77,
+          550.57
+        ],
+        "rule": "B12-01",
+        "section": "건설 2단계"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-development-card.webp",
+      "path": "/components/concept-development-card.webp",
+      "bytes": 40552,
+      "sha256": "98dc43938b12e25bd67a0c6d20329de1ee93a93155d20c85697b8ba716e2e066",
+      "source": {
+        "doc": "B2",
+        "page": 17,
+        "box": [
+          318.75,
+          567.95,
+          598.09,
+          748.77
+        ],
+        "rule": "B12-01",
+        "section": "건설 3단계"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-dev-observatory.webp",
+      "path": "/components/concept-dev-observatory.webp",
+      "bytes": 22396,
+      "sha256": "c33d5734f0c4e7ab5d9ea8c92a3a73b7e4bef9c1982c42fd87f9b0216a946525",
+      "source": {
+        "doc": "B2",
+        "page": 18,
+        "box": [
+          32.45,
+          129.82,
+          282.82,
+          242.25
+        ],
+        "rule": "B12-01",
+        "section": "관측소(과학)"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-dev-factory.webp",
+      "path": "/components/concept-dev-factory.webp",
+      "bytes": 16632,
+      "sha256": "b88ab772717afc03d571121d891630f6fe45f6b407205ad137c3ba0c57361ca0",
+      "source": {
+        "doc": "B2",
+        "page": 18,
+        "box": [
+          32.45,
+          244.57,
+          282.82,
+          358.16
+        ],
+        "rule": "B12-01",
+        "section": "관측소(과학)"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-dev-spaceport.webp",
+      "path": "/components/concept-dev-spaceport.webp",
+      "bytes": 19808,
+      "sha256": "606273f04e7fe82e88af48bc335733babe215854b20d4f52d8029c2da961be33",
+      "source": {
+        "doc": "B2",
+        "page": 18,
+        "box": [
+          32.45,
+          360.48,
+          282.82,
+          476.39
+        ],
+        "rule": "B12-01",
+        "section": "관측소(과학)"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-dev-city.webp",
+      "path": "/components/concept-dev-city.webp",
+      "bytes": 19096,
+      "sha256": "e11f293c81bbd8f827aaa574372ebb720ab71346f888b731f4af732e5c02eba8",
+      "source": {
+        "doc": "B2",
+        "page": 18,
+        "box": [
+          32.45,
+          477.55,
+          282.82,
+          592.3
+        ],
+        "rule": "B12-01",
+        "section": "관측소(과학)"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-dev-obelisk.webp",
+      "path": "/components/concept-dev-obelisk.webp",
+      "bytes": 16310,
+      "sha256": "d8bc6fd0ce1567ae6fac0df188e83257d3d6dd772b9c15e5e76a2f6b3cae8c0c",
+      "source": {
+        "doc": "B2",
+        "page": 18,
+        "box": [
+          32.45,
+          593.45,
+          282.82,
+          707.05
+        ],
+        "rule": "B12-01",
+        "section": "관측소(과학)"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-development-score.webp",
+      "path": "/components/concept-development-score.webp",
+      "bytes": 55866,
+      "sha256": "b58a44543529238997235dd895aa2991d5283dce208a70b245443295794775ff",
+      "source": {
+        "doc": "B2",
+        "page": 18,
+        "box": [
+          316.43,
+          274.7,
+          580.7,
+          476.39
+        ],
+        "rule": "B12-01",
+        "section": "개발 즉시 점수"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-track-development.webp",
+      "path": "/components/concept-track-development.webp",
+      "bytes": 3216,
+      "sha256": "dd1a5bf8490330be2ed1661bbec15ca6c6a372f581c54e75c91221ed1e01fb88",
+      "source": {
+        "doc": "B2",
+        "page": 19,
+        "box": [
+          212.11,
+          179.66,
+          299.05,
+          234.14
+        ],
+        "rule": "B13-01",
+        "section": "공통 개발 단계"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-track-event.webp",
+      "path": "/components/concept-track-event.webp",
+      "bytes": 3434,
+      "sha256": "0083fa7e9b6c46001845214477c04f240ca6a1a13d07fc0d95a51d1c69faf8f7",
+      "source": {
+        "doc": "B2",
+        "page": 19,
+        "box": [
+          204,
+          297.89,
+          294.41,
+          351.2
+        ],
+        "rule": "B13-01",
+        "section": "공통 이벤트 칸"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-track-science.webp",
+      "path": "/components/concept-track-science.webp",
+      "bytes": 9932,
+      "sha256": "537d9f298ad31bf617bc1fdcbb54773f83f58033a38c4485acd254149eb8e47e",
+      "source": {
+        "doc": "B2",
+        "page": 19,
+        "box": [
+          192.41,
+          460.16,
+          294.41,
+          584.18
+        ],
+        "rule": "B13-01",
+        "section": "과학:"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-track-industry.webp",
+      "path": "/components/concept-track-industry.webp",
+      "bytes": 11480,
+      "sha256": "0e413c1c5ab39425e8778b2f8ee65375d71e716199b71266afc952af7bba0304",
+      "source": {
+        "doc": "B2",
+        "page": 19,
+        "box": [
+          190.09,
+          591.14,
+          296.73,
+          745.3
+        ],
+        "rule": "B13-01",
+        "section": "산업:"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-track-supremacy.webp",
+      "path": "/components/concept-track-supremacy.webp",
+      "bytes": 9186,
+      "sha256": "3bc5794c6562186d1e2aaccb30400ad57874c47776b2b8d51106cf1e95c368d7",
+      "source": {
+        "doc": "B2",
+        "page": 19,
+        "box": [
+          477.55,
+          81.14,
+          580.7,
+          208.64
+        ],
+        "rule": "B13-01",
+        "section": "패권:"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-track-commerce.webp",
+      "path": "/components/concept-track-commerce.webp",
+      "bytes": 11094,
+      "sha256": "29035df5b287d07fbf667f70a4b40c87b72b005cce3158406c87e320abd0541f",
+      "source": {
+        "doc": "B2",
+        "page": 19,
+        "box": [
+          477.55,
+          217.91,
+          580.7,
+          347.73
+        ],
+        "rule": "B13-01",
+        "section": "상업:"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-track-civilization.webp",
+      "path": "/components/concept-track-civilization.webp",
+      "bytes": 11208,
+      "sha256": "47ecc199d7c5125ec69134174c8f5acad63ed1dfc3356664b2ffc4ad9de5e4a8",
+      "source": {
+        "doc": "B2",
+        "page": 19,
+        "box": [
+          478.7,
+          348.89,
+          580.7,
+          478.7
+        ],
+        "rule": "B13-01",
+        "section": "문명:"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-event-dawn.webp",
+      "path": "/components/concept-event-dawn.webp",
+      "bytes": 4570,
+      "sha256": "425e7998a44a9d9e80d6fe780f6ccd453dbed6aa51b4d1aedac80c492c8ab0b9",
+      "source": {
+        "doc": "B2",
+        "page": 20,
+        "box": [
+          224.86,
+          141.41,
+          286.3,
+          224.86
+        ],
+        "rule": "B14-01",
+        "section": "기본판 이벤트 덱"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-event-twilight.webp",
+      "path": "/components/concept-event-twilight.webp",
+      "bytes": 5904,
+      "sha256": "235d14bc1e69511e66dba3691b08f05db0b6f4223c2255b33b41b628bb29125d",
+      "source": {
+        "doc": "B2",
+        "page": 20,
+        "box": [
+          508.84,
+          140.25,
+          571.43,
+          224.86
+        ],
+        "rule": "B14-01",
+        "section": "기본판 이벤트 덱"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-event-planet.webp",
+      "path": "/components/concept-event-planet.webp",
+      "bytes": 28924,
+      "sha256": "47bdd611181d2f4b829e38552b6bc5ac38a6106fd8b3553c0ebaf29d04c7fa83",
+      "source": {
+        "doc": "B2",
+        "page": 20,
+        "box": [
+          11.59,
+          420.75,
+          303.68,
+          523.91
+        ],
+        "rule": "B14-01",
+        "section": "발동 1단계"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-event-resolution.webp",
+      "path": "/components/concept-event-resolution.webp",
+      "bytes": 46352,
+      "sha256": "55e442d6495dbe945f1dd9bff1e1ebc6c124642d33efdeb5a3cc6f54db5ab4bc",
+      "source": {
+        "doc": "B2",
+        "page": 20,
+        "box": [
+          15.07,
+          526.23,
+          602.73,
+          761.52
+        ],
+        "rule": "B14-01",
+        "section": "해결 1단계"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-order.webp",
+      "path": "/components/concept-battle-order.webp",
+      "bytes": 16940,
+      "sha256": "d873fb7351d74ba399f644f11d63aa2f634b19dde2b682fad8c645cd5ba1c47f",
+      "source": {
+        "doc": "B2",
+        "page": 21,
+        "box": [
+          443.93,
+          22.02,
+          583.02,
+          228.34
+        ],
+        "rule": "B15-01",
+        "section": "전투 진행"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-escalation.webp",
+      "path": "/components/concept-battle-escalation.webp",
+      "bytes": 24836,
+      "sha256": "0c7b53510c07ff3b86a5557ff2a3a56b08aa67312db153e3cee788bbf1b5a7c5",
+      "source": {
+        "doc": "B2",
+        "page": 21,
+        "box": [
+          17.39,
+          375.55,
+          295.57,
+          479.86
+        ],
+        "rule": "B15-03",
+        "section": ""
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-diplomacy.webp",
+      "path": "/components/concept-battle-diplomacy.webp",
+      "bytes": 9132,
+      "sha256": "ac22458829a186578c820b801dff799b9d4b3e84dc7c359ef4fc9b0eb2d53bea",
+      "source": {
+        "doc": "B2",
+        "page": 21,
+        "box": [
+          232.98,
+          630.55,
+          310.64,
+          749.93
+        ],
+        "rule": "B15-04",
+        "section": ""
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-dice-count.webp",
+      "path": "/components/concept-battle-dice-count.webp",
+      "bytes": 12946,
+      "sha256": "62cad13be1edf6259f1cf51dc825e616c0a0c78e6e2b0c7d24312951998bb38d",
+      "source": {
+        "doc": "B2",
+        "page": 21,
+        "box": [
+          481.02,
+          426.55,
+          580.7,
+          704.73
+        ],
+        "rule": "B15-05",
+        "section": ""
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-reroll.webp",
+      "path": "/components/concept-battle-reroll.webp",
+      "bytes": 26184,
+      "sha256": "43f744673b056ff5c21414526bbfa622855500d81be012d8971b71eb1befdff5",
+      "source": {
+        "doc": "B2",
+        "page": 22,
+        "box": [
+          32.45,
+          351.2,
+          293.25,
+          491.45
+        ],
+        "rule": "B15-06",
+        "section": ""
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-outcome.webp",
+      "path": "/components/concept-battle-outcome.webp",
+      "bytes": 20804,
+      "sha256": "503c3d90183b34f7fc71943f5da31c3572eefabfe8f89e73fa7a44a1036665d4",
+      "source": {
+        "doc": "B2",
+        "page": 22,
+        "box": [
+          315.27,
+          180.82,
+          579.55,
+          326.86
+        ],
+        "rule": "B15-07",
+        "section": ""
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-tactical.webp",
+      "path": "/components/concept-battle-tactical.webp",
+      "bytes": 33046,
+      "sha256": "7a9d4c0a127c824b276ee18f1e20022df0621b57080ab5fd0ac70cda834df745",
+      "source": {
+        "doc": "B2",
+        "page": 22,
+        "box": [
+          316.43,
+          507.68,
+          585.34,
+          702.41
+        ],
+        "rule": "B15-07",
+        "section": ""
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-ship-shields.webp",
+      "path": "/components/concept-ship-shields.webp",
+      "bytes": 26760,
+      "sha256": "9a0f20ae451f98b61beada9f75e9c6fed81e903b0cb1d7058607d7d61b7dcbdd",
+      "source": {
+        "doc": "B2",
+        "page": 23,
+        "box": [
+          34.77,
+          316.43,
+          290.93,
+          433.5
+        ],
+        "rule": "B16-01",
+        "section": "함선 피해"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-repair-barge.webp",
+      "path": "/components/concept-repair-barge.webp",
+      "bytes": 19734,
+      "sha256": "6d4f76bf14c06b5e0d32164fab37fdfd1ff5f2f0f2a3f0fde87dbe3057b1dafa",
+      "source": {
+        "doc": "B2",
+        "page": 23,
+        "box": [
+          382.5,
+          471.75,
+          527.39,
+          617.8
+        ],
+        "rule": "B16-02",
+        "section": "선택 1"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-example-start.webp",
+      "path": "/components/concept-battle-example-start.webp",
+      "bytes": 29212,
+      "sha256": "0beb7a2a7af352fff6a14c5f76084cb11c2be20275bbcfb68eb4e7edf9b151f4",
+      "source": {
+        "doc": "B2",
+        "page": 24,
+        "box": [
+          332.66,
+          19.7,
+          584.18,
+          153
+        ],
+        "rule": "B15-02",
+        "section": "노란 플레이어가"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-example-escalate.webp",
+      "path": "/components/concept-battle-example-escalate.webp",
+      "bytes": 35806,
+      "sha256": "116a3d2aa9f8e88faaef43d775cdc664e5d44114f9e3b31a5d73e8a104b4f0b1",
+      "source": {
+        "doc": "B2",
+        "page": 24,
+        "box": [
+          23.18,
+          299.05,
+          304.84,
+          440.45
+        ],
+        "rule": "B15-02",
+        "section": "1. 확전"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-example-card.webp",
+      "path": "/components/concept-battle-example-card.webp",
+      "bytes": 8512,
+      "sha256": "f723b42895228d3f01d8f0194e0b62d0644fdfe8c6c6aa87573be6c4077bc13b",
+      "source": {
+        "doc": "B2",
+        "page": 24,
+        "box": [
+          232.98,
+          475.23,
+          302.52,
+          565.64
+        ],
+        "rule": "B15-02",
+        "section": "2. 외교"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-example-roll.webp",
+      "path": "/components/concept-battle-example-roll.webp",
+      "bytes": 14770,
+      "sha256": "5f755e7f4d13ddd8c675ac4b79f67e339e6bb9d2767b5c555959b221416aa50b",
+      "source": {
+        "doc": "B2",
+        "page": 24,
+        "box": [
+          330.34,
+          212.11,
+          585.34,
+          306
+        ],
+        "rule": "B15-02",
+        "section": "4. 굴림"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-battle-example-damage.webp",
+      "path": "/components/concept-battle-example-damage.webp",
+      "bytes": 6964,
+      "sha256": "127b8c8b07c69c63bd6eddc70cf21284e7ddbdf6256d57a4d837cf892ed12bb6",
+      "source": {
+        "doc": "B2",
+        "page": 24,
+        "box": [
+          516.95,
+          572.59,
+          581.86,
+          730.23
+        ],
+        "rule": "B15-02",
+        "section": "6. 피해"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-core-modules.webp",
+      "path": "/components/concept-core-modules.webp",
+      "bytes": 53360,
+      "sha256": "5b76e6c697f658892464e2b735bdac9f3c5b29c7c2eed83f3365d46133665173",
+      "source": {
+        "doc": "B1",
+        "page": 12,
+        "box": [
+          0,
+          443.93,
+          295.57,
+          758.05
+        ],
+        "rule": "B11-01",
+        "section": "기본 모듈 종류"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-module-anatomy.webp",
+      "path": "/components/concept-module-anatomy.webp",
+      "bytes": 58854,
+      "sha256": "d499774a8b568bf6e8cdbae26e976e9bff79e73c9f04188b9b92692284aff229",
+      "source": {
+        "doc": "B1",
+        "page": 12,
+        "box": [
+          312.95,
+          471.75,
+          595.77,
+          738.34
+        ],
+        "rule": "B11-01",
+        "section": "획득 2~3단계"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-science-activation.webp",
+      "path": "/components/concept-science-activation.webp",
+      "bytes": 18782,
+      "sha256": "6daa0e2568503df295b1c20050f0c214143807e2cdf65f7169147c4dfcdcacd8",
+      "source": {
+        "doc": "B1",
+        "page": 13,
+        "box": [
+          40.57,
+          45.2,
+          290.93,
+          114.75
+        ],
+        "rule": "B11-01",
+        "section": "회수 중"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-module-inactive.webp",
+      "path": "/components/concept-module-inactive.webp",
+      "bytes": 20264,
+      "sha256": "b415c4c4095701de48f768244cce1f9183bb9066f4015361542c9d1c77316534",
+      "source": {
+        "doc": "B1",
+        "page": 13,
+        "box": [
+          317.59,
+          23.18,
+          584.18,
+          115.91
+        ],
+        "rule": "B11-01",
+        "section": "회수 중"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-quasar.webp",
+      "path": "/components/concept-quasar.webp",
+      "bytes": 13928,
+      "sha256": "4c87b416e309a737983f5f3856aa64a84b9298f6e3aa61f271a8b0b83ac431ee",
+      "source": {
+        "doc": "B2",
+        "page": 26,
+        "box": [
+          442.77,
+          17.39,
+          598.09,
+          119.39
+        ],
+        "rule": "B04-03",
+        "section": "특수 지역:"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-vortex.webp",
+      "path": "/components/concept-vortex.webp",
+      "bytes": 27218,
+      "sha256": "c542f838ed7a4de4720eb34772a14bac31c04517995d688dbd490393bd410847",
+      "source": {
+        "doc": "B2",
+        "page": 26,
+        "box": [
+          447.41,
+          206.32,
+          598.09,
+          385.98
+        ],
+        "rule": "B04-03",
+        "section": "특수 지역:"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-relic.webp",
+      "path": "/components/concept-relic.webp",
+      "bytes": 30778,
+      "sha256": "fcb4e289e1e5c5a3146a4a1c3a19e9b87813e0c37da67817b589b2187dba7ba4",
+      "source": {
+        "doc": "E",
+        "page": 5,
+        "box": [
+          316.43,
+          77.66,
+          580.7,
+          304.84
+        ],
+        "rule": "B11-01",
+        "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-nethervoid.webp",
+      "path": "/components/concept-nethervoid.webp",
+      "bytes": 67448,
+      "sha256": "250c22533c757fa468ea904e13d8cae1a939c43a31c40b054c35cb448432621f",
+      "source": {
+        "doc": "E",
+        "page": 5,
+        "box": [
+          31.3,
+          362.8,
+          602.73,
+          754.57
+        ],
+        "rule": "B04-03",
+        "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-unity-tracks.webp",
+      "path": "/components/concept-unity-tracks.webp",
+      "bytes": 18686,
+      "sha256": "311fdb1890af859ceda4d6bb4102f8928cac8f4cbedd3b80796ea35cf7e56c6f",
+      "source": {
+        "doc": "E",
+        "page": 8,
+        "box": [
+          31.3,
+          436.98,
+          127.5,
+          733.7
+        ],
+        "rule": "B13-01",
+        "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-unity-develop.webp",
+      "path": "/components/concept-unity-develop.webp",
+      "bytes": 19276,
+      "sha256": "3c3c386b4a2875995ad4801f02c56c60d90262fad8df2462680aff87b394d180",
+      "source": {
+        "doc": "E",
+        "page": 10,
+        "box": [
+          173.86,
+          375.55,
+          355.84,
+          479.86
+        ],
+        "rule": "B12-01",
+        "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-unity-battle-order.webp",
+      "path": "/components/concept-unity-battle-order.webp",
+      "bytes": 15212,
+      "sha256": "099fb9862db7ea8bdd79c832a20a70dd74b4cc7cf7160c4e131913e061126e12",
+      "source": {
+        "doc": "E",
+        "page": 11,
+        "box": [
+          440.45,
+          22.02,
+          585.34,
+          224.86
+        ],
+        "rule": "B15-01",
+        "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-unity-conflict.webp",
+      "path": "/components/concept-unity-conflict.webp",
+      "bytes": 19064,
+      "sha256": "74639811480299b15966c531e58259b539a1a0077ef4ad83b3e6ab1f4cbb7d46",
+      "source": {
+        "doc": "E",
+        "page": 11,
+        "box": [
+          270.07,
+          234.14,
+          431.18,
+          361.64
+        ],
+        "rule": "B15-01",
+        "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-gen-dev-cards.webp",
+      "path": "/components/concept-gen-dev-cards.webp",
+      "bytes": 20382,
+      "sha256": "97d8cea01e79347518309c56d289f77b6dd39dca31bc8830dc99d124864daf0f",
+      "source": {
+        "doc": "G",
+        "page": 7,
+        "box": [
+          390.61,
+          490.3,
+          554.05,
+          659.52
+        ],
+        "rule": "B12-01",
+        "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-gen-event.webp",
+      "path": "/components/concept-gen-event.webp",
+      "bytes": 40716,
+      "sha256": "7f23b5b419aa88cdc677334e8fb3f6ba2ff4715969e478c4214f774bfbc96267",
+      "source": {
+        "doc": "G",
+        "page": 8,
+        "box": [
+          334.98,
+          59.11,
+          578.39,
+          289.77
+        ],
+        "rule": "B14-01",
+        "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-innovation-hub.webp",
+      "path": "/components/concept-innovation-hub.webp",
+      "bytes": 32780,
+      "sha256": "1bf07bb1e5a9a12ce633f9a380d6d161303ebad645006f6d0a1ec0a53e21d8ba",
+      "source": {
+        "doc": "G",
+        "page": 8,
+        "box": [
+          343.09,
+          369.75,
+          572.59,
+          602.73
+        ],
+        "rule": "B04-03",
+        "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-corrupted-star.webp",
+      "path": "/components/concept-corrupted-star.webp",
+      "bytes": 45518,
+      "sha256": "c2df503bf88af6e8857db674d4666c831d5e257b4ded2532b42cac18aa155f5a",
+      "source": {
+        "doc": "G",
+        "page": 9,
+        "box": [
+          38.25,
+          389.45,
+          294.41,
+          754.57
+        ],
+        "rule": "B04-03",
+        "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-shrine.webp",
+      "path": "/components/concept-shrine.webp",
+      "bytes": 15924,
+      "sha256": "0073506433f4c950dfefe3abe197ca1400fabc3bc32a9a35e9e582a17d4be685",
+      "source": {
+        "doc": "G",
+        "page": 10,
+        "box": [
+          428.86,
+          256.16,
+          591.14,
+          428.86
+        ],
+        "rule": "B04-03",
+        "section": "확장"
+      }
+    },
+    {
+      "group": "components",
+      "key": "concept-cosmic-swamp.webp",
+      "path": "/components/concept-cosmic-swamp.webp",
+      "bytes": 46526,
+      "sha256": "725841c4c93605a5e2d7516f908d226485f238a1cd24c83f1171e980e5b494d6",
+      "source": {
+        "doc": "G",
+        "page": 12,
+        "box": [
+          264.27,
+          69.55,
+          598.09,
+          322.23
+        ],
+        "rule": "B04-03",
+        "section": "확장"
+      }
     }
   ]
 }
