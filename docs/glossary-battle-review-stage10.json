@@ -494,6 +494,17 @@
       "clicked": "term-targeting",
       "errors": []
     },
-    "assetCheck": "pending"
+    "assetCheck": {
+      "distinctFiles": 53,
+      "passed": 50,
+      "pending": 3,
+      "unverified": [
+        "/components/concept-battle-example-damage.webp",
+        "/components/damage-01.webp",
+        "/components/concept-repair-barge.webp"
+      ],
+      "reason": "Cloudflare Worker subrequest quota, not a file response failure",
+      "method": "HTTP success and RIFF/WEBP signature; not visual inspection"
+    }
   }
 }
