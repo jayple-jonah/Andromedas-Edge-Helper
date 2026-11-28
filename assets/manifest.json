@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "0.9.33",
-  "sourceSha256": "5e0aa42318856ae0baa7588b688cc06a8cac0f83e6586f473658e43b1e535d73",
+  "sourceVersion": "0.9.34",
+  "sourceSha256": "311f8be3645232580055b844ca6cad4f7465adf1b9c9e06821bcd8b00055691a",
   "assets": [
     {
       "group": "symbols",
@@ -4691,6 +4691,240 @@
           292
         ],
         "rule": "B10-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-reactor.webp",
+      "path": "/components/module-concept-reactor.webp",
+      "bytes": 10466,
+      "sha256": "92285e90aa9439eecaf9aef438f3cef12bf8fe61f54c4e40e1eec4a3d7da9157",
+      "source": {
+        "doc": "B1",
+        "page": 12,
+        "box": [
+          26,
+          484,
+          90,
+          546
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-shipwright.webp",
+      "path": "/components/module-concept-shipwright.webp",
+      "bytes": 11586,
+      "sha256": "b86965e583895932eae75032ea17d27b0a155341505cb3eceab83c4430b564c8",
+      "source": {
+        "doc": "B1",
+        "page": 12,
+        "box": [
+          26,
+          546,
+          90,
+          608.6666666666666
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-treasury.webp",
+      "path": "/components/module-concept-treasury.webp",
+      "bytes": 10338,
+      "sha256": "84af623fb575f991b734620e121403c3f7ab0c47656f906aa1bc886e6144094a",
+      "source": {
+        "doc": "B1",
+        "page": 12,
+        "box": [
+          26,
+          608,
+          90,
+          670.6666666666666
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-architect.webp",
+      "path": "/components/module-concept-architect.webp",
+      "bytes": 12044,
+      "sha256": "6006379deadc9a8dd863c7a574ceefa2613fc6e7428c1123fd85f9b26f5726a5",
+      "source": {
+        "doc": "B1",
+        "page": 12,
+        "box": [
+          26,
+          670.6666666666666,
+          90,
+          733.3333333333334
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-slotting.webp",
+      "path": "/components/module-concept-slotting.webp",
+      "bytes": 47582,
+      "sha256": "b69fc5f647338f2ba03f411f755ccbef5b4d10e8772ba25cb798ffd3d94a7979",
+      "source": {
+        "doc": "B1",
+        "page": 13,
+        "box": [
+          322,
+          514,
+          578.6666666666666,
+          608
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-main.webp",
+      "path": "/components/module-concept-main.webp",
+      "bytes": 6284,
+      "sha256": "1f0501fe52df968215ee9e37dde6f36359fbcc71be59a4ca530fedfe3fa30ec4",
+      "source": {
+        "doc": "A",
+        "page": 18,
+        "box": [
+          33.333333333333336,
+          194,
+          76.66666666666667,
+          238
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-relic.webp",
+      "path": "/components/module-concept-relic.webp",
+      "bytes": 6836,
+      "sha256": "ee84b8b53edac07c66206020ad382544a51f28c7292324bfc1786c0d07a26c83",
+      "source": {
+        "doc": "A",
+        "page": 18,
+        "box": [
+          33.333333333333336,
+          258.6666666666667,
+          76.66666666666667,
+          303.3333333333333
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-explosive.webp",
+      "path": "/components/module-concept-explosive.webp",
+      "bytes": 7008,
+      "sha256": "4c5364f08f4cb1533c26b2eaf71e696c50ba731b2c57839e10a45a28a9ae03df",
+      "source": {
+        "doc": "A",
+        "page": 18,
+        "box": [
+          33.333333333333336,
+          376,
+          76.66666666666667,
+          420
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-metamorphosis.webp",
+      "path": "/components/module-concept-metamorphosis.webp",
+      "bytes": 6258,
+      "sha256": "5fe08a75976d21c01611ff0040ee6aff0ee1f1763ddad4f7c7364702cfcd2b4a",
+      "source": {
+        "doc": "A",
+        "page": 18,
+        "box": [
+          33.333333333333336,
+          480,
+          76.66666666666667,
+          524
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-obliterated.webp",
+      "path": "/components/module-concept-obliterated.webp",
+      "bytes": 5536,
+      "sha256": "d5a461d30ad81ab8fc904dbbe2659afe1341422bb8534a3a9378c6750d538686",
+      "source": {
+        "doc": "A",
+        "page": 18,
+        "box": [
+          33.333333333333336,
+          642.6666666666666,
+          76.66666666666667,
+          686.6666666666666
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-output.webp",
+      "path": "/components/module-concept-output.webp",
+      "bytes": 5752,
+      "sha256": "346d7b36d5a1e3baae22aad4c3cc14b1ba259412b9216e85e4f0b1c8163f3213",
+      "source": {
+        "doc": "A",
+        "page": 18,
+        "box": [
+          317.3333333333333,
+          415.3333333333333,
+          360.6666666666667,
+          458.6666666666667
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-choice.webp",
+      "path": "/components/module-concept-choice.webp",
+      "bytes": 5826,
+      "sha256": "82efd903d22d09f736d2f49ab38eedc12162f61570f222de712e62d7ae9b85d3",
+      "source": {
+        "doc": "A",
+        "page": 18,
+        "box": [
+          317.3333333333333,
+          512.6666666666666,
+          360.6666666666667,
+          556.6666666666666
+        ],
+        "rule": "B11-01"
+      }
+    },
+    {
+      "group": "components",
+      "key": "module-concept-input.webp",
+      "path": "/components/module-concept-input.webp",
+      "bytes": 6276,
+      "sha256": "0d5d5080829f96a0ca50294b0fbc224e1a5bc349e7758e96b18ff19cf5ba0f27",
+      "source": {
+        "doc": "A",
+        "page": 18,
+        "box": [
+          317.3333333333333,
+          675.3333333333334,
+          360.6666666666667,
+          719.3333333333334
+        ],
+        "rule": "B11-01"
       }
     }
   ]
