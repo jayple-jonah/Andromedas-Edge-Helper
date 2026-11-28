@@ -30,6 +30,7 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
  }
  function openRule(id,button){
    const r=sourceRules.get(id);if(!r)return;
+   if(/^I01-\d{2}$/.test(id)){if(dialog.open)dialog.close();const trigger=document.createElement('button');trigger.type='button';trigger.dataset.aeIcon=id.slice(4);trigger.hidden=true;document.body.append(trigger);trigger.click();trigger.remove();return;}
    if(active(r)){if(dialog.open)dialog.close();go(id);return;}
    opener=button;parentDialog=button?.closest('dialog')||null;
    dialog.innerHTML='<div class="dialog-bar"><strong id="aeGlossaryPilotTitle">'+e(r.title)+'</strong><button type="button" data-ae-gloss-close>닫기 ×</button></div><p>현재 설정에 적용되지 않는 규칙입니다. 게임 설정은 변경하지 않습니다.</p><p>'+e(r.en)+'</p><div class="source">'+r.refs.map(x=>'<div>'+e(x.join(' · '))+'</div>').join('')+'</div>';
