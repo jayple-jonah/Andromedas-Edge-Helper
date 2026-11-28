@@ -467,5 +467,22 @@
     "Base pp.21–23 and prior revision register R04/R05 checked; expansion and specific card exceptions not exhaustively checked",
     "Independent name/alias index tested; full app browser checks pending",
     "No production deployment"
-  ]
+  ],
+  "preview": {
+    "url": "https://andromedas-edge-glossary-pilot-review-v0945.purewater198.workers.dev/#play-battle",
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "flowPassed": 14,
+      "flowTotal": 14,
+      "individualPassed": 72,
+      "individualTotal": 72,
+      "clicked": "term-targeting",
+      "errors": []
+    },
+    "desktop": "pending",
+    "assetCheck": "pending"
+  }
 }
