@@ -3,13 +3,13 @@
 비공식 한글 규칙 도우미. 운영: https://andromedas-edge-helper.pages.dev/
 
 ## 기준 버전
-- v0.9.39 (2026-11-28)
-- Cloudflare Pages production deployment: 271d3226-b035-436a-9dcc-5bc9cad22c70
-- 운영 소스 Worker SHA-256: 8756cd3c1dd270df9b33b54c17c411a6fcad181d93231e4d4ff3bfa61c877392
+- v0.9.41 (2026-11-28)
+- Cloudflare Pages production deployment: 291b6b36-85cf-4d5a-bebd-65c55765e6a8
+- 운영 소스 Worker SHA-256: 849912e9bc5bcb8faffb042af1695dd2a3b6fa7f953d73d848d8e94040cf92fe
 - 원본 자산 보관 Worker SHA-256 (v0.9.34): 311f8be3645232580055b844ca6cad4f7465adf1b9c9e06821bcd8b00055691a
-- 운영 소스 Worker: andromedas-edge-helper-source-v0939 (ORIGINAL_ASSETS → andromedas-edge-helper-source-v0934)
+- 운영 소스 Worker: andromedas-edge-helper-source-v0941 (ORIGINAL_ASSETS → andromedas-edge-helper-source-v0934)
 - 기존 원본 자산 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0934 (변경 금지)
-- Pages 직접 업로드 Worker는 AE_SOURCE 서비스 바인딩으로 v0939를 호출합니다. scripts/build-delegated.mjs로 운영 코드를 재현합니다. 기존 inline build 스크립트와 자산 원장 유지.
+- Pages 직접 업로드 Worker는 AE_SOURCE 서비스 바인딩으로 v0941을 호출합니다. scripts/build-delegated.mjs로 운영 코드를 재현합니다. 기존 inline build 스크립트와 자산 원장 유지.
 - 규칙 381개, 구성물 이미지 203개, 심볼 52개(기본 44개 포함), 전체 자산 547개
 
 공개 저장소에는 앱 코드와 자산 목록만 저장합니다. 원본 규칙서 PDF 및 추출 이미지 바이너리는 포함하지 않습니다. 완전한 운영 빌드에는 권한 있는 Cloudflare 소스 보관소의 자산이 필요합니다.
@@ -99,3 +99,7 @@ v0.9.37: 이벤트트랙 26개 상세 팝업, 4종 덱, 즉시 3단계 및 턴 �
 v0.9.38: 전투 개요 28개 상세 팝업, 핵심 4개 원리, 6단계 처리, 숫자 예시 10개 팝업, 원문 p24 실제 전투 사례 및 2판 R05 처리 순서. 22개 원본 그림 파일 크기 및 SHA-256 22/22 일치. 모바일 390×844와 PC 1280×900 실제 Chromium에서 개발시설 21/21, 진보트랙 25/25, 이벤트트랙 26/26, 전투 28/28 팝업 검수 통과. 전투 개요 하단 935.55→809.59px 압축, 가로 넘침 0, 중첩 팝업 이전 및 확대 동작 정상. 기존 547개 자산과 이전 개념 화면 유지. Pages 운영 배포 성공 02bfbf89-adc0-47a3-93e3-2549f62071d7. 기본판 p21–24 원문 대조, 확장 및 부록 원문 재대조, 전체 이미지 디코딩/PWA 오프라인 전수검수는 미완료. 상세 docs/battle-concept-review-v0938.md.
 
 v0.9.39: 공용·개인 준비와 진행 화면 9개를 단계별 핵심과 항목별 팝업으로 개편. 기존 진행 규칙 45개 연결 유지. 조건·예외·원문·도해 확대와 관련 규칙 이동을 지원하며 유니티·제네시스와 선택 규칙을 해당 단계에서 확인할 수 있습니다. 모바일 390×844와 PC 1280×900에서 진행 팝업 103개를 검수했고 320px에서 가로 넘침을 확인했습니다. 앱 및 PWA 캐시 버전을 0.9.39로 갱신했습니다. 운영 배포 성공 271d3226-b035-436a-9dcc-5bc9cad22c70.
+
+v0.9.40: 아이콘 52종 목록과 용어 설명을 정리했습니다. 운영 배포 7e765871-fc17-47d4-b7be-f0c9fcf50046. 상세 docs/icon-grid-review-v0940.md.
+
+v0.9.41: 공용·개인 준비와 진행의 그림이 연결된 팝업에서 원본 도해를 본문과 함께 표시합니다. 새로고침은 설정의 앱 관리로 옮기고 고정 기본판 옵션 및 중복 링크를 정리했습니다. 상단 이름은 안드로메다 엣지, 설치 이름과 홈 화면 제목은 안드로메다 엣지 헬퍼입니다. 모바일·PC 팝업, 이미지 로딩 및 설정 변경 검수. 운영 배포 성공 291b6b36-85cf-4d5a-bebd-65c55765e6a8.
