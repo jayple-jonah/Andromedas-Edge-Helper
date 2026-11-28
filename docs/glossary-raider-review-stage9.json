@@ -345,7 +345,18 @@
       "clicked": "term-activate-region",
       "errors": []
     },
-    "desktop": "pending",
+    "desktop": {
+      "viewport": [
+        1280,
+        900
+      ],
+      "flowPassed": 11,
+      "flowTotal": 11,
+      "individualPassed": 48,
+      "individualTotal": 48,
+      "clicked": "term-activate-region",
+      "errors": []
+    },
     "assetCheck": "pending"
   }
 }
