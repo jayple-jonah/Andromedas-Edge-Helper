@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "0.9.6",
-  "sourceSha256": "09a870b65719393ab958796a20e833189ddc4f4cad71fc542a830d612c5a53e9",
+  "sourceVersion": "0.9.7",
+  "sourceSha256": "bc11ae9f28c62f712967e37c0820ab4df1ae03db6470d20e60de525becb74c43",
   "assets": [
     {
       "group": "symbols",
@@ -1744,6 +1744,27 @@
       "path": "/icon-512.png",
       "bytes": 4042,
       "sha256": "64600b432711613bf0e3c860db3df74e2aee14c12df60d778a17b1f86d4f728b"
+    },
+    {
+      "group": "symbols",
+      "key": "45",
+      "path": "/symbols/45.webp",
+      "bytes": 708,
+      "sha256": "621df9a0cde19a4b9ecfe38e9663007bd7dce5a96ade6768640a600abaf6a26b"
+    },
+    {
+      "group": "symbols",
+      "key": "46",
+      "path": "/symbols/46.webp",
+      "bytes": 1038,
+      "sha256": "0e06f62b59b137a075f5ea81097239c56f59232327d2f7cd29c5ddb80bbd80de"
+    },
+    {
+      "group": "symbols",
+      "key": "47",
+      "path": "/symbols/47.webp",
+      "bytes": 452,
+      "sha256": "06dff9e1b3971c2ccdb0b82ca79d8c001f5f356e7ee1103e64c09dd33d3b1a36"
     }
   ]
 }
