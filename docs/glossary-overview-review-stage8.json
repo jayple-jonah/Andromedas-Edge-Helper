@@ -285,7 +285,19 @@
       "bytes": 802078,
       "method": "Preview Worker fetch from original assets, HTTP success and RIFF/WEBP signature; not browser decoding or visual inspection"
     },
-    "mobile": "initial 429; retry pending",
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "flowPassed": 11,
+      "flowTotal": 11,
+      "individualPassed": 40,
+      "individualTotal": 40,
+      "clicked": "term-active-player",
+      "errors": [],
+      "initialRateLimitResolved": true
+    },
     "desktop": "pending"
   }
 }
