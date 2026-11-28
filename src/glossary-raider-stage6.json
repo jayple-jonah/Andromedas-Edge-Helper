@@ -1,0 +1,304 @@
+[
+  {
+    "id": "term-raider",
+    "name": "약탈자",
+    "en": "Raider",
+    "aliases": [
+      "Raiders"
+    ],
+    "summary": "플레이어와 독립적으로 지도에 등장하고 공습·전투에 참가하는 상대입니다.",
+    "detail": "약탈자 카드의 사거리·무기·조준·방패·시작 지역·특수 능력을 확인합니다. 일반 약탈자는 다른 등급 약탈자와 같은 지역을 점유할 수 없습니다.",
+    "relatedRules": [
+      "B07-01",
+      "B07-02",
+      "B07-03",
+      "A03-00"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "11",
+        "section": "Raider Strike / Raiders / Placing New Raiders"
+      }
+    ],
+    "image": "/components/raider-card-01.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  },
+  {
+    "id": "term-raider-strike",
+    "name": "약탈자 공습",
+    "en": "Raider Strike",
+    "aliases": [
+      "공습"
+    ],
+    "summary": "지역 활성화 직후 사거리와 점유 조건을 확인하여 약탈자가 활성 지역으로 이동하는 단계입니다.",
+    "detail": "활성 지역에 약탈자가 없고 공습 가능한 약탈자가 있으면 활성 플레이어가 하나를 선택합니다. S급 군집 및 카드의 특수 예외는 별도 확인합니다.",
+    "relatedRules": [
+      "B07-03",
+      "B07-04",
+      "B07-05",
+      "B07-06"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "11",
+        "section": "Raider Strike / Raiders / Placing New Raiders"
+      }
+    ],
+    "image": "/components/raider-standees-01.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  },
+  {
+    "id": "term-swarm",
+    "name": "군집",
+    "en": "Swarm",
+    "aliases": [
+      "S급 군집"
+    ],
+    "summary": "S급 약탈자가 같은 지역에 함께 있을 수 있게 하는 능력입니다.",
+    "detail": "활성 지역에 S급 약탈자가 있으면 사거리 내 추가 S급의 공습을 확인합니다. 비어 있는 지역에서 S급을 공습 대상으로 선택하면 공습 가능한 S급들이 함께 이동합니다.",
+    "relatedRules": [
+      "B07-01",
+      "B07-03",
+      "B07-04"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "11",
+        "section": "Raider Strike / Raiders / Placing New Raiders"
+      }
+    ],
+    "image": "/components/raider-standees-01.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  },
+  {
+    "id": "term-raider-class",
+    "name": "약탈자 등급",
+    "en": "Raider Class",
+    "aliases": [
+      "약탈자 클래스"
+    ],
+    "summary": "약탈자 카드를 구분하는 S·A·B·C·D 등급입니다.",
+    "detail": "기본판의 일반 약탈자 배치 및 공습에서는 등급별 점유 제한과 S급 군집 예외를 적용합니다.",
+    "relatedRules": [
+      "B07-01",
+      "B07-02",
+      "B07-04"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "11",
+        "section": "Raider Strike / Raiders / Placing New Raiders"
+      }
+    ],
+    "image": "/components/raider-card-01.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  },
+  {
+    "id": "term-random-nebula",
+    "name": "무작위 성운",
+    "en": "Random Nebula",
+    "aliases": [
+      "무작위성운"
+    ],
+    "summary": "주사위를 굴려 나온 눈과 같은 번호의 성운을 정하는 방식입니다.",
+    "detail": "약탈자의 등장 위치를 결정할 때 사용합니다. 선택한 특수 지역이나 약탈자 카드의 예외를 확인합니다.",
+    "relatedRules": [
+      "B07-02",
+      "B07-06",
+      "B04-04"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "11",
+        "section": "Raider Strike / Raiders / Placing New Raiders"
+      }
+    ],
+    "image": "/components/concept-nebula.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  },
+  {
+    "id": "term-raider-spawn",
+    "name": "약탈자 등장",
+    "en": "Placing New Raiders",
+    "aliases": [
+      "새 약탈자 등장",
+      "약탈자 배치"
+    ],
+    "summary": "이벤트의 지시에 따라 약탈자 카드를 확인하고 해당 기물을 지도에 배치하는 처리입니다.",
+    "detail": "지정 등급의 약탈자가 이미 지도에 있으면 일반적으로 S급 약탈자 두 기를 대신 배치합니다. 공급이 부족하면 가능한 수만 배치하며 점유 제한과 개별 카드 예외를 적용합니다.",
+    "relatedRules": [
+      "B07-02",
+      "B07-08",
+      "B14-01"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "11",
+        "section": "Raider Strike / Raiders / Placing New Raiders"
+      }
+    ],
+    "image": "/components/raider-card-01.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  },
+  {
+    "id": "term-battle",
+    "name": "전투",
+    "en": "Battle",
+    "aliases": [],
+    "summary": "발사 턴 마지막 단계에서 활성 지역에 적대 세력이 함께 있을 때 진행하는 판정입니다.",
+    "detail": "활성 플레이어의 함선이 그곳에 없어도 전투가 발생할 수 있습니다. 다른 지역의 적대 세력 공존만으로 전투를 시작하지 않습니다.",
+    "relatedRules": [
+      "B07-07",
+      "B15-01",
+      "B15-03"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "11,21",
+        "section": "Battle / Ship Specs"
+      }
+    ],
+    "image": "/components/concept-battle-order.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  },
+  {
+    "id": "term-escalation",
+    "name": "확전",
+    "en": "Escalation",
+    "aliases": [
+      "전투 확전"
+    ],
+    "summary": "전투의 첫 단계에서 사거리 내 함선을 활성 지역으로 합류시키는 이동입니다.",
+    "detail": "활성 플레이어부터 순서대로 각 플레이어가 한 번씩 합류 여부를 결정합니다. 성운에는 항해 능력이 필요합니다.",
+    "relatedRules": [
+      "B15-03",
+      "B10-01"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "21",
+        "section": "Battle / Escalation"
+      }
+    ],
+    "image": "/components/concept-battle-escalation.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  },
+  {
+    "id": "term-weapons",
+    "name": "무기 수치",
+    "en": "Weapons Value",
+    "aliases": [
+      "무기값"
+    ],
+    "summary": "함선이 전투에 제공하는 기본 주사위 수를 나타내는 제원입니다.",
+    "detail": "참가 함선의 무기 수치를 합하고 시설·에너지 등 별도 보너스를 반영합니다. 기본판 전투의 주사위 상한은 6개입니다.",
+    "relatedRules": [
+      "B10-01",
+      "B15-05"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "15,21",
+        "section": "Battle / Ship Specs"
+      }
+    ],
+    "image": "/components/concept-battle-dice-count.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  },
+  {
+    "id": "term-targeting",
+    "name": "조준",
+    "en": "Targeting",
+    "aliases": [
+      "조준값",
+      "Targeting Value"
+    ],
+    "summary": "전투에서 각 주사위에 적용하는 최소 눈을 나타내는 수치입니다.",
+    "detail": "기본판은 참가 함선 수와 조준 보너스를 더하여 최대 5까지 적용합니다. 조준 미만의 눈은 조건을 충족할 때까지 다시 굴립니다. 개별 약탈자 및 확장 예외는 별도 확인합니다.",
+    "relatedRules": [
+      "B10-01",
+      "B15-05",
+      "B15-06"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "21–22",
+        "section": "Battle / Ship Specs"
+      }
+    ],
+    "image": "/components/concept-battle-reroll.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  },
+  {
+    "id": "term-shields",
+    "name": "방패",
+    "en": "Shields",
+    "aliases": [
+      "보호막",
+      "Shield"
+    ],
+    "summary": "피해를 받아 함선이 고철 처리장으로 보내지는 것을 막는 방어 제원입니다.",
+    "detail": "남은 방패와 피해 표식에 따라 피해를 처리합니다. 구체적인 피해·수리 순서는 관련 규칙을 확인합니다.",
+    "relatedRules": [
+      "B10-01",
+      "B16-01",
+      "B16-02",
+      "I01-08"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "15",
+        "section": "Starships / Ship Specs"
+      }
+    ],
+    "image": "/components/concept-ship-shields.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  },
+  {
+    "id": "term-raider-reward",
+    "name": "약탈자 보상",
+    "en": "Raider Reward",
+    "aliases": [
+      "약탈자 승리 보상"
+    ],
+    "summary": "약탈자를 전투에서 패배시킨 승리 플레이어가 카드에 따라 받는 보상입니다.",
+    "detail": "S급 약탈자 여러 기를 함께 패배시켜도 보상은 한 번만 획득합니다. 엑소테크 등 확장판 대체 보상은 별도 적용합니다.",
+    "relatedRules": [
+      "B07-08",
+      "B15-07",
+      "G02-02"
+    ],
+    "source": [
+      {
+        "document": "기본판 최종 영문 규칙서",
+        "page": "22",
+        "section": "Outcome"
+      }
+    ],
+    "image": "/components/raider-card-01.webp",
+    "category": "약탈자·전투",
+    "status": "next batch; base text compared, expansion exceptions and image verification pending"
+  }
+]
