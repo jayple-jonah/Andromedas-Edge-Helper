@@ -2,9 +2,10 @@
   "schema": 1,
   "source": {
     "branch": "glossary-search-foundation-v0944",
-    "blob": "8531685b58ce3240f7437fc06c10a19eebe07efa",
+    "blob": "0e91ab4f1e1440b74e35b161baa17927c68388e8",
     "mainBlob": "79f0bbbb88f08824342fa047a36230ff57f94b65",
-    "baselinePreserved": false
+    "baselinePreserved": true,
+    "testedBeforeRebase": "8531685b58ce3240f7437fc06c10a19eebe07efa"
   },
   "preview": "https://andromedas-edge-glossary-pilot-review-v0945.purewater198.workers.dev/",
   "browserRuns": [
@@ -181,5 +182,12 @@
     "Inactive expansion title searchable, reference detail coverage not complete",
     "No production deployment by this task. Pages canonical deployment reported ccc57717-1c9a-49a8-9038-1f1ec1552a68 while README reports 5df2cf27-f459-4113-ac87-a75c24729375; reconcile before production integration",
     "Local clone DNS failure and intermittent Cloudflare browser API 429. Separate preview Worker created; existing source and asset Worker untouched."
-  ]
+  ],
+  "rebase": {
+    "preservedLatestMain": true,
+    "retestedMobile": "16/16",
+    "retestedDesktop": "16/16",
+    "harness": "scripts/glossary-browser-smoke.html",
+    "previewDeployment": "andromedas-edge-glossary-pilot-review-v0945"
+  }
 }
