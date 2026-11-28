@@ -523,7 +523,22 @@
       "clicked": "term-moon-slot",
       "errors": []
     },
-    "desktop": "pending",
-    "assetCheck": "pending"
+    "desktop": {
+      "viewport": [
+        1280,
+        900
+      ],
+      "flowPassed": 16,
+      "flowTotal": 16,
+      "individualPassed": 80,
+      "individualTotal": 80,
+      "clicked": "term-moon-slot",
+      "errors": []
+    },
+    "assetCheck": {
+      "previouslyVerified": 58,
+      "newFiles": 2,
+      "pending": "429 initial limit"
+    }
   }
 }
