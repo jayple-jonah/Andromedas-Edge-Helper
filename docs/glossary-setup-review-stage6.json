@@ -371,7 +371,33 @@
         "width"
       ]
     },
-    "desktop": "initial request HTTP 429; pending retry",
+    "desktop": {
+      "viewport": [
+        1280,
+        900
+      ],
+      "passed": 14,
+      "total": 14,
+      "clicked": "term-event-deck",
+      "errors": [],
+      "checks": [
+        "setup route",
+        "event board trigger",
+        "original popup",
+        "setup inline term",
+        "term popup",
+        "central detail",
+        "return route",
+        "original popup restored",
+        "발전 트랙",
+        "종료 표식",
+        "B02-02",
+        "발견토큰",
+        "패권 토큰",
+        "width"
+      ],
+      "initialRateLimitResolved": true
+    },
     "imageDecode": "not tested"
   }
 }
