@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "0.9.10",
-  "sourceSha256": "77b36842fcd3eedd5aafc319efea640b11be31fc9b9ffb12adc74e61563d9085",
+  "sourceVersion": "0.9.11",
+  "sourceSha256": "074a9fc5460f70ab2d939bdbc4b155bec1f8f494457a371224244401b1010a2b",
   "assets": [
     {
       "group": "symbols",
@@ -1765,6 +1765,41 @@
       "path": "/symbols/47.webp",
       "bytes": 452,
       "sha256": "06dff9e1b3971c2ccdb0b82ca79d8c001f5f356e7ee1103e64c09dd33d3b1a36"
+    },
+    {
+      "group": "symbols",
+      "key": "48",
+      "path": "/symbols/48.webp",
+      "bytes": 878,
+      "sha256": "fbdbdd5ec760e94b76e94008b6c78cf06534b82eed06b8c8ca049f627a6c663c"
+    },
+    {
+      "group": "symbols",
+      "key": "49",
+      "path": "/symbols/49.webp",
+      "bytes": 1104,
+      "sha256": "4b6818c84efadf7a1599f3da51ef9e8b0a8b1536928e346d79c1d38ecc14335a"
+    },
+    {
+      "group": "symbols",
+      "key": "50",
+      "path": "/symbols/50.webp",
+      "bytes": 732,
+      "sha256": "7621d0c8b5a01752e3c5e1698dbb925a0f700abf8e4367e4525af70264437714"
+    },
+    {
+      "group": "symbols",
+      "key": "51",
+      "path": "/symbols/51.webp",
+      "bytes": 620,
+      "sha256": "9470e0148da41850958924798fa0c3b880c4f22d7d429381f5f89434ba523d40"
+    },
+    {
+      "group": "symbols",
+      "key": "52",
+      "path": "/symbols/52.webp",
+      "bytes": 646,
+      "sha256": "e95255bb5871f55e074a245727e73f77b5f7691a5c101fb6f461ca6ab84e3517"
     }
   ]
 }
