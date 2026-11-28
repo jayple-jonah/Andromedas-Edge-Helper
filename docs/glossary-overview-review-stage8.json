@@ -298,6 +298,17 @@
       "errors": [],
       "initialRateLimitResolved": true
     },
-    "desktop": "pending"
+    "desktop": {
+      "viewport": [
+        1280,
+        900
+      ],
+      "flowPassed": 11,
+      "flowTotal": 11,
+      "individualPassed": 40,
+      "individualTotal": 40,
+      "clicked": "term-active-player",
+      "errors": []
+    }
   }
 }
