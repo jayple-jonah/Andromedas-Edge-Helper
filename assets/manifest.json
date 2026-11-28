@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "0.9.20",
-  "sourceSha256": "fc44736cfdae5044c807ce5785f164e519cb6ffdbe0272b13bb804a90a41d36f",
+  "sourceVersion": "0.9.21",
+  "sourceSha256": "2da4854586b82f4920e86a531e909767fbc05aa7fcc8357f6f74fcdd7d791d76",
   "assets": [
     {
       "group": "symbols",
@@ -1926,6 +1926,1245 @@
       "path": "/components/appendix-faction-18.webp",
       "bytes": 20952,
       "sha256": "f1641576da3ad51db7bdca648321dec1527cdb1af3cc1f5972bf4fad6ebb3530"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-31.webp",
+      "path": "/components/appendix-tactics-31.webp",
+      "bytes": 5984,
+      "sha256": "a0606a8d17d968d8135d575e8a89286376790f7134e9029ea86426f52d887ce5"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-32.webp",
+      "path": "/components/appendix-tactics-32.webp",
+      "bytes": 6152,
+      "sha256": "48a7e6676f6601c48b4610e2a180a958f84ac827a1385a79f132ff9cf7a3c20c"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-33.webp",
+      "path": "/components/appendix-tactics-33.webp",
+      "bytes": 6256,
+      "sha256": "e1beb81951ed6565ef9194d1a7e3d0d861509c96f1f6965a0b397ebb7c0ad434"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-34.webp",
+      "path": "/components/appendix-tactics-34.webp",
+      "bytes": 5978,
+      "sha256": "b99be2317844fe5dea358a72eb7caa86c1a8a2626144b2462809e5bbdbd06475"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-35.webp",
+      "path": "/components/appendix-tactics-35.webp",
+      "bytes": 6296,
+      "sha256": "ae5c11a9ef3baae5459c47bff41bf15d0e66464c219b5cb41f094ee9b79c5b83"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-36.webp",
+      "path": "/components/appendix-tactics-36.webp",
+      "bytes": 5784,
+      "sha256": "a79add3e39465987871a1d209878d6b8296862ec3cb6e4bc0bab1d41d12f552e"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-37.webp",
+      "path": "/components/appendix-tactics-37.webp",
+      "bytes": 5802,
+      "sha256": "f7db68688644439b1c965f7695caa57c52f37515da27eb0e8ce6ec0962bd8d03"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-38.webp",
+      "path": "/components/appendix-tactics-38.webp",
+      "bytes": 5994,
+      "sha256": "6bd38edc25e849df1d1c44e869d243595792e4f29e07cb2d54f202cc63362386"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-39.webp",
+      "path": "/components/appendix-tactics-39.webp",
+      "bytes": 6026,
+      "sha256": "9e2f60852153356c2a067a2a1fe8b616980338c2cc4f44f247711de887a09b2b"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-40.webp",
+      "path": "/components/appendix-tactics-40.webp",
+      "bytes": 6020,
+      "sha256": "2680f2eed34ecceffc5c482f06669eefbebf2d1a940cfbeafe1aa77b661fbb55"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-41.webp",
+      "path": "/components/appendix-tactics-41.webp",
+      "bytes": 5472,
+      "sha256": "b507abeb32be24bce92b2c72b35f84886ce68a0bc4ba06caf662c0d270df7a04"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-42.webp",
+      "path": "/components/appendix-tactics-42.webp",
+      "bytes": 5322,
+      "sha256": "1b23bfa88e2dc3af30aeaff47775122034450974cd23c47621febafa0abae63b"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-43.webp",
+      "path": "/components/appendix-tactics-43.webp",
+      "bytes": 5610,
+      "sha256": "ac5497eac1614b019d3d067a834b4f0707dfe0a85747053a4c3a4d1f166088f4"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-44.webp",
+      "path": "/components/appendix-tactics-44.webp",
+      "bytes": 5448,
+      "sha256": "48521f91242afc8b6526862b5f7921d04542cf594e6a46f27f03192ed03b46e7"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-45.webp",
+      "path": "/components/appendix-tactics-45.webp",
+      "bytes": 5328,
+      "sha256": "1ddc2c533db94b5cf7e7f6541854151d73575f64b469935860a9a8a4f206bdd1"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-46.webp",
+      "path": "/components/appendix-tactics-46.webp",
+      "bytes": 5542,
+      "sha256": "1ab74939445d6a7e0e6c97b299aebacb2df284590d0a82326f14af5bf450ea1a"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-47.webp",
+      "path": "/components/appendix-tactics-47.webp",
+      "bytes": 5058,
+      "sha256": "a1ab7dd55da873e832af3dfa8c1f1ec2970ede6c2c03e834de7cb05dda1dc59f"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-48.webp",
+      "path": "/components/appendix-tactics-48.webp",
+      "bytes": 5392,
+      "sha256": "7bd0b4d0f914b4646d8321f5cd68cd8e0c62333748e3b26bcc45723bd66b8d25"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-49.webp",
+      "path": "/components/appendix-tactics-49.webp",
+      "bytes": 5886,
+      "sha256": "3244c726e2d5a33bd0d7a040f845f57ce985b32359699b82559df313176334f1"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-50.webp",
+      "path": "/components/appendix-tactics-50.webp",
+      "bytes": 5506,
+      "sha256": "23907a50c5fbf0650b2003d0668d3990a3f1cbb010929282df2020900b4fe3ef"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-51.webp",
+      "path": "/components/appendix-tactics-51.webp",
+      "bytes": 5430,
+      "sha256": "6c2ead0b029886fc377e88f5637241b65ce8f1c21e9ca8ce07d33861cc9a6943"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-52.webp",
+      "path": "/components/appendix-tactics-52.webp",
+      "bytes": 5644,
+      "sha256": "de0514fe7a3a759b5005d42a2f7fa45b371b3a60bdc014709280913cd6d99099"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-53.webp",
+      "path": "/components/appendix-tactics-53.webp",
+      "bytes": 5406,
+      "sha256": "1b0a994db67bea2be5ed66a58a73c310abc5c825df96fd3cdcae45f2604637c6"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-54.webp",
+      "path": "/components/appendix-tactics-54.webp",
+      "bytes": 6080,
+      "sha256": "728f9810e16cbe09747c79fbc130acb438d579b5aecb9a98a6ec4c5a4440a02a"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-55.webp",
+      "path": "/components/appendix-tactics-55.webp",
+      "bytes": 5452,
+      "sha256": "21ed90d13e54d8401f16e3b0f1835315d5fc4928893ee0e66b947815c6e69f32"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-56.webp",
+      "path": "/components/appendix-tactics-56.webp",
+      "bytes": 6022,
+      "sha256": "0cfde590a1dbd04ad55d9321584a85af1833b9a39747292421561226a14d9152"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-57.webp",
+      "path": "/components/appendix-tactics-57.webp",
+      "bytes": 5376,
+      "sha256": "7a75459366a2fd0ee69bd699194b08fc4067272aa60bf9f31d1897e75a91095a"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-58.webp",
+      "path": "/components/appendix-tactics-58.webp",
+      "bytes": 5616,
+      "sha256": "2e7f1cca27a498c2a36b94113e8a8f009144c08a2249f3000d003a1eb53666b2"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-59.webp",
+      "path": "/components/appendix-tactics-59.webp",
+      "bytes": 5090,
+      "sha256": "99d3eb5992d27b4816e3382ccc4e269152d86b6b68856003e7023e2ebd48efc5"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-60.webp",
+      "path": "/components/appendix-tactics-60.webp",
+      "bytes": 5582,
+      "sha256": "b2dfe48cd6be66cda8e44e55f4ba28922367402e7f1f9ba12d5172a09ed60d91"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-61.webp",
+      "path": "/components/appendix-tactics-61.webp",
+      "bytes": 5474,
+      "sha256": "fa8190177e246f62db0797e7eb4aa7070c6cf49cd91039bf78c146db5e585645"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-62.webp",
+      "path": "/components/appendix-tactics-62.webp",
+      "bytes": 5038,
+      "sha256": "f73592a9216eede69782259824485efa10706293a3f27a3cb27b2a4cc92a3b98"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-63.webp",
+      "path": "/components/appendix-tactics-63.webp",
+      "bytes": 4896,
+      "sha256": "1362836ad99a5e0f81dfc62a03f2d063bf6e88be523f8fd6825bb6648236004f"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-64.webp",
+      "path": "/components/appendix-tactics-64.webp",
+      "bytes": 4958,
+      "sha256": "f4c45f076e462ba136d20283255ebc5630bbe7463b397575280f3a06071d58af"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-65.webp",
+      "path": "/components/appendix-tactics-65.webp",
+      "bytes": 5392,
+      "sha256": "18afc12016a28e3ec124f22bc64c83ff1134ee7c11620d43b104a8aec6fe9e4d"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-66.webp",
+      "path": "/components/appendix-tactics-66.webp",
+      "bytes": 4848,
+      "sha256": "0834395c9acfcdfb4061977202114c77718c33793f7db6d2c7229f27310f9a75"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-67.webp",
+      "path": "/components/appendix-tactics-67.webp",
+      "bytes": 4640,
+      "sha256": "2974dcac24699df64a93c4b7aaa0378be5c6c850cf93032ae8d266baaeafa03c"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-68.webp",
+      "path": "/components/appendix-tactics-68.webp",
+      "bytes": 4990,
+      "sha256": "3c35a318b6922a0cc8e9d06adbc385a7cdbc648ccae332d83ea5f8a6991b8dde"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-69.webp",
+      "path": "/components/appendix-tactics-69.webp",
+      "bytes": 4664,
+      "sha256": "bd723946b1b1940df21792d1dc37006feef6a89098a66452b6e829f23459de6c"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-70.webp",
+      "path": "/components/appendix-tactics-70.webp",
+      "bytes": 4658,
+      "sha256": "625111de260c3eadda5b50c3e6423f31ceee1ba3b8b550eea53ca7f3db5d6874"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-71.webp",
+      "path": "/components/appendix-tactics-71.webp",
+      "bytes": 5072,
+      "sha256": "3368a7bc7bc9676b5db68d717409202d519be9563642cad3670b592a249a42b8"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-72.webp",
+      "path": "/components/appendix-tactics-72.webp",
+      "bytes": 5412,
+      "sha256": "21d8d87949d5110470bf525fc644c40480cc1ab1eaa51a98bedff00859ea4165"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-73.webp",
+      "path": "/components/appendix-tactics-73.webp",
+      "bytes": 4904,
+      "sha256": "804d503d0963c6026af8ff235e4b5e51e59f68ed8b2b784973a2acfb111cd7ff"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-01.webp",
+      "path": "/components/appendix-conflict-01.webp",
+      "bytes": 4440,
+      "sha256": "7bce7278d6f6d8c0f444ec2dccd9816ae567cdc1dc944286dff5b6ff0e7f92eb"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-02.webp",
+      "path": "/components/appendix-conflict-02.webp",
+      "bytes": 4824,
+      "sha256": "cb81f6fcacf0f83fafa825aa36aac64bbaf7d2c78642dfda3cc5215de1cabfd0"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-03.webp",
+      "path": "/components/appendix-conflict-03.webp",
+      "bytes": 5046,
+      "sha256": "c6a68ac64d1cceb0de92a4679e77dfaef70e17cd15b38e1647b846ebdf4f9207"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-04.webp",
+      "path": "/components/appendix-conflict-04.webp",
+      "bytes": 4092,
+      "sha256": "d9e920358067dc8abdc598c6e283110f10056a7b791e6e07fdbfde0ac7a465d0"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-05.webp",
+      "path": "/components/appendix-conflict-05.webp",
+      "bytes": 4612,
+      "sha256": "03bb17b3a149757ad80564e7ccd8b9513d0b674b01f6ba1513dbbc41a7535f73"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-06.webp",
+      "path": "/components/appendix-conflict-06.webp",
+      "bytes": 4318,
+      "sha256": "200e1e1bf1dac68da8d0e2e9292beec5d3b649c3051af099c479adb29215fc9b"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-07.webp",
+      "path": "/components/appendix-conflict-07.webp",
+      "bytes": 4908,
+      "sha256": "46c679c5e7d539c68c51ec8e27f5a5c890c484945e7273a71819221941988b96"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-08.webp",
+      "path": "/components/appendix-conflict-08.webp",
+      "bytes": 3396,
+      "sha256": "1b53498276fbcba6ef4c190cda65ca4573c1f43be444228269b1747949c0bb58"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-09.webp",
+      "path": "/components/appendix-conflict-09.webp",
+      "bytes": 4442,
+      "sha256": "2e3645260bbbdbb796955b514eef2d3b98634f5e4e1b32ce7a5e7cb6b580493a"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-10.webp",
+      "path": "/components/appendix-conflict-10.webp",
+      "bytes": 3850,
+      "sha256": "6071ccd97b4d7ccd49aeee033112b05559a297f1fa96d88e29f22c84b03faa37"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-11.webp",
+      "path": "/components/appendix-conflict-11.webp",
+      "bytes": 4306,
+      "sha256": "c112f4f18f15241f059c0fa74d3f3cad6ac3617814f7b135315977a0e12acafc"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-12.webp",
+      "path": "/components/appendix-conflict-12.webp",
+      "bytes": 4104,
+      "sha256": "87ffef8fb1e3fe6c1c82d5f40cf82aae48813d6111dd66efcbba05f79e2a9249"
+    },
+    {
+      "group": "components",
+      "key": "appendix-conflict-13.webp",
+      "path": "/components/appendix-conflict-13.webp",
+      "bytes": 4502,
+      "sha256": "93df57af9c70480b392749a1606d108b43cc82be1a133d504efe829e6cf98d31"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-23.webp",
+      "path": "/components/appendix-module-23.webp",
+      "bytes": 3624,
+      "sha256": "d2d5ddaf501b8ff3a0aaabb08f90adc1eccf21e2a40a0265cb1a5552ec60b0d9"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-24.webp",
+      "path": "/components/appendix-module-24.webp",
+      "bytes": 3478,
+      "sha256": "0f728b16f676a8f3a64d60e4466bf739f5881c849ca6ad1314c67b1dd6281959"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-25.webp",
+      "path": "/components/appendix-module-25.webp",
+      "bytes": 3492,
+      "sha256": "e4d65e1d3848473bd610786f0a7b2a966836ac521017f81d14a66721faaddb09"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-26.webp",
+      "path": "/components/appendix-module-26.webp",
+      "bytes": 3814,
+      "sha256": "de7da8b202eb6e484695d807a2926bb17031c905121e83f2ecb30b255ef68058"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-27.webp",
+      "path": "/components/appendix-module-27.webp",
+      "bytes": 3618,
+      "sha256": "7ac9786cae46b24adfa4f6a83a57a83b289482691399890a84ffca9050e479dd"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-28.webp",
+      "path": "/components/appendix-module-28.webp",
+      "bytes": 3764,
+      "sha256": "255e1745a42ce477c6c9d536e6d9e3755f403e3513b73ca5d2f0db3ba771f426"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-29.webp",
+      "path": "/components/appendix-module-29.webp",
+      "bytes": 3450,
+      "sha256": "73421025bf23e75393b5c4c4f89297b848af6d2e73bb78dc10462040378d8b0c"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-30.webp",
+      "path": "/components/appendix-module-30.webp",
+      "bytes": 3928,
+      "sha256": "4707a4388d42cd098034a711c87aee8c49f4ca299c2ec7644e964d3337cf8bd6"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-31.webp",
+      "path": "/components/appendix-module-31.webp",
+      "bytes": 3810,
+      "sha256": "d0b6bc3d06014235bf955b514816905c4577de978295ff4c48e560f6182f9135"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-32.webp",
+      "path": "/components/appendix-module-32.webp",
+      "bytes": 3740,
+      "sha256": "f7f1e53d9130b4ef12902eef067cf4885c91eb11e23991c942bde2c60803afba"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-33.webp",
+      "path": "/components/appendix-module-33.webp",
+      "bytes": 3696,
+      "sha256": "aec4bb48cf92778a6c484366eb125bbcde566cfe6d214b34330d17b9449afc84"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-34.webp",
+      "path": "/components/appendix-module-34.webp",
+      "bytes": 3674,
+      "sha256": "5262fa6ae10e246a2d804558d24c1bcaa318f7ead4be029a5144a0961edb39f9"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-35.webp",
+      "path": "/components/appendix-module-35.webp",
+      "bytes": 3644,
+      "sha256": "9d74e0253c8f6c6bb1a3aac59b08d2f2bb20d541af975ed22900b6cf206de578"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-36.webp",
+      "path": "/components/appendix-module-36.webp",
+      "bytes": 3910,
+      "sha256": "004ab62da9783b61ec88c8916a3368253c4e0ba049980e1d23c1c07b08ce8221"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-37.webp",
+      "path": "/components/appendix-module-37.webp",
+      "bytes": 3870,
+      "sha256": "e83b85c43c89cc1ea8b6e4a9012370154e1cc50f9424401627b976b171a77dd4"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-38.webp",
+      "path": "/components/appendix-module-38.webp",
+      "bytes": 3922,
+      "sha256": "8dc23ff4672980cd74fb0a012372022544f10dc301c7831473d4c455277e860d"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-39.webp",
+      "path": "/components/appendix-module-39.webp",
+      "bytes": 4004,
+      "sha256": "8c0ffef0e228a2f49c2a0db454cff36a552ca9247cb7cbcd8c6fe06a35444264"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-40.webp",
+      "path": "/components/appendix-module-40.webp",
+      "bytes": 3532,
+      "sha256": "749fae88e5430bba6fac62370a4503a15368c676f14c8f4375d6f7ebef4a33e6"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-41.webp",
+      "path": "/components/appendix-module-41.webp",
+      "bytes": 3866,
+      "sha256": "c1e2a291eedabbbaca45c447f38ec6929d9e6ca1e4ee86ae9c9a756b704f871c"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-42.webp",
+      "path": "/components/appendix-module-42.webp",
+      "bytes": 4050,
+      "sha256": "f9b49a15c09b80b2e676fffcb0bb15b8b6db197c1873c684742ac281eca76112"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-43.webp",
+      "path": "/components/appendix-module-43.webp",
+      "bytes": 3976,
+      "sha256": "6856a6236298a071cd848c946e0c47d946f328bcda6f428f50570e42c35f7e9d"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-44.webp",
+      "path": "/components/appendix-module-44.webp",
+      "bytes": 3810,
+      "sha256": "3dff051ba0720a3c859f79df953af0e789d580e56e5542d74409e24f35f10304"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-45.webp",
+      "path": "/components/appendix-module-45.webp",
+      "bytes": 3946,
+      "sha256": "ed87491b8df156e88780172c67a91c95ba173ea7c938a6a3613bdecf79a49c22"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-46.webp",
+      "path": "/components/appendix-module-46.webp",
+      "bytes": 3946,
+      "sha256": "35083f0ebf8639057f346addf0baa0cb14feed8cae9f746c7244e76fd6762279"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-47.webp",
+      "path": "/components/appendix-module-47.webp",
+      "bytes": 4012,
+      "sha256": "3c90e1fad48bced8fe294ef55ba16c3eb650b3982b21f6d71b4ed9125c0d7c80"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-48.webp",
+      "path": "/components/appendix-module-48.webp",
+      "bytes": 3952,
+      "sha256": "26ae97da551ec4f7fab236f286ae720cfadc808b865f38f896411f4bf5b37f3f"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-49.webp",
+      "path": "/components/appendix-module-49.webp",
+      "bytes": 3940,
+      "sha256": "254d84b0cdd31cfbee372442b456e760c44c3f8f0b7978bb3c2242d82b043252"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-50.webp",
+      "path": "/components/appendix-module-50.webp",
+      "bytes": 3880,
+      "sha256": "6d1b3c0d818149f1d1934a91c1b30a232391874c12a54656dae001d028ec476b"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-51.webp",
+      "path": "/components/appendix-module-51.webp",
+      "bytes": 3958,
+      "sha256": "dfe9103ad0c80198a9cd00ce0698bf2f45d02a6fef62f7fe7b7a061fe2808488"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-52.webp",
+      "path": "/components/appendix-module-52.webp",
+      "bytes": 3852,
+      "sha256": "e0f4cbc9f47c55409cd9761851e6167320df490fcde17944deb496a0519dbfe8"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-01.webp",
+      "path": "/components/appendix-tactics-01.webp",
+      "bytes": 4330,
+      "sha256": "b199b046033f138294e48e7fa85b5d734514f6b31d5f6fcbc6194338638bdfe5"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-02.webp",
+      "path": "/components/appendix-tactics-02.webp",
+      "bytes": 4872,
+      "sha256": "bc793328fb004c1c720077ac4ca2d0fe7ea0269161cad9cd2c67f17043bcee58"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-03.webp",
+      "path": "/components/appendix-tactics-03.webp",
+      "bytes": 5154,
+      "sha256": "eb363979821adaef2a406c3c9d59dd255a8a4e5cdf50b90ffeec722e0c518ae6"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-04.webp",
+      "path": "/components/appendix-tactics-04.webp",
+      "bytes": 4986,
+      "sha256": "a0ba76600ec213fc4879af1b8932e37fb5ce4707fe274d5de3b9e266474e7abc"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-05.webp",
+      "path": "/components/appendix-tactics-05.webp",
+      "bytes": 4754,
+      "sha256": "67abedfd9724f5bb76d03cb16b6041f474b53a79760b69f0acf8341b3faf5e05"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-06.webp",
+      "path": "/components/appendix-tactics-06.webp",
+      "bytes": 4894,
+      "sha256": "309cc395ec12f66156592b411e6c0005a54fbeca04d41083b5683057b0197c62"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-07.webp",
+      "path": "/components/appendix-tactics-07.webp",
+      "bytes": 5540,
+      "sha256": "2f7d6aeeeda5d26e54ab8d7a819ab32130cb9d3b876a9ab40d5e1358733d64ef"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-08.webp",
+      "path": "/components/appendix-tactics-08.webp",
+      "bytes": 5804,
+      "sha256": "1f383133bef30c2dc3b44a54abc354bd3a0f0efdc01ec1ef6679031d40ab9b06"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-09.webp",
+      "path": "/components/appendix-tactics-09.webp",
+      "bytes": 4638,
+      "sha256": "890af72d394b69ca51f011cfc658f134c4fd59466053940ab2fc47676df0438c"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-10.webp",
+      "path": "/components/appendix-tactics-10.webp",
+      "bytes": 4830,
+      "sha256": "4c037855a9f70dfa6fbdfebaf7fab720936687e41f8c0d355ccb8279a14a8bd5"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-11.webp",
+      "path": "/components/appendix-tactics-11.webp",
+      "bytes": 4994,
+      "sha256": "575f0c57e7bc0c0f7486fa7d70457b1c454852079a567c0ab0bf52ce7bff82cd"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-12.webp",
+      "path": "/components/appendix-tactics-12.webp",
+      "bytes": 4424,
+      "sha256": "3c48c786d95c79ec655568107adb2a28fface9c4fe93c744d6a6adbab19e6a54"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-13.webp",
+      "path": "/components/appendix-tactics-13.webp",
+      "bytes": 5296,
+      "sha256": "ec8835f43199f21c937e65a04dec9b3207c44c1020f81b86ecad4a5930a51bf0"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-14.webp",
+      "path": "/components/appendix-tactics-14.webp",
+      "bytes": 5106,
+      "sha256": "23d883882abf240ab34306a8e1e5caad9265e6d578f02f7a14ed5f52bd8a3946"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-15.webp",
+      "path": "/components/appendix-tactics-15.webp",
+      "bytes": 5234,
+      "sha256": "93620a2309f5b36b9e2a84a93133bba1ff333718ea3410741affc3c28f9542c2"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-16.webp",
+      "path": "/components/appendix-tactics-16.webp",
+      "bytes": 5398,
+      "sha256": "e7c5b0889ce779ca9024522bab34ccd1adf0e7163ec66f8275a6686f8655b68d"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-17.webp",
+      "path": "/components/appendix-tactics-17.webp",
+      "bytes": 5254,
+      "sha256": "e3025f8e173ac7c291285b90cda35baf69cae3eebe82701f8657a9fe86f7adbe"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-18.webp",
+      "path": "/components/appendix-tactics-18.webp",
+      "bytes": 5312,
+      "sha256": "17856e47e36fecd963f03a658736c362bdc9aa6c76ae7d53478324d6d229a778"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-19.webp",
+      "path": "/components/appendix-tactics-19.webp",
+      "bytes": 4724,
+      "sha256": "26fc28a0315b9d35e1c33f43628ef8277bcc8c4473f25bd850510c919bdad6e0"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-20.webp",
+      "path": "/components/appendix-tactics-20.webp",
+      "bytes": 4852,
+      "sha256": "aed745702aa6257fb8a01f966f0458c135e054f02e1c67595a66d14691feb1d6"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-21.webp",
+      "path": "/components/appendix-tactics-21.webp",
+      "bytes": 4774,
+      "sha256": "84ebde40a6844c85a88b2e0c180ee074812a8d687ce4acd9e8f3ae94b77003ae"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-22.webp",
+      "path": "/components/appendix-tactics-22.webp",
+      "bytes": 5152,
+      "sha256": "de30a08e4694cd87eac2922af6e5e8e74fe7cd45d1288b90a1fb357f18cd2673"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-23.webp",
+      "path": "/components/appendix-tactics-23.webp",
+      "bytes": 4854,
+      "sha256": "e786f6c7ccf838b1ed9870d41148b1dcbf800c2050b1afd0a3caa5c3d0590a92"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-24.webp",
+      "path": "/components/appendix-tactics-24.webp",
+      "bytes": 4898,
+      "sha256": "f904a12dda9aa3c52b3bc255eb1aebf61e92290ad3b4cfb16979fc79fa8283ae"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-25.webp",
+      "path": "/components/appendix-tactics-25.webp",
+      "bytes": 4602,
+      "sha256": "ebe7a2f6b89c7b8ce1a51685aa6a13aeef6ce4c9abc9b5546f400c5cc372acbd"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-26.webp",
+      "path": "/components/appendix-tactics-26.webp",
+      "bytes": 5976,
+      "sha256": "8bd835b728a99e355220fab1ac9b36630cfdd69cec43aa7c253c05981b276281"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-27.webp",
+      "path": "/components/appendix-tactics-27.webp",
+      "bytes": 6172,
+      "sha256": "2f175341ece71b6d04d66cebc02db20e0f53a2e8d745d9a27dfaf3ebf7ca17db"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-28.webp",
+      "path": "/components/appendix-tactics-28.webp",
+      "bytes": 5842,
+      "sha256": "a30ed2d5bc0461fd71f73344ce73dedc380be65eae8880b86bbc79fd5b480f25"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-29.webp",
+      "path": "/components/appendix-tactics-29.webp",
+      "bytes": 6234,
+      "sha256": "a192a5f18b8ec3e3e4c5c5156d0beb5a84411915d8528fa430f25e76647f8d9e"
+    },
+    {
+      "group": "components",
+      "key": "appendix-tactics-30.webp",
+      "path": "/components/appendix-tactics-30.webp",
+      "bytes": 6592,
+      "sha256": "14a0df056f7907df87384bfd106f16ea0e127d3affaf64fe4ba823fc3f1c27f2"
+    },
+    {
+      "group": "components",
+      "key": "appendix-commander-09.webp",
+      "path": "/components/appendix-commander-09.webp",
+      "bytes": 25844,
+      "sha256": "fa4159250c2563a817bae9b20389936c3bc749b88ef36544c8ea3697e860bbe8"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-01.webp",
+      "path": "/components/appendix-event-01.webp",
+      "bytes": 6086,
+      "sha256": "1a2f0217fb3b2c8b3b9b00b796860e09672e1313be5788399d6baaf247533aee"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-02.webp",
+      "path": "/components/appendix-event-02.webp",
+      "bytes": 5536,
+      "sha256": "05a83144102461fd6a6cedfac41621d9883e4f9b76dab829196e46664f3a63e7"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-03.webp",
+      "path": "/components/appendix-event-03.webp",
+      "bytes": 5246,
+      "sha256": "2b6dd019e9d1440b30269cb82e0ed139fa1436a877d798d3e4a0626479dc263c"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-04.webp",
+      "path": "/components/appendix-event-04.webp",
+      "bytes": 5642,
+      "sha256": "2de1135be7e2cf4e1c8cc7f59158d0f82afb2bb3bed0015fc6743f7e8bbe9750"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-05.webp",
+      "path": "/components/appendix-event-05.webp",
+      "bytes": 5108,
+      "sha256": "c9ae0d23327c7bb5fed28b173b8f46ad9be8566071c179f5de4f9dd1d796843e"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-06.webp",
+      "path": "/components/appendix-event-06.webp",
+      "bytes": 5184,
+      "sha256": "c0121176f2e628eea4fb6c2479c01bf5f7792dfc19f9d9f80cd0d657343b0168"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-07.webp",
+      "path": "/components/appendix-event-07.webp",
+      "bytes": 5910,
+      "sha256": "ca80f809cb73cc6868f2c6237978d773d7473d9034042a0df37e7e22acebc656"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-08.webp",
+      "path": "/components/appendix-event-08.webp",
+      "bytes": 5646,
+      "sha256": "3f581001871c1cf898f5a78898a7db5fcf454e8710a20ddfad7f11aafd04ee53"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-09.webp",
+      "path": "/components/appendix-event-09.webp",
+      "bytes": 5968,
+      "sha256": "e2b06eba397b361081e4b7ae892f743884f43ff28b96f24e294f9c4c6bd25aa9"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-10.webp",
+      "path": "/components/appendix-event-10.webp",
+      "bytes": 5438,
+      "sha256": "f793c15f4fdb9371cfacf847e14d0c2be441bfb50eb29b961531773d87769142"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-11.webp",
+      "path": "/components/appendix-event-11.webp",
+      "bytes": 6086,
+      "sha256": "d0743b931b694c1ed92c75914b91c2bbe98eb1b14a417ee43b2f810becefa3f7"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-12.webp",
+      "path": "/components/appendix-event-12.webp",
+      "bytes": 5240,
+      "sha256": "8ec1df053e3368bcf29868c59071200952e632dc84946722a8b63e1177f42a6f"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-13.webp",
+      "path": "/components/appendix-event-13.webp",
+      "bytes": 4970,
+      "sha256": "1e49c601dc1a5b9396e2ade1aa4550760c2681341838cb4ad73b70fe068b4508"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-14.webp",
+      "path": "/components/appendix-event-14.webp",
+      "bytes": 6240,
+      "sha256": "21367dd5f1bb1d095bd208a701096c04eb6adc68f9c73212c914585c5fd7d881"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-15.webp",
+      "path": "/components/appendix-event-15.webp",
+      "bytes": 5102,
+      "sha256": "122113b28b084ba363e01c58f82587c05f405faa9f7e8c8d39a3ca208d5dfc3e"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-16.webp",
+      "path": "/components/appendix-event-16.webp",
+      "bytes": 5972,
+      "sha256": "1708373f9f0129407e31da2dbb407b8fbdd99ec1acd1dd1eb07cee4d1ddd8912"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-17.webp",
+      "path": "/components/appendix-event-17.webp",
+      "bytes": 6276,
+      "sha256": "9771cb72fe7de1a6901ff37649ba057c6ce881b5cd7a51e6e2868287060af219"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-18.webp",
+      "path": "/components/appendix-event-18.webp",
+      "bytes": 5484,
+      "sha256": "9fc0553620a6fbb8e747f5104d848b0919b08ff8394a3576827f87199130effe"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-19.webp",
+      "path": "/components/appendix-event-19.webp",
+      "bytes": 6014,
+      "sha256": "ab1c710eeb45fc298e22e56db80a87c4d34af61f1db51538b5f4b1ec59bd166c"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-20.webp",
+      "path": "/components/appendix-event-20.webp",
+      "bytes": 5184,
+      "sha256": "2fe5f89ea02dd2d6d045992047785b3df4f5dd1fb6e7c7b6ce6f306a3b6ccf6c"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-21.webp",
+      "path": "/components/appendix-event-21.webp",
+      "bytes": 5756,
+      "sha256": "91053761ccb429ca3f31e71c1a29598e7758ec70b841c5bbd5f31792fe1284d0"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-22.webp",
+      "path": "/components/appendix-event-22.webp",
+      "bytes": 5128,
+      "sha256": "85312fea83d128e4b7397b15fa1a30191341fbf54de0006e56c04423c7672ca9"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-23.webp",
+      "path": "/components/appendix-event-23.webp",
+      "bytes": 5754,
+      "sha256": "17c8b419d1dd1a5f032ffe05a9f511d901240de4b00829432160da502f3e3946"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-24.webp",
+      "path": "/components/appendix-event-24.webp",
+      "bytes": 5958,
+      "sha256": "ef347153971c0665fb16925900715f9c103d388db902081d4d72966f9d96ce8e"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-25.webp",
+      "path": "/components/appendix-event-25.webp",
+      "bytes": 6076,
+      "sha256": "f0eacb4e1011654399792de9fde90b62b1b94d1a872f253b0a63a31714c00196"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-26.webp",
+      "path": "/components/appendix-event-26.webp",
+      "bytes": 5752,
+      "sha256": "ea79459099d4c75e9ffad0ccacaec8ac6578eec4ff1f8cdb011cf7d4cd468c72"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-27.webp",
+      "path": "/components/appendix-event-27.webp",
+      "bytes": 5158,
+      "sha256": "ff2bd7c3c4426c6dc0deb4a2ff060e1d9b53adcbc8b63759d48b4d07e4d1e680"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-28.webp",
+      "path": "/components/appendix-event-28.webp",
+      "bytes": 5712,
+      "sha256": "0f2a4b5951737d27e11afff1a759fdc3be75f133208e693902e89fc45a184e5b"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-29.webp",
+      "path": "/components/appendix-event-29.webp",
+      "bytes": 5816,
+      "sha256": "ec2c5521c44cec0ab61655e1def06ba0f2840d68646ecb235e1cfaa160b79bec"
+    },
+    {
+      "group": "components",
+      "key": "appendix-event-30.webp",
+      "path": "/components/appendix-event-30.webp",
+      "bytes": 5846,
+      "sha256": "0e5b07ef48f3a3546a65fa7e9a401188dcd14c113e50460bdb4f32c01fdab5d6"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-01.webp",
+      "path": "/components/appendix-module-01.webp",
+      "bytes": 3740,
+      "sha256": "23da835cff90e2aa0a5544a3f90658feac12cc7a7d464780c7edbb6147c8726f"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-02.webp",
+      "path": "/components/appendix-module-02.webp",
+      "bytes": 3786,
+      "sha256": "839753632e2b2ead61edf50e7dd5d32cf816f4d098db305a5c35e6cb7a38cf73"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-03.webp",
+      "path": "/components/appendix-module-03.webp",
+      "bytes": 3776,
+      "sha256": "16417905f889205112895edd2828e84ee03bdfeb2d282a14a89358237c459357"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-04.webp",
+      "path": "/components/appendix-module-04.webp",
+      "bytes": 3932,
+      "sha256": "8dfb2eeb0ee33791edaf48711d1194bccba82fea5c05ed347ac18df4d04fbd7a"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-05.webp",
+      "path": "/components/appendix-module-05.webp",
+      "bytes": 3650,
+      "sha256": "824b6801c093aa0a00e76a7d1bb787771ccb8a5b8bb912677fc7a48b7279d248"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-06.webp",
+      "path": "/components/appendix-module-06.webp",
+      "bytes": 3842,
+      "sha256": "881550fa2fd75b4867fed4bc94061c2d69614ae22523fe6b29420632782c556e"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-07.webp",
+      "path": "/components/appendix-module-07.webp",
+      "bytes": 3722,
+      "sha256": "d900e0bfd1b3c4924a96c4f06101ed3ff789f812eb12918fd59afd35b2dd6989"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-08.webp",
+      "path": "/components/appendix-module-08.webp",
+      "bytes": 3824,
+      "sha256": "037a096ecc6041558b4db7b5f802ae0318dbe93afbe8cee39101a0a5c9b312d1"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-09.webp",
+      "path": "/components/appendix-module-09.webp",
+      "bytes": 3830,
+      "sha256": "ef84ae8ae62136a865ce4bac9857fe1369fb006b45f39da808138b375c41cb09"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-10.webp",
+      "path": "/components/appendix-module-10.webp",
+      "bytes": 3660,
+      "sha256": "46a0a37b93b70628e119d1b24b45710734c16bc5f652d84a3afbd40f1316656e"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-11.webp",
+      "path": "/components/appendix-module-11.webp",
+      "bytes": 3514,
+      "sha256": "16610d6a331c327c62d15dead8f4a4891ae2030ecf43ba939888997a2a1b9ac1"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-12.webp",
+      "path": "/components/appendix-module-12.webp",
+      "bytes": 3740,
+      "sha256": "10c1e981d360a12f9830601a22e20b0727a68bdb0ce7aaf3c6a1fa423974398f"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-13.webp",
+      "path": "/components/appendix-module-13.webp",
+      "bytes": 3260,
+      "sha256": "4d2d06f607aca1ed23f45336e1780467859050bd59a6aee0bbef00f1b2107640"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-14.webp",
+      "path": "/components/appendix-module-14.webp",
+      "bytes": 3438,
+      "sha256": "2cfcfd9e867ce3b90e3cf6383b3b3c146bac9afefff0ba91780b9b8378211de1"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-15.webp",
+      "path": "/components/appendix-module-15.webp",
+      "bytes": 3438,
+      "sha256": "141312bf1fcfbd88315b702e55bd1c1364cbb9cf1b99a527703eff0d43d6f38a"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-16.webp",
+      "path": "/components/appendix-module-16.webp",
+      "bytes": 3850,
+      "sha256": "9602341dde2b18bbced85bab0c95eacb3e4866e3edf4cc63030bb93f4dd24951"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-17.webp",
+      "path": "/components/appendix-module-17.webp",
+      "bytes": 3598,
+      "sha256": "6825293a05bfe3af1cfb0a4c1ab9e20a19b464a5a3fcb9b910254718ad32d42d"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-18.webp",
+      "path": "/components/appendix-module-18.webp",
+      "bytes": 3584,
+      "sha256": "0038345774759073a45eccb4225131a8727481d848a65457e94be9aa9c56ae7a"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-19.webp",
+      "path": "/components/appendix-module-19.webp",
+      "bytes": 3848,
+      "sha256": "b4c84411ee5c8b02d7ed97c5926c814af64df5a16e66438f4b0fb708d087e355"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-20.webp",
+      "path": "/components/appendix-module-20.webp",
+      "bytes": 3364,
+      "sha256": "3d838ea252161be3f3ca61a29261f2730abe6dfe4c4cdadf2e6e77f1512fea00"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-21.webp",
+      "path": "/components/appendix-module-21.webp",
+      "bytes": 3362,
+      "sha256": "0787ac84939a55c4d7c110ddcd7db22c34b7b55254b6893eb9ffed3d5b5fc795"
+    },
+    {
+      "group": "components",
+      "key": "appendix-module-22.webp",
+      "path": "/components/appendix-module-22.webp",
+      "bytes": 3996,
+      "sha256": "48ba01ec97cb5927625572781fae1272d370737cbf8bbc92e1cdb7d153071c3e"
+    },
+    {
+      "group": "components",
+      "key": "appendix-commander-01.webp",
+      "path": "/components/appendix-commander-01.webp",
+      "bytes": 33984,
+      "sha256": "a07c05f733bb18362ba49a3f6a4e09f465d25c6f514226afca9e4c3fe59b37b7"
+    },
+    {
+      "group": "components",
+      "key": "appendix-commander-02.webp",
+      "path": "/components/appendix-commander-02.webp",
+      "bytes": 26838,
+      "sha256": "2b059050bf9de929c261f1297682821fc894f589889f5575545666a04116724a"
+    },
+    {
+      "group": "components",
+      "key": "appendix-commander-03.webp",
+      "path": "/components/appendix-commander-03.webp",
+      "bytes": 23602,
+      "sha256": "8a084a3bd1002e760c638613598ee626b54e28a70bcbc499150dc462cfca032e"
+    },
+    {
+      "group": "components",
+      "key": "appendix-commander-04.webp",
+      "path": "/components/appendix-commander-04.webp",
+      "bytes": 32634,
+      "sha256": "7ca6ad08c34aeb21f10c016a3774f5e856160073d2081b7efcac2b8874381443"
+    },
+    {
+      "group": "components",
+      "key": "appendix-commander-05.webp",
+      "path": "/components/appendix-commander-05.webp",
+      "bytes": 33172,
+      "sha256": "faf1a0b76769b56df8df404bf260377471ec33ddb99ea75a3fd3e953176902e2"
+    },
+    {
+      "group": "components",
+      "key": "appendix-commander-06.webp",
+      "path": "/components/appendix-commander-06.webp",
+      "bytes": 29724,
+      "sha256": "6e5c15d2f07a7a2971d2ef97a5a41a2573c577307493041dddf30a42144512e2"
+    },
+    {
+      "group": "components",
+      "key": "appendix-commander-07.webp",
+      "path": "/components/appendix-commander-07.webp",
+      "bytes": 28170,
+      "sha256": "ff2ae64ba28fea6be3bb8bc7f4a633967a456845534521125cd4fdf57195a189"
+    },
+    {
+      "group": "components",
+      "key": "appendix-commander-08.webp",
+      "path": "/components/appendix-commander-08.webp",
+      "bytes": 32566,
+      "sha256": "b8cc80df36eeeb06e06626f502f5ffea73c0879e5091846cdfd037e1f7cbac58"
     }
   ]
 }
