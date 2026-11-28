@@ -82,6 +82,8 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
  function annotateCurrent(){if(!pilotRoute())return;annotate(main);for(const d of document.querySelectorAll('dialog.ae-setup-dialog[open]'))annotate(d);}
  let pending=false;const observer=new MutationObserver(()=>{if(pending||!pilotRoute())return;pending=true;queueMicrotask(()=>{pending=false;observer.disconnect();try{annotateCurrent();}finally{observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});}});});
  document.addEventListener('click',ev=>{
+   // Existing main/dialog handlers run before this delegated document listener.
+   if(pilotRoute()&&ev.target.closest('[data-setup-open],[data-play-related],[data-setup-action="previous"]'))annotateCurrent();
    const b=ev.target.closest('[data-ae-gloss-term],[data-ae-gloss-detail],[data-ae-gloss-close],[data-ae-gloss-return],[data-ae-gloss-rule],[data-ae-gloss-route],[data-ae-gloss-body],[data-ae-gloss-names]');if(!b)return;
    if(b.hasAttribute('data-ae-gloss-term'))openTerm(b.dataset.aeGlossTerm,b);
    else if(b.hasAttribute('data-ae-gloss-detail'))showDetail(b.dataset.aeGlossDetail);
