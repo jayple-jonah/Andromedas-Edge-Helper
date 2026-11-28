@@ -440,6 +440,11 @@
       "errors": []
     },
     "desktop": "pending",
-    "imageDecode": "initial request HTTP 429; pending retry"
+    "imageDecode": {
+      "requested": 48,
+      "confirmed": 0,
+      "pending": 48,
+      "status": "Browser API returned before image load events; not proof of loading failure or success"
+    }
   }
 }
