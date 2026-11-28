@@ -357,6 +357,11 @@
       "clicked": "term-activate-region",
       "errors": []
     },
-    "assetCheck": "pending"
+    "assetCheck": {
+      "distinctFiles": 43,
+      "passed": 43,
+      "bytes": 878924,
+      "method": "Preview Worker fetch from original assets, successful HTTP responses and RIFF/WEBP signatures; visual quality and browser decoding not established"
+    }
   }
 }
