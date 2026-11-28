@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "source": {
+    "branch": "glossary-search-foundation-v0944",
+    "blob": "8531685b58ce3240f7437fc06c10a19eebe07efa",
+    "mainBlob": "79f0bbbb88f08824342fa047a36230ff57f94b65",
+    "baselinePreserved": false
+  },
+  "preview": "https://andromedas-edge-glossary-pilot-review-v0945.purewater198.workers.dev/",
+  "browserRuns": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "checks": [
+        {
+          "label": "pilot attached",
+          "pass": true
+        },
+        {
+          "label": "launch route",
+          "pass": true
+        },
+        {
+          "label": "launch inline terms",
+          "pass": true
+        },
+        {
+          "label": "launch popup trigger",
+          "pass": true
+        },
+        {
+          "label": "original popup",
+          "pass": true
+        },
+        {
+          "label": "nested term",
+          "pass": true
+        },
+        {
+          "label": "term popup",
+          "pass": true
+        },
+        {
+          "label": "term image tag",
+          "pass": true
+        },
+        {
+          "label": "detail in terms",
+          "pass": true
+        },
+        {
+          "label": "route restored",
+          "pass": true
+        },
+        {
+          "label": "popup restored",
+          "pass": true
+        },
+        {
+          "label": "range exact",
+          "pass": true
+        },
+        {
+          "label": "legacy icon ID",
+          "pass": true
+        },
+        {
+          "label": "disabled extension found",
+          "pass": true
+        },
+        {
+          "label": "region annotated",
+          "pass": true
+        },
+        {
+          "label": "viewport overflow",
+          "pass": true
+        }
+      ],
+      "clickedTerm": "term-range",
+      "documentWidth": 390,
+      "errors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "checks": [
+        {
+          "label": "pilot attached",
+          "pass": true
+        },
+        {
+          "label": "launch route",
+          "pass": true
+        },
+        {
+          "label": "launch inline terms",
+          "pass": true
+        },
+        {
+          "label": "launch popup trigger",
+          "pass": true
+        },
+        {
+          "label": "original popup",
+          "pass": true
+        },
+        {
+          "label": "nested term",
+          "pass": true
+        },
+        {
+          "label": "term popup",
+          "pass": true
+        },
+        {
+          "label": "term image tag",
+          "pass": true
+        },
+        {
+          "label": "detail in terms",
+          "pass": true
+        },
+        {
+          "label": "route restored",
+          "pass": true
+        },
+        {
+          "label": "popup restored",
+          "pass": true
+        },
+        {
+          "label": "range exact",
+          "pass": true
+        },
+        {
+          "label": "legacy icon ID",
+          "pass": true
+        },
+        {
+          "label": "disabled extension found",
+          "pass": true
+        },
+        {
+          "label": "region annotated",
+          "pass": true
+        },
+        {
+          "label": "viewport overflow",
+          "pass": true
+        }
+      ],
+      "clickedTerm": "term-range",
+      "documentWidth": 1440,
+      "errors": []
+    }
+  ],
+  "initialFailures": [
+    "nested term",
+    "term popup",
+    "term image tag",
+    "detail in terms",
+    "viewport overflow"
+  ],
+  "fixes": [
+    "Immediate inline annotation after existing popup opens",
+    "Exclude diagnostic pre element from layout",
+    "Map 11 equivalent original IDs into canonical search aliases",
+    "Restore appendix group search",
+    "Route icon results through original icon popup",
+    "Restore expanded details and browser back context"
+  ],
+  "limits": [
+    "Image element existence tested, image decoding and visual quality not verified",
+    "Region overview checked; individual region popup and all 26 term interactions not exhaustively checked",
+    "Full browser back, focus and details state restoration implemented but not exhaustively exercised",
+    "Inactive expansion title searchable, reference detail coverage not complete",
+    "No production deployment by this task. Pages canonical deployment reported ccc57717-1c9a-49a8-9038-1f1ec1552a68 while README reports 5df2cf27-f459-4113-ac87-a75c24729375; reconcile before production integration",
+    "Local clone DNS failure and intermittent Cloudflare browser API 429. Separate preview Worker created; existing source and asset Worker untouched."
+  ]
+}
