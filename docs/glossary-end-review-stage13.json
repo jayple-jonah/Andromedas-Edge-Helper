@@ -1,0 +1,442 @@
+{
+  "stage": 13,
+  "scope": "게임 종료",
+  "priorHead": "fcfa98cf718266970abc4dd118faede0eca654d8",
+  "htmlCommit": "8cc998919c6f5a0b1f86a806b4819a2536217dce",
+  "htmlBlob": "fa09305ff673e2d1fbbc881ea52d26070674c5da",
+  "mainAtHandover": "5f12df050139fd59a95c09d7280fa1b6c6e03d92",
+  "totalTerms": 140,
+  "added": [
+    {
+      "id": "term-vp-track",
+      "name": "승점 트랙",
+      "en": "VP Track",
+      "aliases": [
+        "승점트랙",
+        "점수 트랙"
+      ],
+      "summary": "게임 중 획득한 승점을 기록하고 종료 발동 기준을 확인하는 메인 보드의 트랙입니다.",
+      "detail": "자기 승점 표식이 공용 종료 표식에 도달하거나 넘어가면 종료가 발동합니다. 승점 트랙의 0을 지나면 승점 표식을 뒤집어 100점 이상임을 표시합니다.",
+      "relatedRules": [
+        "B03-07",
+        "B17-01",
+        "B17-03"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Game End / Scoring Example"
+        }
+      ],
+      "image": "/components/board-main-01.webp",
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-event-marker",
+      "name": "이벤트 표식",
+      "en": "Event Marker",
+      "aliases": [
+        "이벤트 마커",
+        "이벤트표식"
+      ],
+      "summary": "이벤트트랙의 진행 위치와 이벤트 발동을 나타내는 공용 표식입니다.",
+      "detail": "종료 발동 즉시 이벤트트랙에서 제거하여 추가 이벤트가 발동하지 않도록 합니다. 이미 해결 중인 이벤트는 공식 부록에 따라 끝까지 처리합니다. 아직 해결을 시작하지 않은 예약 이벤트는 별도 판정 확인이 필요합니다.",
+      "relatedRules": [
+        "B02-02",
+        "B14-01",
+        "B17-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Game End"
+        },
+        {
+          "document": "공식 부록 최종본",
+          "page": "14",
+          "section": "Events"
+        }
+      ],
+      "image": "/components/event-marker-01.webp",
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-progress-scoring",
+      "name": "진보트랙 점수",
+      "en": "Progress Track Scoring",
+      "aliases": [
+        "진보 트랙 점수",
+        "발전 트랙 점수"
+      ],
+      "summary": "종료 점수의 첫 단계로 다섯 진보트랙 각각에서 자기 표식 옆에 인쇄된 승점을 얻습니다.",
+      "detail": "이벤트에서 이전에 얻은 점수와 별개이며 개발시설 점수도 따로 계산합니다.",
+      "relatedRules": [
+        "B13-01",
+        "B17-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Final Scoring"
+        }
+      ],
+      "image": "/components/concept-track-science.webp",
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-development-level",
+      "name": "개발 단계",
+      "en": "Development Level",
+      "aliases": [
+        "개발단계",
+        "시설 단계"
+      ],
+      "summary": "진보트랙에서 도달한 1~3단계로 해당 종류의 개발시설 종료 점수를 결정합니다.",
+      "detail": "해당 시설의 대응 트랙에서 도달한 최고 단계 하나를 적용합니다. 1단계는 시설당 5점, 2단계는 7점, 3단계는 10점입니다.",
+      "relatedRules": [
+        "B12-01",
+        "B13-01",
+        "B17-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Final Scoring"
+        }
+      ],
+      "image": "/components/concept-development-score.webp",
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-development-scoring",
+      "name": "개발시설 점수",
+      "en": "Development Scoring",
+      "aliases": [
+        "개발 시설 점수",
+        "시설 종료 점수"
+      ],
+      "summary": "각 자기 개발시설에 대응하는 진보트랙의 최고 개발 단계에 따른 종료 점수입니다.",
+      "detail": "시설마다 5·7·10점을 적용합니다. 예를 들어 2단계 우주항 2개면 14점입니다. 특수 지역 등 추가 점수는 해당 선택 규칙의 순서를 따릅니다.",
+      "relatedRules": [
+        "B12-01",
+        "B17-02",
+        "B18-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Final Scoring"
+        }
+      ],
+      "image": "/components/concept-development-score.webp",
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-module-penalty",
+      "name": "피해 모듈 감점",
+      "en": "Damaged Module Penalty",
+      "aliases": [
+        "피해 모듈 점수",
+        "모듈 피해 감점"
+      ],
+      "summary": "정거장의 피해 모듈 하나당 승점 2점을 잃는 종료 점수 단계입니다.",
+      "detail": "피해 표식 개수가 아니라 피해 모듈 개수로 계산합니다. 피해 함선은 감점하지 않습니다. 피해를 무시하는 세력 능력 등 명시 예외는 개별 판정을 따릅니다.",
+      "relatedRules": [
+        "B16-01",
+        "B17-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Final Scoring"
+        }
+      ],
+      "image": "/components/concept-module-inactive.webp",
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-vault-bonus",
+      "name": "금고 보너스",
+      "en": "Vault Bonus",
+      "aliases": [
+        "금고 점수",
+        "금고보너스"
+      ],
+      "summary": "상업 트랙에서 달성한 최고 금고 수치만큼 남은 자원 하나당 종료 승점을 얻는 보너스입니다.",
+      "detail": "금고 1과 2를 합산하지 않습니다. 예를 들어 최고 금고 수치 2이고 미사용 자원 5개면 10점입니다. 금고 칸 미달성 시 일반 미사용 자원 점수는 없습니다. 유니티의 금고는 확장 전용 규칙을 따릅니다.",
+      "relatedRules": [
+        "B13-01",
+        "B17-02",
+        "E05-04",
+        "I01-29"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Final Scoring"
+        }
+      ],
+      "image": "/components/concept-track-commerce.webp",
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-unspent-resource",
+      "name": "미사용 자원",
+      "en": "Unspent Resources",
+      "aliases": [
+        "남은 자원",
+        "보유 미사용 자원"
+      ],
+      "summary": "게임 종료 시 아직 사용하지 않고 보유한 자원으로 금고 보너스의 계산 대상입니다.",
+      "detail": "티타늄·나노카본·얼음·크레딧·미사용 에너지와 손에 든 전술 카드를 포함합니다. 사용한 자원은 포함하지 않습니다. 최고 금고 수치에 곱하여 점수를 계산합니다.",
+      "relatedRules": [
+        "B03-08",
+        "B13-01",
+        "B17-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Final Scoring"
+        }
+      ],
+      "image": null,
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-civilization-scoring",
+      "name": "문명 모듈 점수",
+      "en": "Civilization Module Scoring",
+      "aliases": [
+        "문명 모듈 종료 점수",
+        "종료 점수 모듈"
+      ],
+      "summary": "정거장에 있는 피해 없는 종료 점수용 문명 모듈에 따라 얻는 승점입니다.",
+      "detail": "분홍색 제목의 종료 점수 모듈에 명시된 조건을 각각 계산합니다. 피해 모듈은 원칙적으로 점수를 주지 않으며 명시적인 세력 예외가 적용될 수 있습니다. 분홍색 제목과 닫힌 하단으로 구별하며 회수 중에는 활성화하지 않습니다.",
+      "relatedRules": [
+        "B11-01",
+        "B17-02",
+        "A05-92"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Final Scoring"
+        },
+        {
+          "document": "공식 부록 최종본",
+          "page": "21",
+          "section": "Game End Modules"
+        }
+      ],
+      "image": "/components/appendix-module-50.webp",
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-leader-scoring",
+      "name": "지도자 점수",
+      "en": "Leader Scoring",
+      "aliases": [
+        "지도자 종료 점수",
+        "남은 지도자 점수"
+      ],
+      "summary": "자기 정거장에 남은 모집 지도자 한 명당 얻는 종료 승점 1점입니다.",
+      "detail": "지도 위 미모집 지도자와 개발시설에 영구 배정된 지도자는 일반 지도자 점수에 포함하지 않습니다. 운명 카드 사용 시 지도자 점수 직후 그 보너스를 계산합니다.",
+      "relatedRules": [
+        "B09-05",
+        "B17-02",
+        "B18-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Final Scoring"
+        }
+      ],
+      "image": "/components/leader-01.webp",
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-scoring-example",
+      "name": "최종 점수 사례",
+      "en": "Scoring Example",
+      "aliases": [
+        "종료 점수 사례",
+        "점수 계산 예시"
+      ],
+      "summary": "기본판 규칙서의 노란 플레이어 최종 점수 계산 사례입니다.",
+      "detail": "현재 62점 + 진보트랙 59점 + 개발시설 24점 - 피해 모듈 8점 + 금고 10점 + 문명 모듈 16점 + 지도자 2점 = 최종 165점입니다.",
+      "relatedRules": [
+        "B17-03",
+        "B17-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Scoring Example"
+        }
+      ],
+      "image": null,
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-tie-resolution",
+      "name": "동점 처리",
+      "en": "Resolving Ties",
+      "aliases": [
+        "최종 점수 동점",
+        "게임 종료 동점",
+        "동점 판정"
+      ],
+      "summary": "일반 게임의 최종 승점이 같을 때 승자를 결정하는 순서입니다.",
+      "detail": "먼저 동점자 중 모듈 수가 가장 많은 사람이 승리합니다. 다시 같으면 자원 수를 비교합니다. 그래도 같으면 공동 승리합니다. 전투 동점이나 팀전·유니티 동점과 동일하게 취급하지 않습니다.",
+      "relatedRules": [
+        "B17-02",
+        "B18-03",
+        "E05-04"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Resolving Ties"
+        }
+      ],
+      "image": null,
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    },
+    {
+      "id": "term-shared-victory",
+      "name": "공동 승리",
+      "en": "Shared Victory",
+      "aliases": [
+        "공동승리",
+        "승리 공유"
+      ],
+      "summary": "일반 게임에서 최종 승점과 동점 비교 조건이 모두 같은 플레이어들이 함께 승리하는 결과입니다.",
+      "detail": "최종 승점 → 모듈 수 → 자원 수 순으로 비교한 뒤에도 동점이면 공동 승리입니다.",
+      "relatedRules": [
+        "B17-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "25",
+          "section": "Resolving Ties"
+        }
+      ],
+      "image": null,
+      "category": "게임 종료",
+      "status": "base final rulebook p.25 text and page image checked; expansion and individual card exceptions pending; browser verification pending"
+    }
+  ],
+  "updated": [
+    "term-terminus-marker",
+    "term-game-end-trigger",
+    "term-final-turn",
+    "term-final-scoring",
+    "term-damaged-module"
+  ],
+  "sources": [
+    "AE_rulebook_main_final_part2.pdf PDF page 12 / printed 25, text and page image",
+    "AE_rulebook_appendix_final.pdf printed 14 and 21 text"
+  ],
+  "routes": [
+    "end",
+    "B17-01",
+    "B17-02",
+    "B17-03"
+  ],
+  "pureTermReverseSearch": {
+    "total": 494,
+    "failed": [],
+    "collisions": []
+  },
+  "inlineMatcher": [
+    {
+      "t": "게임 종료 발동 후 이벤트 표식을 제거합니다.",
+      "matches": [
+        {
+          "text": "게임 종료 발동",
+          "id": "term-game-end-trigger"
+        },
+        {
+          "text": "이벤트 표식",
+          "id": "term-event-marker"
+        }
+      ]
+    },
+    {
+      "t": "진보트랙 점수와 개발시설 점수를 계산합니다.",
+      "matches": [
+        {
+          "text": "진보트랙 점수",
+          "id": "term-progress-scoring"
+        },
+        {
+          "text": "개발시설 점수",
+          "id": "term-development-scoring"
+        }
+      ]
+    },
+    {
+      "t": "피해 모듈 감점과 금고 보너스는 별도입니다.",
+      "matches": [
+        {
+          "text": "피해 모듈 감점",
+          "id": "term-module-penalty"
+        },
+        {
+          "text": "금고 보너스",
+          "id": "term-vault-bonus"
+        }
+      ]
+    },
+    {
+      "t": "동점 처리 후 공동 승리가 가능합니다.",
+      "matches": [
+        {
+          "text": "동점 처리",
+          "id": "term-tie-resolution"
+        },
+        {
+          "text": "공동 승리",
+          "id": "term-shared-victory"
+        }
+      ]
+    }
+  ],
+  "syntax": {
+    "total": 42,
+    "failed": []
+  },
+  "limitations": [
+    "Pure glossary engine, not full integrated search/DOM",
+    "Actual browser mobile and desktop tests pending, asset URL response and visual validation pending",
+    "Expansion/card exceptions pending; reserved unstarted event and team/Unity ties unresolved",
+    "No preview/production deployment; main unchanged; merge with latest main and regressions required"
+  ]
+}
