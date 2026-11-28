@@ -1,0 +1,2230 @@
+{
+  "schema": 1,
+  "scope": "433 rule/icon source candidates + 165 concept popup candidates + 69 component candidates (component snapshot v0.9.44; recheck against latest)",
+  "candidateCount": 667,
+  "normalizedKeys": 1132,
+  "collisionCount": 94,
+  "collisions": [
+    {
+      "key": "factions",
+      "entries": [
+        {
+          "id": "A01-00",
+          "name": "세력 공통 안내",
+          "kind": "appendix-common",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B03-03",
+          "name": "진영 선택 및 시작 자원",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "raiders",
+      "entries": [
+        {
+          "id": "A03-00",
+          "name": "약탈자 공통 규칙",
+          "kind": "appendix-common",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B07-01",
+          "name": "약탈자 기본 규칙",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "보이드드레이크",
+      "entries": [
+        {
+          "id": "A03-10",
+          "name": "보이드 드레이크",
+          "kind": "appendix-card",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:e-drake",
+          "name": "보이드 드레이크",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "voiddrake",
+      "entries": [
+        {
+          "id": "A03-10",
+          "name": "보이드 드레이크",
+          "kind": "appendix-card",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:e-drake",
+          "name": "보이드 드레이크",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "오벨리스크의부름",
+      "entries": [
+        {
+          "id": "A04-02",
+          "name": "오벨리스크의 부름",
+          "kind": "appendix-card",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:event:example",
+          "name": "오벨리스크의 부름",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "eventcards",
+      "entries": [
+        {
+          "id": "A06-90",
+          "name": "이벤트 전술 카드 공통",
+          "kind": "appendix-common",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:event",
+          "name": "이벤트 카드",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "freeactions",
+      "entries": [
+        {
+          "id": "A08-01",
+          "name": "마지막 턴 이후 발견 토큰 사용",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "A08-02",
+          "name": "발견·패권 토큰 사용 시점",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "A08-03",
+          "name": "지도자를 모집할 수 있는 지역",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "A08-04",
+          "name": "위성 교체 시 승점",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "regionsanddevelopment",
+      "entries": [
+        {
+          "id": "A08-05",
+          "name": "동맹 기지의 행동 가능 조건",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "A08-06",
+          "name": "지도자가 부족한 개발 사무소 발사",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "repair",
+      "entries": [
+        {
+          "id": "A08-07",
+          "name": "수리 대신 승점 선택 제한",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "A08-08",
+          "name": "피해 중순양함 업그레이드",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B16-02",
+          "name": "수리",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "I01-17",
+          "name": "수리",
+          "kind": "icon",
+          "fields": [
+            "en",
+            "alias"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "battle",
+      "entries": [
+        {
+          "id": "A08-09",
+          "name": "전술 작전 횟수",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "A08-10",
+          "name": "전술 작전의 수리 위성",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "A08-11",
+          "name": "외교 카드로 전투 종료",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B15-01",
+          "name": "전투",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "neutralshipupgrades/torpedohauler",
+      "entries": [
+        {
+          "id": "A08-13",
+          "name": "토피도 홀러 사용 조건",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "A08-14",
+          "name": "전투 주사위 최대치",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "neutralshipupgrades/transformer",
+      "entries": [
+        {
+          "id": "A08-15",
+          "name": "트랜스포머 사용 시점",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "A08-16",
+          "name": "성운에서 트랜스포머 교환",
+          "kind": "faq",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "introduction",
+      "entries": [
+        {
+          "id": "B01-01",
+          "name": "게임 소개",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "E01-01",
+          "name": "에스컬레이션 소개",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "메인보드",
+      "entries": [
+        {
+          "id": "B02-01",
+          "name": "메인 보드",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:board-main",
+          "name": "메인 보드",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "mainboard",
+      "entries": [
+        {
+          "id": "B02-01",
+          "name": "메인 보드",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:board-main",
+          "name": "메인 보드",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "이벤트보드",
+      "entries": [
+        {
+          "id": "B02-02",
+          "name": "이벤트 보드",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:board-event",
+          "name": "이벤트 보드",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "eventboard",
+      "entries": [
+        {
+          "id": "B02-02",
+          "name": "이벤트 보드",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:board-event",
+          "name": "이벤트 보드",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "specialregions",
+      "entries": [
+        {
+          "id": "B02-04a",
+          "name": "특수 지역 선배치",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B04-04",
+          "name": "특수 지역의 진입 제한",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B18-01",
+          "name": "특수 지역: 퀘이사·보텍스",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "shrines",
+      "entries": [
+        {
+          "id": "B02-04b",
+          "name": "신전 배치",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B06-14",
+          "name": "신전 복원",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:g-shrine",
+          "name": "신전",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "위성토큰",
+      "entries": [
+        {
+          "id": "B02-05",
+          "name": "위성 토큰",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "I01-35",
+          "name": "위성 토큰",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "modules",
+      "entries": [
+        {
+          "id": "B02-08",
+          "name": "모듈 시장",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B11-01",
+          "name": "모듈",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:module",
+          "name": "모듈 카드",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "발전트랙",
+      "entries": [
+        {
+          "id": "B02-09",
+          "name": "발전 트랙",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "I01-12",
+          "name": "진보트랙 전진",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "progresstracks",
+      "entries": [
+        {
+          "id": "B02-09",
+          "name": "발전 트랙",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B03-05",
+          "name": "발전 트랙 시작 위치",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B13-01",
+          "name": "진보트랙",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "leaders",
+      "entries": [
+        {
+          "id": "B03-06",
+          "name": "지도자 배치",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:leader",
+          "name": "지도자",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:g-leader",
+          "name": "추가 지도자",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "지역활성화",
+      "entries": [
+        {
+          "id": "B06-01",
+          "name": "지역 활성화",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:region:activate",
+          "name": "지역 활성화",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "고대인의모놀리스",
+      "entries": [
+        {
+          "id": "B06-05",
+          "name": "고대인의 모놀리스",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:region:monolith",
+          "name": "고대인의 모놀리스",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "무역기지",
+      "entries": [
+        {
+          "id": "B06-06",
+          "name": "무역 기지",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:region:trade",
+          "name": "무역 기지",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "막시무스필드",
+      "entries": [
+        {
+          "id": "B06-07",
+          "name": "막시무스 필드",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:region:maximus",
+          "name": "막시무스 필드",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "오데사필드",
+      "entries": [
+        {
+          "id": "B06-08",
+          "name": "오데사 필드",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:region:odessa",
+          "name": "오데사 필드",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "조선소",
+      "entries": [
+        {
+          "id": "B06-09",
+          "name": "조선소",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:region:shipyard",
+          "name": "조선소",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "개발사무소",
+      "entries": [
+        {
+          "id": "B06-10",
+          "name": "개발 사무소",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:region:development",
+          "name": "개발 사무소",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "혁신기지",
+      "entries": [
+        {
+          "id": "B06-12",
+          "name": "혁신 기지",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:region:innovation",
+          "name": "혁신 기지",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "corruptedstars",
+      "entries": [
+        {
+          "id": "B06-13",
+          "name": "오염된 별 복원",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:g-star",
+          "name": "오염된 별",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "발견·패권토큰사용",
+      "entries": [
+        {
+          "id": "B09-04",
+          "name": "발견·패권 토큰 사용",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:progress:tokens",
+          "name": "발견·패권 토큰 사용",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "진보트랙",
+      "entries": [
+        {
+          "id": "B13-01",
+          "name": "진보트랙",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "I01-12",
+          "name": "진보트랙 전진",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "1.확전",
+      "entries": [
+        {
+          "id": "B15-03",
+          "name": "1. 확전",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:battle:escalation",
+          "name": "1. 확전",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "2.외교",
+      "entries": [
+        {
+          "id": "B15-04",
+          "name": "2. 외교",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:battle:diplomacy",
+          "name": "2. 외교",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "3.전투준비",
+      "entries": [
+        {
+          "id": "B15-05",
+          "name": "3. 전투 준비",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:battle:prepare",
+          "name": "3. 전투 준비",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "4.주사위굴림",
+      "entries": [
+        {
+          "id": "B15-06",
+          "name": "4. 주사위 굴림",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:battle:roll",
+          "name": "4. 주사위 굴림",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "5.결과",
+      "entries": [
+        {
+          "id": "B15-07",
+          "name": "5. 결과",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:battle:outcome",
+          "name": "5. 결과",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "6.함선피해",
+      "entries": [
+        {
+          "id": "B15-08",
+          "name": "6. 함선 피해",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:battle:damage",
+          "name": "6. 함선 피해",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "피해",
+      "entries": [
+        {
+          "id": "B16-01",
+          "name": "피해",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "I01-04",
+          "name": "피해",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "damage",
+      "entries": [
+        {
+          "id": "B16-01",
+          "name": "피해",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "I01-04",
+          "name": "피해",
+          "kind": "icon",
+          "fields": [
+            "en",
+            "alias"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "수리",
+      "entries": [
+        {
+          "id": "B16-02",
+          "name": "수리",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "I01-17",
+          "name": "수리",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "운명카드",
+      "entries": [
+        {
+          "id": "B18-02",
+          "name": "운명 카드",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:destiny",
+          "name": "운명 카드",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "destinycards",
+      "entries": [
+        {
+          "id": "B18-02",
+          "name": "운명 카드",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B18-destiny",
+          "name": "운명 카드 준비",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:destiny",
+          "name": "운명 카드",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "2대2팀전",
+      "entries": [
+        {
+          "id": "B18-03",
+          "name": "2대2 팀전",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:battle:team",
+          "name": "2대2 팀전",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "2v2mode",
+      "entries": [
+        {
+          "id": "B18-03",
+          "name": "2대2 팀전",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "B18-team",
+          "name": "2대2 준비",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "newfactions",
+      "entries": [
+        {
+          "id": "E01-04",
+          "name": "새로운 세력 3종",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "G04-01",
+          "name": "제네시스 신규 세력 3종",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "shadowsofthevoid",
+      "entries": [
+        {
+          "id": "E02-01",
+          "name": "공허의 그림자 이벤트 덱 준비",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:e-event",
+          "name": "공허의 그림자 이벤트",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "유니티진보트랙",
+      "entries": [
+        {
+          "id": "E03-08",
+          "name": "유니티 진보트랙",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:progress:unity",
+          "name": "유니티 진보트랙",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "유니티대체이벤트",
+      "entries": [
+        {
+          "id": "E05-01",
+          "name": "유니티 대체 이벤트",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:event:unity",
+          "name": "유니티 대체 이벤트",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "유니티전투",
+      "entries": [
+        {
+          "id": "E05-02",
+          "name": "유니티 전투",
+          "kind": "rule",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:battle:unity",
+          "name": "유니티 전투",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "exotechcards",
+      "entries": [
+        {
+          "id": "G01-exo",
+          "name": "엑소테크 덱",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:g-exotech",
+          "name": "엑소테크 카드",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "persistenceofmemory",
+      "entries": [
+        {
+          "id": "G05-01",
+          "name": "기억의 지속 이벤트 덱",
+          "kind": "rule",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:g-event",
+          "name": "기억의 지속 이벤트",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "진보트랙전진",
+      "entries": [
+        {
+          "id": "I01-12",
+          "name": "진보트랙 전진",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:development:track",
+          "name": "진보트랙 전진",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "이벤트표식",
+      "entries": [
+        {
+          "id": "I01-13",
+          "name": "이벤트트랙 전진",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        },
+        {
+          "id": "component:event-marker",
+          "name": "이벤트 표식",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "eventmarker",
+      "entries": [
+        {
+          "id": "I01-13",
+          "name": "이벤트트랙 전진",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        },
+        {
+          "id": "component:event-marker",
+          "name": "이벤트 표식",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "이벤트카드",
+      "entries": [
+        {
+          "id": "I01-14",
+          "name": "이벤트 카드",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:event",
+          "name": "이벤트 카드",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "관측소",
+      "entries": [
+        {
+          "id": "I01-20",
+          "name": "관측소",
+          "kind": "icon",
+          "fields": [
+            "name",
+            "alias"
+          ]
+        },
+        {
+          "id": "popup:development:observatory",
+          "name": "관측소",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:obs",
+          "name": "관측소",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "observatory",
+      "entries": [
+        {
+          "id": "I01-20",
+          "name": "관측소",
+          "kind": "icon",
+          "fields": [
+            "en",
+            "alias"
+          ]
+        },
+        {
+          "id": "component:obs",
+          "name": "관측소",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "공장",
+      "entries": [
+        {
+          "id": "I01-21",
+          "name": "공장",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:development:factory",
+          "name": "공장",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:factory",
+          "name": "공장",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "factory",
+      "entries": [
+        {
+          "id": "I01-21",
+          "name": "공장",
+          "kind": "icon",
+          "fields": [
+            "en",
+            "alias"
+          ]
+        },
+        {
+          "id": "component:factory",
+          "name": "공장",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "우주항",
+      "entries": [
+        {
+          "id": "I01-22",
+          "name": "우주항",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:development:spaceport",
+          "name": "우주항",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:spaceport",
+          "name": "우주항",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "spaceport",
+      "entries": [
+        {
+          "id": "I01-22",
+          "name": "우주항",
+          "kind": "icon",
+          "fields": [
+            "en",
+            "alias"
+          ]
+        },
+        {
+          "id": "component:spaceport",
+          "name": "우주항",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "발견토큰",
+      "entries": [
+        {
+          "id": "I01-23",
+          "name": "발견 토큰",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:discovery",
+          "name": "발견 토큰",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "패권토큰",
+      "entries": [
+        {
+          "id": "I01-24",
+          "name": "패권 토큰",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:supremacy",
+          "name": "패권 토큰",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "개발카드",
+      "entries": [
+        {
+          "id": "I01-31",
+          "name": "개발 카드 앞면",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        },
+        {
+          "id": "I01-32",
+          "name": "개발 카드 뒷면",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "지도자",
+      "entries": [
+        {
+          "id": "I01-38",
+          "name": "지도자",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:leader",
+          "name": "지도자",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "개발시설지원",
+      "entries": [
+        {
+          "id": "I01-39",
+          "name": "개발시설 전투 보너스",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        },
+        {
+          "id": "popup:battle:facility",
+          "name": "개발시설 지원",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "전투주사위",
+      "entries": [
+        {
+          "id": "I01-39",
+          "name": "개발시설 전투 보너스",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        },
+        {
+          "id": "I01-42",
+          "name": "전투 주사위 +1",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "퀘이사",
+      "entries": [
+        {
+          "id": "I01-40",
+          "name": "특수 지역 개발 점수",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        },
+        {
+          "id": "popup:region:quasar",
+          "name": "퀘이사",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "보텍스",
+      "entries": [
+        {
+          "id": "I01-40",
+          "name": "특수 지역 개발 점수",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        },
+        {
+          "id": "popup:region:vortex",
+          "name": "보텍스",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "조준",
+      "entries": [
+        {
+          "id": "I01-41",
+          "name": "조준 +2",
+          "kind": "icon",
+          "fields": [
+            "alias"
+          ]
+        },
+        {
+          "id": "popup:ship:targeting",
+          "name": "조준",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "오벨리스크",
+      "entries": [
+        {
+          "id": "I01-43",
+          "name": "오벨리스크",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:development:obelisk",
+          "name": "오벨리스크",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:obelisk",
+          "name": "오벨리스크",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "obelisk",
+      "entries": [
+        {
+          "id": "I01-43",
+          "name": "오벨리스크",
+          "kind": "icon",
+          "fields": [
+            "en",
+            "alias"
+          ]
+        },
+        {
+          "id": "component:obelisk",
+          "name": "오벨리스크",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "도시",
+      "entries": [
+        {
+          "id": "I01-44",
+          "name": "도시",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:development:city",
+          "name": "도시",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:city",
+          "name": "도시",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "city",
+      "entries": [
+        {
+          "id": "I01-44",
+          "name": "도시",
+          "kind": "icon",
+          "fields": [
+            "en",
+            "alias"
+          ]
+        },
+        {
+          "id": "component:city",
+          "name": "도시",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "네더보이드",
+      "entries": [
+        {
+          "id": "I01-48",
+          "name": "네더보이드",
+          "kind": "icon",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:region:nethervoid",
+          "name": "네더보이드",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:e-nethervoid",
+          "name": "네더보이드",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "nethervoid",
+      "entries": [
+        {
+          "id": "I01-48",
+          "name": "네더보이드",
+          "kind": "icon",
+          "fields": [
+            "en",
+            "alias"
+          ]
+        },
+        {
+          "id": "component:e-nethervoid",
+          "name": "네더보이드",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "오염된별",
+      "entries": [
+        {
+          "id": "popup:region:star",
+          "name": "오염된 별",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:g-star",
+          "name": "오염된 별",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "신전",
+      "entries": [
+        {
+          "id": "popup:region:shrine",
+          "name": "신전",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:g-shrine",
+          "name": "신전",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "과학",
+      "entries": [
+        {
+          "id": "popup:module:science",
+          "name": "과학",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:progress:science",
+          "name": "과학",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "산업",
+      "entries": [
+        {
+          "id": "popup:module:industry",
+          "name": "산업",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:progress:industry",
+          "name": "산업",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "상업",
+      "entries": [
+        {
+          "id": "popup:module:commerce",
+          "name": "상업",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:progress:commerce",
+          "name": "상업",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "문명",
+      "entries": [
+        {
+          "id": "popup:module:civilization",
+          "name": "문명",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "popup:progress:civilization",
+          "name": "문명",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "수송선",
+      "entries": [
+        {
+          "id": "popup:ship:transport",
+          "name": "수송선",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:transport",
+          "name": "수송선",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "전투기",
+      "entries": [
+        {
+          "id": "popup:ship:fighter",
+          "name": "전투기",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:fighter",
+          "name": "전투기",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "과학선",
+      "entries": [
+        {
+          "id": "popup:ship:science",
+          "name": "과학선",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:science",
+          "name": "과학선",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "중순양함",
+      "entries": [
+        {
+          "id": "popup:ship:cruiser",
+          "name": "중순양함",
+          "kind": "popup",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:cruiser",
+          "name": "중순양함",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "factioncards",
+      "entries": [
+        {
+          "id": "component:faction",
+          "name": "세력 카드",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:g-faction",
+          "name": "신규 세력 카드",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "개발능력카드",
+      "entries": [
+        {
+          "id": "component:development-card",
+          "name": "개발 능력 카드",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:g-dev",
+          "name": "개발 능력 카드",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "developmentabilitycards",
+      "entries": [
+        {
+          "id": "component:development-card",
+          "name": "개발 능력 카드",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        },
+        {
+          "id": "component:g-dev",
+          "name": "개발 능력 카드",
+          "kind": "component",
+          "fields": [
+            "en"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    },
+    {
+      "key": "세력함선업그레이드",
+      "entries": [
+        {
+          "id": "component:upgrade-faction",
+          "name": "세력 함선 업그레이드",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        },
+        {
+          "id": "component:g-upgrade",
+          "name": "세력 함선 업그레이드",
+          "kind": "component",
+          "fields": [
+            "name"
+          ]
+        }
+      ],
+      "status": "review-required; do not auto-merge"
+    }
+  ]
+}
