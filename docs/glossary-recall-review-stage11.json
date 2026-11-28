@@ -413,9 +413,17 @@
       "errors": []
     },
     "assetCheck": {
-      "previousDistinctFiles": 53,
-      "additionalDistinctFiles": 5,
-      "pending": "HTTP 429; retry needed"
+      "distinctFiles": 58,
+      "passed": 58,
+      "previouslyVerified": 53,
+      "newFiles": 5,
+      "newFilesPassed": 5,
+      "retryOffset40": {
+        "passed": 18,
+        "total": 18
+      },
+      "initialRateLimitResolved": true,
+      "method": "Prior audit plus new-file HTTP success and RIFF/WEBP signature checks; browser decoding and visual quality not established"
     }
   }
 }
