@@ -1829,6 +1829,32 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
 .play-detail-neighbors strong{display:block}
 .play-detail-neighbors button:only-child{grid-column:1/-1}
 .setup-dialog-content .source{margin-bottom:7px}
+/* AE play hub: compact one-screen layout, route-scoped */
+.ae-play-hub{padding:0 1px;--hub-gap:4px}
+.ae-play-hub h2{margin:0 0 3px;font-size:19px;line-height:1.25}
+.ae-play-hub .play-lead{margin:0 0 5px;font-size:11px;line-height:1.35;word-break:keep-all}
+.ae-play-hub .setup-stage{margin:5px 0 0;padding-top:3px;border-top:1px solid #dce7e0}
+.ae-play-hub .setup-stage h3{font-size:12px;line-height:1.2;padding:3px 5px;margin:0 0 3px}
+.ae-play-hub .setup-grid{gap:var(--hub-gap)}
+.ae-play-hub .setup-item{min-height:36px;padding:4px 5px;gap:2px}
+.ae-play-hub .setup-item strong{font-size:12px;text-decoration:none}
+.ae-play-hub .setup-item small{font-size:10px;line-height:1.3;word-break:keep-all}
+.ae-play-hub .hub-overview-grid,.ae-play-hub .hub-action-grid{grid-template-columns:minmax(0,1fr)}
+.ae-play-hub .hub-overview-grid .setup-item{min-height:32px;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px}
+.ae-play-hub .hub-overview-grid .setup-item small{flex:1}
+.ae-play-hub .hub-choice{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:5px;align-items:center;padding:4px 5px;min-height:66px;text-align:left;border:1px solid #b7cec4;border-radius:7px;background:#f6faf8}
+.ae-play-hub .hub-choice[data-go="launch"]{background:#eef5fa;border-color:#b7ccdb}
+.ae-play-hub .hub-choice[data-go="recall"]{background:#edf7ef;border-color:#b7d1ba}
+.ae-play-hub .hub-choice-copy{min-width:0;display:grid;gap:3px}
+.ae-play-hub .hub-choice strong{display:flex;align-items:center;justify-content:space-between;color:#244b42;font-size:15px;line-height:1.15}
+.ae-play-hub .hub-choice[data-go="launch"] strong{color:#274e72}
+.ae-play-hub .hub-choice small{font-size:10px;line-height:1.3;color:#36594e;word-break:keep-all}
+.ae-play-hub .hub-choice-picture{display:grid;place-items:center;width:100%;height:clamp(44px,9dvh,74px);background:#e8edf0;border-radius:4px;overflow:hidden}
+.ae-play-hub .hub-choice-picture img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.ae-play-hub .hub-related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0}
+.ae-play-hub .hub-related .setup-option{min-height:25px;padding:3px 2px;justify-content:center;font-size:10px;white-space:nowrap}
+@media(max-height:560px){.ae-play-hub .hub-choice-picture{height:44px}.ae-play-hub .hub-choice{min-height:52px}.ae-play-hub .setup-stage{margin-top:3px;padding-top:2px}.ae-play-hub .setup-item{min-height:32px}}
+
 </style><script>
 (() => {
   const item = (id, hint, figure, title) => ({id, hint, figure, title});
@@ -2198,7 +2224,22 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
     </section>`;
   }
 
+  function playHub(page) {
+    const [start,actions,finish] = page.stages;
+    const art = {launch:'region-first-launch',recall:'concept-science-activation'};
+    const descriptions = {launch:'함선 발사 → 지역 활성화 → 공습 → 전투',recall:'모듈 활성화 → 함선 회수 → 에너지 제거'};
+    const choice = entry => `<button type="button" class="hub-choice" data-go="${entry.route}"><span class="hub-choice-copy"><strong>${esc(entry.title)} <span aria-hidden="true">›</span></strong><small>${esc(descriptions[entry.route] || entry.hint)}</small></span><span class="hub-choice-picture"><img src="/components/${art[entry.route]}.webp" alt="" width="632" height="${entry.route==='launch'?318:174}"></span></button>`;
+    return `<section class="ae-setup ae-play-overview ae-play-hub" data-play-page="play">
+      <h2>${page.title}</h2><p class="play-lead">${page.lead}</p>
+      <section class="setup-stage"><h3>${start.title}</h3><div class="setup-grid hub-overview-grid">${start.items.map(setupButton).join('')}</div></section>
+      <section class="setup-stage"><h3>${actions.title} · 발사 또는 회수</h3><div class="setup-grid hub-action-grid">${actions.items.map(choice).join('')}</div></section>
+      <section class="setup-stage"><h3>${finish.title}</h3><div class="setup-grid">${finish.items.map(setupButton).join('')}</div></section>
+      <section class="setup-stage"><h3>관련 규칙 바로가기</h3><div class="hub-related">${page.links.map(link => `<button type="button" class="setup-option" data-go="${link.route}">${esc(link.title)} ›</button>`).join('')}</div></section>
+    </section>`;
+  }
+
   function playOverview(page, route) {
+    if(route==='play')return playHub(page);
     return `<section class="ae-setup ae-play-overview" data-play-page="${route}">
       <h2>${page.title}</h2><p class="play-lead">${page.lead}</p>
       ${page.stages.map(stage => `<section class="setup-stage">
