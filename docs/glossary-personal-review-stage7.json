@@ -1,0 +1,428 @@
+{
+  "base": "5070ab3477f7ca77a4dfed660891bbafa343e1a6",
+  "html": "ee9ce7f1991da697366439c079c59561de2cd2e8",
+  "added": [
+    {
+      "id": "term-station",
+      "name": "정거장",
+      "en": "Station Mat",
+      "aliases": [
+        "정거장 매트",
+        "플레이어 정거장 매트",
+        "개인판"
+      ],
+      "summary": "플레이어가 함선, 자원, 모듈 및 세력 카드를 관리하는 개인 보드입니다.",
+      "detail": "준비 시 수송선 3기를 발사 구역에 두고, 모듈을 추가할 공간을 확보합니다. 건조되지 않은 함선은 개인 공급처에 둡니다.",
+      "relatedRules": [
+        "B03-02",
+        "B10-01",
+        "B11-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "6",
+          "section": "Player Setup 2"
+        }
+      ],
+      "image": "/components/station-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-personal-supply",
+      "name": "개인 공급처",
+      "en": "Personal Supply",
+      "aliases": [
+        "개인공급처"
+      ],
+      "summary": "각 플레이어가 아직 사용하지 않는 자기 구성물을 보관하는 공간입니다.",
+      "detail": "정거장 밖에 두는 미건조 함선은 바로 발사할 수 없습니다. 준비 시 지급된 업그레이드 타일도 효과를 얻기 전에는 이곳에 둡니다.",
+      "relatedRules": [
+        "B03-02",
+        "B03-04"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "6",
+          "section": "Player Setup 2 / 4"
+        }
+      ],
+      "image": null,
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-transport",
+      "name": "수송선",
+      "en": "Transport",
+      "aliases": [
+        "Transports"
+      ],
+      "summary": "플레이어가 사용하는 함선 종류 중 하나입니다.",
+      "detail": "기본판 개인 준비에서는 수송선 6기 중 3기를 발사 구역에 배치하고 나머지 3기는 미건조 상태로 개인 공급처에 둡니다.",
+      "relatedRules": [
+        "B03-01",
+        "B03-02",
+        "B10-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "6",
+          "section": "Player Setup 1 / 2"
+        }
+      ],
+      "image": "/components/transport-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-faction-card",
+      "name": "세력 카드",
+      "en": "Faction Card",
+      "aliases": [
+        "진영 카드",
+        "세력카드",
+        "진영카드",
+        "Faction Cards"
+      ],
+      "summary": "플레이어가 선택한 세력의 능력과 시작 조건을 표시하는 카드입니다.",
+      "detail": "기본판은 3장 중 1장을 선택합니다. 뒷면의 시작 자원을 받은 후 앞면을 정거장에 놓고, 왼쪽 위에 표시된 시작 트랙 보너스를 적용합니다.",
+      "relatedRules": [
+        "B03-03",
+        "B03-05",
+        "B09-08"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "6",
+          "section": "Player Setup 3 / 5"
+        }
+      ],
+      "image": "/components/faction-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-ship-upgrade",
+      "name": "함선 업그레이드",
+      "en": "Ship Upgrade",
+      "aliases": [
+        "함선업그레이드",
+        "Ship Upgrades"
+      ],
+      "summary": "함선의 능력과 성능을 개선하는 업그레이드 타일 및 관련 효과입니다.",
+      "detail": "개인 준비에서는 세력 전용 1개와 함선 종류별 중립 타일 4개를 받습니다. 즉시 장착하지 않고 개인 공급처에 둡니다. 획득·장착 조건은 함선 규칙을 확인합니다.",
+      "relatedRules": [
+        "B03-04",
+        "B10-01",
+        "I01-27"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "6",
+          "section": "Player Setup 4"
+        }
+      ],
+      "image": "/components/upgrade-neutral-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-leader",
+      "name": "지도자",
+      "en": "Leader",
+      "aliases": [
+        "Leaders"
+      ],
+      "summary": "자기 색으로 구분하는 플레이어 기물입니다.",
+      "detail": "기본판 준비 시 동맹 기지 6곳에 각 1개, 주사위로 정한 성운에 2개, 정거장에 1개를 놓습니다. 모집과 사용 조건은 관련 규칙을 확인합니다.",
+      "relatedRules": [
+        "B03-06",
+        "B09-05",
+        "I01-38"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "7",
+          "section": "Player Setup 6"
+        }
+      ],
+      "image": "/components/leader-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-start-player",
+      "name": "선 플레이어",
+      "en": "Start Player",
+      "aliases": [
+        "시작 플레이어",
+        "선플레이어"
+      ],
+      "summary": "게임에서 첫 번째 턴을 진행하는 플레이어입니다.",
+      "detail": "기본판에서는 각자 주사위 6개를 굴려 가장 높은 눈부터 순서대로 비교합니다. 선 플레이어는 승점 1점에서 시작하고 나머지는 시계 방향으로 다음 빈 점수 칸에 놓습니다.",
+      "relatedRules": [
+        "B03-07",
+        "B04-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "7",
+          "section": "Player Setup 7"
+        }
+      ],
+      "image": "/components/dice-player-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-vp-marker",
+      "name": "승점 표식",
+      "en": "VP Marker",
+      "aliases": [
+        "승점표식",
+        "VP Markers"
+      ],
+      "summary": "각 플레이어의 현재 승점을 기록하는 자기 색 표식입니다.",
+      "detail": "기본판에서는 선 플레이어가 1점 칸에 놓고, 나머지는 시계 방향으로 다음 빈 칸에 놓습니다. 공용 종료 표식과는 다른 기물입니다.",
+      "relatedRules": [
+        "B03-01",
+        "B03-07",
+        "B17-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "6–7",
+          "section": "Player Setup 1 / 7"
+        }
+      ],
+      "image": "/components/vp-marker-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-track-marker",
+      "name": "진보트랙 표식",
+      "en": "Track Marker",
+      "aliases": [
+        "발전 트랙 표식",
+        "진보 트랙 표식",
+        "트랙 표식",
+        "Track Markers"
+      ],
+      "summary": "각 진보트랙에서 자기 위치를 나타내는 플레이어 색 표식입니다.",
+      "detail": "개인 준비 시 다섯 트랙의 시작 칸에 각각 1개를 두고, 세력 카드에 표시된 트랙에서 한 칸씩 전진합니다.",
+      "relatedRules": [
+        "B03-01",
+        "B03-05",
+        "B13-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "6",
+          "section": "Player Setup 1 / 5"
+        }
+      ],
+      "image": "/components/track-marker-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-energy",
+      "name": "에너지",
+      "en": "Energy",
+      "aliases": [],
+      "summary": "모듈 활성화, 무기 및 도약 등에 사용하는 자원입니다.",
+      "detail": "기본 보관 한도는 10개입니다. 다른 자원과 구분하며, 초과분 처리 시점은 턴 종료 규칙을 확인합니다.",
+      "relatedRules": [
+        "B03-08",
+        "B10-01",
+        "B11-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "7",
+          "section": "Resources"
+        }
+      ],
+      "image": "/components/energy-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-titanium",
+      "name": "티타늄",
+      "en": "Titanium",
+      "aliases": [],
+      "summary": "공장, 산업 모듈, 함선 건조 등의 비용에 사용하는 자원입니다.",
+      "detail": "기본 보관 한도는 5개입니다. 크레딧으로 대신 지불할 수 있는 세 종류의 자원 중 하나입니다.",
+      "relatedRules": [
+        "B03-08",
+        "B10-01",
+        "B11-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "7",
+          "section": "Resources"
+        }
+      ],
+      "image": "/components/titanium-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-ice",
+      "name": "얼음",
+      "en": "Ice",
+      "aliases": [],
+      "summary": "도시 및 문명 모듈 등의 비용에 사용하는 자원입니다.",
+      "detail": "기본 보관 한도는 5개입니다. 크레딧으로 대신 지불할 수 있는 세 종류의 자원 중 하나입니다.",
+      "relatedRules": [
+        "B03-08",
+        "B11-01",
+        "B12-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "7",
+          "section": "Resources"
+        }
+      ],
+      "image": "/components/ice-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-nanocarbon",
+      "name": "나노카본",
+      "en": "Nanocarbon",
+      "aliases": [
+        "나노 카본"
+      ],
+      "summary": "관측소 및 과학 모듈 등의 비용에 사용하는 자원입니다.",
+      "detail": "기본 보관 한도는 5개입니다. 크레딧으로 대신 지불할 수 있는 세 종류의 자원 중 하나입니다.",
+      "relatedRules": [
+        "B03-08",
+        "B11-01",
+        "B12-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "7",
+          "section": "Resources"
+        }
+      ],
+      "image": "/components/nanocarbon-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-credit",
+      "name": "크레딧",
+      "en": "Credit",
+      "aliases": [
+        "Credits",
+        "크레디트"
+      ],
+      "summary": "티타늄·얼음·나노카본의 비용을 대신 지불할 수 있는 자원입니다.",
+      "detail": "에너지나 전술 카드를 대신하는 자원은 아닙니다. 기본 보관 한도는 5개입니다.",
+      "relatedRules": [
+        "B03-08",
+        "B06-06"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "7",
+          "section": "Resources"
+        }
+      ],
+      "image": "/components/credit-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-tactics-card",
+      "name": "전술 카드",
+      "en": "Tactics Card",
+      "aliases": [
+        "전술카드",
+        "Tactics Cards"
+      ],
+      "summary": "여러 상황에서 카드에 지정된 효과를 사용하는 카드입니다.",
+      "detail": "카드마다 사용 조건과 시점이 다릅니다. 기본 손패 한도는 5장이며, 카드 분류와 개별 판정은 부록을 확인합니다.",
+      "relatedRules": [
+        "B03-08",
+        "B09-02",
+        "I01-30"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "7",
+          "section": "Resources"
+        }
+      ],
+      "image": "/components/tactics-01.webp",
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    },
+    {
+      "id": "term-resources",
+      "name": "자원",
+      "en": "Resources",
+      "aliases": [
+        "Resource"
+      ],
+      "summary": "게임에서 획득하고 비용으로 지불하는 여섯 종류의 자원입니다.",
+      "detail": "에너지·티타늄·얼음·나노카본·크레딧·전술 카드가 있습니다. 비용의 종류와 보관 한도를 구분합니다.",
+      "relatedRules": [
+        "B03-08"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "7",
+          "section": "Resources"
+        }
+      ],
+      "image": null,
+      "category": "개인 준비",
+      "status": "base setup pp.6–7 and existing rule data checked; later rules and expansion exceptions pending"
+    }
+  ],
+  "totalTerms": 55,
+  "reverseSearch": {
+    "total": 179,
+    "failed": [],
+    "collisions": []
+  },
+  "correctedRuleLinks": [
+    "term-discovery-token",
+    "term-supremacy-token"
+  ],
+  "publicSetup": {
+    "terms": 13,
+    "passed": 52,
+    "total": 52,
+    "imageDecode": "asynchronous results not returned"
+  },
+  "limitations": [
+    "Personal setup text, references and asset filenames checked; browser execution pending",
+    "No production deployment. Existing HTML outside glossary embed preserved."
+  ]
+}
