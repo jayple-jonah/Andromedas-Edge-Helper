@@ -3,13 +3,13 @@
 비공식 한글 규칙 도우미. 운영: https://andromedas-edge-helper.pages.dev/
 
 ## 기준 버전
-- v0.9.42 (2026-11-28)
-- Cloudflare Pages production deployment: 213e1243-0844-4574-b587-785004b5aed0
-- 운영 소스 Worker SHA-256: f64b010530cd5097d6d76c0d5d7f2aa26fbe7a4437b54c6b1a22201198dc4e80
+- v0.9.43 (2026-11-28)
+- Cloudflare Pages production deployment: fac5d8a2-d5a1-423c-90ab-831d3749c165
+- 운영 소스 Worker SHA-256: 7ee88d66a824368be5ce3849d4d1efc9da832c1ff4b2574411f20b3faadb8560
 - 원본 자산 보관 Worker SHA-256 (v0.9.34): 311f8be3645232580055b844ca6cad4f7465adf1b9c9e06821bcd8b00055691a
-- 운영 소스 Worker: andromedas-edge-helper-source-v0942-components (ORIGINAL_ASSETS → andromedas-edge-helper-source-v0934)
+- 운영 소스 Worker: andromedas-edge-helper-source-v0943 (ORIGINAL_ASSETS → andromedas-edge-helper-source-v0934)
 - 기존 원본 자산 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0934 (변경 금지)
-- Pages 직접 업로드 Worker는 AE_SOURCE 서비스 바인딩으로 v0942-components를 호출합니다. scripts/build-delegated.mjs로 운영 코드를 재현합니다. 기존 inline build 스크립트와 자산 원장 유지.
+- Pages 직접 업로드 Worker는 AE_SOURCE 서비스 바인딩으로 v0943을 호출합니다. scripts/build-delegated.mjs로 운영 코드를 재현합니다. 기존 inline build 스크립트와 자산 원장 유지.
 - 규칙 381개 + 아이콘 용어 52개 = 433개 항목, 구성물 69종(그림 190개 및 부록 약탈자 삽화 13개), 심볼 52개(기본 44개 포함), 전체 자산 547개
 
 공개 저장소에는 앱 코드와 자산 목록만 저장합니다. 원본 규칙서 PDF 및 추출 이미지 바이너리는 포함하지 않습니다. 완전한 운영 빌드에는 권한 있는 Cloudflare 소스 보관소의 자산이 필요합니다.
@@ -106,3 +106,5 @@ v0.9.41: 공용·개인 준비와 진행의 그림이 연결된 팝업에서 원
 
 
 v0.9.42: 구성물 69종을 형태별 8분류 및 2~4열 배치로 개편. 기본/올인/확장 수량과 대표 그림·변형·용도·관련 규칙·부록 링크 연결, 검색 및 판본 필터. 모바일 390×844, PC 1280×900 각각 69/69 팝업 및 190/190 그림 선택·확대·상세 규칙 검사, 원본 그림 190/190 SHA-256 일치. v0.9.41 동시 작업과 배포 충돌을 발견해 기존 소스 복구 후 통합(PR #1), 고유 Worker source-v0942-components 사용. 운영 배포 성공 213e1243-0844-4574-b587-785004b5aed0. 기존 구성물 수량 원장 및 그림을 재사용하며 실물 사진 추가 확보·수량/재질 전수 원문 재대조·오프라인 검사는 별도 미완료. 상세 docs/component-gallery-review-v0942.md.
+
+v0.9.43: 설정 버튼을 상단 바 오른쪽 끝에 고정했습니다. 앱 버전 표시와 PWA 캐시를 갱신했습니다. 운영 배포 fac5d8a2-d5a1-423c-90ab-831d3749c165.
