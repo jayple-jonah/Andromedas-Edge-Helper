@@ -1,0 +1,151 @@
+{
+  "stage": 13,
+  "previousAudit": "docs/glossary-end-review-stage13.json",
+  "verifiedHtmlCommit": "19320f58f67db4606ed2c263cfbc658de8acb4bc",
+  "verifiedHtmlBlob": "3ffbb6beb0047f593a073e61887ffc2a7c25e097",
+  "mainChecked": "5f12df050139fd59a95c09d7280fa1b6c6e03d92",
+  "method": "Cloudflare Browser Run Playwright, exact branch HTML intercepted in isolated browser contexts; production asset URLs, no production or preview deployment; service workers blocked",
+  "fixes": [
+    "End overview uses registered terminology, 0 to 4 inline links",
+    "Selected glossary entry list opened and internally scrolled into view",
+    "Stale pilot description updated"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 844,
+      "integratedReverseSearch": {
+        "passed": 74,
+        "total": 74
+      },
+      "inlineOverview": {
+        "count": 4,
+        "clicked": "term-game-end-trigger"
+      },
+      "popupOpened": true,
+      "detail": "게임 종료 발동",
+      "selectedListOpen": true,
+      "selectedVisibleInList": true,
+      "returned": "#end",
+      "routes": [
+        {
+          "id": "end",
+          "links": 4
+        },
+        {
+          "id": "B17-01",
+          "links": 9
+        },
+        {
+          "id": "B17-02",
+          "links": 25
+        },
+        {
+          "id": "B17-03",
+          "links": 15
+        }
+      ],
+      "documentHorizontalOverflow": false,
+      "pageErrors": [],
+      "decodedImages": 9
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "integratedReverseSearch": {
+        "passed": 74,
+        "total": 74
+      },
+      "inlineOverview": {
+        "count": 4,
+        "clicked": "term-game-end-trigger"
+      },
+      "popupOpened": true,
+      "detail": "게임 종료 발동",
+      "selectedListOpen": true,
+      "selectedVisibleInList": true,
+      "returned": "#end",
+      "routes": [
+        {
+          "id": "end",
+          "links": 4
+        },
+        {
+          "id": "B17-01",
+          "links": 9
+        },
+        {
+          "id": "B17-02",
+          "links": 25
+        },
+        {
+          "id": "B17-03",
+          "links": 15
+        }
+      ],
+      "documentHorizontalOverflow": false,
+      "pageErrors": [],
+      "decodedImages": 9
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "integratedReverseSearch": {
+        "passed": 74,
+        "total": 74
+      },
+      "inlineOverview": {
+        "count": 4,
+        "clicked": "term-game-end-trigger"
+      },
+      "popupOpened": true,
+      "detail": "게임 종료 발동",
+      "selectedListOpen": true,
+      "selectedVisibleInList": true,
+      "returned": "#end",
+      "routes": [
+        {
+          "id": "end",
+          "links": 4
+        },
+        {
+          "id": "B17-01",
+          "links": 9
+        },
+        {
+          "id": "B17-02",
+          "links": 25
+        },
+        {
+          "id": "B17-03",
+          "links": 15
+        }
+      ],
+      "documentHorizontalOverflow": false,
+      "pageErrors": [],
+      "decodedImages": 9
+    }
+  ],
+  "imagePaths": [
+    "terminus-01.webp",
+    "concept-module-inactive.webp",
+    "board-main-01.webp",
+    "event-marker-01.webp",
+    "concept-track-science.webp",
+    "concept-development-score.webp",
+    "concept-track-commerce.webp",
+    "appendix-module-50.webp",
+    "leader-01.webp"
+  ],
+  "sourceAdditionalReview": [
+    "Escalation final Unity Scoring: vault only tactics cards up to 15, special scoring and tie not specified",
+    "Genesis pp.9–11: corrupted/restored stars score after developments; restored shrines only, fixed leader track scoring separately"
+  ],
+  "limitations": [
+    "Browser automated checks are targeted; no screenshot visual review, no full click-through of every inline occurrence, no complete expansion or individual card exception audit",
+    "No service-worker/PWA test due to isolated interception",
+    "No production deployment or integration with main",
+    "Pending reserved unstarted event and team/Unity tie rulings require authoritative clarification"
+  ],
+  "next": "Complete remaining visual and interaction audit before region concept stage"
+}
