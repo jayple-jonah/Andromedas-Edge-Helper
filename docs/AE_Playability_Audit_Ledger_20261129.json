@@ -2,7 +2,7 @@
   "design": "docs/AE_Playability_Master_Design_rev1.md",
   "baselineMain": "bef1fd48d6f148e0f5db6aec66a78fb92143f182",
   "preservedGlossary": "2a0bad459c0ac8ed933de53365397a37484646dd",
-  "sourceCommit": "5f9cb1e33124be18970210e257747679a71c3f43",
+  "sourceCommit": "3f79fce73ebacad8123957c571121274a1e2cfc1",
   "pagesTotal": 80,
   "pages": [
     {
@@ -1645,8 +1645,8 @@
     "scripts": 42,
     "syntaxErrors": 0,
     "registeredAssetKeysPresent": true,
-    "browser": "pending",
-    "production": "unchanged; Pages canonical 3e67c9e2-0f5b-426f-9d7d-068540c9512e; Worker active version 2d370847-2844-4122-baa5-2f8faef6a428",
+    "browser": "pending; previous HTTP 429, do not retry before allowed",
+    "production": "release authorized by user; deployment pending",
     "complete": false,
     "sourceHashes": "B1/B2/A/E/G all exact SHA-256 match",
     "sourceTextReviewed": [
@@ -1660,9 +1660,11 @@
       "B1 p12–13"
     ],
     "sourceAssetCrop": "pending",
-    "search": "15 curated situation answer groups implemented; actual ranking/click test pending"
+    "search": "15 curated situation answer groups implemented; actual ranking/click test pending",
+    "cache": "ae-helper-0.9.46-playability-20261129-1",
+    "overview": "shared direct-rule rendering applied to 10 preparation/play routes; recall unchanged from prior patch; each route still requires individual source/visual review"
   },
-  "next": "Recall: original asset crop comparison; rule exception coverage including R/F; 320/390/1280 browser and actual question/search/popup tests, then merge and deploy only on pass. Do not advance to battle.",
+  "next": "Continue individual screen audits from recall; no screen is marked complete on first-pass release.",
   "reviewHistory": [
     {
       "date": "2026-11-29",
@@ -1670,6 +1672,24 @@
       "baselineMain": "bef1fd48d6f148e0f5db6aec66a78fb92143f182",
       "branchComparison": "playability ahead 4 behind 0 before changes; glossary ahead 42 behind 14; no branch overwrite",
       "designReview": "Direct core actions and input/half-slot conditions added; image height cap removed for legibility; search answer rows reuse practical decisions except recall lead; rule data unification still incomplete. Visual, actual search and exception tests not passed. No production write."
+    },
+    {
+      "date": "2026-11-29",
+      "sourceCommit": "3f79fce73ebacad8123957c571121274a1e2cfc1",
+      "scope": [
+        "setup",
+        "personal",
+        "play",
+        "turn",
+        "launch",
+        "region",
+        "raider",
+        "play-battle",
+        "free",
+        "end"
+      ],
+      "status": "first-pass implementation, not individual audit completion",
+      "designReview": "Direct rule core and selected existing details, one-column 13px body, 14px headings, selected existing figures, active expansion summaries; retains routes and popup data. Source text selection and actual viewport tests pending. User explicitly authorized operating release before completion."
     }
   ]
 }
