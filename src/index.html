@@ -2413,7 +2413,7 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
       ${entry.isPlay && popupStack.length ? '<button type="button" class="setup-option" data-setup-action="previous">‹ 이전 규칙</button>' : ''}
       ${entry.applies ? `<span class="tag">${applies ? '현재 설정 적용 중' : '참고용 · 설정 유지'}</span>` : ''}
       <p class="setup-core">${esc(summary)}</p>
-      ${entry.isPlay && practicalDecisions[rule.id] ? `<ul class="ae-practical-rules">${practicalRows(rule.id)}</ul>${practicalImages(rule.id)}` : ''}
+      ${entry.isPlay && practicalFigures[rule.id] ? practicalImages(rule.id) : ''}
       ${entry.figure && !practicalFigures[rule.id]?.some(f=>f.key===entry.figure+'.webp') ? `<figure class="setup-inline-figure"><img src="${esc(figurePath(entry))}" alt="${esc(title)} 관련 원본 그림"><figcaption>원본 그림</figcaption></figure>` : ''}
       ${details.length ? `<h4>배치·처리 방법</h4><ul>${details.filter(line => line !== summary).map(line => `<li>${esc(line)}</li>`).join('')}</ul>` : ''}
       ${supplement.exceptions?.length ? `<h4>예외 및 주의사항</h4><ul>${supplement.exceptions.map(line => `<li>${esc(line)}</li>`).join('')}</ul>` : ''}
