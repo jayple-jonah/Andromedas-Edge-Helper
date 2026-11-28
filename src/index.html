@@ -2592,7 +2592,7 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
  const routeGroups=new Map();
  const routes=routeDefs.flatMap(([id,name,aliases])=>{
    const groups=[...new Set(ALL_RULES.filter(r=>r.appendixCard&&id===({'A01':'appendix-factions','A02':'appendix-unity','A03':'appendix-raiders','A04':'appendix-events','A05':'appendix-modules','A06':'appendix-tactics','A07':'appendix-tactics'}[r.id.slice(0,3)])).map(r=>r.appendixGroup).filter(Boolean))];
-   return [{id,name,aliases,kind:'route',category:'부록 목록'},...groups.map((group,i)=>{const key=id+'-group-'+i;routeGroups.set(key,{id,group});return {id:key,name:group,aliases:[name+' '+group],kind:'route',category:'부록 분류 · '+name};})];
+   return [{id,name,aliases,kind:'route',category:'부록 목록'},...groups.map((group,i)=>{const key=id+'-group-'+i;routeGroups.set(key,{id,group});const isTerm=pilotRows.some(t=>normalizeTerm(t.name)===normalizeTerm(group));return {id:key,name:isTerm?group+' 목록':group,aliases:[name+' '+group,...(isTerm?[group]:[])],kind:'route',category:'부록 분류 · '+name};})];
  });
  const index=createGlossaryIndex([...pilotRows,...legacy,...routes]);
  const pilotIndex=createGlossaryIndex(pilotRows);
