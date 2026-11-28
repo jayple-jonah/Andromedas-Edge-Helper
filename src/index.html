@@ -2543,11 +2543,16 @@ function findInlineTerms(text,records) {
 function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInlineTerms){
  const search=$('termSearch'),out=$('searchResults'),reading=$('reading'),e=esc;
  const sourceRules=new Map(ALL_RULES.map(r=>[r.id,r]));
- const equivalents=new Set(['B04-03','B05-02','B06-01','B06-05','B06-06','B06-07','B06-08','B06-09','B06-10','I01-06','I01-35']);
- const pilotRows=pilot.map(r=>({...r,kind:'pilot',relatedIds:[]}));
+ const equivalentTargets={'B04-03':'term-region','B05-02':'term-first-launch','B06-01':'term-activate-region','B06-05':'term-monolith','B06-06':'term-trade-hub','B06-07':'term-maximus','B06-08':'term-odessa','B06-09':'term-shipyard','B06-10':'term-development-office','I01-06':'term-range','I01-35':'term-moon'};
+ const equivalents=new Set(Object.keys(equivalentTargets));
+ const pilotRows=pilot.map(r=>({...r,kind:'pilot',aliases:[...new Set([...r.aliases,...Object.keys(equivalentTargets).filter(id=>equivalentTargets[id]===r.id)])],relatedIds:[]}));
  const routeDefs=[['appendix-factions','세력',['진영','Faction']],['appendix-unity','연합지휘관',['연합 지휘관','유니티 지휘관','Unity Commander']],['appendix-raiders','약탈자',['Raider']],['appendix-events','이벤트',['Event']],['appendix-modules','모듈',['Module']],['appendix-tactics','전술카드',['전술 분쟁 카드','Tactics','Conflict']]];
  const legacy=ALL_RULES.filter(r=>!equivalents.has(r.id)).map(r=>({id:r.id,name:r.title,en:r.id.startsWith('A08-')?'':r.en,aliases:[r.id],category:r.appendixCard?'부록':r.scope||'규칙',kind:'rule'}));
- const routes=routeDefs.map(([id,name,aliases])=>({id,name,aliases,kind:'route',category:'부록 목록'}));
+ const routeGroups=new Map();
+ const routes=routeDefs.flatMap(([id,name,aliases])=>{
+   const groups=[...new Set(ALL_RULES.filter(r=>r.appendixCard&&id===({'A01':'appendix-factions','A02':'appendix-unity','A03':'appendix-raiders','A04':'appendix-events','A05':'appendix-modules','A06':'appendix-tactics','A07':'appendix-tactics'}[r.id.slice(0,3)])).map(r=>r.appendixGroup).filter(Boolean))];
+   return [{id,name,aliases,kind:'route',category:'부록 목록'},...groups.map((group,i)=>{const key=id+'-group-'+i;routeGroups.set(key,{id,group});return {id:key,name:group,aliases:[name+' '+group],kind:'route',category:'부록 분류 · '+name};})];
+ });
  const index=createGlossaryIndex([...pilotRows,...legacy,...routes]);
  const pilotIndex=createGlossaryIndex(pilotRows);
  const inlineRows=pilotRows.filter(r=>!['term-region','term-planet','term-launch','term-return'].includes(r.id)).map(r=>r.id==='term-attack'?{...r,name:'공격 능력',aliases:[]}:r);
@@ -2556,7 +2561,7 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
  const refs=r=>r.source.map(x=>'<div>'+e(x.document)+' · p.'+e(x.page)+' · '+e(x.section)+'</div>').join('');
  const related=r=>r.relatedRules.map(id=>sourceRules.get(id)).filter(Boolean).map(x=>'<button type="button" class="menu" data-ae-gloss-rule="'+e(x.id)+'">'+e(x.title)+' ›</button>').join('');
  const termButton=r=>'<button type="button" class="menu ae-gloss-result" data-ae-gloss-term="'+e(r.id)+'"'+(selected===r.id?' aria-current="true"':'')+'><strong>'+e(r.name)+'</strong><small>'+e(r.en||r.category||'')+'</small></button>';
- const resultButton=r=>r.kind==='pilot'?termButton(r):'<button type="button" class="menu ae-gloss-result" data-ae-gloss-'+(r.kind==='route'?'route':'rule')+'="'+e(r.id)+'"><strong>'+e(r.name)+'</strong><small>'+e(r.kind==='route'?'부록 전체 목록':(sourceRules.has(r.id)&&!active(sourceRules.get(r.id))?'참고 · 현재 설정 미적용 · ':'')+(r.en||r.category))+'</small></button>';
+ const resultButton=r=>r.kind==='pilot'?termButton(r):'<button type="button" class="menu ae-gloss-result" data-ae-gloss-'+(r.kind==='route'?'route':'rule')+'="'+e(r.id)+'"><strong>'+e(r.name)+'</strong><small>'+e(r.kind==='route'?r.category:(sourceRules.has(r.id)&&!active(sourceRules.get(r.id))?'참고 · 현재 설정 미적용 · ':'')+(r.en||r.category))+'</small></button>';
  const figure=r=>r.image?'<figure class="ae-gloss-figure"><img src="'+e(r.image)+'" alt="'+e(r.name)+' 관련 원본 그림"><figcaption>관련 원본 그림</figcaption></figure>':'';
  function openTerm(id,button){
    const r=pilotIndex.get(id);if(!r)return;
@@ -2566,6 +2571,7 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
  }
  function openRule(id,button){
    const r=sourceRules.get(id);if(!r)return;
+   if(/^I01-\d{2}$/.test(id)){if(dialog.open)dialog.close();const trigger=document.createElement('button');trigger.type='button';trigger.dataset.aeIcon=id.slice(4);trigger.hidden=true;document.body.append(trigger);trigger.click();trigger.remove();return;}
    if(active(r)){if(dialog.open)dialog.close();go(id);return;}
    opener=button;parentDialog=button?.closest('dialog')||null;
    dialog.innerHTML='<div class="dialog-bar"><strong id="aeGlossaryPilotTitle">'+e(r.title)+'</strong><button type="button" data-ae-gloss-close>닫기 ×</button></div><p>현재 설정에 적용되지 않는 규칙입니다. 게임 설정은 변경하지 않습니다.</p><p>'+e(r.en)+'</p><div class="source">'+r.refs.map(x=>'<div>'+e(x.join(' · '))+'</div>').join('')+'</div>';
@@ -2582,7 +2588,7 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
    const route=location.hash.slice(1)||'play';
    if(route!=='terms'){
      const p=parentDialog&&parentDialog!==dialog?parentDialog:null;
-     returnContext={route,scroll:reading.scrollTop,parent:p,parentScroll:p?.scrollTop||0,query:search.value};
+     returnContext={route,scroll:reading.scrollTop,parent:p,parentScroll:p?.scrollTop||0,query:search.value,details:[...main.querySelectorAll('details')].map(d=>d.open),openerKey:p?null:opener?.dataset.aeGlossTerm};
      if(dialog.open)dialog.close();if(p?.open)p.close();
    }else if(dialog.open)dialog.close();
    selected=id;go('terms');main.querySelector('.ae-gloss-detail')?.focus({preventScroll:true});reading.scrollTop=0;
@@ -2591,7 +2597,7 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
    const c=returnContext;returnContext=null;selected=null;
    if(!c){go('terms');return;}
    go(c.route);
-   requestAnimationFrame(()=>{reading.scrollTop=c.scroll;if(c.parent?.isConnected&&!c.parent.open){try{c.parent.showModal();c.parent.scrollTop=c.parentScroll;}catch{}}if(c.query){search.value=c.query;drawSearch();}});
+   requestAnimationFrame(()=>{[...main.querySelectorAll('details')].forEach((d,i)=>{if(i<c.details.length)d.open=c.details[i];});reading.scrollTop=c.scroll;if(c.parent?.isConnected&&!c.parent.open){try{c.parent.showModal();c.parent.scrollTop=c.parentScroll;}catch{}}else if(c.openerKey){[...main.querySelectorAll('[data-ae-gloss-term]')].find(b=>b.dataset.aeGlossTerm===c.openerKey)?.focus({preventScroll:true});}if(c.query){search.value=c.query;drawSearch();}});
  }
  function draw(){
    const q=search.value.trim();out.hidden=!q;if(!q){out.innerHTML='';return;}
@@ -2623,12 +2629,16 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
    else if(b.hasAttribute('data-ae-gloss-close'))dialog.close();
    else if(b.hasAttribute('data-ae-gloss-return'))goBack();
    else if(b.hasAttribute('data-ae-gloss-rule'))openRule(b.dataset.aeGlossRule,b);
-   else if(b.hasAttribute('data-ae-gloss-route'))go(b.dataset.aeGlossRoute);
+   else if(b.hasAttribute('data-ae-gloss-route')){
+     const target=b.dataset.aeGlossRoute,group=routeGroups.get(target);go(group?.id||target);
+     if(group){const buttons=[...main.querySelectorAll('[data-ae-ap-group]')];const chosen=buttons.find(x=>x.dataset.aeApGroup===group.group);if(chosen&&chosen.getAttribute('aria-pressed')!=='true')chosen.click();}
+   }
    else if(b.hasAttribute('data-ae-gloss-body'))bodySearch();
    else if(b.hasAttribute('data-ae-gloss-names'))draw();
  });
  dialog.addEventListener('close',()=>{if(opener?.isConnected)opener.focus({preventScroll:true});});
  const prior=render;render=function(){prior();if(location.hash==='#terms')drawTerms();else if(pilotRoute())annotateCurrent();};
+ window.addEventListener('popstate',()=>{if(returnContext&&location.hash==='#'+returnContext.route){const c=returnContext;returnContext=null;selected=null;requestAnimationFrame(()=>{[...main.querySelectorAll('details')].forEach((d,i)=>{if(i<c.details.length)d.open=c.details[i];});reading.scrollTop=c.scroll;if(c.parent?.isConnected&&!c.parent.open){try{c.parent.showModal();c.parent.scrollTop=c.parentScroll;}catch{}}if(c.query){search.value=c.query;drawSearch();}});}});
  drawSearch=draw;search.oninput=draw;observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});render();
 }
 
