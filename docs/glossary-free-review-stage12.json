@@ -1,7 +1,7 @@
 {
   "main": "ca935ba31ba963e729e670d1315388b2dde492a6",
   "previousBranch": "21b0b838363ea0d4e63bf3d0bacadcc0550291ce",
-  "html": "913706b06d8347e55962bb49375b898f3362a0f1",
+  "html": "371e051558eb8572b4d1f9d1859fe35a3ebe2aa4",
   "added": [
     {
       "id": "term-slot-moon",
@@ -504,5 +504,26 @@
     "Base pp.13–14 checked and prior revision register R01/R02/R09 consulted; later related passages rely on existing rule entries",
     "Individual cards and expansions not exhaustively reviewed",
     "Browser tests pending; no production deployment"
-  ]
+  ],
+  "searchFix": {
+    "initialFailure": "행동 카드 exact appendix group label outranked glossary",
+    "fix": "Append 목록 to colliding appendix group display names, preserve original aliases and group navigation"
+  },
+  "preview": {
+    "url": "https://andromedas-edge-glossary-pilot-review-v0945.purewater198.workers.dev/#free",
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "flowPassed": 16,
+      "flowTotal": 16,
+      "individualPassed": 80,
+      "individualTotal": 80,
+      "clicked": "term-moon-slot",
+      "errors": []
+    },
+    "desktop": "pending",
+    "assetCheck": "pending"
+  }
 }
