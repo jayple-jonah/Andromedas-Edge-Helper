@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "0.9.11",
-  "sourceSha256": "074a9fc5460f70ab2d939bdbc4b155bec1f8f494457a371224244401b1010a2b",
+  "sourceVersion": "0.9.12",
+  "sourceSha256": "426ee4179e7177fbd91629d2d9b7e1bd15979b8c8d9edc50cb64163bdd5372bd",
   "assets": [
     {
       "group": "symbols",
