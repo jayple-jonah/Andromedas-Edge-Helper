@@ -1,0 +1,2676 @@
+{
+  "schema": 1,
+  "source": {
+    "version": "0.9.45",
+    "blob": "cb4d24b8ad1e0bc217a576b9b8834ec5aa3c91d3"
+  },
+  "scope": "seven concept screens only; preparation/progress entry keys, title concept meaning, appendix, icon/component popups pending independent inventory",
+  "counts": {
+    "region": 22,
+    "ship": 21,
+    "module": 22,
+    "development": 21,
+    "progress": 25,
+    "event": 26,
+    "battle": 28
+  },
+  "total": 165,
+  "missingRuleIds": [],
+  "records": [
+    {
+      "popupId": "region:planet",
+      "title": "행성",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "planet"
+      },
+      "ruleIds": [
+        "B06-02",
+        "B06-04",
+        "B12-01",
+        "B14-01"
+      ],
+      "line": 1519,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:alliance",
+      "title": "동맹 기지",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "alliance"
+      },
+      "ruleIds": [
+        "B05-04",
+        "B06-01",
+        "B09-05"
+      ],
+      "line": 1520,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:nebula",
+      "title": "성운",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "nebula"
+      },
+      "ruleIds": [
+        "B06-03",
+        "B05-04",
+        "B09-05",
+        "B07-02",
+        "E02-03"
+      ],
+      "line": 1521,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:monolith",
+      "title": "고대인의 모놀리스",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "monolith"
+      },
+      "ruleIds": [
+        "B06-05"
+      ],
+      "line": 1522,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:trade",
+      "title": "무역 기지",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "trade"
+      },
+      "ruleIds": [
+        "B06-06"
+      ],
+      "line": 1523,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:maximus",
+      "title": "막시무스 필드",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "maximus"
+      },
+      "ruleIds": [
+        "B06-07",
+        "B11-01"
+      ],
+      "line": 1524,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:odessa",
+      "title": "오데사 필드",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "odessa"
+      },
+      "ruleIds": [
+        "B06-08",
+        "B11-01"
+      ],
+      "line": 1525,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:shipyard",
+      "title": "조선소",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "shipyard"
+      },
+      "ruleIds": [
+        "B06-09",
+        "B10-01",
+        "B16-02"
+      ],
+      "line": 1526,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:development",
+      "title": "개발 사무소",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "development"
+      },
+      "ruleIds": [
+        "B06-10",
+        "B12-01"
+      ],
+      "line": 1527,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:launch",
+      "title": "발사와 점유",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "launch"
+      },
+      "ruleIds": [
+        "B05-01",
+        "B05-02",
+        "B05-03",
+        "B05-04",
+        "B05-05"
+      ],
+      "line": 1528,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:first",
+      "title": "첫 발사 예시",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "first"
+      },
+      "ruleIds": [
+        "B05-02"
+      ],
+      "line": 1529,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:next",
+      "title": "후속 발사 예시",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "next"
+      },
+      "ruleIds": [
+        "B05-03"
+      ],
+      "line": 1530,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:activate",
+      "title": "지역 활성화",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "activate"
+      },
+      "ruleIds": [
+        "B05-01",
+        "B06-01"
+      ],
+      "line": 1531,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:moons",
+      "title": "위성과 지도자",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "moons"
+      },
+      "ruleIds": [
+        "B06-04",
+        "B09-05"
+      ],
+      "line": 1532,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:raiders",
+      "title": "약탈자와 전투",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "raiders"
+      },
+      "ruleIds": [
+        "B07-01",
+        "B07-02",
+        "B07-03",
+        "B07-04",
+        "B07-05",
+        "B07-06",
+        "B07-07",
+        "B15-01"
+      ],
+      "line": 1533,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:quasar",
+      "title": "퀘이사",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "quasar"
+      },
+      "ruleIds": [
+        "B18-01",
+        "B04-04",
+        "B07-06"
+      ],
+      "line": 1534,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:vortex",
+      "title": "보텍스",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "vortex"
+      },
+      "ruleIds": [
+        "B06-11",
+        "B18-01",
+        "B07-06"
+      ],
+      "line": 1535,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:nethervoid",
+      "title": "네더보이드",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "nethervoid"
+      },
+      "ruleIds": [
+        "E02-02"
+      ],
+      "line": 1536,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:innovation",
+      "title": "혁신 기지",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "innovation"
+      },
+      "ruleIds": [
+        "B06-12"
+      ],
+      "line": 1537,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:star",
+      "title": "오염된 별",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "star"
+      },
+      "ruleIds": [
+        "B06-13",
+        "G06-01",
+        "G06-02"
+      ],
+      "line": 1538,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:shrine",
+      "title": "신전",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "shrine"
+      },
+      "ruleIds": [
+        "B06-14",
+        "G07-01",
+        "G07-02",
+        "G07-03",
+        "G07-04"
+      ],
+      "line": 1539,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "region:swamp",
+      "title": "우주 늪지",
+      "parentRoute": "B04-03",
+      "trigger": {
+        "attribute": "data-rg",
+        "value": "swamp"
+      },
+      "ruleIds": [
+        "G08-01",
+        "G08-02"
+      ],
+      "line": 1540,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:targeting",
+      "title": "조준",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "targeting"
+      },
+      "ruleIds": [
+        "B15-05",
+        "B15-06",
+        "B10-01"
+      ],
+      "line": 1581,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:voyage",
+      "title": "항해",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "voyage"
+      },
+      "ruleIds": [
+        "B05-04",
+        "B06-03",
+        "B15-03",
+        "B10-01"
+      ],
+      "line": 1582,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:attack",
+      "title": "공격",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "attack"
+      },
+      "ruleIds": [
+        "B05-02",
+        "B05-04",
+        "B10-01"
+      ],
+      "line": 1583,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:jump",
+      "title": "도약",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "jump"
+      },
+      "ruleIds": [
+        "B05-03",
+        "B15-03",
+        "B10-01"
+      ],
+      "line": 1584,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:populate",
+      "title": "개척",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "populate"
+      },
+      "ruleIds": [
+        "B06-10",
+        "B12-01"
+      ],
+      "line": 1585,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:custom",
+      "title": "고유 능력",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "custom"
+      },
+      "ruleIds": [
+        "B10-01"
+      ],
+      "line": 1586,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:specs",
+      "title": "함선 제원 읽기",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "specs"
+      },
+      "ruleIds": [
+        "B10-01"
+      ],
+      "line": 1587,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:build",
+      "title": "함대 준비·건조",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "build"
+      },
+      "ruleIds": [
+        "B06-09",
+        "B08-01",
+        "B10-01"
+      ],
+      "line": 1588,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:upgrade",
+      "title": "업그레이드",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "upgrade"
+      },
+      "ruleIds": [
+        "B10-01",
+        "B13-01"
+      ],
+      "line": 1589,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:neutral",
+      "title": "중립 업그레이드 FAQ",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "neutral"
+      },
+      "ruleIds": [
+        "B10-01"
+      ],
+      "line": 1590,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:launch",
+      "title": "발사·이동·확전",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "launch"
+      },
+      "ruleIds": [
+        "B05-01",
+        "B05-02",
+        "B05-03",
+        "B05-04",
+        "B05-05",
+        "B15-03"
+      ],
+      "line": 1591,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:battle",
+      "title": "전투 주사위·조준",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "battle"
+      },
+      "ruleIds": [
+        "B15-05",
+        "B15-06",
+        "B15-07",
+        "B15-08"
+      ],
+      "line": 1592,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:damage",
+      "title": "방패·피해·수리",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "damage"
+      },
+      "ruleIds": [
+        "B15-08",
+        "B16-01",
+        "B16-02",
+        "B08-02"
+      ],
+      "line": 1593,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:recall",
+      "title": "회수와 모듈 활성화",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "recall"
+      },
+      "ruleIds": [
+        "B08-01",
+        "B08-02",
+        "B10-01"
+      ],
+      "line": 1594,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:develop",
+      "title": "수송선과 개발시설",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "develop"
+      },
+      "ruleIds": [
+        "B06-10",
+        "B12-01"
+      ],
+      "line": 1595,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:unity",
+      "title": "유니티 함선",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "unity"
+      },
+      "ruleIds": [
+        "E03-04",
+        "E03-05",
+        "E03-07",
+        "E04-02",
+        "E04-03",
+        "E04-04"
+      ],
+      "line": 1596,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:commandeer",
+      "title": "지배 약탈자",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "commandeer"
+      },
+      "ruleIds": [
+        "G03-03",
+        "G03-04",
+        "G03-05",
+        "G03-06",
+        "G03-07",
+        "G03-08",
+        "G03-09"
+      ],
+      "line": 1597,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:science",
+      "title": "과학",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "science"
+      },
+      "ruleIds": [
+        "B08-01",
+        "A05-00",
+        "A05-91",
+        "B13-01"
+      ],
+      "line": 1665,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:industry",
+      "title": "산업",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "industry"
+      },
+      "ruleIds": [
+        "B06-09",
+        "B08-01",
+        "B16-02",
+        "B13-01"
+      ],
+      "line": 1666,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:commerce",
+      "title": "상업",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "commerce"
+      },
+      "ruleIds": [
+        "B08-01",
+        "B13-01",
+        "B17-02"
+      ],
+      "line": 1667,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:civilization",
+      "title": "문명",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "civilization"
+      },
+      "ruleIds": [
+        "B06-10",
+        "B12-01",
+        "B13-01",
+        "A05-92"
+      ],
+      "line": 1668,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:specs",
+      "title": "모듈 표시 읽기",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "specs"
+      },
+      "ruleIds": [
+        "B11-01",
+        "A05-90"
+      ],
+      "line": 1669,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:acquire",
+      "title": "획득·구매·설치",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "acquire"
+      },
+      "ruleIds": [
+        "B06-07",
+        "B06-08",
+        "B11-01",
+        "A05-00",
+        "A05-91"
+      ],
+      "line": 1670,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:activate",
+      "title": "회수·활성화",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "activate"
+      },
+      "ruleIds": [
+        "B08-01",
+        "B08-02",
+        "B08-03",
+        "A05-00",
+        "A05-91"
+      ],
+      "line": 1671,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:effects",
+      "title": "행동 표시·비용·보상",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "effects"
+      },
+      "ruleIds": [
+        "A05-90",
+        "B11-01"
+      ],
+      "line": 1672,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:slots",
+      "title": "위성 장착·교체",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "slots"
+      },
+      "ruleIds": [
+        "B09-01",
+        "B11-01",
+        "A05-90"
+      ],
+      "line": 1673,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:half",
+      "title": "반쪽 슬롯·재배치",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "half"
+      },
+      "ruleIds": [
+        "B09-01",
+        "B11-01",
+        "A05-90",
+        "A05-00"
+      ],
+      "line": 1674,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:damage",
+      "title": "피해·수리·감점",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "damage"
+      },
+      "ruleIds": [
+        "B16-01",
+        "B16-02",
+        "B14-01",
+        "B17-02",
+        "A05-00"
+      ],
+      "line": 1675,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:gain",
+      "title": "회수 중 모듈 획득",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "gain"
+      },
+      "ruleIds": [
+        "A05-91",
+        "A05-00",
+        "B08-01",
+        "B11-01"
+      ],
+      "line": 1676,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:progress",
+      "title": "진보트랙 전진 효과",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "progress"
+      },
+      "ruleIds": [
+        "B11-01",
+        "B13-01"
+      ],
+      "line": 1677,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:unique",
+      "title": "고유 효과·교환",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "unique"
+      },
+      "ruleIds": [
+        "B11-01",
+        "A05-22"
+      ],
+      "line": 1678,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:devbonus",
+      "title": "개발시설 보너스",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "devbonus"
+      },
+      "ruleIds": [
+        "A05-92",
+        "B12-01"
+      ],
+      "line": 1679,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:end",
+      "title": "종료 점수 모듈",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "end"
+      },
+      "ruleIds": [
+        "A05-92",
+        "B17-02"
+      ],
+      "line": 1680,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:main",
+      "title": "기본 모듈",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "main"
+      },
+      "ruleIds": [
+        "A05-00",
+        "B11-01"
+      ],
+      "line": 1681,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:relic",
+      "title": "유물 모듈",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "relic"
+      },
+      "ruleIds": [
+        "A05-00",
+        "E02-03"
+      ],
+      "line": 1682,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:explosive",
+      "title": "폭발 모듈",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "explosive"
+      },
+      "ruleIds": [
+        "A05-00",
+        "B16-01"
+      ],
+      "line": 1683,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:metamorphosis",
+      "title": "변형 모듈",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "metamorphosis"
+      },
+      "ruleIds": [
+        "A05-00",
+        "A05-90"
+      ],
+      "line": 1684,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:obliterated",
+      "title": "파괴 모듈",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "obliterated"
+      },
+      "ruleIds": [
+        "A05-00",
+        "B16-01",
+        "B16-02"
+      ],
+      "line": 1685,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "module:unity",
+      "title": "유니티 모듈",
+      "parentRoute": "B11-01",
+      "trigger": {
+        "attribute": "data-module",
+        "value": "unity"
+      },
+      "ruleIds": [
+        "E03-06",
+        "E03-05",
+        "E04-04"
+      ],
+      "line": 1686,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:transport",
+      "title": "수송선",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "transport"
+      },
+      "ruleIds": [
+        "B10-01"
+      ],
+      "line": 1575,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:fighter",
+      "title": "전투기",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "fighter"
+      },
+      "ruleIds": [
+        "B10-01"
+      ],
+      "line": 1576,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:science",
+      "title": "과학선",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "science"
+      },
+      "ruleIds": [
+        "B10-01"
+      ],
+      "line": 1577,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "ship:cruiser",
+      "title": "중순양함",
+      "parentRoute": "B10-01",
+      "trigger": {
+        "attribute": "data-ship",
+        "value": "cruiser"
+      },
+      "ruleIds": [
+        "B10-01"
+      ],
+      "line": 1578,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:observatory",
+      "title": "관측소",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "observatory"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B13-01",
+        "B09-03"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:factory",
+      "title": "공장",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "factory"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B16-02",
+        "B09-03"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:spaceport",
+      "title": "우주항",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "spaceport"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B03-08",
+        "B09-03"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:city",
+      "title": "도시",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "city"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B11-01",
+        "B09-03"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:obelisk",
+      "title": "오벨리스크",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "obelisk"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B09-03"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:conditions",
+      "title": "건설 조건",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "conditions"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B06-10",
+        "B09-05"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:action",
+      "title": "개발 행동 시점",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "action"
+      },
+      "ruleIds": [
+        "B06-10",
+        "B09-05",
+        "A08-06",
+        "B12-01"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:cost",
+      "title": "자원·지도자 비용",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "cost"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B03-08",
+        "B09-05"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:populate",
+      "title": "수송선 영구 배정",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "populate"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B10-01"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:steps",
+      "title": "건설 3단계",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "steps"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B13-01"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:card",
+      "title": "개발 카드·일회 능력",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "card"
+      },
+      "ruleIds": [
+        "B09-03",
+        "B12-01"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:score",
+      "title": "즉시 개발 승점",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "score"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B17-02"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:battle",
+      "title": "전투 주사위 지원",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "battle"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B15-05"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:occupy",
+      "title": "지역 점유 여부",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "occupy"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B05-02",
+        "B05-04"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:track",
+      "title": "진보트랙 전진",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "track"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B13-01",
+        "B14-01"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:finalscore",
+      "title": "게임 종료 시설 점수",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "finalscore"
+      },
+      "ruleIds": [
+        "B13-01",
+        "B17-02",
+        "B17-03",
+        "B12-01"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:bonus",
+      "title": "시설 연계 모듈·효과",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "bonus"
+      },
+      "ruleIds": [
+        "A05-92",
+        "B12-01",
+        "B17-02"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:collapse",
+      "title": "붕괴·복구 예외",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "collapse"
+      },
+      "ruleIds": [
+        "B12-01",
+        "E03-09"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:unity",
+      "title": "유니티 개발",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "unity"
+      },
+      "ruleIds": [
+        "E03-09",
+        "E04-04",
+        "E05-04"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:genesis",
+      "title": "제네시스 개발 카드",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "genesis"
+      },
+      "ruleIds": [
+        "G04-02",
+        "B12-01"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "development:shrine",
+      "title": "신전과 시설 연계",
+      "parentRoute": "B12-01",
+      "trigger": {
+        "attribute": "data-development",
+        "value": "shrine"
+      },
+      "ruleIds": [
+        "G07-01",
+        "G07-02",
+        "G07-03",
+        "G07-04"
+      ],
+      "line": 1702,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:science",
+      "title": "과학",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "science"
+      },
+      "ruleIds": [
+        "B02-09",
+        "B09-04",
+        "B12-01",
+        "B13-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:industry",
+      "title": "산업",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "industry"
+      },
+      "ruleIds": [
+        "B03-04",
+        "B10-01",
+        "B13-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:supremacy",
+      "title": "패권",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "supremacy"
+      },
+      "ruleIds": [
+        "B02-09",
+        "B09-04",
+        "B13-01",
+        "B15-07"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:commerce",
+      "title": "상업",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "commerce"
+      },
+      "ruleIds": [
+        "B03-08",
+        "B13-01",
+        "B17-02",
+        "G02-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:civilization",
+      "title": "문명",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "civilization"
+      },
+      "ruleIds": [
+        "B03-08",
+        "B09-02",
+        "B13-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:setup",
+      "title": "시작 위치·토큰 준비",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "setup"
+      },
+      "ruleIds": [
+        "B02-09",
+        "B03-03",
+        "B03-05"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:advance",
+      "title": "트랙 전진 방법",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "advance"
+      },
+      "ruleIds": [
+        "B11-01",
+        "B12-01",
+        "B13-01",
+        "B15-07",
+        "B09-04"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:level",
+      "title": "공통 개발 단계",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "level"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B13-01",
+        "B17-02"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:event",
+      "title": "공통 이벤트 칸",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "event"
+      },
+      "ruleIds": [
+        "B13-01",
+        "B14-01",
+        "B17-01",
+        "R00-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:top",
+      "title": "트랙 최상단",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "top"
+      },
+      "ruleIds": [
+        "B13-01",
+        "R00-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:discovery",
+      "title": "발견 더미 구분",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "discovery"
+      },
+      "ruleIds": [
+        "B02-09",
+        "B12-01",
+        "B13-01",
+        "B09-04"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:upgrade",
+      "title": "업그레이드·무료 건조",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "upgrade"
+      },
+      "ruleIds": [
+        "B03-04",
+        "B10-01",
+        "B12-01",
+        "B13-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:tokens",
+      "title": "발견·패권 토큰 사용",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "tokens"
+      },
+      "ruleIds": [
+        "B09-04",
+        "B12-01",
+        "B13-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:victory",
+      "title": "전투 승리와 패권",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "victory"
+      },
+      "ruleIds": [
+        "B15-07",
+        "B13-01",
+        "G03-04",
+        "G02-02"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:vault",
+      "title": "금고 점수 계산 예시",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "vault"
+      },
+      "ruleIds": [
+        "B03-08",
+        "B13-01",
+        "B17-02",
+        "B17-03",
+        "G02-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:hand",
+      "title": "손패 한도 증가 예시",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "hand"
+      },
+      "ruleIds": [
+        "B03-08",
+        "B09-02",
+        "B13-01",
+        "G02-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:facility",
+      "title": "개발시설 종료 점수",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "facility"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B13-01",
+        "B17-02",
+        "B17-03"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:eventscore",
+      "title": "이벤트 점수 계산",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "eventscore"
+      },
+      "ruleIds": [
+        "B13-01",
+        "B14-01",
+        "B16-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:final",
+      "title": "종료 점수 합산",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "final"
+      },
+      "ruleIds": [
+        "B13-01",
+        "B17-02",
+        "B17-03"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:unity",
+      "title": "유니티 진보트랙",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "unity"
+      },
+      "ruleIds": [
+        "E03-08",
+        "E05-04",
+        "B13-01"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:unityScience",
+      "title": "유니티 과학·패권",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "unityScience"
+      },
+      "ruleIds": [
+        "E03-08",
+        "E05-04"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:unityIndustry",
+      "title": "유니티 산업",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "unityIndustry"
+      },
+      "ruleIds": [
+        "E03-04",
+        "E03-08"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:unityCommerce",
+      "title": "유니티 상업 금고",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "unityCommerce"
+      },
+      "ruleIds": [
+        "E03-08",
+        "E05-04"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:unityCivilization",
+      "title": "유니티 문명",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "unityCivilization"
+      },
+      "ruleIds": [
+        "E03-08",
+        "E05-04"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "progress:genesis",
+      "title": "진화한 유니티",
+      "parentRoute": "B13-01",
+      "trigger": {
+        "attribute": "data-progress",
+        "value": "genesis"
+      },
+      "ruleIds": [
+        "G01-03",
+        "E03-08"
+      ],
+      "line": 1717,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:dawn",
+      "title": "은하의 새벽",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "dawn"
+      },
+      "ruleIds": [
+        "B02-02",
+        "A04-00",
+        "B14-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:twilight",
+      "title": "우주의 황혼",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "twilight"
+      },
+      "ruleIds": [
+        "B02-02",
+        "A04-00",
+        "B14-01",
+        "E05-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:shadows",
+      "title": "공허의 그림자",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "shadows"
+      },
+      "ruleIds": [
+        "E02-01",
+        "E02-02",
+        "A04-00"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:memory",
+      "title": "기억의 지속",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "memory"
+      },
+      "ruleIds": [
+        "G05-01",
+        "B14-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:setup",
+      "title": "이벤트 보드 준비",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "setup"
+      },
+      "ruleIds": [
+        "B02-02",
+        "E02-01",
+        "G05-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:advance",
+      "title": "표식 전진 방법",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "advance"
+      },
+      "ruleIds": [
+        "B06-07",
+        "B06-08",
+        "B13-01",
+        "B09-02",
+        "B14-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:trigger",
+      "title": "발동 시점",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "trigger"
+      },
+      "ruleIds": [
+        "B14-01",
+        "B04-05"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:planet",
+      "title": "① 새 행성 공개",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "planet"
+      },
+      "ruleIds": [
+        "B14-01",
+        "B04-03"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:moons",
+      "title": "② 위성 3개",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "moons"
+      },
+      "ruleIds": [
+        "B14-01",
+        "B06-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:lock",
+      "title": "③ 표식 이동",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "lock"
+      },
+      "ruleIds": [
+        "B14-01",
+        "B09-02",
+        "A06-90"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:timing",
+      "title": "턴 종료 처리 순서",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "timing"
+      },
+      "ruleIds": [
+        "B04-05",
+        "B14-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:score",
+      "title": "① 점수",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "score"
+      },
+      "ruleIds": [
+        "B13-01",
+        "B14-01",
+        "B16-01",
+        "A04-17"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:raiders",
+      "title": "② 약탈자 등장",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "raiders"
+      },
+      "ruleIds": [
+        "B07-02",
+        "B07-04",
+        "A03-00",
+        "B14-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:effect",
+      "title": "③ 특수 효과",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "effect"
+      },
+      "ruleIds": [
+        "B14-01",
+        "A04-00",
+        "B09-08"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:reset",
+      "title": "④ 초기화",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "reset"
+      },
+      "ruleIds": [
+        "B14-01",
+        "B17-01",
+        "G05-01",
+        "E05-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:tactics",
+      "title": "이벤트 전술 카드",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "tactics"
+      },
+      "ruleIds": [
+        "B09-02",
+        "A06-90",
+        "B14-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:full",
+      "title": "지도 빈칸 없음",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "full"
+      },
+      "ruleIds": [
+        "B14-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:raiderRepeat",
+      "title": "약탈자 중복 등장",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "raiderRepeat"
+      },
+      "ruleIds": [
+        "B07-02",
+        "B07-04",
+        "A04-12"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:restrictions",
+      "title": "이벤트 중 행동 제한",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "restrictions"
+      },
+      "ruleIds": [
+        "A04-00",
+        "A04-04",
+        "B09-08",
+        "B14-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:limits",
+      "title": "획득품 보유 한도",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "limits"
+      },
+      "ruleIds": [
+        "B04-05",
+        "B03-08",
+        "A04-22",
+        "B14-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:example",
+      "title": "오벨리스크의 부름",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "example"
+      },
+      "ruleIds": [
+        "B14-01",
+        "A04-02"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:gameend",
+      "title": "게임 종료와 이벤트",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "gameend"
+      },
+      "ruleIds": [
+        "B17-01",
+        "B14-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:unity",
+      "title": "유니티 대체 이벤트",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "unity"
+      },
+      "ruleIds": [
+        "E05-01",
+        "B14-01",
+        "G05-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:shadowRange",
+      "title": "네더보이드 근접",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "shadowRange"
+      },
+      "ruleIds": [
+        "E02-01",
+        "E02-02",
+        "A04-00"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:persistent",
+      "title": "지속 효과 교체",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "persistent"
+      },
+      "ruleIds": [
+        "G05-01",
+        "B14-01"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "event:collapse",
+      "title": "붕괴·감염 예외",
+      "parentRoute": "B14-01",
+      "trigger": {
+        "attribute": "data-event-concept",
+        "value": "collapse"
+      },
+      "ruleIds": [
+        "A04-11",
+        "A04-17",
+        "A04-19",
+        "E03-09"
+      ],
+      "line": 1732,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:start",
+      "title": "전투는 언제 발생하나요?",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "start"
+      },
+      "ruleIds": [
+        "B15-01",
+        "B07-07",
+        "B07-03"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:participants",
+      "title": "누가 참가하나요?",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "participants"
+      },
+      "ruleIds": [
+        "B15-01",
+        "B15-03",
+        "B18-03",
+        "G03-03"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:stop",
+      "title": "전투가 일찍 끝나는 경우",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "stop"
+      },
+      "ruleIds": [
+        "B15-01",
+        "B15-04",
+        "B15-07"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:escalation",
+      "title": "1. 확전",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "escalation"
+      },
+      "ruleIds": [
+        "B15-03",
+        "B10-01",
+        "B15-01"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:diplomacy",
+      "title": "2. 외교",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "diplomacy"
+      },
+      "ruleIds": [
+        "B15-04",
+        "B09-02",
+        "A06-54",
+        "A06-50",
+        "A06-60"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:prepare",
+      "title": "3. 전투 준비",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "prepare"
+      },
+      "ruleIds": [
+        "B15-05",
+        "B12-01",
+        "B10-01"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:roll",
+      "title": "4. 주사위 굴림",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "roll"
+      },
+      "ruleIds": [
+        "B15-06",
+        "B15-05",
+        "A06-63",
+        "A06-66"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:outcome",
+      "title": "5. 결과",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "outcome"
+      },
+      "ruleIds": [
+        "B15-07",
+        "B13-01",
+        "A08-09",
+        "A08-10"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:damage",
+      "title": "6. 함선 피해",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "damage"
+      },
+      "ruleIds": [
+        "B15-08",
+        "B16-01",
+        "B16-02"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:dice",
+      "title": "주사위 수",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "dice"
+      },
+      "ruleIds": [
+        "B15-05",
+        "B12-01",
+        "B18-03"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:target",
+      "title": "조준값",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "target"
+      },
+      "ruleIds": [
+        "B15-05",
+        "B15-06",
+        "B07-04"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:compare",
+      "title": "승패 비교",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "compare"
+      },
+      "ruleIds": [
+        "B15-07",
+        "B15-02"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:ties",
+      "title": "동률·주사위 수 차이",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "ties"
+      },
+      "ruleIds": [
+        "B15-06",
+        "B15-07"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:range",
+      "title": "확전 사거리·특수 능력",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "range"
+      },
+      "ruleIds": [
+        "B15-03",
+        "B10-01",
+        "A03-08",
+        "A03-09"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:energy",
+      "title": "에너지 소비",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "energy"
+      },
+      "ruleIds": [
+        "B15-05",
+        "B15-03",
+        "E05-02"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:facility",
+      "title": "개발시설 지원",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "facility"
+      },
+      "ruleIds": [
+        "B12-01",
+        "B15-05"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:fixed",
+      "title": "실제 굴림과 결과 추가",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "fixed"
+      },
+      "ruleIds": [
+        "B15-05",
+        "B15-06",
+        "A06-68",
+        "A06-72",
+        "A06-73",
+        "A06-70",
+        "A06-71"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:cards",
+      "title": "전투 관련 전술 카드",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "cards"
+      },
+      "ruleIds": [
+        "B09-02",
+        "B15-04",
+        "B15-05",
+        "B15-06"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:raider",
+      "title": "약탈자 전투",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "raider"
+      },
+      "ruleIds": [
+        "B07-04",
+        "B15-05",
+        "B15-07",
+        "B15-08",
+        "A03-00"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:reward",
+      "title": "승리 보상",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "reward"
+      },
+      "ruleIds": [
+        "B15-07",
+        "B13-01",
+        "G02-02",
+        "G03-04"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:tactical",
+      "title": "패자의 전술 작전",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "tactical"
+      },
+      "ruleIds": [
+        "B15-07",
+        "B09-01",
+        "B16-02",
+        "E05-02",
+        "A08-09",
+        "A08-10"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:shield",
+      "title": "방패와 피해",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "shield"
+      },
+      "ruleIds": [
+        "B15-08",
+        "B16-01",
+        "B16-02",
+        "B08-02"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:repair",
+      "title": "폐기장·수리 바지선",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "repair"
+      },
+      "ruleIds": [
+        "B16-02",
+        "B16-01",
+        "B08-01",
+        "B08-02",
+        "A08-07",
+        "A08-08"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:example",
+      "title": "실제 전투 사례",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "example"
+      },
+      "ruleIds": [
+        "B15-02",
+        "B15-03",
+        "B15-04",
+        "B15-05",
+        "B15-06",
+        "B15-07",
+        "B15-08"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:unity",
+      "title": "유니티 전투",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "unity"
+      },
+      "ruleIds": [
+        "E05-02",
+        "E03-04",
+        "A07-00"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:team",
+      "title": "2대2 팀전",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "team"
+      },
+      "ruleIds": [
+        "B18-03",
+        "B15-05",
+        "B15-07"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:commandeer",
+      "title": "지배된 약탈자",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "commandeer"
+      },
+      "ruleIds": [
+        "G03-03",
+        "G03-04",
+        "G02-02"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    },
+    {
+      "popupId": "battle:cube",
+      "title": "큐브·특수 약탈자",
+      "parentRoute": "B15-01",
+      "trigger": {
+        "attribute": "data-battle-concept",
+        "value": "cube"
+      },
+      "ruleIds": [
+        "G03-01",
+        "G03-02",
+        "G03-07",
+        "G03-08"
+      ],
+      "line": 1747,
+      "status": "source-mapped; runtime opening pending"
+    }
+  ]
+}
