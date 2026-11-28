@@ -1,0 +1,508 @@
+{
+  "main": "ca935ba31ba963e729e670d1315388b2dde492a6",
+  "previousBranch": "21b0b838363ea0d4e63bf3d0bacadcc0550291ce",
+  "html": "913706b06d8347e55962bb49375b898f3362a0f1",
+  "added": [
+    {
+      "id": "term-slot-moon",
+      "name": "위성 장착",
+      "en": "Slot a Moon Token",
+      "aliases": [
+        "위성장착"
+      ],
+      "summary": "획득한 미장착 위성을 정거장 모듈이나 전술 작전의 적합한 슬롯에 놓는 자유 행동입니다.",
+      "detail": "어느 플레이어의 턴에도 가능한 행동입니다. 기존 위성을 교체할 때는 그 위성을 보상 없이 버립니다. 장착된 위성을 보상을 얻기 위해 버릴 수 없습니다.",
+      "relatedRules": [
+        "B09-01",
+        "B11-01",
+        "B06-04"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "13,16",
+          "section": "Slot a Moon Token / Slotting Moons into Modules"
+        }
+      ],
+      "image": "/components/concept-moon-input.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-moon-slot",
+      "name": "위성 장착 슬롯",
+      "en": "Moon Slot",
+      "aliases": [
+        "위성 슬롯",
+        "위성장착슬롯"
+      ],
+      "summary": "위성의 효과를 모듈 또는 전술 작전에 연결하는 정거장의 공간입니다.",
+      "detail": "입력 슬롯은 활성화 비용, 출력 슬롯은 효과에 추가되는 보상을 정합니다. 기존 위성을 교체하면 보상 없이 폐기합니다.",
+      "relatedRules": [
+        "B09-01",
+        "B11-01",
+        "I01-46"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "13,16",
+          "section": "Slotting Moons into Modules"
+        }
+      ],
+      "image": "/components/concept-moon-output.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-claimed-moon-space",
+      "name": "획득 위성 보관 칸",
+      "en": "Claimed Moon Space",
+      "aliases": [
+        "획득 위성 공간",
+        "미장착 위성 보관 칸"
+      ],
+      "summary": "획득한 위성을 장착하거나 보상을 위해 사용하기 전까지 보관하는 정거장 공간입니다.",
+      "detail": "2판 R01에 따라 자기 턴 종료 시 미장착 위성을 4개 이하로 줄입니다. 턴 도중 초과할 수 있으며 초과분을 한도 때문에 버릴 때는 보상을 받지 않습니다.",
+      "relatedRules": [
+        "B06-04",
+        "B09-01",
+        "B09-06",
+        "I01-45"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "10,13–14",
+          "section": "Claiming Moons / Free Actions"
+        },
+        {
+          "document": "2판 수정사항 v3.1 (기존 검증 원장 참조)",
+          "page": "1",
+          "section": "R01"
+        }
+      ],
+      "image": "/components/station-01.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-abandon-moon",
+      "name": "위성 버리기",
+      "en": "Abandon a Moon Token",
+      "aliases": [
+        "위성 폐기",
+        "미장착 위성 사용"
+      ],
+      "summary": "자기 턴에 미장착 위성을 버려 표시된 자원·승점·수리 효과를 얻는 자유 행동입니다.",
+      "detail": "비용 지불의 일부로 사용할 수 있습니다. 공개 버림 더미에 놓습니다. 장착한 위성 또는 보유 한도를 맞추기 위한 폐기는 이 보상을 제공하지 않습니다.",
+      "relatedRules": [
+        "B09-06",
+        "B06-04",
+        "B16-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14",
+          "section": "Abandon a Moon Token"
+        },
+        {
+          "document": "2판 수정사항 v3.1 (기존 검증 원장 참조)",
+          "page": "1",
+          "section": "R01"
+        }
+      ],
+      "image": "/components/region-moons.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-play-tactics",
+      "name": "전술 카드 사용",
+      "en": "Play Tactics Cards",
+      "aliases": [
+        "전술카드 사용"
+      ],
+      "summary": "카드에 지정된 시점에 전술 카드의 효과를 해결하는 행동입니다.",
+      "detail": "카드별 허용 시점과 조건을 적용합니다. 다른 플레이어의 턴에도 사용할 수 있는 카드는 있지만 모두 가능한 것은 아닙니다. 지속 카드 이외에는 일반적으로 효과 해결 후 공개 버림 더미에 놓습니다.",
+      "relatedRules": [
+        "B09-02",
+        "B15-04",
+        "B15-06"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "13–14",
+          "section": "Play Tactics Cards / Types"
+        },
+        {
+          "document": "2판 수정사항 v3.1 (기존 검증 원장 참조)",
+          "page": "1",
+          "section": "R02"
+        },
+        {
+          "document": "2판 수정사항 v3.1 (기존 검증 원장 참조)",
+          "page": "2",
+          "section": "R09"
+        }
+      ],
+      "image": "/components/tactics-01.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-action-card",
+      "name": "행동 카드",
+      "en": "Action Card",
+      "aliases": [
+        "행동 전술 카드",
+        "Action Cards"
+      ],
+      "summary": "지정된 시점에 효과를 사용하는 전술 카드 유형입니다.",
+      "detail": "일부는 다른 플레이어 턴에도 사용 가능합니다. 2판 R02에 따라 전투 중이라는 이유만으로 일괄 금지하지 않고 개별 카드의 시점과 제한을 적용합니다.",
+      "relatedRules": [
+        "B09-02"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14",
+          "section": "Tactics Card Types / Action"
+        },
+        {
+          "document": "2판 수정사항 v3.1 (기존 검증 원장 참조)",
+          "page": "1",
+          "section": "R02"
+        },
+        {
+          "document": "2판 수정사항 v3.1 (기존 검증 원장 참조)",
+          "page": "2",
+          "section": "R09"
+        }
+      ],
+      "image": null,
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-event-tactics",
+      "name": "이벤트 전술 카드",
+      "en": "Event Tactics Card",
+      "aliases": [
+        "이벤트 유형 전술 카드"
+      ],
+      "summary": "사용 시 이벤트 표식을 즉시 한 칸 전진시키는 전술 카드 유형입니다.",
+      "detail": "자기 턴의 전투 외에 카드에 지정된 시점에 사용합니다(2판 R09). 이벤트 덱에서 공개하는 이벤트 카드와 다른 종류입니다.",
+      "relatedRules": [
+        "B09-02",
+        "B14-01",
+        "A06-90"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14",
+          "section": "Tactics Card Types / Event"
+        },
+        {
+          "document": "2판 수정사항 v3.1 (기존 검증 원장 참조)",
+          "page": "2",
+          "section": "R09"
+        }
+      ],
+      "image": null,
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-diplomacy-card",
+      "name": "외교 카드",
+      "en": "Diplomacy Card",
+      "aliases": [
+        "외교 전술 카드",
+        "Diplomacy Cards"
+      ],
+      "summary": "참가 중인 전투의 외교 단계에 사용하는 전술 카드입니다.",
+      "detail": "참가 플레이어는 외교 단계에 한 장만 사용할 수 있습니다. 일반적인 전투 카드의 사용 장수 규칙과 구분합니다.",
+      "relatedRules": [
+        "B09-02",
+        "B15-04"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14",
+          "section": "Tactics Card Types / Diplomacy"
+        }
+      ],
+      "image": "/components/concept-battle-diplomacy.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-battle-card",
+      "name": "전투 카드",
+      "en": "Battle Card",
+      "aliases": [
+        "전투 전술 카드",
+        "Battle Cards"
+      ],
+      "summary": "전투 중 지정된 시점에 사용하는 전술 카드 유형입니다.",
+      "detail": "일반 장수 제한은 없지만 카드별 시점·참가 여부 등 조건은 지켜야 합니다. 대부분 자기 함선이 참가 중인 전투에서만 사용합니다.",
+      "relatedRules": [
+        "B09-02",
+        "B15-06"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14",
+          "section": "Tactics Card Types / Battle"
+        }
+      ],
+      "image": null,
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-hand-limit",
+      "name": "전술 카드 손패 한도",
+      "en": "Tactics Card Limit",
+      "aliases": [
+        "손패 한도",
+        "전술 카드 보유 한도"
+      ],
+      "summary": "자기 턴 종료 시 보유할 수 있는 전술 카드 수의 기준입니다.",
+      "detail": "시작 한도는 5장입니다. 문명 트랙을 전진해 한도를 높일 수 있으며 자기 턴 종료에 초과 카드를 버립니다.",
+      "relatedRules": [
+        "B09-02",
+        "B13-01",
+        "B04-05"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14",
+          "section": "Tactics Card Limit"
+        }
+      ],
+      "image": null,
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-discard-pile",
+      "name": "전술 카드 버림 더미",
+      "en": "Tactics Discard Pile",
+      "aliases": [
+        "전술 카드 폐기 더미"
+      ],
+      "summary": "효과가 끝난 전술 카드를 공개 상태로 놓는 공간입니다.",
+      "detail": "전술 카드 덱이 비면 버림 더미를 섞어 새로운 덱을 만듭니다. 지속 능력 카드는 회수 마지막 단계에 버립니다.",
+      "relatedRules": [
+        "B09-02",
+        "B08-03"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "13",
+          "section": "Play Tactics Cards"
+        }
+      ],
+      "image": "/components/tactics-01.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-development-card",
+      "name": "개발 카드",
+      "en": "Development Card",
+      "aliases": [
+        "개발시설 카드",
+        "Development Cards"
+      ],
+      "summary": "개발시설 건설로 획득하는 카드이며 1회 능력 등을 제공합니다.",
+      "detail": "자기 턴에 아직 사용하지 않은 카드의 1회 능력을 사용할 수 있습니다. 사용하면 카드를 뒤집지만 개발시설의 전투 보너스는 유지됩니다.",
+      "relatedRules": [
+        "B12-01",
+        "B09-03",
+        "B15-05"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14,17",
+          "section": "Use a Development Card / Development Card Benefits"
+        }
+      ],
+      "image": "/components/concept-development-card.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-development-ability",
+      "name": "개발 카드 사용",
+      "en": "Use a Development Card",
+      "aliases": [
+        "개발 카드 능력 사용",
+        "개발 카드 1회 능력"
+      ],
+      "summary": "자기 턴에 미사용 개발 카드의 1회 능력을 해결하는 자유 행동입니다.",
+      "detail": "효과를 처리한 뒤 해당 카드를 뒷면으로 뒤집습니다. 같은 종류의 카드 여러 장은 각각 한 번 사용할 수 있습니다.",
+      "relatedRules": [
+        "B09-03",
+        "B12-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14,17",
+          "section": "Use a Development Card"
+        }
+      ],
+      "image": "/components/concept-development-card.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-token-benefit",
+      "name": "발견·패권 토큰 사용",
+      "en": "Discard a Discovery or Supremacy Token",
+      "aliases": [
+        "발견 토큰 사용",
+        "패권 토큰 사용"
+      ],
+      "summary": "자기 턴에 미사용 발견 또는 패권 토큰을 버리고 인쇄된 효과를 얻는 자유 행동입니다.",
+      "detail": "개발 행동을 제공하는 토큰도 무료라고 명시하지 않았다면 일반 개발 조건과 비용을 적용합니다.",
+      "relatedRules": [
+        "B09-04",
+        "B13-01",
+        "B12-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14,19",
+          "section": "Discard a Discovery or Supremacy Token"
+        }
+      ],
+      "image": "/components/discovery-01.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-recruit-leaders",
+      "name": "지도자 모집",
+      "en": "Recruit Leaders",
+      "aliases": [
+        "지도자모집"
+      ],
+      "summary": "자기 턴에 자기 함선이 있는 지역에서 자기 색 지도자를 정거장으로 가져오는 자유 행동입니다.",
+      "detail": "활성 지역으로 제한되지 않습니다. 여러 지역에서 원하는 수만큼 모집할 수 있지만 이미 개발시설에 영구 배정된 지도자는 모집할 수 없습니다.",
+      "relatedRules": [
+        "B09-05",
+        "B12-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14,17",
+          "section": "Recruit Leaders / Assigning Leaders to Developments"
+        }
+      ],
+      "image": "/components/leader-01.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-bonus-resources",
+      "name": "보너스 자원",
+      "en": "Bonus Resources",
+      "aliases": [],
+      "summary": "이벤트나 다른 효과로 지도 지역 위에 놓인 자원입니다.",
+      "detail": "자기 턴에 자기 함선이 있는 지역에서 원하는 수만큼 가져올 수 있습니다. 행성에 인쇄된 기본 활성화 보상과 구분합니다.",
+      "relatedRules": [
+        "B09-07",
+        "B14-01"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14",
+          "section": "Collect Bonus Resources"
+        }
+      ],
+      "image": null,
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-collect-bonus",
+      "name": "보너스 자원 획득",
+      "en": "Collect Bonus Resources",
+      "aliases": [
+        "보너스 자원 수집"
+      ],
+      "summary": "자기 함선이 있는 지역의 보너스 자원을 가져오는 자유 행동입니다.",
+      "detail": "자기 턴에 여러 해당 지역에서 원하는 수만큼 획득할 수 있습니다. 활성 지역만 대상으로 제한하지 않습니다.",
+      "relatedRules": [
+        "B09-07"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14",
+          "section": "Collect Bonus Resources"
+        }
+      ],
+      "image": null,
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    },
+    {
+      "id": "term-faction-ability",
+      "name": "세력 능력",
+      "en": "Faction Ability",
+      "aliases": [
+        "진영 능력",
+        "Faction Abilities"
+      ],
+      "summary": "각 세력 카드가 제공하는 고유 능력입니다.",
+      "detail": "별도 시점이 지정되지 않았다면 자기 턴에 자유 행동으로 사용할 수 있습니다. 카드의 조건·비용·횟수·자동 발동 여부가 우선합니다.",
+      "relatedRules": [
+        "B09-08",
+        "B03-03",
+        "A01-00"
+      ],
+      "source": [
+        {
+          "document": "기본판 최종 영문 규칙서",
+          "page": "14",
+          "section": "Use Faction Abilities"
+        }
+      ],
+      "image": "/components/faction-01.webp",
+      "category": "자유 행동",
+      "status": "base rulebook pp.13–14 and existing related rules / revision register checked; expansion and individual card exceptions remain"
+    }
+  ],
+  "updated": [
+    "term-tactics-card",
+    "term-free-action"
+  ],
+  "totalTerms": 127,
+  "reverseSearch": {
+    "total": 439,
+    "failed": [],
+    "collisions": []
+  },
+  "previousRaiderCorrectionPreserved": true,
+  "limitations": [
+    "Base pp.13–14 checked and prior revision register R01/R02/R09 consulted; later related passages rely on existing rule entries",
+    "Individual cards and expansions not exhaustively reviewed",
+    "Browser tests pending; no production deployment"
+  ]
+}
