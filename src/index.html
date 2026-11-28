@@ -1797,6 +1797,22 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
 .setup-inline-figure{margin:5px 0 8px;padding:6px;border:1px solid #dce7e0;border-radius:6px;text-align:center;background:#f7faf8}
 .setup-inline-figure img{display:block;width:auto;height:auto;max-width:100%;max-height:min(32dvh,270px);margin:auto;object-fit:contain}
 .setup-inline-figure figcaption{margin-top:3px;color:#49645b;font-size:10px}
+.ae-practical{font-size:13px;line-height:1.43;color:#263e43}
+.ae-practical h2{font-size:17px;margin:0 0 4px}
+.ae-practical-lead{font-size:13px;margin:0 0 7px;padding:6px 7px;border-left:3px solid #4d7767;background:#edf5ef}
+.ae-practical-step{margin:0 0 7px;border-top:1px solid #cadbd3;padding-top:5px}
+.ae-practical-step h3{font-size:14px;margin:0 0 3px;display:flex;gap:5px;align-items:center;color:#254f42}
+.ae-practical-number{background:#315e54;color:white;border-radius:4px;padding:1px 5px;font-size:12px}
+.ae-practical-rules{margin:3px 0 4px;padding-left:15px}
+.ae-practical-rules li{margin:2px 0;overflow-wrap:anywhere}
+.ae-practical-deny{color:#82402f;font-weight:650}
+.ae-practical-allow{color:#254f42;font-weight:650}
+.ae-practical-figure{margin:4px 0;text-align:left}
+.ae-practical-figure img{width:100%;height:auto;max-height:100px;object-fit:contain;display:block}
+.ae-practical-figure figcaption{font-size:11px;line-height:1.3;color:#526576;margin:2px 0}
+.ae-practical-more{font-size:12px;padding:3px 6px;border:1px solid #b9ccc0;color:#315e54;border-radius:4px}
+.ae-practical-reference{font-size:13px;margin:6px 0}
+.ae-practical-reference>summary{font-weight:650;cursor:pointer}
 .app-settings-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .app-settings-actions button{min-height:36px;padding:5px 10px}
 #app #aeInstallBtn{background:#226c66;color:#fff;border-color:#226c66}
@@ -2238,8 +2254,45 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
     </section>`;
   }
 
+  // Shared, source-audited decision rows; extend by rule ID, never by duplicated screen prose.
+  const practicalDecisions = Object.freeze({
+    'B08-01':[
+      {id:'recall-choice',kind:'condition',text:'모듈은 원하는 순서로 원하는 수만큼 활성화할 수 있습니다.'},
+      {id:'recall-ships',kind:'allow',text:'지도 또는 수리 바지선의 함선 1기. 이번 턴에 수리한 함선도 사용 가능.'},
+      {id:'recall-energy',kind:'condition',text:'에너지 1개: 같은 줄의 모듈을 함선으로 먼저 활성화한 뒤 사용.'},
+      {id:'recall-block',kind:'deny',text:'피해 모듈 · 함선/에너지 점유 모듈 · 빈 입력 위성 슬롯은 활성화 불가.'},
+      {id:'recall-scrap',kind:'deny',text:'폐기장 위쪽의 함선은 활성화에 사용 불가.'},
+      {id:'recall-reactor',kind:'condition',text:'과학: 함선 1기로 주 반응로 작동 → 에너지 2개 획득 + 활성화 가능한 과학 모듈을 원하는 만큼 작동.'},
+      {id:'recall-new-science',kind:'deny',text:'주 반응로 작동 후 얻은 과학 모듈은 그 작동으로 활성화되지 않음.'}
+    ],
+    'B08-02':[
+      {id:'recall-all',kind:'condition',text:'지도·모듈·폐기장의 모든 함선을 발사 구역으로. 방패 피해 표식 모두 제거.'},
+      {id:'recall-leave',kind:'deny',text:'명시적 게임 효과가 없다면 지도나 폐기장에 함선을 남길 수 없음.'}
+    ],
+    'B08-03':[
+      {id:'recall-discard',kind:'condition',text:'모듈에 사용한 에너지만 공급처로 반환. 사용한 지속 전술 카드를 버림.'}
+    ]
+  });
+  const practicalFigures = Object.freeze({
+    'B08-01':[
+      {key:'concept-science-activation.webp',caption:'함선 1기로 과학 모듈 활성화 · 기본판 p.13'},
+      {key:'concept-module-inactive.webp',caption:'빈 입력 슬롯·피해 모듈은 활성화 불가 · 기본판 p.13'}
+    ]
+  });
+  function practicalRows(id){
+    return (practicalDecisions[id]||[]).map(x=>'<li class="ae-practical-'+x.kind+'" data-decision-id="'+esc(x.id)+'">'+esc(x.text)+'</li>').join('');
+  }
+  function practicalImages(id){
+    return (practicalFigures[id]||[]).map(f=>'<figure class="ae-practical-figure"><img src="/components/'+esc(f.key)+'" alt="'+esc(f.caption)+'"><figcaption>'+esc(f.caption)+'</figcaption></figure>').join('');
+  }
+  function practicalRecall(page){
+    const stage=page.stages[0],items=stage.items;
+    const step=(entry,i)=>'<section class="ae-practical-step"><h3><span class="ae-practical-number">'+(i+1)+'</span>'+esc(entry.rule.title)+'</h3><ul class="ae-practical-rules">'+practicalRows(entry.id)+'</ul>'+practicalImages(entry.id)+'<button type="button" class="ae-practical-more" aria-haspopup="dialog" data-setup-open="'+esc(entry.key)+'">예외 · 상세 판정 ›</button></section>';
+    return '<section class="ae-setup ae-play-overview ae-practical" data-play-page="recall"><h2>회수</h2><p class="ae-practical-lead"><strong>발사 구역에 함선이 없으면 반드시 회수.</strong> 함선이 남아 있어도 회수를 선택할 수 있습니다.</p>'+items.map(step).join('')+'<details class="ae-practical-reference"><summary>핵심 모듈 · 그림 · 관련 규칙</summary><figure class="ae-practical-figure"><img src="/components/concept-core-modules.webp" alt="정거장 핵심 모듈"><figcaption>주 반응로·조선공·재무부·설계자 · 기본판 p.12</figcaption></figure><figure class="ae-practical-figure"><img src="/components/concept-module-anatomy.webp" alt="모듈 표시 정보"><figcaption>피해·입력·도킹 표시 · 기본판 p.12</figcaption></figure><figure class="ae-practical-figure"><img src="/components/concept-repair-barge.webp" alt="폐기장과 수리 바지선"><figcaption>폐기장 위·아래 구분 · 기본판 p.23</figcaption></figure><div class="setup-options">'+page.stages[1].items.map(setupButton).join('')+page.links.map(link=>'<button class="setup-option" data-go="'+esc(link.route)+'">'+esc(link.title)+' ›</button>').join('')+'</div></details><section class="setup-stage"><h3>확장 · 유니티 회수</h3>'+optionsRow(stage.options,'회수 확장 규칙')+'</section><button class="setup-switch" data-go="end">다음 · 종료 ›</button><p class="source">기본판 p.12–13,16,23 · 공식 부록 p.18,28</p></section>';
+  }
   function playOverview(page, route) {
     if(route==='play')return playHub(page);
+    if(route==='recall')return practicalRecall(page);
     return `<section class="ae-setup ae-play-overview" data-play-page="${route}">
       <h2>${page.title}</h2><p class="play-lead">${page.lead}</p>
       ${page.stages.map(stage => `<section class="setup-stage">
@@ -2360,7 +2413,8 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
       ${entry.isPlay && popupStack.length ? '<button type="button" class="setup-option" data-setup-action="previous">‹ 이전 규칙</button>' : ''}
       ${entry.applies ? `<span class="tag">${applies ? '현재 설정 적용 중' : '참고용 · 설정 유지'}</span>` : ''}
       <p class="setup-core">${esc(summary)}</p>
-      ${entry.figure ? `<figure class="setup-inline-figure"><img src="${esc(figurePath(entry))}" alt="${esc(title)} 관련 원본 그림"><figcaption>원본 그림</figcaption></figure>` : ''}
+      ${entry.isPlay && practicalDecisions[rule.id] ? `<ul class="ae-practical-rules">${practicalRows(rule.id)}</ul>${practicalImages(rule.id)}` : ''}
+      ${entry.figure && !practicalFigures[rule.id]?.some(f=>f.key===entry.figure+'.webp') ? `<figure class="setup-inline-figure"><img src="${esc(figurePath(entry))}" alt="${esc(title)} 관련 원본 그림"><figcaption>원본 그림</figcaption></figure>` : ''}
       ${details.length ? `<h4>배치·처리 방법</h4><ul>${details.filter(line => line !== summary).map(line => `<li>${esc(line)}</li>`).join('')}</ul>` : ''}
       ${supplement.exceptions?.length ? `<h4>예외 및 주의사항</h4><ul>${supplement.exceptions.map(line => `<li>${esc(line)}</li>`).join('')}</ul>` : ''}
 
