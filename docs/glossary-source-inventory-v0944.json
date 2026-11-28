@@ -1,0 +1,1755 @@
+{
+  "schema": 1,
+  "baseline": {
+    "version": "0.9.44",
+    "blob": "bf789b211c084654d7a7925572ca411e6b5f058b",
+    "commit": "dd3c7c667fd1d5042392374e06d2f39cbfffd719"
+  },
+  "status": "candidate-only; source extraction, not official rule verification",
+  "counts": {
+    "icons": 52,
+    "components": 69,
+    "componentGalleryIds": 69
+  },
+  "icons": [
+    {
+      "id": "I01-01",
+      "name": "또는",
+      "en": "OR",
+      "aliases": [
+        "선택",
+        "or"
+      ],
+      "group": "효과·자원",
+      "related": [
+        "B11-01",
+        "B09-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-02",
+      "name": "비용 → 보상",
+      "en": "Input Output",
+      "aliases": [
+        "입력 출력",
+        "교환"
+      ],
+      "group": "효과·자원",
+      "related": [
+        "B09-01",
+        "B11-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-03",
+      "name": "모든 플레이어",
+      "en": "All Players",
+      "aliases": [
+        "all players",
+        "전원"
+      ],
+      "group": "효과·자원",
+      "related": [
+        "B14-01",
+        "A04-00"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-04",
+      "name": "피해",
+      "en": "Damage",
+      "aliases": [
+        "damage",
+        "파손"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B16-01",
+        "B15-08"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-05",
+      "name": "아무 자원",
+      "en": "Any Resource",
+      "aliases": [
+        "자유 자원",
+        "any resource"
+      ],
+      "group": "효과·자원",
+      "related": [
+        "B03-08",
+        "B09-02"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-06",
+      "name": "사거리",
+      "en": "Range",
+      "aliases": [
+        "이동 거리",
+        "range"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B10-01",
+        "B05-01",
+        "B15-03",
+        "B07-03"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-07",
+      "name": "사거리 +1",
+      "en": "Range +1",
+      "aliases": [
+        "거리 증가"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B10-01",
+        "E03-04"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-08",
+      "name": "방패",
+      "en": "Shields",
+      "aliases": [
+        "shield",
+        "보호막"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B15-08",
+        "B16-01",
+        "B16-02"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-09",
+      "name": "과학 모듈 구매",
+      "en": "Science Module",
+      "aliases": [
+        "과학 모듈",
+        "유료 구매"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B11-01",
+        "A05-00"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-10",
+      "name": "무료 과학 모듈 획득",
+      "en": "Any Module",
+      "aliases": [
+        "무료 모듈",
+        "모듈 획득"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B11-01",
+        "A05-00"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-11",
+      "name": "과학 트랙 전진",
+      "en": "Science Track",
+      "aliases": [
+        "과학 발전",
+        "과학 진보"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-12",
+      "name": "진보트랙 전진",
+      "en": "Progress Track",
+      "aliases": [
+        "진보 트랙",
+        "발전 트랙",
+        "progress"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-13",
+      "name": "이벤트트랙 전진",
+      "en": "Event Track",
+      "aliases": [
+        "이벤트 표식",
+        "event marker"
+      ],
+      "group": "이벤트·특수",
+      "related": [
+        "B14-01",
+        "B13-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-14",
+      "name": "이벤트 카드",
+      "en": "Event Card",
+      "aliases": [
+        "이벤트 덱",
+        "event card"
+      ],
+      "group": "이벤트·특수",
+      "related": [
+        "B14-01",
+        "B02-02"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-15",
+      "name": "이벤트 카드 확인",
+      "en": "Look at Event Cards",
+      "aliases": [
+        "덱 조작",
+        "이벤트 확인"
+      ],
+      "group": "이벤트·특수",
+      "related": [
+        "B14-01",
+        "B09-02"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-16",
+      "name": "함선 건조 / 함선",
+      "en": "Build a Ship",
+      "aliases": [
+        "건조",
+        "build a ship"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B10-01",
+        "B15-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-17",
+      "name": "수리",
+      "en": "Repair",
+      "aliases": [
+        "repair",
+        "수리 바지선"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B16-02",
+        "B16-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-18",
+      "name": "개발",
+      "en": "Development",
+      "aliases": [
+        "건설",
+        "development"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-19",
+      "name": "진입 금지",
+      "en": "No Entry",
+      "aliases": [
+        "진입 불가",
+        "no entry"
+      ],
+      "group": "이벤트·특수",
+      "related": [
+        "B10-01",
+        "B18-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-20",
+      "name": "관측소",
+      "en": "Observatory",
+      "aliases": [
+        "천문대",
+        "관측소",
+        "observatory"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-21",
+      "name": "공장",
+      "en": "Factory",
+      "aliases": [
+        "factory"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-22",
+      "name": "우주항",
+      "en": "Spaceport",
+      "aliases": [
+        "spaceport"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-23",
+      "name": "발견 토큰",
+      "en": "Discovery Token",
+      "aliases": [
+        "discovery"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01",
+        "B09-04"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-24",
+      "name": "패권 토큰",
+      "en": "Supremacy Token",
+      "aliases": [
+        "supremacy"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01",
+        "B09-04"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-25",
+      "name": "유물",
+      "en": "Relic",
+      "aliases": [
+        "relic",
+        "확장 유물"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "E02-03",
+        "A05-00",
+        "B17-02"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-26",
+      "name": "발견 토큰 칸",
+      "en": "Discovery Token Space",
+      "aliases": [
+        "발견 더미",
+        "관측소 발견"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01",
+        "B12-01",
+        "B02-09"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-27",
+      "name": "함선 업그레이드",
+      "en": "Ship Upgrade",
+      "aliases": [
+        "강화",
+        "upgrade"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B10-01",
+        "B13-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-28",
+      "name": "승점 1점",
+      "en": "VP",
+      "aliases": [
+        "VP",
+        "승점"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B17-01",
+        "B17-02"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-29",
+      "name": "금고 보너스",
+      "en": "Vault Bonus",
+      "aliases": [
+        "vault",
+        "금고"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01",
+        "B17-02"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-30",
+      "name": "전술 카드 한도 증가",
+      "en": "Hand Limit",
+      "aliases": [
+        "손패",
+        "hand limit"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B13-01",
+        "B09-02"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-31",
+      "name": "개발 카드 앞면",
+      "en": "Flip Development Face Up",
+      "aliases": [
+        "flip up",
+        "개발 카드"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-32",
+      "name": "개발 카드 뒷면",
+      "en": "Flip Development Face Down",
+      "aliases": [
+        "flip down",
+        "개발 카드"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-33",
+      "name": "위성 장착 승점",
+      "en": "Moon Slot VP",
+      "aliases": [
+        "moon slot VP"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B09-01",
+        "B11-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-34",
+      "name": "반쪽 위성 칸",
+      "en": "Half Moon Slot",
+      "aliases": [
+        "half moon slot",
+        "반쪽 슬롯"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B11-01",
+        "B09-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-35",
+      "name": "위성 토큰",
+      "en": "Moon Token",
+      "aliases": [
+        "moon token",
+        "위성"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B06-01",
+        "B09-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-36",
+      "name": "성운 위성 토큰",
+      "en": "Nebula Moon Token",
+      "aliases": [
+        "nebula moon",
+        "성운 위성"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B06-02",
+        "E01-04"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-37",
+      "name": "비용 없음",
+      "en": "Null",
+      "aliases": [
+        "null",
+        "무료"
+      ],
+      "group": "효과·자원",
+      "related": [
+        "B09-01",
+        "B11-01",
+        "E06-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-38",
+      "name": "지도자",
+      "en": "Leader",
+      "aliases": [
+        "leader",
+        "모집"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B06-01",
+        "B12-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-39",
+      "name": "개발시설 전투 보너스",
+      "en": "Development Battle Die",
+      "aliases": [
+        "개발시설 지원",
+        "전투 주사위"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B15-05",
+        "B12-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-40",
+      "name": "특수 지역 개발 점수",
+      "en": "Quasar/Vortex Scoring",
+      "aliases": [
+        "특수 지역 점수",
+        "퀘이사",
+        "보텍스"
+      ],
+      "group": "진보·점수",
+      "related": [
+        "B18-01",
+        "B17-02"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-41",
+      "name": "조준 +2",
+      "en": "Targeting +2",
+      "aliases": [
+        "조준",
+        "타게팅",
+        "재굴림",
+        "targeting"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B15-05",
+        "B15-06"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-42",
+      "name": "전투 주사위 +1",
+      "en": "Battle Die",
+      "aliases": [
+        "전투 주사위",
+        "dice"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B15-05",
+        "B15-06"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-43",
+      "name": "오벨리스크",
+      "en": "Obelisk",
+      "aliases": [
+        "obelisk"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-44",
+      "name": "도시",
+      "en": "City",
+      "aliases": [
+        "city"
+      ],
+      "group": "개발·지도자",
+      "related": [
+        "B12-01",
+        "B13-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-45",
+      "name": "획득 위성 보관 칸",
+      "en": "Claimed Moon Space",
+      "aliases": [
+        "위성 보관",
+        "claimed moon"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B04-05",
+        "B09-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-46",
+      "name": "위성 장착 슬롯",
+      "en": "Moon Slot",
+      "aliases": [
+        "위성 슬롯",
+        "moon slot"
+      ],
+      "group": "모듈·위성",
+      "related": [
+        "B09-01",
+        "B11-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-47",
+      "name": "주사위 눈 / 등장 위치",
+      "en": "Die Result / Raider Placement",
+      "aliases": [
+        "주사위",
+        "약탈자 등장"
+      ],
+      "group": "함선·전투",
+      "related": [
+        "B07-02",
+        "B15-06"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-48",
+      "name": "네더보이드",
+      "en": "Nethervoid",
+      "aliases": [
+        "nethervoid",
+        "공허"
+      ],
+      "group": "이벤트·특수",
+      "related": [
+        "E02-01",
+        "E02-02"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-49",
+      "name": "유니티",
+      "en": "Unity",
+      "aliases": [
+        "AI",
+        "연합",
+        "unity"
+      ],
+      "group": "유니티",
+      "related": [
+        "E03-01",
+        "E04-01",
+        "E05-02"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-50",
+      "name": "탐사선 위치",
+      "en": "Location of Probe",
+      "aliases": [
+        "probe",
+        "탐사선"
+      ],
+      "group": "유니티",
+      "related": [
+        "E04-01"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-51",
+      "name": "유니티 함선 발사",
+      "en": "Launch Unity Ship Here",
+      "aliases": [
+        "unity launch",
+        "발사"
+      ],
+      "group": "유니티",
+      "related": [
+        "E04-02",
+        "E04-03"
+      ],
+      "status": "existing aliases; semantic review required"
+    },
+    {
+      "id": "I01-52",
+      "name": "유니티 왼쪽 미개발 행성 발사",
+      "en": "Unity Launch to Leftmost Undeveloped Planet",
+      "aliases": [
+        "미개발 행성",
+        "leftmost"
+      ],
+      "group": "유니티",
+      "related": [
+        "E04-02",
+        "E04-03"
+      ],
+      "status": "existing aliases; semantic review required"
+    }
+  ],
+  "components": [
+    {
+      "id": "board-main",
+      "name": "메인 보드",
+      "en": "Main board",
+      "group": "보드·정거장",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "4–5",
+      "images": [
+        "/components/board-main-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "board-event",
+      "name": "이벤트 보드",
+      "en": "Event board",
+      "group": "보드·정거장",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2",
+      "images": [
+        "/components/board-event-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "board-scrap",
+      "name": "폐기장 보드",
+      "en": "Scrapyard board",
+      "group": "보드·정거장",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2",
+      "images": [
+        "/components/board-scrap-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "region-planet",
+      "name": "행성 지역 타일",
+      "en": "Planet region tile",
+      "group": "지역 타일",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2",
+      "images": [
+        "/components/region-planet-01.webp",
+        "/components/region-planet-02.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "region-base",
+      "name": "동맹 기지 지역 타일",
+      "en": "Alliance base region tile",
+      "group": "지역 타일",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2",
+      "images": [
+        "/components/region-base-01.webp",
+        "/components/region-base-02.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "region-special",
+      "name": "특수 지역 타일",
+      "en": "Special region tiles",
+      "group": "지역 타일",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/region-special-01.webp",
+        "/components/region-special-02.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "station",
+      "name": "플레이어 정거장 매트",
+      "en": "Player station mat",
+      "group": "보드·정거장",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/station-01.webp",
+        "/components/station-02.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "energy",
+      "name": "에너지",
+      "en": "Energy",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2",
+      "images": [
+        "/components/energy-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "credit",
+      "name": "크레딧",
+      "en": "Credit",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2",
+      "images": [
+        "/components/credit-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "ice",
+      "name": "얼음",
+      "en": "Ice",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2",
+      "images": [
+        "/components/ice-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "nanocarbon",
+      "name": "나노카본",
+      "en": "Nanocarbon",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2",
+      "images": [
+        "/components/nanocarbon-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "titanium",
+      "name": "티타늄",
+      "en": "Titanium",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2",
+      "images": [
+        "/components/titanium-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "event-marker",
+      "name": "이벤트 표식",
+      "en": "Event marker",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2",
+      "images": [
+        "/components/event-marker-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "terminus",
+      "name": "종료 표식",
+      "en": "Terminus marker",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/terminus-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "moon-planet",
+      "name": "행성 위성",
+      "en": "Planetary moons",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/moon-planet-01.webp",
+        "/components/moon-planet-02.webp",
+        "/components/moon-planet-03.webp",
+        "/components/moon-planet-04.webp",
+        "/components/moon-planet-05.webp",
+        "/components/moon-planet-06.webp",
+        "/components/moon-planet-07.webp",
+        "/components/moon-planet-08.webp",
+        "/components/moon-planet-09.webp",
+        "/components/moon-planet-10.webp",
+        "/components/moon-planet-11.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "moon-nebula",
+      "name": "고아 성운 위성",
+      "en": "Orphaned nebula moons",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/moon-nebula-01.webp",
+        "/components/moon-nebula-02.webp",
+        "/components/moon-nebula-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "discovery",
+      "name": "발견 토큰",
+      "en": "Discovery tokens",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/discovery-01.webp",
+        "/components/discovery-02.webp",
+        "/components/discovery-03.webp",
+        "/components/discovery-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "supremacy",
+      "name": "패권 토큰",
+      "en": "Supremacy tokens",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/supremacy-01.webp",
+        "/components/supremacy-02.webp",
+        "/components/supremacy-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "damage",
+      "name": "피해 표식",
+      "en": "Damage markers",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/damage-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "leader",
+      "name": "지도자",
+      "en": "Leaders",
+      "group": "함선·플레이어",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2",
+      "images": [
+        "/components/leader-01.webp",
+        "/components/leader-02.webp",
+        "/components/leader-03.webp",
+        "/components/leader-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "transport",
+      "name": "수송선",
+      "en": "Transports",
+      "group": "함선·플레이어",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/transport-01.webp",
+        "/components/transport-02.webp",
+        "/components/transport-03.webp",
+        "/components/transport-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "fighter",
+      "name": "전투기",
+      "en": "Fighters",
+      "group": "함선·플레이어",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/fighter-01.webp",
+        "/components/fighter-02.webp",
+        "/components/fighter-03.webp",
+        "/components/fighter-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "science",
+      "name": "과학선",
+      "en": "Science vessels",
+      "group": "함선·플레이어",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/science-01.webp",
+        "/components/science-02.webp",
+        "/components/science-03.webp",
+        "/components/science-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "cruiser",
+      "name": "중순양함",
+      "en": "Heavy cruisers",
+      "group": "함선·플레이어",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/cruiser-01.webp",
+        "/components/cruiser-02.webp",
+        "/components/cruiser-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "track-marker",
+      "name": "진보트랙 표식",
+      "en": "Track markers",
+      "group": "함선·플레이어",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/track-marker-01.webp",
+        "/components/track-marker-02.webp",
+        "/components/track-marker-03.webp",
+        "/components/track-marker-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "vp-marker",
+      "name": "승점 표식",
+      "en": "VP markers",
+      "group": "함선·플레이어",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/vp-marker-01.webp",
+        "/components/vp-marker-02.webp",
+        "/components/vp-marker-03.webp",
+        "/components/vp-marker-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "dice-player",
+      "name": "플레이어 주사위",
+      "en": "Player dice",
+      "group": "주사위",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/dice-player-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "dice-raider",
+      "name": "약탈자 주사위",
+      "en": "Raider dice",
+      "group": "주사위",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/dice-raider-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "obs",
+      "name": "관측소",
+      "en": "Observatory",
+      "group": "개발시설·약탈자",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/obs-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "factory",
+      "name": "공장",
+      "en": "Factory",
+      "group": "개발시설·약탈자",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/factory-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "spaceport",
+      "name": "우주항",
+      "en": "Spaceport",
+      "group": "개발시설·약탈자",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/spaceport-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "city",
+      "name": "도시",
+      "en": "City",
+      "group": "개발시설·약탈자",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/city-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "obelisk",
+      "name": "오벨리스크",
+      "en": "Obelisk",
+      "group": "개발시설·약탈자",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/obelisk-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "raider-standees",
+      "name": "약탈자 스탠디 / 미니어처",
+      "en": "Raider standees",
+      "group": "개발시설·약탈자",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3",
+      "images": [
+        "/components/raider-standees-01.webp",
+        "/components/raider-standees-02.webp",
+        "/components/raider-standees-03.webp",
+        "/components/raider-standees-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "faction",
+      "name": "세력 카드",
+      "en": "Faction cards",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/faction-01.webp",
+        "/components/faction-02.webp",
+        "/components/faction-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "raider-card",
+      "name": "약탈자 카드",
+      "en": "Raider cards",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/raider-card-01.webp",
+        "/components/raider-card-02.webp",
+        "/components/raider-card-03.webp",
+        "/components/raider-card-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "event",
+      "name": "이벤트 카드",
+      "en": "Event cards",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/event-01.webp",
+        "/components/event-02.webp",
+        "/components/event-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "module",
+      "name": "모듈 카드",
+      "en": "Modules",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/module-01.webp",
+        "/components/module-02.webp",
+        "/components/module-03.webp",
+        "/components/module-04.webp",
+        "/components/module-05.webp",
+        "/components/module-06.webp",
+        "/components/module-07.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "tactics",
+      "name": "전술 카드",
+      "en": "Tactics cards",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/tactics-01.webp",
+        "/components/tactics-02.webp",
+        "/components/tactics-03.webp",
+        "/components/tactics-04.webp",
+        "/components/tactics-05.webp",
+        "/components/tactics-06.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "destiny",
+      "name": "운명 카드",
+      "en": "Destiny cards",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/destiny-01.webp",
+        "/components/destiny-02.webp",
+        "/components/destiny-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "development-card",
+      "name": "개발 능력 카드",
+      "en": "Development ability cards",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/development-card-01.webp",
+        "/components/development-card-02.webp",
+        "/components/development-card-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "upgrade-neutral",
+      "name": "중립 함선 업그레이드",
+      "en": "Neutral ship upgrade tiles",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/upgrade-neutral-01.webp",
+        "/components/upgrade-neutral-02.webp",
+        "/components/upgrade-neutral-03.webp",
+        "/components/upgrade-neutral-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "upgrade-faction",
+      "name": "세력 함선 업그레이드",
+      "en": "Faction ship upgrade tiles",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3",
+      "images": [
+        "/components/upgrade-faction-01.webp",
+        "/components/upgrade-faction-02.webp",
+        "/components/upgrade-faction-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-nethervoid",
+      "name": "네더보이드",
+      "en": "Nethervoid",
+      "group": "지역 타일",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "2",
+      "images": [
+        "/components/e-nethervoid-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-drake",
+      "name": "보이드 드레이크",
+      "en": "Void Drake",
+      "group": "개발시설·약탈자",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "2",
+      "images": [
+        "/components/e-drake-01.webp",
+        "/components/e-drake-02.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-moon",
+      "name": "고대 성운 위성",
+      "en": "Ancient nebula moons",
+      "group": "자원·토큰",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "2",
+      "images": [
+        "/components/e-moon-01.webp",
+        "/components/e-moon-02.webp",
+        "/components/e-moon-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-ship",
+      "name": "추가 색상 함선",
+      "en": "Fifth player / Unity ships",
+      "group": "함선·플레이어",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3",
+      "images": [
+        "/components/e-ship-01.webp",
+        "/components/e-ship-02.webp",
+        "/components/e-ship-03.webp",
+        "/components/e-ship-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-station",
+      "name": "추가 정거장 매트",
+      "en": "Fifth player station",
+      "group": "보드·정거장",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "2",
+      "images": [
+        "/components/e-station-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-unity-station",
+      "name": "유니티 정거장 매트",
+      "en": "Unity station",
+      "group": "보드·정거장",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3",
+      "images": [
+        "/components/e-unity-station-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-unity-conn",
+      "name": "지휘권 토큰",
+      "en": "The Conn",
+      "group": "유니티 전용",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3",
+      "images": [
+        "/components/e-unity-conn-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-probe",
+      "name": "유니티 탐사선",
+      "en": "Unity probe",
+      "group": "유니티 전용",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3",
+      "images": [
+        "/components/e-probe-01.webp",
+        "/components/e-probe-02.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-commander",
+      "name": "유니티 지휘관 카드",
+      "en": "Unity commander cards",
+      "group": "유니티 전용",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3",
+      "images": [
+        "/components/e-commander-01.webp",
+        "/components/e-commander-02.webp",
+        "/components/e-commander-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-action",
+      "name": "유니티 행동 카드",
+      "en": "Unity action cards",
+      "group": "유니티 전용",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3",
+      "images": [
+        "/components/e-action-01.webp",
+        "/components/e-action-02.webp",
+        "/components/e-action-03.webp",
+        "/components/e-action-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-conflict",
+      "name": "유니티 분쟁 카드",
+      "en": "Unity conflict cards",
+      "group": "유니티 전용",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3",
+      "images": [
+        "/components/e-conflict-01.webp",
+        "/components/e-conflict-02.webp",
+        "/components/e-conflict-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-upgrades",
+      "name": "유니티 업그레이드 토큰",
+      "en": "Unity upgrade tokens",
+      "group": "유니티 전용",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3",
+      "images": [
+        "/components/e-upgrades-01.webp",
+        "/components/e-upgrades-02.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-event",
+      "name": "공허의 그림자 이벤트",
+      "en": "Shadows of the Void",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "2",
+      "images": [
+        "/components/e-event-01.webp",
+        "/components/e-event-02.webp",
+        "/components/e-event-03.webp",
+        "/components/e-event-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-solo-event",
+      "name": "솔로 대체 이벤트 카드",
+      "en": "Solo replacement event cards",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3",
+      "images": [
+        "/components/e-solo-event-01.webp",
+        "/components/e-solo-event-02.webp",
+        "/components/e-solo-event-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "e-solo-dev",
+      "name": "솔로 대체 개발 카드",
+      "en": "Solo replacement development cards",
+      "group": "카드·업그레이드",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3",
+      "images": [
+        "/components/e-solo-dev-01.webp",
+        "/components/e-solo-dev-02.webp",
+        "/components/e-solo-dev-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "g-exotech",
+      "name": "엑소테크 카드",
+      "en": "Exotech cards",
+      "group": "카드·업그레이드",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/g-exotech-01.webp",
+        "/components/g-exotech-02.webp",
+        "/components/g-exotech-03.webp",
+        "/components/g-exotech-04.webp",
+        "/components/g-exotech-05.webp",
+        "/components/g-exotech-06.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "g-faction",
+      "name": "신규 세력 카드",
+      "en": "Faction cards",
+      "group": "카드·업그레이드",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/g-faction-01.webp",
+        "/components/g-faction-02.webp",
+        "/components/g-faction-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "g-event",
+      "name": "기억의 지속 이벤트",
+      "en": "Persistence of Memory",
+      "group": "카드·업그레이드",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/g-event-01.webp",
+        "/components/g-event-02.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "g-dev",
+      "name": "개발 능력 카드",
+      "en": "Development ability cards",
+      "group": "카드·업그레이드",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/g-dev-01.webp",
+        "/components/g-dev-02.webp",
+        "/components/g-dev-03.webp",
+        "/components/g-dev-04.webp",
+        "/components/g-dev-05.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "g-upgrade",
+      "name": "세력 함선 업그레이드",
+      "en": "Faction ship upgrades",
+      "group": "카드·업그레이드",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/g-upgrade-01.webp",
+        "/components/g-upgrade-02.webp",
+        "/components/g-upgrade-03.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "g-raider",
+      "name": "신규 약탈자",
+      "en": "Raider cards and standees",
+      "group": "개발시설·약탈자",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/g-raider-01.webp",
+        "/components/g-raider-02.webp",
+        "/components/g-raider-03.webp",
+        "/components/g-raider-04.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "g-leader",
+      "name": "추가 지도자",
+      "en": "Leaders",
+      "group": "함선·플레이어",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/g-leader-01.webp",
+        "/components/g-leader-02.webp",
+        "/components/g-leader-03.webp",
+        "/components/g-leader-04.webp",
+        "/components/g-leader-05.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "g-star",
+      "name": "오염된 별",
+      "en": "Corrupted stars",
+      "group": "지역 타일",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/g-star-01.webp",
+        "/components/g-star-02.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "g-shrine",
+      "name": "신전",
+      "en": "Shrines",
+      "group": "지역 타일",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/g-shrine-01.webp",
+        "/components/g-shrine-02.webp",
+        "/components/g-shrine-03.webp",
+        "/components/g-shrine-04.webp",
+        "/components/g-shrine-05.webp",
+        "/components/g-shrine-06.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "g-swamp",
+      "name": "우주 늪",
+      "en": "Cosmic swamp",
+      "group": "지역 타일",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/g-swamp-01.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    },
+    {
+      "id": "g-lock",
+      "name": "지배 잠금 장치",
+      "en": "Control locks",
+      "group": "개발시설·약탈자",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3",
+      "images": [
+        "/components/g-lock-01.webp",
+        "/components/g-lock-02.webp"
+      ],
+      "status": "existing display name; semantic review required"
+    }
+  ],
+  "popupRegistrationStatus": "pending runtime inventory; no guessed target routes",
+  "sourceRuleCountsFromReadme": {
+    "rules": 381,
+    "appendixIndividual": 209,
+    "icons": 52
+  },
+  "ruleRuntimeInventoryStatus": "pending",
+  "componentMissingIds": []
+}
