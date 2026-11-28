@@ -2,7 +2,7 @@
   "design": "docs/AE_Playability_Master_Design_rev1.md",
   "baselineMain": "bef1fd48d6f148e0f5db6aec66a78fb92143f182",
   "preservedGlossary": "2a0bad459c0ac8ed933de53365397a37484646dd",
-  "sourceCommit": "4accc45565c21296d054f8bc67ae1771a896e6b3",
+  "sourceCommit": "5f9cb1e33124be18970210e257747679a71c3f43",
   "pagesTotal": 80,
   "pages": [
     {
@@ -1424,8 +1424,8 @@
       "meaning": "핵심 모듈 4개 및 모듈 구조 그림",
       "rule": "B08-01",
       "decision": "core-module and anatomy images",
-      "placement": "reference disclosure",
-      "status": "needs more direct action summaries"
+      "placement": "recall step 1 direct core action text and core figure; anatomy reference disclosure",
+      "status": "source checked; implemented; browser pending"
     },
     {
       "doc": "B1",
@@ -1473,13 +1473,118 @@
       "status": "pending"
     },
     {
-      "doc": "B2",
-      "page": 16,
+      "doc": "A",
+      "page": 18,
       "meaning": "반응로 작동 후 획득 모듈 미활성",
       "rule": "B08-01",
       "decision": "recall-new-science",
       "placement": "first visible",
-      "status": "existing rule retained; cross-check pending"
+      "status": "source checked; source correction and practical row updated; browser pending",
+      "previousSource": {
+        "doc": "B2",
+        "page": 16
+      },
+      "section": "Modules"
+    },
+    {
+      "doc": "B1",
+      "page": 12,
+      "section": "Core Modules",
+      "rule": "B08-01",
+      "decision": "recall-shipwright",
+      "meaning": "조선공: 비용 지불 후 함선 1기 건조 또는 수리 1회",
+      "placement": "recall step direct text",
+      "status": "official text compared; UI and cross-version verification pending"
+    },
+    {
+      "doc": "B1",
+      "page": 12,
+      "section": "Core Modules",
+      "rule": "B08-01",
+      "decision": "recall-treasury",
+      "meaning": "재무부: 크레딧 1개",
+      "placement": "recall step direct text",
+      "status": "official text compared; UI and cross-version verification pending"
+    },
+    {
+      "doc": "B1",
+      "page": 12,
+      "section": "Core Modules",
+      "rule": "B08-01",
+      "decision": "recall-architect",
+      "meaning": "설계자: 전술 카드 1장 또는 비용·지도자 및 미개발 행성 자기 수송선 조건 충족 후 개발",
+      "placement": "recall step direct text",
+      "status": "official text compared; UI and cross-version verification pending"
+    },
+    {
+      "doc": "B2",
+      "page": 16,
+      "section": "Slotting Moons into Modules",
+      "rule": "B11-01",
+      "decision": "recall-input-cost",
+      "meaning": "입력 위성 비용; 수리 위성 입력 금지",
+      "placement": "recall step direct text",
+      "status": "official text compared; UI and cross-version verification pending"
+    },
+    {
+      "doc": "B2",
+      "page": 16,
+      "section": "Moon Half Slots",
+      "rule": "B11-01",
+      "decision": "recall-half-slot",
+      "meaning": "양쪽 모듈 활성화 보상, 미완성/빈 반쪽 슬롯과 모듈 자체 행동 구별",
+      "placement": "recall step direct text",
+      "status": "official text compared; UI and cross-version verification pending"
+    },
+    {
+      "doc": "B2",
+      "page": 23,
+      "section": "Repair",
+      "rule": "B16-02",
+      "decision": "recall-repair",
+      "meaning": "폐기장 위 함선 수리/발사 구역 방패/모듈 피해/수리 대상 없을 때만 1VP",
+      "placement": "recall step direct text",
+      "status": "official text compared; UI and cross-version verification pending"
+    },
+    {
+      "doc": "A",
+      "page": 28,
+      "section": "Battle / Sustain",
+      "rule": "B08-03",
+      "decision": "recall-sustain",
+      "meaning": "회수 턴 사용 지속 카드도 그 턴 종료 시 버림",
+      "placement": "recall step direct text",
+      "status": "official text compared; UI and cross-version verification pending"
+    },
+    {
+      "doc": "E",
+      "page": 10,
+      "section": "Unity Return to Station",
+      "rule": "E04-04",
+      "decision": "unity-recall",
+      "meaning": "개발→지도·수리 바지선 함선당 지휘 1칸(당시 수리 추가)→바지선 제외 폐기장 함선당 2VP→회수 및 방패 피해 제거",
+      "placement": "existing linked exception; UI mapping pending",
+      "status": "official text compared; UI and cross-version verification pending"
+    },
+    {
+      "doc": "G",
+      "page": 5,
+      "section": "Commandeering Raiders",
+      "rule": "G03-03/B08-02",
+      "decision": "genesis-recall",
+      "meaning": "지배 약탈자는 자기 함선으로 모듈 활성화; 회수 시 방패 피해 제거",
+      "placement": "existing linked exception; UI mapping pending",
+      "status": "official text compared; UI and cross-version verification pending"
+    },
+    {
+      "doc": "A",
+      "page": 18,
+      "section": "Module Categories",
+      "rule": "A05-00/B11-01",
+      "decision": "special-module",
+      "meaning": "폭발/변형/파괴 모듈 개별 판정, 파괴 모듈 피해 표식 2개 수리 필요",
+      "placement": "existing linked exception; UI mapping pending",
+      "status": "official text compared; UI and cross-version verification pending"
     }
   ],
   "recallFigures": [
@@ -1488,8 +1593,8 @@
       "page": 12,
       "meaning": "핵심 모듈 4종",
       "key": "concept-core-modules.webp",
-      "placement": "관련 그림 펼침",
-      "status": "source page visually inspected; asset crop not rechecked"
+      "placement": "recall step 1 and detail popup",
+      "status": "source page visually rechecked; asset crop and browser pending"
     },
     {
       "doc": "B1",
@@ -1497,7 +1602,7 @@
       "meaning": "피해·위성·도킹 등 모듈 구조",
       "key": "concept-module-anatomy.webp",
       "placement": "관련 그림 펼침",
-      "status": "source page visually inspected; asset crop not rechecked"
+      "status": "source page visually rechecked; asset crop and browser pending"
     },
     {
       "doc": "B1",
@@ -1505,7 +1610,7 @@
       "meaning": "함선 1기로 과학 모듈 활성화",
       "key": "concept-science-activation.webp",
       "placement": "회수 1단계 및 팝업",
-      "status": "source page visually inspected; asset crop not rechecked"
+      "status": "source page visually rechecked; asset crop and browser pending"
     },
     {
       "doc": "B1",
@@ -1513,7 +1618,7 @@
       "meaning": "입력 슬롯 미완성·피해 모듈 활성화 금지",
       "key": "concept-module-inactive.webp",
       "placement": "회수 1단계 및 팝업",
-      "status": "source page visually inspected; asset crop not rechecked"
+      "status": "source page visually rechecked; asset crop and browser pending"
     },
     {
       "doc": "B1",
@@ -1540,9 +1645,31 @@
     "scripts": 42,
     "syntaxErrors": 0,
     "registeredAssetKeysPresent": true,
-    "browser": "pending; previous Cloudflare browser rate limit not bypassed",
-    "production": "unchanged",
-    "complete": false
+    "browser": "pending",
+    "production": "unchanged; Pages canonical 3e67c9e2-0f5b-426f-9d7d-068540c9512e; Worker active version 2d370847-2844-4122-baa5-2f8faef6a428",
+    "complete": false,
+    "sourceHashes": "B1/B2/A/E/G all exact SHA-256 match",
+    "sourceTextReviewed": [
+      "B1 p9,12–13",
+      "B2 p14,16,23",
+      "A p18,28",
+      "E p10",
+      "G p5 (recall text scan across Genesis)"
+    ],
+    "sourcePageVisualReviewed": [
+      "B1 p12–13"
+    ],
+    "sourceAssetCrop": "pending",
+    "search": "15 curated situation answer groups implemented; actual ranking/click test pending"
   },
-  "next": "Verify recall UI and image quality, cross-check all base and expansion exceptions, then continue battle and page/figure inventory."
+  "next": "Recall: original asset crop comparison; rule exception coverage including R/F; 320/390/1280 browser and actual question/search/popup tests, then merge and deploy only on pass. Do not advance to battle.",
+  "reviewHistory": [
+    {
+      "date": "2026-11-29",
+      "sourceCommit": "5f9cb1e33124be18970210e257747679a71c3f43",
+      "baselineMain": "bef1fd48d6f148e0f5db6aec66a78fb92143f182",
+      "branchComparison": "playability ahead 4 behind 0 before changes; glossary ahead 42 behind 14; no branch overwrite",
+      "designReview": "Direct core actions and input/half-slot conditions added; image height cap removed for legibility; search answer rows reuse practical decisions except recall lead; rule data unification still incomplete. Visual, actual search and exception tests not passed. No production write."
+    }
+  ]
 }
