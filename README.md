@@ -3,13 +3,13 @@
 비공식 한글 규칙 도우미. 운영: https://andromedas-edge-helper.pages.dev/
 
 ## 기준 버전
-- v0.9.37 (2026-11-28)
-- Cloudflare Pages production deployment: fa1c2940-9979-498c-86cf-0efddfd7c9fe
-- 운영 소스 Worker SHA-256: 74aee60f0ef86355d28b92e34670ac4efa082a0e7895d7725719cdb0ab85b89a
+- v0.9.38 (2026-11-28)
+- Cloudflare Pages production deployment: 02bfbf89-adc0-47a3-93e3-2549f62071d7
+- 운영 소스 Worker SHA-256: 9e1182f98bc38b2dde2c36b64c255553d74f7b276003393896196b7f6f8d15ff
 - 원본 자산 보관 Worker SHA-256 (v0.9.34): 311f8be3645232580055b844ca6cad4f7465adf1b9c9e06821bcd8b00055691a
-- 운영 소스 Worker: andromedas-edge-helper-source-v0937 (ORIGINAL_ASSETS → andromedas-edge-helper-source-v0934)
+- 운영 소스 Worker: andromedas-edge-helper-source-v0938 (ORIGINAL_ASSETS → andromedas-edge-helper-source-v0934)
 - 기존 원본 자산 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0934 (변경 금지)
-- Pages 직접 업로드 Worker는 AE_SOURCE 서비스 바인딩으로 v0937을 호출합니다. scripts/build-delegated.mjs로 운영 코드를 재현합니다. 기존 inline build 스크립트와 자산 원장 유지.
+- Pages 직접 업로드 Worker는 AE_SOURCE 서비스 바인딩으로 v0938을 호출합니다. scripts/build-delegated.mjs로 운영 코드를 재현합니다. 기존 inline build 스크립트와 자산 원장 유지.
 - 규칙 381개, 구성물 이미지 203개, 심볼 52개(기본 44개 포함), 전체 자산 547개
 
 공개 저장소에는 앱 코드와 자산 목록만 저장합니다. 원본 규칙서 PDF 및 추출 이미지 바이너리는 포함하지 않습니다. 완전한 운영 빌드에는 권한 있는 Cloudflare 소스 보관소의 자산이 필요합니다.
@@ -94,3 +94,6 @@ v0.9.36: 개발시설 21개 및 진보트랙 25개 팝업 통합. 원본 도해 
 
 
 v0.9.37: 이벤트트랙 26개 상세 팝업, 4종 덱, 즉시 3단계 및 턴 종료 4단계, 부록 이벤트 30건 연결(공식 부록 p14–17 분류 직접 확인), 공통 규칙 및 확장 예외. 원본 그림·카드 총 44개 자산의 파일 크기/SHA-256 44/44 일치. 실제 Chromium 모바일 390×844·PC 1280×900에서 개발시설 21/21, 진보트랙 25/25, 이벤트트랙 26/26 팝업 및 상세/확대/개념 제목 검수 통과, 넘침 0. 기존 소스와 547개 자산 보존. Pages 운영 배포 성공 fa1c2940-9979-498c-86cf-0efddfd7c9fe. 기존 원문 근거 미확정 예약 이벤트 종료 판정 및 기억의 지속 실물 카드 문구, 확장 원문 재대조, PWA 오프라인 전수검수는 미완료. 상세 docs/event-concept-review-v0937.md.
+
+
+v0.9.38: 전투 개요 28개 상세 팝업, 핵심 4개 원리, 6단계 처리, 숫자 예시 10개 팝업, 원문 p24 실제 전투 사례 및 2판 R05 처리 순서. 22개 원본 그림 파일 크기 및 SHA-256 22/22 일치. 모바일 390×844와 PC 1280×900 실제 Chromium에서 개발시설 21/21, 진보트랙 25/25, 이벤트트랙 26/26, 전투 28/28 팝업 검수 통과. 전투 개요 하단 935.55→809.59px 압축, 가로 넘침 0, 중첩 팝업 이전 및 확대 동작 정상. 기존 547개 자산과 이전 개념 화면 유지. Pages 운영 배포 성공 02bfbf89-adc0-47a3-93e3-2549f62071d7. 기본판 p21–24 원문 대조, 확장 및 부록 원문 재대조, 전체 이미지 디코딩/PWA 오프라인 전수검수는 미완료. 상세 docs/battle-concept-review-v0938.md.
