@@ -3,10 +3,13 @@
 비공식 한글 규칙 도우미. 운영: https://andromedas-edge-helper.pages.dev/
 
 ## 기준 버전
-- v0.9.34 (2026-11-28)
-- Cloudflare Pages production deployment: 7e95ead8-cc9a-40f1-8fd9-da9d240b09e1
-- 전체 운영 Worker SHA-256: 311f8be3645232580055b844ca6cad4f7465adf1b9c9e06821bcd8b00055691a
-- 원본 Worker 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0934
+- v0.9.36 (2026-11-28)
+- Cloudflare Pages production deployment: 44b6b548-1b07-428b-82d2-bd00b6205eed
+- 운영 소스 Worker SHA-256: c48bda32040f9f5c52fe85cb3140d86cc14f11fd42237c128df3c2c367e217bd
+- 원본 자산 보관 Worker SHA-256 (v0.9.34): 311f8be3645232580055b844ca6cad4f7465adf1b9c9e06821bcd8b00055691a
+- 운영 소스 Worker: andromedas-edge-helper-source-v0936 (ORIGINAL_ASSETS → andromedas-edge-helper-source-v0934)
+- 기존 원본 자산 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0934 (변경 금지)
+- Pages 직접 업로드 Worker는 AE_SOURCE 서비스 바인딩으로 v0936을 호출합니다. scripts/build-delegated.mjs로 운영 코드를 재현합니다. 기존 inline build 스크립트와 자산 원장 유지.
 - 규칙 381개, 구성물 이미지 203개, 심볼 52개(기본 44개 포함), 전체 자산 547개
 
 공개 저장소에는 앱 코드와 자산 목록만 저장합니다. 원본 규칙서 PDF 및 추출 이미지 바이너리는 포함하지 않습니다. 완전한 운영 빌드에는 권한 있는 Cloudflare 소스 보관소의 자산이 필요합니다.
@@ -85,3 +88,6 @@ v0.9.32: 중요개념 7개 제목 밑줄 링크에 개념 설명 팝업 추가. 
 v0.9.33: 지역·함선의 꼭 알아둘 규칙·특수/확장 지역·확장 함선 버튼 중 팝업에 실제 원본 이미지가 있는 항목에만 제목 옆 13×10~11px 축소 이미지 표시. 기존 원본 자산 재사용. 모바일 390×844에서 18개 로딩 및 실제 팝업 이미지 일치, 버튼·전체 화면 높이 변화 0px, 스크롤/넘침 없음. 후속 중요개념 개편에도 동일 적용.
 
 v0.9.34: 모듈 중요개념 화면 22개 팝업·4종 핵심 모듈·12개 숙지 규칙·6개 수록/선택 규칙. 공식 기본판 p12–13·16·23·25, 부록 p18–21, 에스컬레이션 관련 내용 대조. 원본 그림 13개 추가, 부록 52종 개별 판정 연결, 팝업 고유 이미지 74개 확인. 모바일 390×844 전체 팝업 펼침/이미지/제목/상세 이동/검색 검수, 18개 축소 그림 추가 전후 높이 571.02px 유지. 기타 중요개념 보존.
+
+
+v0.9.36: 개발시설 21개 및 진보트랙 25개 팝업 통합. 원본 도해 재사용, 관련 원문·상세 판정 연결, 제목 개념 팝업 및 축소 그림 유지. 제네시스 엑소테크 손패·금고·약탈자 보상 연결 보완. 모바일 390×844 및 PC 1280×900 실제 Chromium 미리보기에서 46/46 팝업 열기·펼침·확대 동작 및 가로 넘침 검사 통과. 두 화면의 관련 원본 그림 29/29 바이트·SHA-256 일치. 기존 547개 자산 변경 없이 고정 소스 Worker 서비스 바인딩으로 제공. 전체 원본 소스 GET 메모리 제한으로 인한 보존형 배포 방식 변경, 신규 소스 Worker 재조회·해시 확인. Pages 운영 배포 성공 44b6b548-1b07-428b-82d2-bd00b6205eed. PWA cache v0.9.36. 확장 원문 재대조, 전체 이미지 디코딩 및 오프라인 전수검수는 남음. 상세 검수 docs/progress-concept-review-v0936.md.
