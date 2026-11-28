@@ -3,10 +3,10 @@
 비공식 한글 규칙 도우미. 운영: https://andromedas-edge-helper.pages.dev/
 
 ## 기준 버전
-- v0.9.23 (2026-11-28)
-- Cloudflare Pages production deployment: 9c9622b1-febb-4d55-bbc9-0af075b7dfd1
-- 전체 운영 Worker SHA-256: 8207f4eef75b84fa35b53b9a126ab27d368e0b8eceb333295222953ff4cb504e
-- 원본 Worker 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0923
+- v0.9.24 (2026-11-28)
+- Cloudflare Pages production deployment: 8c05b56e-c408-417d-bab3-4932d76fd2ad
+- 전체 운영 Worker SHA-256: e058b04e306c42e4656262980196d08caafd45af3fcfaefe9e6b51e289bbb697
+- 원본 Worker 보관소: andromedas-edge-helper-source 및 andromedas-edge-helper-source-v0924
 - 규칙 381개, 구성물 이미지 203개, 심볼 52개(기본 44개 포함), 전체 자산 453개
 
 공개 저장소에는 앱 코드와 자산 목록만 저장합니다. 원본 규칙서 PDF 및 추출 이미지 바이너리는 포함하지 않습니다. 완전한 운영 빌드에는 권한 있는 Cloudflare 소스 보관소의 자산이 필요합니다.
@@ -63,3 +63,5 @@ GitHub는 코드 버전 관리용입니다. 기존 Cloudflare Pages 직접 업�
 부록 이미지 v0.9.22: 사용자 제공 한국어 부록 사진에서 재정비(A06-92) 카드 직접 추출·등재, 카드 본문 및 R11 판정 반영. 부록 209/209 이미지 연결. 모바일 상세 및 전술/분쟁 목록 87개 로딩 확인. 이전 이력의 미확보 상태 해소.
 
  v0.9.23: 재정비 A06-92를 이벤트 카드(노란색) 그룹으로 이동, 기존 이미지·R11 판정 보존. 모바일 실제 목록 이벤트 카드 16개, 재정비 중복 0 및 로딩 확인.
+
+v0.9.24: 부록 6개 목록 3열 카드 이미지/한글 제목, 분류 버튼·페이지 전환, 검색·안내 제거, 공통 판정 밑줄 팝업 및 자세히 보기. 분류·페이지 복귀 유지. 390px 모바일/1280px PC 209개 전체 목록 이미지 및 넘침 검사 통과, 모바일 팝업/상세 전환 확인. 기존 규칙 및 자산 유지. 상세 본문 스크롤 허용.
