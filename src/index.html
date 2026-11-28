@@ -2500,7 +2500,7 @@ document.addEventListener('click',ev=>{const g=ev.target.closest('[data-cg-group
 .ae-gloss-figure{margin:5px 0;text-align:center}.ae-gloss-figure img{display:block;width:100%;max-height:160px;object-fit:contain}.ae-gloss-figure figcaption{font-size:10px;color:#526b66}
 .ae-gloss-primary{width:100%;background:#386c61;color:white;padding:8px;border:0;border-radius:5px}
 .ae-gloss-result small{display:block;font-size:10px;font-weight:400}.ae-gloss-result[aria-current=true]{background:#e2f0e7}
-#aeGlossaryPilotTerms{padding:6px 0;border-bottom:1px solid #b9ccc0;margin-bottom:8px}#aeGlossaryPilotTerms .ae-gloss-list{max-height:250px;overflow:auto}.ae-gloss-detail{outline:none;border:1px solid #cbd9d0;border-radius:5px;padding:7px;margin:6px 0}
+#aeGlossaryPilotTerms{padding:4px 0;margin-bottom:8px}#aeGlossaryPilotTerms .ae-gloss-list{max-height: min(58vh,520px);overflow:auto;overscroll-behavior:contain;position:relative}.ae-gloss-listhead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0}.ae-gloss-listhead h3{margin:0;font-size:14px;white-space:nowrap}.ae-gloss-total{font-size:11px;font-weight:400;color:#526576}.ae-gloss-filter{display:flex;align-items:center;gap:4px;font-size:11px}.ae-gloss-filter select{font:inherit;max-width:140px;padding:4px}.ae-gloss-list .ae-gloss-result{margin:0 0 3px;padding:6px 8px;min-height:0;line-height:1.25;text-align:left;width:100%}.ae-gloss-list .ae-gloss-result strong{font-size:13px}.ae-gloss-list .ae-gloss-result small{margin-top:2px;font-size:10px;line-height:1.2}.ae-gloss-list .ae-gloss-result[aria-current=true]{border-color:#39796a;background:#e2f0e7}.ae-gloss-faq{margin-top:8px}.ae-gloss-faq>summary{font-size:12px;font-weight:700;cursor:pointer}.ae-gloss-detail{outline:none;border:1px solid #cbd9d0;border-radius:5px;padding:7px;margin:6px 0}
 </style>
 <script>
 (()=>{
@@ -2618,11 +2618,27 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
    dialog.innerHTML='<div class="dialog-bar"><strong id="aeGlossaryPilotTitle">'+e(r.title)+'</strong><button type="button" data-ae-gloss-close>닫기 ×</button></div><p>현재 설정에 적용되지 않는 규칙입니다. 게임 설정은 변경하지 않습니다.</p><p>'+e(r.en)+'</p><div class="source">'+r.refs.map(x=>'<div>'+e(x.join(' · '))+'</div>').join('')+'</div>';
    if(!dialog.open)dialog.showModal();
  }
+ let termListCategory='all';
+ const listCategory=r=>r.kind==='pilot'?'term':r.id.startsWith('I01-')?'icon':r.id.startsWith('A08-')||r.id.startsWith('F')?'faq':/^A0[1-7]-/.test(r.id)?'appendix':'rule';
+ const listCategories=[['all','전체'],['term','전문 용어'],['rule','규칙'],['appendix','부록'],['icon','아이콘'],['faq','FAQ']];
  function drawTerms(){
-   const list=pilotIndex.list();const r=pilotIndex.get(selected);
+   const all=index.list().filter(r=>r.kind!=='route'),r=pilotIndex.get(selected);
+   if(r&&!['all','term'].includes(termListCategory))termListCategory='all';
    const section=document.createElement('section');section.id='aeGlossaryPilotTerms';
-   section.innerHTML='<h3>통합 용어 · 시범 '+list.length+'개</h3><p class="ae-gloss-meta">검수 중인 전문 용어 · 기존 규칙 색인은 아래에 유지됩니다.</p>'+(r?'<button type="button" data-ae-gloss-return>‹ 이전 화면</button><article class="ae-gloss-detail" tabindex="-1"><h2>'+e(r.name)+'</h2><p class="ae-gloss-meta">'+e(r.en)+' · '+e(r.category)+'</p><p class="ae-gloss-summary">'+e(r.summary)+'</p>'+figure(r)+'<h3>상세 설명</h3><p>'+e(r.detail)+'</p><h3>관련 규칙</h3>'+related(r)+'<div class="source"><strong>원문 근거</strong>'+refs(r)+'</div></article>':'')+'<details open><summary>시범 용어 목록 '+list.length+'개</summary><div class="ae-gloss-list">'+list.map(termButton).join('')+'</div></details>';
-   const old=main.querySelector('h2');if(old)old.insertAdjacentElement('afterend',section);else main.prepend(section);if(r){const listBox=section.querySelector('.ae-gloss-list'),current=listBox?.querySelector('[aria-current="true"]');if(current){listBox.scrollTop=Math.max(0,current.getBoundingClientRect().top-listBox.getBoundingClientRect().top+listBox.scrollTop-listBox.clientHeight/2+current.offsetHeight/2);}}
+   const faq=main.querySelector('.faq-index'),heading=main.querySelector('h2');
+   const detail=r?'<button type="button" class="ae-gloss-return" data-ae-gloss-return>‹ '+(returnContext?'이전 화면':'전체 용어')+'</button><article class="ae-gloss-detail" tabindex="-1"><h2>'+e(r.name)+'</h2><p class="ae-gloss-meta">'+e(r.en)+' · '+e(r.category)+'</p><p class="ae-gloss-summary">'+e(r.summary)+'</p>'+figure(r)+'<h3>상세 설명</h3><p>'+e(r.detail)+'</p><h3>관련 규칙</h3>'+related(r)+'<div class="source"><strong>원문 근거</strong>'+refs(r)+'</div></article>':'';
+   const count=k=>k==='all'?all.length:all.filter(x=>listCategory(x)===k).length;
+   section.innerHTML=detail+'<div class="ae-gloss-listhead"><h3>전체 용어 <span class="ae-gloss-total">'+all.length+'개</span></h3><label class="ae-gloss-filter"><span>분류</span><select id="aeGlossCategory" aria-label="용어 분류">'+listCategories.map(([k,t])=>'<option value="'+k+'"'+(termListCategory===k?' selected':'')+'>'+t+' ('+count(k)+')</option>').join('')+'</select></label></div><div class="ae-gloss-list" role="region" aria-label="가나다순 용어 목록"></div>';
+   const listBox=section.querySelector('.ae-gloss-list'),filter=section.querySelector('#aeGlossCategory');
+   function fillList(){
+     const visible=all.filter(x=>termListCategory==='all'||listCategory(x)===termListCategory);
+     listBox.innerHTML=visible.map(x=>x.kind==='pilot'?'<button type="button" class="menu ae-gloss-result ae-gloss-listitem" data-ae-gloss-detail="'+e(x.id)+'"'+(selected===x.id?' aria-current="true"':'')+'><strong>'+e(x.name)+'</strong><small>'+e(x.en||'')+' · '+e(x.category)+'</small></button>':resultButton(x)).join('')||'<p class="muted">해당 분류의 용어가 없습니다.</p>';
+     const current=listBox.querySelector('[aria-current="true"]');if(current){listBox.scrollTop=Math.max(0,current.offsetTop-listBox.offsetTop-listBox.clientHeight/2+current.offsetHeight/2);}
+   }
+   if(heading){main.replaceChildren(heading,section);}else{main.replaceChildren(section);}
+   if(faq){const group=document.createElement('details');group.className='ae-gloss-faq';const title=document.createElement('summary');title.textContent='자주 묻는 질문 · 분류별 보기';group.append(title,faq);main.append(group);}
+   fillList();
+   filter.addEventListener('change',()=>{termListCategory=filter.value;listBox.scrollTop=0;fillList();});
  }
  function showDetail(id){
    if(!pilotIndex.get(id))return;
