@@ -17,3 +17,6 @@
 
 /* Allow direct horizontal touch scrolling on page numbers. */
 .page-controls .pages button[data-page-id]{touch-action:pan-x}
+
+/* Same game asset in home, folder thumbnails and all-apps directory. */
+.symbol img,.drawer-symbol img,.symbol.folder i img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.symbol:not(.folder):has(img){padding:5px;background:linear-gradient(150deg,#466786,#223e5d)}.symbol.folder i{overflow:hidden}.symbol.folder i img{padding:1px}.drawer-symbol:has(img){overflow:hidden;padding:3px}.pages button.drop-target{background:#486680!important}
