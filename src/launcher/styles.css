@@ -14,3 +14,6 @@
 
 /* Page controls must not grow into the home grid when many pages are added. */
 .page-controls{flex-wrap:nowrap;min-width:0}.page-controls .pages{flex:1;min-width:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}.pages button{flex:none}.page-controls .drawer-toggle{flex:none;white-space:nowrap;min-height:44px}.home-widget.is-held{outline:2px solid #f0c477;outline-offset:2px}@media(max-width:360px){.page-controls .drawer-toggle{font-size:11px;padding-inline:5px}}
+
+/* Allow direct horizontal touch scrolling on page numbers. */
+.page-controls .pages button[data-page-id]{touch-action:pan-x}
