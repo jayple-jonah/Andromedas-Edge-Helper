@@ -1766,8 +1766,8 @@
     "scripts": 42,
     "syntaxErrors": 0,
     "registeredAssetKeysPresent": true,
-    "browser": "Production #recall 390x844 actual screenshot successful, prior first-pass deployed UI; new source test HTML in Cloudflare real browser 390x844 successful at 31ca016, 320x720 successful at 5aaa0b0. 1280 request HTTP 429 Retry-After 10s; no early retry. Final 390/1280, full-page images, interactions and real post-release checks pending. HTML test uses base URL and injected hash, not a deployment.; Final 390x844 production screenshot passed visual presence of the new recall lead, 3-step summary, exception button, step 2 and start of step 3. Actual search/popup/return, full-page image and 1280 checks still pending.",
-    "production": "2026-11-29 user explicitly authorized intermediate release. Cloudflare deployment c15b0369-c600-4d43-b5a2-11d9f3dcf7dc, Worker version 97cc7c62-da7b-4737-8053-a0d714bf952b at 100%; downloaded live Worker HTML and SW match GitHub release cc73e9f; production URL #recall at 390x844 screenshot confirms new flow/exception button/steps 1–3. Corrected crops not deployed, existing asset service unchanged. Full audit remains incomplete.",
+    "browser": "Production #recall 390x844 actual screenshot successful, prior first-pass deployed UI; new source test HTML in Cloudflare real browser 390x844 successful at 31ca016, 320x720 successful at 5aaa0b0. 1280 request HTTP 429 Retry-After 10s; no early retry. Final 390/1280, full-page images, interactions and real post-release checks pending. HTML test uses base URL and injected hash, not a deployment.; Final 390x844 production screenshot passed visual presence of the new recall lead, 3-step summary, exception button, step 2 and start of step 3. Actual search/popup/return, full-page image and 1280 checks still pending.; Visual redesign HTML preview at 390x844: first viewport displays two rulebook diagrams with immediately paired Korean rulings; scrolled 390px preview confirms four core module original-image crops, repair, return and energy cleanup. Final live route screenshot and interaction, 320/1280 checks pending.",
+    "production": "0.9.47 visual recall redesign deployed at 100%; Worker version 09c5738c-2656-48ef-b684-127111e54242, deployment 9a909a2c-7001-4ad4-b3b1-49e07d08ec24; live worker HTML and SW exactly matched GitHub release 2ec7592. Original assets binding preserved. Final production screenshot pending.",
     "complete": false,
     "sourceHashes": "B1/B2/A/E/G all five exact SHA-256 matches independently reconfirmed",
     "sourceTextReviewed": [
@@ -1786,7 +1786,7 @@
     ],
     "sourceAssetCrop": "Five actual image bytes retrieved from original Worker script (read only); compared with exact source B1 p12–13 and B2 p23. Three assets structurally intact; two corrected private Library files, not deployed; old asset service unchanged.",
     "search": "25 curated decision groups including 8 exception groups; syntax passed; ranking/click/popup/return runtime pending.",
-    "cache": "ae-helper-0.9.46-playability-20261129-2",
+    "cache": "ae-helper-0.9.47-recall-visual1",
     "overview": "shared direct-rule rendering applied to 10 preparation/play routes; recall unchanged from prior patch; each route still requires individual source/visual review"
   },
   "next": "Recall: complete final 390/1280 and interactive query/popup tests; ensure correct asset serving and actual display; obtain official 2nd-printing / FAQ and remaining faction/individual card exceptions; integrate with current main only after required checks.",
@@ -1887,6 +1887,34 @@
       "remaining": [
         "Corrected 2 crops remain private Library, not served",
         "1280px, full-page image, search/popup/return, official FAQ and remaining exceptions, actual device PWA update verification"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "status": "visual redesign deployed; audit incomplete",
+      "sourceCommit": "644b638b78557ae2d7d8c1d1102be8389b97551f",
+      "mainRelease": "2ec7592686bac52f1acf59bf9337a1a67705e5de",
+      "workerVersion": "09c5738c-2656-48ef-b684-127111e54242",
+      "workerDeployment": "9a909a2c-7001-4ad4-b3b1-49e07d08ec24",
+      "traffic": 100,
+      "cache": "ae-helper-0.9.47-recall-visual1",
+      "reason": "User screenshot demonstrated long text blocks and figures displaced below the fold; previous quality assessment insufficient.",
+      "designRevision": "Illustration and corresponding Korean condition/decision must be one semantic visual unit. First viewport must contain relevant original diagrams when they explain primary decisions. Do not place all diagrams after long text. Use short paired Korean rulings, actual component thumbnails, expandable full original diagrams, and direct step jumps; keep exceptions accessible without clutter. Do not count text extraction, syntax checks or image inventory as proof of visual quality. Validate first screen and scrolled sections at real viewport before completion.",
+      "changes": [
+        "Original inactive-module and science activation diagrams placed directly above related concise rulings",
+        "Four original module card areas cropped via CSS from registered core-module image, with adjacent Korean actions",
+        "Original repair barge and shield imagery paired with associated rulings; energy token alongside cleanup",
+        "Moon input/half slot figures paired with rulings",
+        "Three step jump controls and figure zoom dialog; special exception popup opened separately",
+        "Visible app version 0.9.47"
+      ],
+      "verification": "390px HTML preview first viewport and scrolled module area visually inspected; 42 scripts and SW syntax passed; live source matched, 100% traffic; prior main preserved.",
+      "remaining": [
+        "Final deployed 390px actual route rendering check",
+        "320px and 1280px recheck",
+        "Search, popup, jump, zoom and back interaction test",
+        "Two corrected original image crops remain in private library and not deployed",
+        "Remaining official FAQ/errata and specific card checks"
       ]
     }
   ]
