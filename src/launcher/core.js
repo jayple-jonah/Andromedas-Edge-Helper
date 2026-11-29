@@ -282,3 +282,42 @@ $('closeInstallHelp').onclick=()=>$('installHelp').close();
 $('installLauncher').onclick=async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();await prompt.userChoice;return}catch{}}if(!$('installHelp').open)$('installHelp').showModal()};
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)$('installLauncher').hidden=true;
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js',{scope:'/'}).then(()=>{$('installStatus').textContent='오프라인 저장을 준비합니다. 처음 열지 않은 그림은 인터넷이 필요할 수 있습니다.'}).catch(()=>{$('installStatus').textContent='오프라인 등록 실패: 인터넷 연결 후 새로고침해 주세요.'})}
+
+// Portable, game-specific home layout; no game configuration or secrets exported.
+const BACKUP_KEY=KEY+'.beforeImport',BACKUP_LIMIT=1024*1024;
+function makeLayoutBackup(){syncAllSlots();return {format:'boardgame-helper-layout',schema:1,game:GAME.id,version:GAME.version,activePage:model.pages[pageIndex]?.id,layout:clone(model)}}
+function validateLayoutBackup(data){
+ if(!data||data.format!=='boardgame-helper-layout'||data.schema!==1||data.game!==GAME.id)throw Error('이 게임의 배치 백업 파일이 아닙니다.');
+ const input=data.layout;if(!input||!Array.isArray(input.pages)||input.pages.length>128||!Array.isArray(input.folders)||input.folders.length>512||!Array.isArray(input.dock))throw Error('배치 파일 구조가 올바르지 않습니다.');
+ const checkName=x=>typeof x==='string'&&x.trim().length>0&&x.length<=24;
+ const checkId=x=>typeof x==='string'&&x.length>0&&x.length<=128;
+ for(const p of [...input.pages,...input.folders])if(!p||!checkId(p.id)||!checkName(p.name)||!Array.isArray(p.items)||p.items.length>MAX_SLOT||p.items.some(id=>!checkId(id)))throw Error('잘못된 화면 또는 폴더입니다.');
+ const candidate=reconcileLayout(input);if(!candidate)throw Error('중복되거나 손상된 아이콘 배치입니다.');
+ candidate.names=cleanNames(candidate.names);
+ const widgetIds=new Set();
+ for(const p of candidate.pages){
+  if(p.widgets!==undefined&&!Array.isArray(p.widgets))throw Error('위젯 데이터가 손상되었습니다.');
+  const reserved=new Set();
+  for(const w of p.widgets||[]){if(!w||!checkId(w.id)||widgetIds.has(w.id)||!checkName(w.name)||!Object.hasOwn(WIDGET_TYPES,w.type)||!WIDGET_SIZES.includes(w.size))throw Error('잘못된 위젯입니다.');const cells=rectCells(w.slot,w.size);if(!cells||cells.some(c=>reserved.has(c)))throw Error('위젯 배치가 겹칩니다.');widgetIds.add(w.id);cells.forEach(c=>reserved.add(c))}
+  if(p.slots!==undefined&&(!Array.isArray(p.slots)||p.slots.length>MAX_SLOT))throw Error('화면 배치가 너무 큽니다.');
+  syncSlots(p);if(p.slots.length>MAX_SLOT)throw Error('화면에 배치할 공간이 부족합니다.');
+ }
+ if(!valid(candidate))throw Error('배치 파일 검증에 실패했습니다.');
+ return {model:candidate,page:checkId(data.activePage)?data.activePage:candidate.pages[0].id};
+}
+function restoreLayoutBackup(data,keepUndo=true){
+ const next=validateLayoutBackup(data),previous=makeLayoutBackup();
+ if(keepUndo)localStorage.setItem(BACKUP_KEY,JSON.stringify(previous));
+ // Persist before replacing the in-memory model; quota errors do not overwrite the current layout.
+ localStorage.setItem(KEY,JSON.stringify(next.model));
+ model=next.model;pageIndex=Math.max(0,model.pages.findIndex(p=>p.id===next.page));editing=false;scrollPositions.clear();lastRenderedPage=null;render();return true
+}
+function backupStatus(message){$('backupStatus').textContent=message;try{$('undoImport').hidden=!localStorage.getItem(BACKUP_KEY)}catch{$('undoImport').hidden=true}}
+$('backupLayout').onclick=()=>{backupStatus('');$('layoutBackup').showModal()};
+$('closeBackup').onclick=()=>$('layoutBackup').close();
+$('exportLayout').onclick=()=>{try{const blob=new Blob([JSON.stringify(makeLayoutBackup(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=GAME.id+'-layout.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);backupStatus('백업 파일 저장을 요청했습니다.')}catch(e){backupStatus('백업 실패: '+e.message)}};
+$('importLayout').onclick=()=>$('layoutFile').click();
+$('layoutFile').onchange=async()=>{const file=$('layoutFile').files?.[0];$('layoutFile').value='';if(!file)return;try{if(file.size>BACKUP_LIMIT)throw Error('백업 파일은 1MB 이하만 지원합니다.');const data=JSON.parse(await file.text());validateLayoutBackup(data);if(!confirm('현재 홈 배치를 백업 파일의 배치로 바꿀까요? 게임 설정은 유지됩니다.'))return;restoreLayoutBackup(data);backupStatus('배치를 복원했습니다.')}catch(e){backupStatus('복원 실패: '+e.message)}};
+$('undoImport').onclick=()=>{try{const data=JSON.parse(localStorage.getItem(BACKUP_KEY)||'null');if(!data||!confirm('복원 직전 배치로 돌아갈까요?'))return;restoreLayoutBackup(data,false);localStorage.removeItem(BACKUP_KEY);backupStatus('이전 배치를 복원했습니다.')}catch(e){backupStatus('복원 실패: '+e.message)}};
+// An update is offered, not forced while a game is being played.
+if('serviceWorker' in navigator){let controlled=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled)$('launcherUpdate').hidden=false;controlled=true});$('launcherUpdate').onclick=()=>{if(confirm('새 버전을 적용하기 위해 홈 화면을 다시 열까요? 저장된 배치는 유지됩니다.'))location.reload()};window.addEventListener('focus',()=>{navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{})})}
