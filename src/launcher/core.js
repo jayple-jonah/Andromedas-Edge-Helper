@@ -322,3 +322,12 @@ $('layoutFile').onchange=async()=>{const file=$('layoutFile').files?.[0];$('layo
 $('undoImport').onclick=()=>{try{const data=JSON.parse(localStorage.getItem(BACKUP_KEY)||'null');if(!data||!confirm('복원 직전 배치로 돌아갈까요?'))return;restoreLayoutBackup(data,false);localStorage.removeItem(BACKUP_KEY);backupStatus('이전 배치를 복원했습니다.')}catch(e){backupStatus('복원 실패: '+e.message)}};
 // An update is offered, not forced while a game is being played.
 if('serviceWorker' in navigator){let controlled=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(controlled)$('launcherUpdate').hidden=false;controlled=true});$('launcherUpdate').onclick=()=>{if(confirm('새 버전을 적용하기 위해 홈 화면을 다시 열까요? 저장된 배치는 유지됩니다.'))location.reload()};window.addEventListener('focus',()=>{navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{})})}
+
+// Existing shared links such as /#B08-01 still open the exact rule after the launcher is introduced.
+function legacyRoute(hash){try{const id=decodeURIComponent(hash.replace(/^#/,''));return /^[A-Za-z0-9][A-Za-z0-9_-]{0,119}$/.test(id)?id:null}catch{return null}}
+function followSharedRule(){const route=legacyRoute(location.hash);if(!route)return false;
+ // Consume the incoming fragment once, so returning home or refreshing home does not reopen it.
+ try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+ if(!$('rulePane').hidden)returnHome();openRule(route);return true
+}
+if(GAME.navigation?.legacyHashLinks){window.addEventListener('hashchange',followSharedRule);followSharedRule()}
