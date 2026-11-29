@@ -1,5 +1,0 @@
-dist/
-private-assets/
-*.pdf
-.env
-.env.*

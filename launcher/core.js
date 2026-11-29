@@ -168,6 +168,6 @@ document.addEventListener('pointermove',e=>{const g=gesture;if(!g||e.pointerId!=
 document.addEventListener('pointerup',e=>finishGesture(e));document.addEventListener('pointercancel',e=>finishGesture(e,true));
 document.addEventListener('click',e=>{if(Date.now()<suppressUntil&&e.target.closest('.tile,.widget-handle')){e.preventDefault();e.stopImmediatePropagation();suppressUntil=0}},true);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.tile,.widget-handle'))e.preventDefault()});
-$('gameTitle').textContent=GAME.title;$('buildVersion').textContent='홈 화면 · '+GAME.version;document.title=GAME.title+' · 홈 화면';$('ruleFrame').title=GAME.title+' 규칙';
+$('gameTitle').textContent=GAME.appName||GAME.title;$('buildVersion').textContent=GAME.title+' · '+GAME.version;document.title=GAME.appName||GAME.title;$('ruleFrame').title=GAME.title+' 규칙';
 try{const savedPage=localStorage.getItem(KEY+'.page'),i=model.pages.findIndex(p=>p.id===savedPage);if(i>=0)pageIndex=i}catch{}
 render();
