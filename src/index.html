@@ -2320,12 +2320,14 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
       {id:'recall-choice',kind:'condition',text:'모듈은 원하는 순서로 원하는 수만큼 활성화할 수 있습니다.'},
       {id:'recall-ships',kind:'allow',text:'지도 또는 수리 바지선의 함선 1기. 이번 턴에 수리한 함선도 사용 가능.'},
       {id:'recall-energy',kind:'condition',text:'에너지 1개: 같은 줄의 모듈을 함선으로 먼저 활성화한 뒤 사용.'},
-      {id:'recall-block',kind:'deny',text:'피해 모듈 · 함선/에너지 점유 모듈 · 빈 입력 위성 슬롯은 활성화 불가.'},
+      {id:'recall-block',kind:'deny',text:'피해 모듈 · 함선/에너지 점유 모듈 · 빈 입력 위성 슬롯은 활성화 불가. 출력 위성 필수 모듈도 슬롯이 비면 불가(부록 p.20).'},
       {id:'recall-scrap',kind:'deny',text:'폐기장 위쪽의 함선은 활성화에 사용 불가.'},
-      {id:'recall-reactor',kind:'condition',text:'과학 모듈은 개별 활성화 불가. 함선 1기로 주 반응로 작동 → 에너지 2개 획득 + 활성화 가능한 과학 모듈을 원하는 만큼 작동.'},
+      {id:'recall-reactor',kind:'condition',text:'일반 회수에서 과학 모듈은 개별 활성화 불가(특수 능력·카드 예외). 함선 1기로 주 반응로 작동 → 에너지 2개 획득 + 활성화 가능한 과학 모듈을 원하는 만큼 작동.'},
       {id:'recall-new-science',kind:'deny',text:'주 반응로 작동 후 얻은 과학 모듈은 이번 회수에 활성화되지 않음. (부록 p.18)'},
       {id:'recall-input-cost',kind:'condition',text:'입력 위성에 표시된 자원을 지불하고 효과를 얻습니다. 수리 위성은 입력에 장착 불가.'},
-      {id:'recall-half-slot',kind:'condition',text:'산업 반쪽 슬롯은 양쪽 모듈을 모두 활성화하면 위성 보상 획득. 슬롯이 비어 있어도 모듈 자체의 행동은 가능.'},
+      {id:'recall-half-slot',kind:'condition',text:'산업 반쪽 슬롯은 양쪽 모듈을 모두 활성화하면 위성 보상 획득. 슬롯이 비거나 미완성이어도 산업 모듈 자체 행동은 가능.'},
+      {id:'recall-new-module',kind:'allow',text:'회수 중 얻은 새 모듈도 조건에 맞으면 이번 턴에 활성화 가능. 이미 주 반응로를 작동한 뒤 얻은 과학 모듈은 예외. (부록 p.19)'},
+      {id:'recall-end-module',kind:'deny',text:'분홍색 제목의 종료 점수 문명 모듈은 회수 중 함선·에너지로 활성화하지 않습니다. (기본판 p.12, 부록 p.20)'},
       {id:'recall-shipwright',kind:'allow',text:'조선공: 비용을 내고 함선 1기를 발사 구역에 건조하거나 수리 1회.'},
       {id:'recall-treasury',kind:'allow',text:'재무부: 크레딧 1개 획득.'},
       {id:'recall-architect',kind:'allow',text:'설계자: 전술 카드 1장 뽑기 또는 자원·지도자 비용을 내고 자기 수송선이 있는 미개발 행성에 개발시설 건설.'},
@@ -2347,6 +2349,17 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
       {key:'concept-core-modules.webp',caption:'핵심 모듈 4종: 주 반응로·조선공·재무부·설계자 · 기본판 p.12'}
     ]
   });
+  const recallExceptions = Object.freeze([
+    {id:'recall-embark',kind:'allow',text:'아르카노안 조선공(Embark): 회수 중 건조한 함선을 수리 바지선에 놓아 즉시 모듈 활성화에 사용 가능. · 부록 p.3',terms:['아르카노안 회수','Embark','회수 중 건조한 함선']},
+    {id:'recall-allied-leader',kind:'condition',text:'연합 부족: 지도자로 모듈을 활성화하기 전에 해당 줄에 먼저 함선이 있어야 합니다. · 부록 p.3',terms:['지도자로 모듈 활성화','연합 부족 회수','Allied Tribes']},
+    {id:'recall-nightflag',kind:'allow',text:'악몽 만의 우주 해적(Nightflag/Hostility): 상대 정거장 모듈을 사용하면 상대 모듈에는 에너지 사용 불가. 자기 대응 줄에서는 함선 없이도 에너지 사용 가능. 피해 모듈은 사용 불가. · 부록 p.7',terms:['Nightflag','Hostility','해적 회수','상대 모듈 에너지']},
+    {id:'recall-weld',kind:'allow',text:'웰든 대장장이족(Weld): 첫 수리로 과학 모듈을 활성화할 때 그 모듈만 활성화. 주 반응로에는 사용 불가. 이벤트 해결 중 사용 불가. · 부록 p.8',terms:['Weld','웰든 회수','수리한 과학 모듈']},
+    {id:'recall-quantum',kind:'deny',text:'양자 합치(Quantum Congruency): 상대의 주 반응로를 사용하면 해당 회수 턴 전체에서 자신의 주 반응로 사용 불가. · 부록 p.23',terms:['양자 합치','Quantum Congruency','상대 주 반응로']},
+    {id:'recall-reserve',kind:'allow',text:'예비 동력(On Reserve Power): 자기 폐기장 함선을 모두 수리 바지선으로 옮겨 회수 턴에 모듈 활성화에 사용 가능. · 부록 p.24',terms:['On Reserve Power','예비 동력','폐기장 함선 모두 수리']},
+    {id:'recall-automation',kind:'condition',text:'자동화(Automation): 카드에 필요한 에너지를 확보해야 하며, 이 방식으로 사용한 에너지도 회수 턴 종료 시 버립니다. · 부록 p.23',terms:['Automation','자동화 카드']},
+    {id:'recall-transform',kind:'condition',text:'변형 모듈 2개는 어느 줄이든 연결해 반쪽 위성 슬롯을 완성할 수 있습니다. 두 모듈 활성화 후 보상을 얻습니다. 파괴 모듈은 피해 2개를 모두 제거해야 활성화할 수 있습니다. · 부록 p.18,20',terms:['변형 모듈 반쪽 슬롯','파괴 모듈 수리','변형 모듈 활성화']}
+  ]);
+  function recallExceptionRows(){return '<h4>세력 · 카드 · 특수 모듈 판정</h4><ul class="ae-practical-rules">'+recallExceptions.map(x=>'<li data-decision-id="'+esc(x.id)+'">'+esc(x.text)+'</li>').join('')+'</ul><p class="source">특정 카드·능력의 효과만 적용합니다. 2판 개정 카드의 판정은 전술카드 부록을 우선 확인하세요.</p>';}
   window.AE_RECALL_SEARCH = Object.freeze([
     {id:'recall-obligation',terms:['회수는 반드시 해야 하나','함선이 남았는데 회수 가능','의무 회수','회수 조건','함선이 없으면 회수'],lead:'턴 시작 시 발사 구역에 함선이 없으면 의무 회수, 남아 있어도 선택 가능.'},
     {id:'recall-ships',terms:['이번 턴 수리한 함선','회수 중 수리한 함선','수리 바지선']},
@@ -2362,7 +2375,10 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
     {id:'recall-treasury',terms:['재무부 기능','재무부']},
     {id:'recall-architect',terms:['설계자 기능','설계자']},
     {id:'recall-repair',terms:['수리 대신 승점','회수 중 수리','수리 1회']},
-    {id:'recall-half-slot',terms:['반쪽 슬롯','산업 위성 보상']}
+    {id:'recall-half-slot',terms:['반쪽 슬롯','산업 위성 보상']},
+    {id:'recall-new-module',terms:['회수 중 얻은 모듈','새 모듈 활성화']},
+    {id:'recall-end-module',terms:['종료 점수 모듈 활성화','분홍색 모듈 활성화']},
+    ...recallExceptions.map(x=>({id:x.id,terms:x.terms,lead:x.text,exception:true}))
   ].map(x=>Object.freeze({...x,answer:x.lead||Object.values(practicalDecisions).flat().find(r=>r.id===x.id)?.text}))); 
   function practicalRows(id){
     return (practicalDecisions[id]||[]).map(x=>'<li class="ae-practical-'+x.kind+'" data-decision-id="'+esc(x.id)+'">'+esc(x.text)+'</li>').join('');
@@ -2373,7 +2389,7 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
   function practicalRecall(page){
     const stage=page.stages[0],items=stage.items;
     const step=(entry,i)=>'<section class="ae-practical-step"><h3><span class="ae-practical-number">'+(i+1)+'</span>'+esc(entry.rule.title)+'</h3><ul class="ae-practical-rules">'+practicalRows(entry.id)+'</ul>'+practicalImages(entry.id)+'<button type="button" class="ae-practical-more" aria-haspopup="dialog" data-setup-open="'+esc(entry.key)+'">예외 · 상세 판정 ›</button></section>';
-    return '<section class="ae-setup ae-play-overview ae-practical" data-play-page="recall"><h2>회수</h2><p class="ae-practical-lead" data-decision-id="recall-obligation"><strong>턴 시작 시 발사 구역에 함선이 없으면 반드시 회수.</strong> 발사 구역에 함선이 남아 있어도 회수를 선택할 수 있습니다.</p>'+items.map(step).join('')+'<details class="ae-practical-reference"><summary>추가 그림 · 관련 규칙</summary><figure class="ae-practical-figure"><img src="/components/concept-module-anatomy.webp" alt="모듈 표시 정보"><figcaption>피해·입력·도킹 표시 · 기본판 p.12</figcaption></figure><figure class="ae-practical-figure"><img src="/components/concept-repair-barge.webp" alt="폐기장과 수리 바지선"><figcaption>폐기장 위·아래 구분 · 기본판 p.23</figcaption></figure><div class="setup-options">'+page.stages[1].items.map(setupButton).join('')+page.links.map(link=>'<button class="setup-option" data-go="'+esc(link.route)+'">'+esc(link.title)+' ›</button>').join('')+'</div></details><section class="setup-stage"><h3>확장 · 유니티 회수</h3>'+practicalOptions(stage.options,'회수 확장 규칙')+(cfg.gen?'<p class="practical-option-summary"><strong>제네시스 · 지배 약탈자</strong> · 자기 함선으로 모듈 활성화에 사용할 수 있으며 회수 시 방패 피해를 모두 제거합니다. <button type="button" class="setup-option" data-go="G03-03">상세 ›</button></p>':'')+'</section><button class="setup-switch" data-go="end">다음 · 종료 ›</button><p class="source">기본판 p.12–13,16,23 · 공식 부록 p.18,28</p></section>';
+    return '<section class="ae-setup ae-play-overview ae-practical" data-play-page="recall"><h2>회수</h2><p class="ae-practical-lead" data-decision-id="recall-obligation"><strong>턴 시작 시 발사 구역에 함선이 없으면 반드시 회수.</strong> 발사 구역에 함선이 남아 있어도 회수를 선택할 수 있습니다.</p><div class="practical-option-summary"><strong>회수 3단계</strong> · 모듈 활성화 → 모든 함선 회수 → 사용 에너지·지속 카드 제거</div><button type="button" class="ae-practical-more" data-recall-exception="true" data-setup-open="'+esc(items[0].key)+'">세력 · 카드 · 특수 모듈 예외 ›</button>'+items.map(step).join('')+'<details class="ae-practical-reference"><summary>추가 그림 · 관련 규칙</summary><figure class="ae-practical-figure"><img src="/components/concept-module-anatomy.webp" alt="모듈 표시 정보"><figcaption>피해 표식·행동·도킹 영역·종료 점수 모듈 · 기본판 p.12</figcaption></figure><figure class="ae-practical-figure"><img src="/components/concept-repair-barge.webp" alt="폐기장과 수리 바지선"><figcaption>폐기장 위·아래 구분 · 기본판 p.23</figcaption></figure><div class="setup-options">'+page.stages[1].items.map(setupButton).join('')+page.links.map(link=>'<button class="setup-option" data-go="'+esc(link.route)+'">'+esc(link.title)+' ›</button>').join('')+'</div></details><section class="setup-stage"><h3>확장 · 유니티 회수</h3>'+practicalOptions(stage.options,'회수 확장 규칙')+(cfg.gen?'<p class="practical-option-summary"><strong>제네시스 · 지배 약탈자</strong> · 자기 함선으로 모듈 활성화에 사용할 수 있으며 회수 시 방패 피해를 모두 제거합니다. <button type="button" class="setup-option" data-go="G03-03">상세 ›</button></p>':'')+'</section><button class="setup-switch" data-go="end">다음 · 종료 ›</button><p class="source">기본판 p.12–13,16,23 · 공식 부록 p.18,28</p></section>';
   }
   function playOverview(page, route) {
     if(route==='play')return playHub(page);
@@ -2498,6 +2514,7 @@ const prior=render;render=function(){prior();apply();};render();})();</script>
       ${entry.isPlay && popupStack.length ? '<button type="button" class="setup-option" data-setup-action="previous">‹ 이전 규칙</button>' : ''}
       ${entry.applies ? `<span class="tag">${applies ? '현재 설정 적용 중' : '참고용 · 설정 유지'}</span>` : ''}
       <p class="setup-core">${esc(summary)}</p>
+      ${entry.isPlay && rule.id==='B08-01' ? recallExceptionRows() : ''}
       ${entry.isPlay && practicalDecisions[rule.id] ? '<h4>바로 판정</h4><ul class="ae-practical-rules">'+practicalRows(rule.id)+'</ul>' : ''}
       ${entry.isPlay && practicalFigures[rule.id] ? practicalImages(rule.id) : ''}
       ${entry.figure && !practicalFigures[rule.id]?.some(f=>f.key===entry.figure+'.webp') ? `<figure class="setup-inline-figure"><img src="${esc(figurePath(entry))}" alt="${esc(title)} 관련 원본 그림"><figcaption>원본 그림</figcaption></figure>` : ''}
@@ -2798,7 +2815,7 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
  }
  function draw(){
    const q=search.value.trim();out.hidden=!q;if(!q){out.innerHTML='';return;}
-   const result=index.search(q,{limit:60});const normalized=normalizeTerm(q).replace(/[^\p{L}\p{N}]/gu,'');const recall=(window.AE_RECALL_SEARCH||[]).filter(x=>x.answer&&x.terms.some(t=>{const key=normalizeTerm(t).replace(/[^\p{L}\p{N}]/gu,'');return normalized.length>=3&&(normalized===key||normalized.includes(key));}));const answers=recall.map(x=>'<button type="button" class="menu ae-gloss-result" data-ae-gloss-route="recall" data-recall-decision="'+e(x.id)+'"><strong>회수 · 바로 판정</strong><small>'+e(x.answer)+'</small></button>').join('');out.innerHTML=answers+(result.hits.length?result.hits.map(x=>resultButton(x.record)).join(''):answers?'':'<p class="muted">용어명·규칙명 검색 결과가 없습니다.</p>');
+   const result=index.search(q,{limit:60});const normalized=normalizeTerm(q).replace(/[^\p{L}\p{N}]/gu,'');const recall=(window.AE_RECALL_SEARCH||[]).filter(x=>x.answer&&x.terms.some(t=>{const key=normalizeTerm(t).replace(/[^\p{L}\p{N}]/gu,'');return normalized.length>=3&&(normalized===key||normalized.includes(key));}));const answers=recall.map(x=>'<button type="button" class="menu ae-gloss-result" data-ae-gloss-route="recall" data-recall-decision="'+e(x.id)+'"'+(x.exception?' data-recall-exception-result="true"':'')+'><strong>회수 · 바로 판정</strong><small>'+e(x.answer)+'</small></button>').join('');out.innerHTML=answers+(result.hits.length?result.hits.map(x=>resultButton(x.record)).join(''):answers?'':'<p class="muted">용어명·규칙명 검색 결과가 없습니다.</p>');
    out.insertAdjacentHTML('beforeend','<button type="button" class="menu" data-ae-gloss-body>본문에서 언급된 항목 찾기 ›</button>');
  }
  function bodySearch(){
@@ -2829,7 +2846,7 @@ function installGlossaryPilot(pilot,createGlossaryIndex,normalizeTerm,findInline
    else if(b.hasAttribute('data-ae-gloss-return'))goBack();
    else if(b.hasAttribute('data-ae-gloss-rule'))openRule(b.dataset.aeGlossRule,b);
    else if(b.hasAttribute('data-ae-gloss-route')){
-     const target=b.dataset.aeGlossRoute,group=routeGroups.get(target),decision=b.dataset.recallDecision;go(group?.id||target);if(decision)requestAnimationFrame(()=>{const row=[...main.querySelectorAll('[data-decision-id]')].find(x=>x.dataset.decisionId===decision);row?.scrollIntoView({block:'center',behavior:'auto'});});
+     const target=b.dataset.aeGlossRoute,group=routeGroups.get(target),decision=b.dataset.recallDecision;go(group?.id||target);if(decision)requestAnimationFrame(()=>{if(b.dataset.recallExceptionResult){main.querySelector('[data-recall-exception]')?.click();requestAnimationFrame(()=>[...document.querySelectorAll('dialog[open] [data-decision-id]')].find(x=>x.dataset.decisionId===decision)?.scrollIntoView({block:'center',behavior:'auto'}));}else{const row=[...main.querySelectorAll('[data-decision-id]')].find(x=>x.dataset.decisionId===decision);row?.scrollIntoView({block:'center',behavior:'auto'});}});
      if(group){const buttons=[...main.querySelectorAll('[data-ae-ap-group]')];const chosen=buttons.find(x=>x.dataset.aeApGroup===group.group);if(chosen&&chosen.getAttribute('aria-pressed')!=='true')chosen.click();}
    }
    else if(b.hasAttribute('data-ae-gloss-body'))bodySearch();
