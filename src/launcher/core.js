@@ -273,3 +273,12 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('.tile,.widget-h
 $('gameTitle').textContent=GAME.title;$('buildVersion').textContent='홈 화면 · '+GAME.version;document.title=GAME.title+' · 홈 화면';$('ruleFrame').title=GAME.title+' 규칙';
 try{const savedPage=localStorage.getItem(KEY+'.page'),i=model.pages.findIndex(p=>p.id===savedPage);if(i>=0)pageIndex=i}catch{}
 render();
+
+// Installation remains optional and never clears the game settings or layout.
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+window.addEventListener('appinstalled',()=>{installPrompt=null;$('installLauncher').hidden=true});
+$('closeInstallHelp').onclick=()=>$('installHelp').close();
+$('installLauncher').onclick=async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();await prompt.userChoice;return}catch{}}if(!$('installHelp').open)$('installHelp').showModal()};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)$('installLauncher').hidden=true;
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('/sw.js',{scope:'/'}).then(()=>{$('installStatus').textContent='오프라인 저장을 준비합니다. 처음 열지 않은 그림은 인터넷이 필요할 수 있습니다.'}).catch(()=>{$('installStatus').textContent='오프라인 등록 실패: 인터넷 연결 후 새로고침해 주세요.'})}
