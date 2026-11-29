@@ -14,5 +14,5 @@ const WIDGET_TYPES=Object.freeze({
 });
 
 const defaults={pages:[{id:'p1',name:'게임 준비 및 진행',items:['setup','personal','turn','launch','recall','free','end','f-concepts']},{id:'p2',name:'도감 및 참고',items:['f-appendix','icons','components','faq']}],folders:[{id:'f-concepts',name:'중요 개념',items:['region','ship','module','development','progress','eventtrack','battle']},{id:'f-appendix',name:'부록',items:['factions','unity','raiders','events','modules','tactics']}],dock:['play','terms','battle','settings'],names:{}};
- globalThis.HELPER_GAME=Object.freeze({id:'andromedas-edge',appName:'보드게임 헬퍼',title:'안드로메다 엣지',version:'1.2.0',storageKey:'ae.launcher.preview.v1',ruleBase:'/rules/',externalRuleBase:'https://andromedas-edge-helper.pages.dev/',assetBase:'https://andromedas-edge-helper.pages.dev/components/',manifest,widgetTypes:WIDGET_TYPES,defaults});
+ globalThis.HELPER_GAME=Object.freeze({id:'andromedas-edge',appName:'보드게임 헬퍼',title:'안드로메다 엣지',version:'1.3.0',storageKey:'ae.launcher.preview.v1',ruleBase:'/rules/',externalRuleBase:'https://andromedas-edge-helper.pages.dev/',assetBase:'https://andromedas-edge-helper.pages.dev/components/',manifest,widgetTypes:WIDGET_TYPES,defaults});
 })();
