@@ -2,7 +2,7 @@
   "design": "docs/AE_Playability_Master_Design_rev1.md",
   "baselineMain": "bef1fd48d6f148e0f5db6aec66a78fb92143f182",
   "preservedGlossary": "2a0bad459c0ac8ed933de53365397a37484646dd",
-  "sourceCommit": "5a6605be8e1de168b2b84bce0c164d1b4b0d4a01",
+  "sourceCommit": "5aaa0b0e951d053ac19f282219e838aa4c0509ac",
   "pagesTotal": 80,
   "pages": [
     {
@@ -1121,7 +1121,7 @@
       "caption": "수리 1회로 위쪽 함선 1기를 아래쪽 수리 바지선으로 옮깁니다.",
       "rule": "B16-02",
       "section": "선택 1",
-      "status": "registered baseline; per-figure source/placement/visual audit pending"
+      "status": "original and deployed source asset compared; scrapyard and repair barge labels, ship and direction arrow present; live dimensions pending"
     },
     {
       "key": "concept-battle-example-start.webp",
@@ -1181,7 +1181,8 @@
       "caption": "주 반응로·조선공·재무부·설계자",
       "rule": "B11-01",
       "section": "기본 모듈 종류",
-      "status": "registered baseline; per-figure source/placement/visual audit pending"
+      "status": "original and deployed source asset visually compared; source image crop includes all four modules and complete text; live on-screen size not yet checked",
+      "placement": "1단계 상세 · 핵심 모듈과 수리; activation popup"
     },
     {
       "key": "concept-module-anatomy.webp",
@@ -1191,7 +1192,9 @@
       "caption": "피해 아이콘과 표식, 위성 슬롯, 행동, 진보트랙, 도킹 공간",
       "rule": "B11-01",
       "section": "획득 2~3단계",
-      "status": "registered baseline; per-figure source/placement/visual audit pending"
+      "status": "existing right text clipped; corrected from exact B1 original, 889x831 visual check passed; deployment permission/asset path and live view pending",
+      "correctionLibrary": "/AE_Recall_Review_20261129/concept-module-anatomy-corrected.webp",
+      "correctionLibraryId": "libfile_177189b891cc819194f46a39631dac35"
     },
     {
       "key": "concept-science-activation.webp",
@@ -1201,7 +1204,10 @@
       "caption": "함선 하나로 주 반응로를 작동하고 피해 없는 과학 모듈을 활성화",
       "rule": "B11-01",
       "section": "회수 중",
-      "status": "registered baseline; per-figure source/placement/visual audit pending"
+      "status": "existing left ship slightly clipped; corrected from exact B1 original, 810x222 visual check passed; deployment permission/asset path and live view pending",
+      "correctionLibrary": "/AE_Recall_Review_20261129/concept-science-activation-corrected.webp",
+      "correctionLibraryId": "libfile_232b0b000ce481918dfd87ecc72df783",
+      "placement": "1단계 상세 · 과학 모듈과 신규 획득; activation popup"
     },
     {
       "key": "concept-module-inactive.webp",
@@ -1211,7 +1217,8 @@
       "caption": "미완성 입력 슬롯 또는 피해 표식이 있는 모듈은 활성화 불가",
       "rule": "B11-01",
       "section": "회수 중",
-      "status": "registered baseline; per-figure source/placement/visual audit pending"
+      "status": "original and deployed asset compared; green checks/red crosses, arrows, damage marker and four module faces present; live dimensions pending",
+      "placement": "1단계 상세 · 위성 슬롯; activation popup"
     },
     {
       "key": "concept-quasar.webp",
@@ -1585,6 +1592,116 @@
       "meaning": "폭발/변형/파괴 모듈 개별 판정, 파괴 모듈 피해 표식 2개 수리 필요",
       "placement": "existing linked exception; UI mapping pending",
       "status": "official text compared; UI and cross-version verification pending"
+    },
+    {
+      "decision": "recall-new-module",
+      "doc": "A",
+      "page": "19",
+      "section": "Modules That Gain Modules",
+      "rule": "A05-91/B08-01",
+      "meaning": "회수 중 모듈 획득 효과로 얻은 모듈은 같은 회수 턴에 조건에 맞으면 활성화 가능. 주 반응로 작동 후 얻은 과학 모듈 제외.",
+      "placement": "direct ruling or one-touch recall exception popup/search",
+      "status": "official appendix or base text compared; runtime navigation pending"
+    },
+    {
+      "decision": "recall-end-module",
+      "doc": "B1",
+      "page": "12",
+      "section": "Core Modules / Module Anatomy",
+      "rule": "B08-01/A05-92",
+      "meaning": "분홍색 제목 종료 점수 문명 모듈은 도킹 영역이 없으며 회수 시 함선·에너지로 활성화하지 않는다.",
+      "placement": "direct ruling or one-touch recall exception popup/search",
+      "status": "official appendix or base text compared; runtime navigation pending"
+    },
+    {
+      "decision": "recall-output-slot",
+      "doc": "A",
+      "page": "20",
+      "section": "Slotted Output",
+      "rule": "A05-90/B08-01",
+      "meaning": "출력 위성이 필수인 모듈(예: Dynamic Mechanism)은 빈 슬롯일 때 활성화 불가.",
+      "placement": "recall-block decision",
+      "status": "official appendix or base text compared; runtime navigation pending"
+    },
+    {
+      "decision": "recall-embark",
+      "doc": "A",
+      "page": "3",
+      "section": "Arkanoan Shipwrights",
+      "rule": "B08-01",
+      "meaning": "회수 중 건조한 함선도 Embark로 수리 바지선에 놓아 즉시 모듈을 활성화.",
+      "placement": "direct ruling or one-touch recall exception popup/search",
+      "status": "official appendix or base text compared; runtime navigation pending"
+    },
+    {
+      "decision": "recall-allied-leader",
+      "doc": "A",
+      "page": "3",
+      "section": "Allied Tribes",
+      "rule": "B08-01",
+      "meaning": "지도자로 모듈을 활성화하려면 해당 줄에 먼저 함선이 있어야 한다.",
+      "placement": "direct ruling or one-touch recall exception popup/search",
+      "status": "official appendix or base text compared; runtime navigation pending"
+    },
+    {
+      "decision": "recall-nightflag",
+      "doc": "A",
+      "page": "7",
+      "section": "Spacepirates of Nightmare Cove",
+      "rule": "B08-01",
+      "meaning": "Hostility로 상대 모듈을 사용할 때 상대 모듈에 에너지 사용 불가. 자기 대응 줄에 함선 없이도 에너지 사용 가능. 피해 모듈 사용 불가.",
+      "placement": "direct ruling or one-touch recall exception popup/search",
+      "status": "official appendix or base text compared; runtime navigation pending"
+    },
+    {
+      "decision": "recall-weld",
+      "doc": "A",
+      "page": "8",
+      "section": "Welden Forgefolk",
+      "rule": "B08-01",
+      "meaning": "Weld는 주 반응로를 활성화할 수 없다. 과학 모듈 수리 시 그 모듈만 활성화. 이벤트 해결 중 불가.",
+      "placement": "direct ruling or one-touch recall exception popup/search",
+      "status": "official appendix or base text compared; runtime navigation pending"
+    },
+    {
+      "decision": "recall-quantum",
+      "doc": "A",
+      "page": "23",
+      "section": "Quantum Congruency",
+      "rule": "B08-01",
+      "meaning": "상대 주 반응로 사용 시 그 회수 턴 전체에서 자신의 반응로 사용 불가.",
+      "placement": "direct ruling or one-touch recall exception popup/search",
+      "status": "official appendix or base text compared; runtime navigation pending"
+    },
+    {
+      "decision": "recall-reserve",
+      "doc": "A",
+      "page": "24",
+      "section": "On Reserve Power",
+      "rule": "B08-01",
+      "meaning": "폐기장 함선을 전부 수리 바지선으로 옮겨 모듈 활성화에 사용 가능.",
+      "placement": "direct ruling or one-touch recall exception popup/search",
+      "status": "official appendix or base text compared; runtime navigation pending"
+    },
+    {
+      "decision": "recall-automation",
+      "doc": "A",
+      "page": "23",
+      "section": "Automation",
+      "rule": "B08-03",
+      "meaning": "필요한 에너지를 확보해야 하며 사용한 에너지는 회수 턴 종료 때 버린다.",
+      "placement": "direct ruling or one-touch recall exception popup/search",
+      "status": "official appendix or base text compared; runtime navigation pending"
+    },
+    {
+      "decision": "recall-transform",
+      "doc": "A",
+      "page": "18,20",
+      "section": "Metamorphosis / Obliterated / Connections",
+      "rule": "A05-00/B11-01",
+      "meaning": "변형 모듈 연결은 어느 줄에서도 가능; 파괴 모듈 피해 표식 2개 제거 필요.",
+      "placement": "direct ruling or one-touch recall exception popup/search",
+      "status": "official appendix or base text compared; runtime navigation pending"
     }
   ],
   "recallFigures": [
@@ -1593,8 +1710,8 @@
       "page": 12,
       "meaning": "핵심 모듈 4종",
       "key": "concept-core-modules.webp",
-      "placement": "recall step 1 and detail popup",
-      "status": "source page visually rechecked; asset crop and browser pending"
+      "placement": "1단계 상세 · 핵심 모듈과 수리; activation popup",
+      "status": "original and deployed source asset visually compared; source image crop includes all four modules and complete text; live on-screen size not yet checked"
     },
     {
       "doc": "B1",
@@ -1602,23 +1719,27 @@
       "meaning": "피해·위성·도킹 등 모듈 구조",
       "key": "concept-module-anatomy.webp",
       "placement": "관련 그림 펼침",
-      "status": "source page visually rechecked; asset crop and browser pending"
+      "status": "existing right text clipped; corrected from exact B1 original, 889x831 visual check passed; deployment permission/asset path and live view pending",
+      "correctionLibrary": "/AE_Recall_Review_20261129/concept-module-anatomy-corrected.webp",
+      "correctionLibraryId": "libfile_177189b891cc819194f46a39631dac35"
     },
     {
       "doc": "B1",
       "page": 13,
       "meaning": "함선 1기로 과학 모듈 활성화",
       "key": "concept-science-activation.webp",
-      "placement": "회수 1단계 및 팝업",
-      "status": "source page visually rechecked; asset crop and browser pending"
+      "placement": "1단계 상세 · 과학 모듈과 신규 획득; activation popup",
+      "status": "existing left ship slightly clipped; corrected from exact B1 original, 810x222 visual check passed; deployment permission/asset path and live view pending",
+      "correctionLibrary": "/AE_Recall_Review_20261129/concept-science-activation-corrected.webp",
+      "correctionLibraryId": "libfile_232b0b000ce481918dfd87ecc72df783"
     },
     {
       "doc": "B1",
       "page": 13,
       "meaning": "입력 슬롯 미완성·피해 모듈 활성화 금지",
       "key": "concept-module-inactive.webp",
-      "placement": "회수 1단계 및 팝업",
-      "status": "source page visually rechecked; asset crop and browser pending"
+      "placement": "1단계 상세 · 위성 슬롯; activation popup",
+      "status": "original and deployed asset compared; green checks/red crosses, arrows, damage marker and four module faces present; live dimensions pending"
     },
     {
       "doc": "B1",
@@ -1638,15 +1759,15 @@
       "meaning": "폐기장/수리 바지선",
       "key": "concept-repair-barge.webp",
       "placement": "관련 그림 펼침",
-      "status": "existing asset; source page recheck pending"
+      "status": "original and deployed source asset compared; scrapyard and repair barge labels, ship and direction arrow present; live dimensions pending"
     }
   ],
   "validation": {
     "scripts": 42,
     "syntaxErrors": 0,
     "registeredAssetKeysPresent": true,
-    "browser": "2026-11-29 latest screenshot request to production #recall at 390x844 failed HTTP 429; Retry-After 206 s, no early retry. 320/390/1280 visual and interactive tests remain pending.",
-    "production": "Reconfirmed Cloudflare Worker version dd0be213-0c18-4f17-b55e-61d6f16e77f3 active at 100%, deployment df2e112f-4173-4347-8aaf-d52dcf336ec8; new source change not deployed.",
+    "browser": "Production #recall 390x844 actual screenshot successful, prior first-pass deployed UI; new source test HTML in Cloudflare real browser 390x844 successful at 31ca016, 320x720 successful at 5aaa0b0. 1280 request HTTP 429 Retry-After 10s; no early retry. Final 390/1280, full-page images, interactions and real post-release checks pending. HTML test uses base URL and injected hash, not a deployment.",
+    "production": "No new production write. Existing Worker release previously confirmed active; production #recall at 390px screenshot displayed prior first-pass text.",
     "complete": false,
     "sourceHashes": "B1/B2/A/E/G all five exact SHA-256 matches independently reconfirmed",
     "sourceTextReviewed": [
@@ -1654,7 +1775,8 @@
       "B2 p14,16,23",
       "A p18,28",
       "E p10",
-      "G p5 (recall text scan across Genesis)"
+      "G p5 (recall text scan across Genesis)",
+      "A p3,7,8,19,20,23,24"
     ],
     "sourcePageVisualReviewed": [
       "B1 p12–13",
@@ -1662,12 +1784,12 @@
       "A p18",
       "E p10"
     ],
-    "sourceAssetCrop": "Original B2 p23 repair barge diagram (top to bottom arrow), E p10 Unity development/command/return and A p18 module examples visually inspected; existing extracted assets not compared, no pass claimed.",
-    "search": "15 curated groups retained; recall-obligation now targets lead; direct result carries matching decision ID and scrolls to matching row; source checked, runtime ranking/click/return not tested.",
+    "sourceAssetCrop": "Five actual image bytes retrieved from original Worker script (read only); compared with exact source B1 p12–13 and B2 p23. Three assets structurally intact; two corrected private Library files, not deployed; old asset service unchanged.",
+    "search": "25 curated decision groups including 8 exception groups; syntax passed; ranking/click/popup/return runtime pending.",
     "cache": "ae-helper-0.9.46-playability-20261129-1",
     "overview": "shared direct-rule rendering applied to 10 preparation/play routes; recall unchanged from prior patch; each route still requires individual source/visual review"
   },
-  "next": "Continue recall: compare exact crop files to B1 p12–13/B2 p23, examine R/F and faction/card exceptions, verify 320/390/1280 visual, search, popup, return and settings, then safely merge latest main and deploy.",
+  "next": "Recall: complete final 390/1280 and interactive query/popup tests; ensure correct asset serving and actual display; obtain official 2nd-printing / FAQ and remaining faction/individual card exceptions; integrate with current main only after required checks.",
   "reviewHistory": [
     {
       "date": "2026-11-29",
@@ -1732,6 +1854,25 @@
         "deployment": "not attempted"
       },
       "next": "Continue recall: compare exact crop files to B1 p12–13/B2 p23, examine R/F and faction/card exceptions, verify 320/390/1280 visual, search, popup, return and settings, then safely merge latest main and deploy."
+    },
+    {
+      "date": "2026-11-29",
+      "sourceCommit": "5aaa0b0e951d053ac19f282219e838aa4c0509ac",
+      "baselineMain": "6fd57067eabe2f163260ed1c733f3013416298e9",
+      "preservedGlossary": "2a0bad459c0ac8ed933de53365397a37484646dd",
+      "scope": "recall only",
+      "changes": [
+        "11 additional ledger decisions including output slot, end-game module, newly acquired module, 8 special exception groups",
+        "25 search answer groups, exception popup target scroll",
+        "three steps visible earlier; separated core modules, science, moon slot rulings",
+        "five existing original assets visually compared; two corrected local/Library copies"
+      ],
+      "designReview": "Screen search/popup share decision data. Primary three stages shown before detailed module group to address observed first-stage vertical dominance. No unrelated route, main, glossary or original asset service changes. No claim of complete screen audit.",
+      "blockers": [
+        "BGG official FAQ returned 403; 2nd-printing PDF not directly retrieved; do not revert current 2nd-printing card decisions (e.g. System Overload).",
+        "Corrected crop files private pending asset deployment authorization/implementation.",
+        "Actual browser HTML screenshot 320 and prior 390; 1280 rate-limited and live runtime search, full visual and regression test pending."
+      ]
     }
   ]
 }
