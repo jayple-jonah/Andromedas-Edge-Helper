@@ -91,28 +91,85 @@ function findIcons(query){const q=query.trim().toLocaleLowerCase('ko-KR');return
 function drawDrawer(){const ids=findIcons($('appSearch').value);$('drawerCount').textContent=ids.length+' / '+Object.keys(manifest).length+'개 아이콘';$('drawerList').replaceChildren(...ids.map(id=>{const row=document.createElement('div');row.className='drawer-row';const open=document.createElement('button');open.className='drawer-open';const sym=document.createElement('span');sym.className='drawer-symbol';sym.textContent=manifest[id][1];sym.setAttribute('aria-hidden','true');const copy=document.createElement('span');copy.className='drawer-copy';const name=document.createElement('strong');name.textContent=displayName(id);const detail=document.createElement('small');const loc=iconLocation(id);detail.textContent=(displayName(id)!==originalName(id)?'원래 이름: '+originalName(id)+' · ':'')+loc.text;copy.append(name,detail);open.append(sym,copy);open.onclick=()=>{$('appDrawer').close();openRule(manifest[id][2])};const place=document.createElement('button');place.className='drawer-place';place.textContent='배치';place.setAttribute('aria-label',displayName(id)+' 배치 편집');place.onclick=()=>{if(!loc.origin)return;$('appDrawer').close();editItem(id,loc.origin)};row.append(open,place);return row}))}
 $('allApps').onclick=()=>{$('appSearch').value='';drawDrawer();$('appDrawer').showModal()};$('closeDrawer').onclick=()=>$('appDrawer').close();$('appSearch').oninput=drawDrawer;
 
-// The rule viewer stays inside the launcher; home does not navigate the launcher away.
-const RULE_BASE=GAME.ruleBase;let returnFolder=null,returnFocus=null,ruleUrl='',pendingSearch='';
-function openRule(route,searchText=''){pendingSearch=searchText; $('ruleSearchStatus').hidden=true;returnFocus=document.activeElement;returnFolder=$('folder').open?openFolder:null;if($('folder').open)$('folder').close();ruleUrl=RULE_BASE+(route?'#'+encodeURIComponent(route):'');$('ruleLoading').hidden=false;$('externalRule').href=ruleUrl;$('rulePane').hidden=false;$('shell').inert=true;document.body.classList.add('rule-open');$('ruleFrame').src=ruleUrl;$('homeReturn').focus()}
-function returnHome(){if($('rulePane').hidden)return;pendingSearch='';$('ruleSearchStatus').hidden=true;$('rulePane').hidden=true;$('shell').inert=false;document.body.classList.remove('rule-open');$('ruleFrame').src='about:blank';if(returnFolder&&folder(returnFolder))showFolder(returnFolder);else if(returnFocus?.isConnected)returnFocus.focus();else $('edit').focus();returnFolder=null}
-// Reuse the actual game's search engine, not a second rule index.
+// Keep one same-origin game document alive. Other games may opt out via their manifest.
+const RULE_BASE=GAME.ruleBase;let returnFolder=null,returnFocus=null,ruleUrl='',pendingSearch='',session=0,nav=null,requestedRoute='',loadingTimer=null;
+const SESSION_KEY='__helperLauncherSession';
+function ruleTarget(route){return RULE_BASE+(route?'#'+encodeURIComponent(route):'')}
+function showRuleStatus(message){const node=$('ruleSearchStatus');node.textContent=message;node.hidden=!message}
+function clearRuleTimer(){if(loadingTimer!==null){clearTimeout(loadingTimer);loadingTimer=null}}
+function showLoading(){clearRuleTimer();$('ruleLoading').hidden=false;loadingTimer=setTimeout(()=>{if(!$('rulePane').hidden){$('ruleLoading').hidden=true;showRuleStatus('규칙 화면을 불러오지 못했다면 별도 창에서 열어 주세요.')}},15000)}
+function stateWithSession(state,token,depth){return {...(state&&typeof state==='object'?state:{}),[SESSION_KEY]:{token,depth}}}
+function sessionDepth(state,token){const mark=state?.[SESSION_KEY];return mark?.token===token&&Number.isInteger(mark.depth)&&mark.depth>=0?mark.depth:null}
+function syncRuleLink(){try{const href=nav?.win.location.href;if(href&&new URL(href).origin===location.origin)$('externalRule').href=href}catch{}}
+function installNavigation(frame){
+ if(!GAME.navigation?.readySelector)return null;
+ try{
+  const win=frame.contentWindow,doc=frame.contentDocument;if(!win||!doc?.querySelector(GAME.navigation.readySelector)||win.location.origin!==location.origin)return null;
+  if(nav?.doc===doc)return nav;
+  const push=win.history.pushState.bind(win.history),replace=win.history.replaceState.bind(win.history);
+  const bridge={win,doc,replace,token:session};nav=bridge;
+  win.history.pushState=function(state,title,url){const d=sessionDepth(win.history.state,bridge.token);const result=push(stateWithSession(state,bridge.token,(d??0)+1),title,url);syncRuleLink();return result};
+  win.history.replaceState=function(state,title,url){const d=sessionDepth(win.history.state,bridge.token);const result=replace(stateWithSession(state,bridge.token,d??0),title,url);syncRuleLink();return result};
+  win.addEventListener('popstate',()=>{if(nav!==bridge||$('rulePane').hidden)return;if(sessionDepth(win.history.state,bridge.token)===null){returnHome();return}syncRuleLink()});
+  win.addEventListener('keydown',e=>{if(e.key==='Escape'&&!doc.querySelector('dialog[open]')&&!$('rulePane').hidden&&!e.defaultPrevented&&doc.activeElement?.tagName!=='INPUT'){e.preventDefault();returnHome()}});
+  return bridge;
+ }catch{return null}
+}
+function markEntry(bridge){bridge.token=session;bridge.replace(stateWithSession(bridge.win.history.state,session,0),'',bridge.win.location.href)}
+function reuseRule(bridge,route){
+ try{
+  const win=bridge.win,doc=bridge.doc;
+  if($('ruleFrame').contentDocument!==doc||win.location.origin!==location.origin)return false;
+  for(const dialog of doc.querySelectorAll('dialog[open]'))dialog.close();
+  bridge.token=session;
+  const target=new URL(ruleTarget(route),location.href);
+  if(target.pathname!==win.location.pathname)return false;
+  bridge.replace(stateWithSession({scroll:0,readingScroll:0},session,0),'',target.href);
+  win.dispatchEvent(new win.PopStateEvent('popstate',{state:win.history.state}));
+  doc.querySelector('#reading')?.scrollTo?.(0,0);win.scrollTo(0,0);syncRuleLink();
+  return true;
+ }catch{return false}
+}
+function openRule(route,searchText=''){
+ pendingSearch=searchText;requestedRoute=route||GAME.navigation?.defaultRoute||'';session++;showRuleStatus('');
+ returnFocus=document.activeElement;returnFolder=$('folder').open?openFolder:null;if($('folder').open)$('folder').close();
+ ruleUrl=ruleTarget(requestedRoute);$('externalRule').href=ruleUrl;$('rulePane').hidden=false;$('shell').inert=true;document.body.classList.add('rule-open');
+ if(nav&&reuseRule(nav,requestedRoute)){onRuleReady();}else{nav=null;showLoading();$('ruleFrame').src=ruleUrl;}
+ $('homeReturn').focus();
+}
+function returnHome(){
+ if($('rulePane').hidden)return;pendingSearch='';clearRuleTimer();showRuleStatus('');$('ruleLoading').hidden=true;$('rulePane').hidden=true;$('shell').inert=false;document.body.classList.remove('rule-open');
+ if(!nav)$('ruleFrame').src='about:blank';
+ if(returnFolder&&folder(returnFolder))showFolder(returnFolder);else if(returnFocus?.isConnected)returnFocus.focus();else $('edit').focus();returnFolder=null
+}
+function ruleBack(){
+ if($('rulePane').hidden)return;
+ try{if(nav&&sessionDepth(nav.win.history.state,nav.token)>0){nav.win.history.back();return}}catch{}
+ returnHome()
+}
 function forwardRuleSearch(frame,selector,query){
  try{const doc=frame.contentDocument,field=doc?.querySelector(selector);if(!field||!frame.contentWindow)return false;field.value=query;field.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));return true}catch{return false}
 }
-function onRuleLoad(){
- if($('rulePane').hidden)return;
- $('ruleLoading').hidden=true;
+function onRuleReady(){
+ clearRuleTimer();$('ruleLoading').hidden=true;
  if(!pendingSearch)return;
  const query=pendingSearch;pendingSearch='';
- const ok=forwardRuleSearch($('ruleFrame'),GAME.search.selector,query);
- const status=$('ruleSearchStatus');status.hidden=ok;
- if(!ok)status.textContent='자동 검색 연결을 사용할 수 없습니다. 규칙 화면 검색창에 직접 입력하세요: '+query;
+ if(!forwardRuleSearch($('ruleFrame'),GAME.search.selector,query))showRuleStatus('자동 검색 연결을 사용할 수 없습니다. 규칙 화면 검색창에 직접 입력하세요: '+query);
+}
+function onRuleLoad(){
+ if($('rulePane').hidden)return;
+ const frame=$('ruleFrame');
+ try{if(frame.contentWindow.location.href==='about:blank')return}catch{}
+ const bridge=installNavigation(frame);
+ if(bridge){try{markEntry(bridge);syncRuleLink()}catch{nav=null}}
+ onRuleReady();
 }
 $('ruleFrame').addEventListener('load',onRuleLoad);
 if(GAME.search?.selector&&GAME.search.route){
  $('homeSearch').hidden=false;
  $('homeSearch').addEventListener('submit',e=>{e.preventDefault();const q=$('homeSearchInput').value.trim();if(!q){$('homeSearchInput').focus();return}openRule(GAME.search.route,q)});
-}$('homeReturn').onclick=returnHome;$('legacyOpen').onclick=()=>openRule('');
+}
+$('ruleBack').onclick=ruleBack;$('homeReturn').onclick=returnHome;$('legacyOpen').onclick=()=>openRule('');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rulePane').hidden){e.preventDefault();returnHome()}});
 
 // Move operations are transactional: never lose a rule shortcut.
