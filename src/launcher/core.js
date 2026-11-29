@@ -57,7 +57,7 @@ $('widgetSave').onclick=()=>{const name=$('widgetName').value.trim(),dest=$('wid
 $('widgetRemove').onclick=()=>{if(confirm('위젯만 삭제합니다. 규칙과 아이콘은 유지됩니다.')&&removeWidget(selectedWidget)){$('widgetEditor').close();save();render()}};
 function tile(id,origin){const f=folder(id),data=manifest[id],b=document.createElement('button');b.type='button';b.className='tile';b.dataset.edit=String(editing);b.dataset.itemId=id;b.dataset.origin=origin;const symbol=document.createElement('span');symbol.className='symbol'+(f?' folder':'');symbol.setAttribute('aria-hidden','true');if(f){for(const child of f.items.slice(0,4)){const i=document.createElement('i');i.textContent=manifest[child][1];symbol.append(i)}}else if(data[3]){const img=document.createElement('img');img.src=GAME.assetBase+data[3];img.alt='';img.onerror=()=>{symbol.replaceChildren(document.createTextNode(data[1]))};symbol.append(img)}else symbol.textContent=data[1];const label=document.createElement('span');label.textContent=displayName(id);b.title=displayName(id)===originalName(id)?displayName(id):displayName(id)+' · 원래 이름: '+originalName(id);b.setAttribute('aria-label',b.title);b.append(symbol,label);b.onclick=()=>editing?editItem(id,origin):f?showFolder(id):openRule(data[2]);return b}
 let lastRenderedPage=null;const scrollPositions=new Map();
-function render(){pageIndex=Math.max(0,Math.min(pageIndex,model.pages.length-1));const p=model.pages[pageIndex],page=$('page'),changed=lastRenderedPage!==p.id;if(lastRenderedPage&&changed)scrollPositions.set(lastRenderedPage,page.scrollTop);const top=changed?(scrollPositions.get(p.id)||0):page.scrollTop;$('pageTitle').textContent=p.name;$('tiles').replaceChildren(...homeCells(p));page.scrollTop=top;if(lastRenderedPage!==p.id&&!$('shell').classList.contains('is-dragging')){const el=$('tiles');el.classList.remove('page-enter');void el.offsetWidth;el.classList.add('page-enter')}lastRenderedPage=p.id;try{localStorage.setItem(KEY+'.page',p.id)}catch{}$('shell').classList.toggle('is-editing',editing);$('dock').replaceChildren(...model.dock.map(id=>tile(id,'dock')));$('pages').replaceChildren(...model.pages.map((x,i)=>{const b=document.createElement('button');b.textContent=String(i+1);b.dataset.pageId=x.id;b.setAttribute('aria-label',x.name);b.setAttribute('aria-current',String(i===pageIndex));b.onclick=()=>{pageIndex=i;render()};return b}));$('actions').hidden=!editing;$('deletePage').disabled=model.pages.length<=1;$('edit').textContent=editing?'완료':'편집';$('edit').setAttribute('aria-pressed',String(editing));if(openFolder&&$('folder').open)drawFolder();$('status').textContent=p.name+' '+(pageIndex+1)+' / '+model.pages.length}
+function render(){pageIndex=Math.max(0,Math.min(pageIndex,model.pages.length-1));const p=model.pages[pageIndex],page=$('page'),changed=lastRenderedPage!==p.id;if(lastRenderedPage&&changed)scrollPositions.set(lastRenderedPage,page.scrollTop);const top=changed?(scrollPositions.get(p.id)||0):page.scrollTop;$('pageTitle').textContent=p.name;$('tiles').replaceChildren(...homeCells(p));page.scrollTop=top;if(lastRenderedPage!==p.id&&!$('shell').classList.contains('is-dragging')){const el=$('tiles');el.classList.remove('page-enter');void el.offsetWidth;el.classList.add('page-enter')}lastRenderedPage=p.id;try{localStorage.setItem(KEY+'.page',p.id)}catch{}$('shell').classList.toggle('is-editing',editing);$('dock').replaceChildren(...model.dock.map(id=>tile(id,'dock')));$('pages').replaceChildren(...model.pages.map((x,i)=>{const b=document.createElement('button');b.textContent=String(i+1);b.dataset.pageId=x.id;b.setAttribute('aria-label',x.name);b.setAttribute('aria-current',String(i===pageIndex));b.onclick=()=>{pageIndex=i;render()};return b}));$('pages').querySelector('[aria-current=true]')?.scrollIntoView?.({block:'nearest',inline:'nearest'});$('actions').hidden=!editing;$('deletePage').disabled=model.pages.length<=1;$('edit').textContent=editing?'완료':'편집';$('edit').setAttribute('aria-pressed',String(editing));if(openFolder&&$('folder').open)drawFolder();$('status').textContent=p.name+' '+(pageIndex+1)+' / '+model.pages.length}
 function showFolder(id){openFolder=id;drawFolder();if(!$('folder').open)$('folder').showModal()}function drawFolder(){const f=folder(openFolder);if(!f)return;$('folderTitle').textContent=f.name;$('emptyFolder').hidden=f.items.length>0;$('folderTiles').replaceChildren(...f.items.map(id=>tile(id,f.id)))}
 $('closeFolder').onclick=()=>$('folder').close();$('folderSettings').onclick=()=>{const p=model.pages.find(p=>p.items.includes(openFolder));if(p)editItem(openFolder,p.id)};$('folder').addEventListener('close',()=>{if(!$('folder').open)openFolder=null});
 function container(id){return id==='dock'?model.dock:([...model.pages,...model.folders].find(c=>c.id===id)||{}).items}
@@ -93,7 +93,9 @@ $('allApps').onclick=()=>{$('appSearch').value='';drawDrawer();$('appDrawer').sh
 
 // Keep one same-origin game document alive. Other games may opt out via their manifest.
 const RULE_BASE=GAME.ruleBase;let returnFolder=null,returnFocus=null,ruleUrl='',pendingSearch='',session=0,nav=null,requestedRoute='',loadingTimer=null;
-const SESSION_KEY='__helperLauncherSession';
+const SESSION_KEY='__helperLauncherSession',HOME_GUARD='__helperLauncherHomeGuard';
+function guardBrowserBack(){try{if(history.state?.[HOME_GUARD])return;history.pushState({...history.state,[HOME_GUARD]:true},'',location.href)}catch{}}
+window.addEventListener('popstate',e=>{if(!$('rulePane').hidden&&!e.state?.[HOME_GUARD])returnHome()});
 function ruleTarget(route){return RULE_BASE+(route?'#'+encodeURIComponent(route):'')}
 function showRuleStatus(message){const node=$('ruleSearchStatus');node.textContent=message;node.hidden=!message}
 function clearRuleTimer(){if(loadingTimer!==null){clearTimeout(loadingTimer);loadingTimer=null}}
@@ -131,7 +133,7 @@ function reuseRule(bridge,route){
  }catch{return false}
 }
 function openRule(route,searchText=''){
- pendingSearch=searchText;requestedRoute=route||GAME.navigation?.defaultRoute||'';session++;showRuleStatus('');
+ guardBrowserBack();pendingSearch=searchText;requestedRoute=route||GAME.navigation?.defaultRoute||'';session++;showRuleStatus('');
  returnFocus=document.activeElement;returnFolder=$('folder').open?openFolder:null;if($('folder').open)$('folder').close();
  ruleUrl=ruleTarget(requestedRoute);$('externalRule').href=ruleUrl;$('rulePane').hidden=false;$('shell').inert=true;document.body.classList.add('rule-open');
  if(nav&&reuseRule(nav,requestedRoute)){onRuleReady();}else{nav=null;showLoading();$('ruleFrame').src=ruleUrl;}
@@ -232,14 +234,37 @@ function edgeDirection(x){if($('folder').open)return 0;const rect=$('shell').get
 function updateEdge(g){const dir=edgeDirection(g.lastX);if(dir===g.edgeDir)return;clearTimeout(g.edgeTimer);g.edgeDir=dir;if(!dir)return;g.edgeTimer=setTimeout(()=>{if(gesture!==g||!g.drag||edgeDirection(g.lastX)!==dir)return;cancelHover(g);pageIndex+=dir;render();g.drop=null;setDrop(g,g.lastX,g.lastY);hint('화면 '+(pageIndex+1)+' · 놓을 위치 선택');g.edgeDir=0;updateEdge(g)},720)}
 function updateVerticalDrag(g){if($('folder').open)return;const page=$('page'),r=page.getBoundingClientRect(),y=g.lastY;const dir=y>r.bottom-30&&y<r.bottom+15?1:y<r.top+30&&y>r.top-15?-1:0;if(dir===g.scrollDir)return;clearInterval(g.scrollTimer);g.scrollDir=dir;if(dir)g.scrollTimer=setInterval(()=>{if(gesture!==g||!g.drag){clearInterval(g.scrollTimer);return}const old=page.scrollTop;page.scrollTop+=dir*20;if(old!==page.scrollTop){cancelHover(g);setDrop(g,g.lastX,g.lastY)}},65)}
 function moveGhost(g,x,y){g.lastX=x;g.lastY=y;g.ghost.style.left=x+'px';g.ghost.style.top=y+'px';setDrop(g,x,y);updateEdge(g);updateVerticalDrag(g)}
-function finishGesture(e,cancel=false){const g=gesture;if(!g||e.pointerId!==g.pid)return;gesture=null;clearTimeout(g.timer);clearTimeout(g.hoverTimer);clearTimeout(g.edgeTimer);clearInterval(g.scrollTimer);$('shell').classList.remove('is-dragging');g.node?.classList.remove('is-held','drag-source');g.ghost?.remove();clearTarget();$('folderDrop').classList.remove('active');hint('');if(cancel)return;
+function finishGesture(e,cancel=false){const g=gesture;if(!g||e.pointerId!==g.pid)return;gesture=null;clearTimeout(g.timer);clearTimeout(g.hoverTimer);clearTimeout(g.edgeTimer);clearInterval(g.scrollTimer);$('shell').classList.remove('is-dragging');g.node?.classList.remove('is-held','drag-source');g.ghost?.remove();clearTarget();$('folderDrop').classList.remove('active');hint('');if(cancel){if(g.node||g.moved||g.drag)suppressUntil=Date.now()+500;return}
  if(g.drag){suppressUntil=Date.now()+500;const d=g.drop;if(d&&g.widget){const src=locateWidget(g.id);if(src&&moveWidget(g.id,d.to,src.w.size,d.slot)){save();render()}}else if(d)finishMove(g,d.to,d.target,d.after,d.slot,g.merge&&d.candidate);return}
- if(g.held&&g.node){suppressUntil=Date.now()+500;editItem(g.id,g.origin);return}
- if(g.moved)suppressUntil=Date.now()+500;if(g.swipe){suppressUntil=Date.now()+500;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2){pageIndex+=dx<0?1:-1;render()}}
+ if(g.held&&g.node){suppressUntil=Date.now()+500;if(g.widget)editWidget(g.id);else editItem(g.id,g.origin);return}
+ if(g.moved)suppressUntil=Date.now()+500;if(g.intent==='horizontal'&&g.canSwipe){const dx=e.clientX-g.x,dy=e.clientY-g.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2){const next=Math.max(0,Math.min(model.pages.length-1,pageIndex+(dx<0?1:-1)));if(next!==pageIndex){pageIndex=next;render()}}}
 }
-document.addEventListener('pointerdown',e=>{suppressUntil=0;if(!e.isPrimary||e.button!==0||gesture||!$('rulePane').hidden)return;const handle=e.target.closest('.widget-handle');if(handle){const node=handle.closest('.home-widget');gesture={pid:e.pointerId,x:e.clientX,y:e.clientY,node,id:node.dataset.widgetId,origin:node.dataset.widgetPage,widget:true,held:false,drag:false};try{handle.setPointerCapture(e.pointerId)}catch{}return}if(e.target.closest('.home-widget'))return;const node=e.target.closest('.tile');const inPage=e.target.closest('#page');if(!node&&!inPage)return;if(node&&!node.dataset.itemId)return;const g={pid:e.pointerId,x:e.clientX,y:e.clientY,node,id:node?.dataset.itemId,origin:node?.dataset.origin,held:false,drag:false,swipe:false};gesture=g;if(node){try{node.setPointerCapture(e.pointerId)}catch{}g.timer=setTimeout(()=>{if(gesture!==g)return;g.held=true;node.classList.add('is-held');hint('손을 떼면 이름 편집 · 움직이면 이동');try{navigator.vibrate?.(20)}catch{}},420)}});
-document.addEventListener('pointermove',e=>{const g=gesture;if(!g||e.pointerId!==g.pid)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,dist=Math.hypot(dx,dy);if(g.node&&(g.widget||g.held||editing)&&dist>9&&!g.drag){clearTimeout(g.timer);beginDrag(g)}if(g.drag){e.preventDefault();moveGhost(g,e.clientX,e.clientY);return}if(dist>10&&!g.held){clearTimeout(g.timer);g.moved=true;if(Math.abs(dx)>Math.abs(dy)*1.2&&g.origin!=='dock'&&!$('folder').open)g.swipe=true}});
+// Lock the gesture to one intention until release; do not turn scrolling into a drag.
+function gestureIntent(dx,dy){if(Math.hypot(dx,dy)<=10)return null;if(Math.abs(dx)>Math.abs(dy)*1.2)return 'horizontal';if(Math.abs(dy)>Math.abs(dx)*1.2)return 'vertical';return null}
+document.addEventListener('pointerdown',e=>{
+ if(gesture&&e.pointerId!==gesture.pid){finishGesture({pointerId:gesture.pid},true);return}
+ if(!e.isPrimary||e.button!==0||gesture||!$('rulePane').hidden)return;
+ suppressUntil=0;
+ const handle=e.target.closest('.widget-handle'),widget=handle?.closest('.home-widget'),tileNode=e.target.closest('.tile'),node=widget||tileNode,inPage=e.target.closest('#page');
+ if(e.target.closest('.home-widget')&&!handle)return;
+ if(!node&&!inPage)return;if(tileNode&&!tileNode.dataset.itemId)return;
+ const scrollSurface=tileNode?.closest('#folder')?$('folder'):inPage?$('page'):null;
+ const g={pid:e.pointerId,x:e.clientX,y:e.clientY,node,id:widget?widget.dataset.widgetId:node?.dataset.itemId,origin:widget?widget.dataset.widgetPage:node?.dataset.origin,widget:!!widget,held:false,drag:false,intent:null,canSwipe:!!inPage&&!$('folder').open,manualScroll:!!node&&e.pointerType==='touch'&&!!scrollSurface,scrollSurface,scrollStart:scrollSurface?.scrollTop||0};
+ gesture=g;
+ if(node){try{(handle||node).setPointerCapture(e.pointerId)}catch{}g.timer=setTimeout(()=>{if(gesture!==g||g.moved)return;g.held=true;node.classList.add('is-held');hint('손을 떼면 편집 · 움직이면 이동');try{navigator.vibrate?.(20)}catch{}},420)}
+});
+document.addEventListener('pointermove',e=>{
+ const g=gesture;if(!g||e.pointerId!==g.pid)return;
+ const dx=e.clientX-g.x,dy=e.clientY-g.y,dist=Math.hypot(dx,dy);
+ if(g.node&&(g.held||editing)&&dist>9&&!g.drag&&!g.intent){clearTimeout(g.timer);beginDrag(g)}
+ if(g.drag){e.preventDefault();moveGhost(g,e.clientX,e.clientY);return}
+ if(dist>10&&!g.held){clearTimeout(g.timer);g.moved=true;if(!g.intent)g.intent=gestureIntent(dx,dy);
+  if(g.intent==='vertical'&&g.manualScroll){e.preventDefault();g.scrollSurface.scrollTop=g.scrollStart-dy}
+  if(g.intent==='horizontal'&&g.canSwipe){e.preventDefault()}
+ }
+},{passive:false});
 document.addEventListener('pointerup',e=>finishGesture(e));document.addEventListener('pointercancel',e=>finishGesture(e,true));
+window.addEventListener('blur',()=>{if(gesture)finishGesture({pointerId:gesture.pid},true)});
 document.addEventListener('click',e=>{if(Date.now()<suppressUntil&&e.target.closest('.tile,.widget-handle')){e.preventDefault();e.stopImmediatePropagation();suppressUntil=0}},true);
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.tile,.widget-handle'))e.preventDefault()});
 $('gameTitle').textContent=GAME.title;$('buildVersion').textContent='홈 화면 · '+GAME.version;document.title=GAME.title+' · 홈 화면';$('ruleFrame').title=GAME.title+' 규칙';
