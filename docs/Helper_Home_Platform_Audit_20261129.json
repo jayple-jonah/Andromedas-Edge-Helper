@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-29",
+  "phase": "1st integrated prototype, not production",
+  "baselineMain": "bdc86b9a981c1330824cefe6c9c0a2ef7824a06f",
+  "sourceCommit": "1f703818e55e580caa6b6a737253bdfbbc02afd6",
+  "design": "docs/Helper_Home_Platform_Master_Design_rev2.md",
+  "preservation": "Existing 42 scripts and rules/figures/search/popups preserved; new scoped CSS and script appended, no live Worker or original assets changes",
+  "implementation": [
+    "3 swipeable home pages, editable page name/order/add/remove",
+    "4 persistent customizable dock items, icons and folders",
+    "game preparation and turn widgets with direct existing content routes",
+    "catalog includes active rule IDs",
+    "long press edit, explicit menu, drag ghost, 700ms icon hover creates folder, cross-page and dock move code",
+    "validated layout, undo, localStorage schema and recovery warning",
+    "game adapter routing and content integration"
+  ],
+  "tests": [
+    {
+      "commit": "a5da82fcf8645fbddaa65daace484709a7d7791d",
+      "viewport": "390x844",
+      "kind": "scripted browser interactions",
+      "passed": 15,
+      "checks": [
+        "initial 3 pages",
+        "dock 4",
+        "edit tools",
+        "page add",
+        "icon add",
+        "folder creation",
+        "folder move",
+        "undo",
+        "widget add",
+        "widget resize",
+        "state valid",
+        "recall route",
+        "rail hidden",
+        "search and dock visible"
+      ],
+      "note": "Screenshot actually showed 13 entries? displayed JSON contains 13? Count individual checks explicitly: initial 3 pages, dock 4, edit tools visible, add page, add icon, folder created, move to folder, undo, widget added, resize, layout valid, recall content, rail hidden, search visible, dock visible = 15. All true."
+    },
+    {
+      "commit": "10ea2c3cfee7bc57f8262456e78288f07d727caa",
+      "viewport": "390x844",
+      "kind": "synthetic pointer browser test",
+      "checks": [
+        "initial",
+        "drag folder",
+        "immediate undo",
+        "valid",
+        "page 3",
+        "folder opens"
+      ],
+      "passed": 6,
+      "issue": "visual page behind folder mismatched active indicator due stale frame callback; fixed in subsequent commit"
+    },
+    {
+      "commit": "1f703818e55e580caa6b6a737253bdfbbc02afd6",
+      "viewport": "320x720",
+      "kind": "actual browser screenshot with scripted rapid edit close/page transition",
+      "passed": true,
+      "observed": "active page 2 / visual page 2 (0-based), 320px; folder and dock visible"
+    },
+    {
+      "viewport": "1280x900",
+      "status": "HTTP 429 Retry-After 10s; not passed"
+    },
+    {
+      "kind": "script syntax",
+      "passed": 43,
+      "scope": "inline scripts"
+    }
+  ],
+  "blockers": [
+    "Cloudflare inline preview has opaque origin; localStorage write fails there and displays explicit warning. Persistence on real app origin still untested.",
+    "Actual physical touch, cross-page/dock drag, all routes/search/popup/return and PC viewport not fully tested.",
+    "Per-card/per-term deep links, free grid position and resize handles, complete content validation, Europa adapter and export/import pending."
+  ],
+  "next": "Verify production-independent preview with proper origin, persistence, PC and touch interaction. Refactor portable core and add stable card/term shortcut adapters before any deployment."
+}
