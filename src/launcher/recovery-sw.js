@@ -1,0 +1,10 @@
+/* Recovery candidate: server must first serve legacy rules at root. Keep all user storage and old caches. */
+const CACHE='ae-launcher-recovery-18';
+const KEYS=['/','/index.html','/manifest.webmanifest','/icon-192-v3.png','/icon-512-v3.png','/icon-maskable-192-v3.png','/icon-maskable-512-v3.png','/share-card-v2.jpg'];
+const imagePath=p=>/^\/(components|symbols)\/[a-zA-Z0-9_.-]+\.webp$/.test(p);
+async function installRecovery(){const c=await caches.open(CACHE);for(const p of KEYS){const r=await fetch(new Request(p,{cache:'reload'}));if(!r.ok)throw Error('Recovery fetch failed '+p);if(p==='/'||p==='/index.html'){const body=await r.clone().text();if(!body.includes('id="termSearch"')||body.includes('id="homeSearchInput"'))throw Error('Legacy rules not available '+p)}await c.put(p,r)}await self.skipWaiting()}
+self.addEventListener('install',e=>e.waitUntil(installRecovery()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+async function recoverDocument(req,key){const c=await caches.open(CACHE);try{const r=await fetch(req);if(r.ok){const body=await r.clone().text();if(body.includes('id="termSearch"')&&!body.includes('id="homeSearchInput"')){await c.put(key,r.clone()).catch(()=>{});return r}}}catch{}return (await c.match(key))||Response.error()}
+async function recoverAsset(req){const c=await caches.open(CACHE),hit=await c.match(req);if(hit)return hit;try{const r=await fetch(req);if(r.ok){await c.put(req,r.clone()).catch(()=>{});return r}}catch{}for(const k of (await caches.keys()).filter(k=>k.startsWith('ae-helper-')||k.startsWith('ae-launcher-release-')).reverse()){const r=await (await caches.open(k)).match(req);if(r?.ok&&r.headers.get('content-type')?.startsWith('image/'))return r}return Response.error()}
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin)return;if(u.pathname==='/'||u.pathname==='/index.html'){e.respondWith(recoverDocument(e.request,u.pathname));return}if(KEYS.includes(u.pathname)||imagePath(u.pathname))e.respondWith(recoverAsset(e.request))});

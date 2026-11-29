@@ -21,3 +21,6 @@
 3. 운영 전환 뒤 심각한 오류 발생 시 기존 Pages 배포 및 기존 AE_SOURCE 바인딩으로 복귀. 기존 주소 유지, 사용자 localStorage 삭제 금지.
 4. 설치 기기에 남은 런처 SW는 서버 롤백만으로 즉시 복구된다고 가정하지 않는다. 원래 규칙 문서를 제공하는 복구용 SW를 별도 검증하고 같은 /sw.js 경로에 공급, 루트 문서 갱신 및 제어 전환을 확인한다. 복구 SW는 사용자 저장소를 삭제하지 않고 런처 캐시만 안전하게 무효화한다.
 5. 직접 규칙 URL /index.html 확인, 공유 이미지·기존 설정·기존 설치 ID 확인. 실제 설치 업데이트/오프라인/복구 검수 결과를 기록한 뒤 전환 완료 판단.
+
+## 18차 구현
+- `scripts/build-delegated.mjs`의 Pages wrapper 및 `src/worker-router.js` 확인. `src/launcher/candidate-router.js`는 기존 AE_SOURCE 전체 경로를 위임하는 후보 래퍼(시험용 noindex). `production-candidate-sw.js` / `recovery-sw.js`는 서로 분리. 복구 SW는 기존 규칙 문서 검증에 실패하면 설치하지 않는다. 실제 운영 전환 전 후보 origin/기존 운영 SW/설치 기기 테스트와 실제 배포 검증 필수.
