@@ -1766,8 +1766,8 @@
     "scripts": 42,
     "syntaxErrors": 0,
     "registeredAssetKeysPresent": true,
-    "browser": "Production #recall 390x844 actual screenshot successful, prior first-pass deployed UI; new source test HTML in Cloudflare real browser 390x844 successful at 31ca016, 320x720 successful at 5aaa0b0. 1280 request HTTP 429 Retry-After 10s; no early retry. Final 390/1280, full-page images, interactions and real post-release checks pending. HTML test uses base URL and injected hash, not a deployment.",
-    "production": "No new production write. Existing Worker release previously confirmed active; production #recall at 390px screenshot displayed prior first-pass text.",
+    "browser": "Production #recall 390x844 actual screenshot successful, prior first-pass deployed UI; new source test HTML in Cloudflare real browser 390x844 successful at 31ca016, 320x720 successful at 5aaa0b0. 1280 request HTTP 429 Retry-After 10s; no early retry. Final 390/1280, full-page images, interactions and real post-release checks pending. HTML test uses base URL and injected hash, not a deployment.; Final 390x844 production screenshot passed visual presence of the new recall lead, 3-step summary, exception button, step 2 and start of step 3. Actual search/popup/return, full-page image and 1280 checks still pending.",
+    "production": "2026-11-29 user explicitly authorized intermediate release. Cloudflare deployment c15b0369-c600-4d43-b5a2-11d9f3dcf7dc, Worker version 97cc7c62-da7b-4737-8053-a0d714bf952b at 100%; downloaded live Worker HTML and SW match GitHub release cc73e9f; production URL #recall at 390x844 screenshot confirms new flow/exception button/steps 1–3. Corrected crops not deployed, existing asset service unchanged. Full audit remains incomplete.",
     "complete": false,
     "sourceHashes": "B1/B2/A/E/G all five exact SHA-256 matches independently reconfirmed",
     "sourceTextReviewed": [
@@ -1786,7 +1786,7 @@
     ],
     "sourceAssetCrop": "Five actual image bytes retrieved from original Worker script (read only); compared with exact source B1 p12–13 and B2 p23. Three assets structurally intact; two corrected private Library files, not deployed; old asset service unchanged.",
     "search": "25 curated decision groups including 8 exception groups; syntax passed; ranking/click/popup/return runtime pending.",
-    "cache": "ae-helper-0.9.46-playability-20261129-1",
+    "cache": "ae-helper-0.9.46-playability-20261129-2",
     "overview": "shared direct-rule rendering applied to 10 preparation/play routes; recall unchanged from prior patch; each route still requires individual source/visual review"
   },
   "next": "Recall: complete final 390/1280 and interactive query/popup tests; ensure correct asset serving and actual display; obtain official 2nd-printing / FAQ and remaining faction/individual card exceptions; integrate with current main only after required checks.",
@@ -1872,6 +1872,21 @@
         "BGG official FAQ returned 403; 2nd-printing PDF not directly retrieved; do not revert current 2nd-printing card decisions (e.g. System Overload).",
         "Corrected crop files private pending asset deployment authorization/implementation.",
         "Actual browser HTML screenshot 320 and prior 390; 1280 rate-limited and live runtime search, full visual and regression test pending."
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "status": "user-authorized intermediate production release; not screen completion",
+      "mainRelease": "cc73e9f18378a81e8e75fd9a1eb4375bd1f61471",
+      "sourceCommit": "5aaa0b0e951d053ac19f282219e838aa4c0509ac",
+      "workerVersion": "97cc7c62-da7b-4737-8053-a0d714bf952b",
+      "workerDeployment": "c15b0369-c600-4d43-b5a2-11d9f3dcf7dc",
+      "traffic": 100,
+      "cache": "ae-helper-0.9.46-playability-20261129-2",
+      "verification": "42 scripts + SW syntax passed; existing main matched old Worker before update; new Worker HTML/SW exactly matched GitHub; actual 390px live screenshot verified new recall route. Main fast-forward, other branches/asset service preserved.",
+      "remaining": [
+        "Corrected 2 crops remain private Library, not served",
+        "1280px, full-page image, search/popup/return, official FAQ and remaining exceptions, actual device PWA update verification"
       ]
     }
   ]
