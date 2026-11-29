@@ -307,9 +307,10 @@ function validateLayoutBackup(data){
 }
 function restoreLayoutBackup(data,keepUndo=true){
  const next=validateLayoutBackup(data),previous=makeLayoutBackup();
+ const oldUndo=localStorage.getItem(BACKUP_KEY);
  if(keepUndo)localStorage.setItem(BACKUP_KEY,JSON.stringify(previous));
- // Persist before replacing the in-memory model; quota errors do not overwrite the current layout.
- localStorage.setItem(KEY,JSON.stringify(next.model));
+ // Persist before replacing the in-memory model; restore the undo record if the write fails.
+ try{localStorage.setItem(KEY,JSON.stringify(next.model))}catch(e){if(keepUndo){try{if(oldUndo===null)localStorage.removeItem(BACKUP_KEY);else localStorage.setItem(BACKUP_KEY,oldUndo)}catch{}}throw e}
  model=next.model;pageIndex=Math.max(0,model.pages.findIndex(p=>p.id===next.page));editing=false;scrollPositions.clear();lastRenderedPage=null;render();return true
 }
 function backupStatus(message){$('backupStatus').textContent=message;try{$('undoImport').hidden=!localStorage.getItem(BACKUP_KEY)}catch{$('undoImport').hidden=true}}
