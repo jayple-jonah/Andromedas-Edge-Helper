@@ -24,3 +24,7 @@
 
 ## 18차 구현
 - `scripts/build-delegated.mjs`의 Pages wrapper 및 `src/worker-router.js` 확인. `src/launcher/candidate-router.js`는 기존 AE_SOURCE 전체 경로를 위임하는 후보 래퍼(시험용 noindex). `production-candidate-sw.js` / `recovery-sw.js`는 서로 분리. 복구 SW는 기존 규칙 문서 검증에 실패하면 설치하지 않는다. 실제 운영 전환 전 후보 origin/기존 운영 SW/설치 기기 테스트와 실제 배포 검증 필수.
+
+## 19차 추가 안전 조건
+- `scripts/build-launcher-candidate.mjs launcher|recovery`는 후보 코드 조립만 수행한다. 기존 Pages 래퍼/바인딩 변경은 수행하지 않는다. 운영 배포 전 noindex 정책 및 OG 호스트 처리 재검토.
+- 동일 시험 출처의 전환 검수는 `src/launcher/transition-test-router.js`를 별도 Worker에 조립하여 진행. 브라우저별 쿠키는 전환 시험 전용이며 운영 라우터에는 포함하지 않는다. 이전 SW에서 새 SW로 교체하고 동일 localStorage 및 기존 이미지 캐시를 확인한다.
