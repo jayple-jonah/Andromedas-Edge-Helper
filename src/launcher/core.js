@@ -140,13 +140,15 @@ function openRule(route,searchText=''){
  if(nav&&reuseRule(nav,requestedRoute)){onRuleReady();}else{nav=null;showLoading();$('ruleFrame').src=ruleUrl;}
  $('homeReturn').focus();
 }
+function closeRuleDialog(all=false){try{const doc=nav?.doc||$('ruleFrame').contentDocument;const dialogs=[...(doc?.querySelectorAll('dialog[open]')||[])];if(!dialogs.length)return false;const ordered=dialogs.reverse();if(all){for(const d of ordered)d.close()}else{const focused=doc.activeElement?.closest('dialog[open]');(focused||ordered[0]).close()}return true}catch{return false}}
 function returnHome(){
- if($('rulePane').hidden)return;pendingSearch='';clearRuleTimer();showRuleStatus('');$('ruleLoading').hidden=true;$('rulePane').hidden=true;$('shell').inert=false;document.body.classList.remove('rule-open');
+ if($('rulePane').hidden)return;closeRuleDialog(true);pendingSearch='';clearRuleTimer();showRuleStatus('');$('ruleLoading').hidden=true;$('rulePane').hidden=true;$('shell').inert=false;document.body.classList.remove('rule-open');
  if(!nav)$('ruleFrame').src='about:blank';
  if(returnFolder&&folder(returnFolder))showFolder(returnFolder);else if(returnFocus?.isConnected)returnFocus.focus();else $('edit').focus();returnFolder=null
 }
 function ruleBack(){
  if($('rulePane').hidden)return;
+ if(closeRuleDialog())return;
  try{if(nav&&sessionDepth(nav.win.history.state,nav.token)>0){nav.win.history.back();return}}catch{}
  returnHome()
 }
