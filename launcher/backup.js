@@ -1,0 +1,39 @@
+/* Local-only backup. Future account transport must use this explicit, validated data contract. */
+(()=>{
+'use strict';
+const FORMAT='board-game-helper-backup',SCHEMA=1,UNDO_KEY='bgh.backup.undo.v1',PREF_KEY='ae-config',LIMIT=1024*1024;
+const bools=['esc','gen','unity','destiny','team','shrine','genesisDeck','exotech','innovation','cosmicDebris','cosmicSwamp','swampLurker'];
+const enums={special:['none','quasar','vortex','stars'],eventDeck:['dawn','shadows'],nebulaMoons:['orphaned','both','ancient']};
+const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const fail=message=>{throw new Error(message)};
+function cleanPrefs(v){if(v===null)return null;if(!record(v))fail('게임 설정 형식이 올바르지 않습니다.');const out={};for(const k of bools)if(Object.hasOwn(v,k)){if(typeof v[k]!=='boolean')fail('게임 설정 값이 올바르지 않습니다.');out[k]=v[k]}for(const k of ['players','length'])if(Object.hasOwn(v,k)){if(!Number.isInteger(v[k])||!(k==='players'?[1,2,3,4,5]:[50,60,70]).includes(v[k]))fail('게임 설정 숫자가 올바르지 않습니다.');out[k]=v[k]}for(const k of Object.keys(enums))if(Object.hasOwn(v,k)){if(!enums[k].includes(v[k]))fail('게임 설정 선택값이 올바르지 않습니다.');out[k]=v[k]}return out}
+function cleanLayout(input){if(!record(input)||!Array.isArray(input.pages)||input.pages.length<1||input.pages.length>128||!Array.isArray(input.folders)||input.folders.length>128||!Array.isArray(input.dock)||input.dock.length>4)fail('홈 화면 형식이 올바르지 않습니다.');
+const label=v=>typeof v==='string'&&v.trim().length>0&&v.length<=24;const ident=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,96}$/.test(v);
+const items=v=>{if(!Array.isArray(v)||v.length>MAX_SLOT||!v.every(ident))fail('아이콘 목록이 올바르지 않습니다.');return [...v]};
+const common=v=>{if(!record(v)||!ident(v.id)||!label(v.name))fail('화면 또는 폴더 이름이 올바르지 않습니다.');return {id:v.id,name:v.name,originalName:label(v.originalName)?v.originalName:v.name,items:items(v.items)}};
+const widgetIds=new Set();
+const pages=input.pages.map(v=>{const p=common(v);if(v.slots!==undefined){if(!Array.isArray(v.slots)||v.slots.length>MAX_SLOT||!v.slots.every(id=>id===null||ident(id)))fail('아이콘 위치 형식이 올바르지 않습니다.');p.slots=[...v.slots]}if(v.widgets!==undefined){if(!Array.isArray(v.widgets)||v.widgets.length>128)fail('위젯 목록이 올바르지 않습니다.');const occupied=new Set();p.widgets=v.widgets.map(w=>{if(!record(w)||!ident(w.id)||widgetIds.has(w.id)||!Object.hasOwn(WIDGET_TYPES,w.type)||!WIDGET_SIZES.includes(w.size)||!label(w.name))fail('위젯 형식이 올바르지 않습니다.');const cells=rectCells(w.slot,w.size);if(!cells||cells.some(i=>occupied.has(i)))fail('위젯 위치가 겹치거나 올바르지 않습니다.');cells.forEach(i=>occupied.add(i));widgetIds.add(w.id);return {id:w.id,type:w.type,name:w.name,size:w.size,slot:w.slot}})}return p});
+const candidate={pages,folders:input.folders.map(common),dock:items(input.dock),names:cleanNames(input.names)};
+const reconciled=reconcileLayout(candidate);if(!reconciled)fail('아이콘이 중복되었거나 배치가 손상되었습니다.');for(const p of reconciled.pages){syncSlots(p);if(p.slots.length>MAX_SLOT)fail('화면의 저장 공간을 초과합니다.')}return reconciled}
+function parseBackup(raw){if(typeof raw!=='string'||raw.length>LIMIT)fail('백업 파일이 너무 큽니다.');let b;try{b=JSON.parse(raw)}catch{fail('올바른 JSON 백업 파일이 아닙니다.')}if(!record(b)||b.format!==FORMAT||b.schemaVersion!==SCHEMA||!record(b.games)||Object.keys(b.games).some(id=>id!==GAME.id)||!Object.hasOwn(b.games,GAME.id))fail('지원하지 않는 백업 버전 또는 게임입니다.');
+const entry=b.games[GAME.id];if(!record(entry))fail('게임 데이터가 없습니다.');const layout=cleanLayout(entry.layout),activePage=layout.pages.some(p=>p.id===entry.activePage)?entry.activePage:layout.pages[0].id;return {layout,activePage,preferences:cleanPrefs(entry.preferences??null),exportedAt:typeof b.exportedAt==='string'?b.exportedAt.slice(0,40):''}}
+function snapshot(){const stored=localStorage.getItem(PREF_KEY);let prefs=null;if(stored!==null)prefs=cleanPrefs(JSON.parse(stored));return {format:FORMAT,schemaVersion:SCHEMA,exportedAt:new Date().toISOString(),app:{name:'보드게임 헬퍼'},games:{[GAME.id]:{layout:cleanLayout(clone(model)),activePage:model.pages[pageIndex].id,preferences:prefs}}}}
+function writeState(entry,keepUndo=true){const keys=[KEY,KEY+'.page',PREF_KEY,UNDO_KEY],before=keys.map(k=>[k,localStorage.getItem(k)]);const undo=JSON.stringify(snapshot());try{if(keepUndo)localStorage.setItem(UNDO_KEY,undo);localStorage.setItem(KEY,JSON.stringify(entry.layout));localStorage.setItem(KEY+'.page',entry.activePage);if(entry.preferences===null)localStorage.removeItem(PREF_KEY);else localStorage.setItem(PREF_KEY,JSON.stringify(entry.preferences));if(!keepUndo)localStorage.removeItem(UNDO_KEY)}catch(e){for(const [key,value] of before){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch{}}throw new Error('기기 저장에 실패했습니다. 기존 설정을 복구하도록 시도했습니다. 백업 파일을 보관하세요.')}
+model=clone(entry.layout);pageIndex=model.pages.findIndex(p=>p.id===entry.activePage);editing=false;ruleReady=false;expectedRoute=null;$('ruleFrame').src='about:blank';render()}
+let pending=null;
+function message(s){$('backupStatus').textContent=s}
+function clearPending(){pending=null;$('importPreview').hidden=true;$('backupFile').value=''}
+function updateUndo(){try{$('undoRestore').hidden=!localStorage.getItem(UNDO_KEY)}catch{$('undoRestore').hidden=true}}
+async function storageStatus(){const el=$('persistState');try{if(!navigator.storage?.persisted){el.textContent='이 브라우저는 지속 저장 상태 확인을 지원하지 않습니다.';$('requestPersist').disabled=true;return}const granted=await navigator.storage.persisted();el.textContent=granted?'지속 저장 허가됨 · 데이터 삭제 시에는 유실될 수 있습니다.':'일반 저장 사용 중 · 기기의 저장 공간 정리로 삭제될 수 있습니다.';$('requestPersist').disabled=granted||!navigator.storage.persist}catch{el.textContent='저장 상태를 확인할 수 없습니다.'}}
+$('appSettings').onclick=()=>{clearPending();message('');updateUndo();storageStatus();$('backupDialog').showModal()};
+$('closeBackup').onclick=()=>{$('backupDialog').close();clearPending()};
+$('exportBackup').onclick=()=>{try{const value=JSON.stringify(snapshot(),null,2),url=URL.createObjectURL(new Blob([value],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='BGHelper-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);message('백업 파일 저장을 요청했습니다. 다운로드 위치를 확인하세요.')}catch(e){message(e.message||'백업에 실패했습니다.')}};
+$('chooseBackup').onclick=()=>{$('backupFile').value='';$('backupFile').click()};
+$('backupFile').onchange=async()=>{clearPendingExceptFile();const file=$('backupFile').files?.[0];if(!file)return;try{if(file.size>LIMIT)fail('백업 파일이 너무 큽니다.');pending=parseBackup(await file.text());$('importDetails').textContent=GAME.title+' · 화면 '+pending.layout.pages.length+'개 · 폴더 '+pending.layout.folders.length+'개 · 위젯 '+pending.layout.pages.reduce((n,p)=>n+(p.widgets?.length||0),0)+'개. 현재 설정을 교체합니다.';$('importPreview').hidden=false;message('파일 검증 완료. 복원 여부를 선택하세요.')}catch(e){message(e.message);clearPending()}};
+function clearPendingExceptFile(){pending=null;$('importPreview').hidden=true;message('')}
+$('cancelImport').onclick=()=>{clearPending();message('복원하지 않았습니다.')};
+$('applyBackup').onclick=()=>{if(!pending)return;try{writeState(pending);clearPending();updateUndo();message('설정을 복원했습니다.')}catch(e){message(e.message)}};
+$('undoRestore').onclick=()=>{try{const raw=localStorage.getItem(UNDO_KEY);if(!raw)return;if(!confirm('직전 복원 전의 설정으로 돌아갈까요?'))return;writeState(parseBackup(raw),false);updateUndo();message('복원 전 상태로 되돌렸습니다.')}catch(e){message(e.message)}};
+$('requestPersist').onclick=async()=>{try{const allowed=await navigator.storage?.persist?.();message(allowed?'지속 저장을 허가받았습니다.':'지속 저장 허가를 받지 못했습니다. 기본 저장과 백업은 사용할 수 있습니다.');await storageStatus()}catch{message('지속 저장을 요청하지 못했습니다.')}};
+globalThis.BGH_BACKUP=Object.freeze({snapshot,parseBackup,writeState});
+})();
