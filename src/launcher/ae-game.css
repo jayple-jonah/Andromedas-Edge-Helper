@@ -65,7 +65,7 @@
 .ae-full-recall .ae-film-screen svg>rect:nth-of-type(2){opacity:.09}
 .ae-full-recall .ae-film-screen svg [data-zone] text{fill:#777b7e!important;stroke:none;paint-order:normal}
 .ae-full-recall .ae-film-screen svg [data-zone] :is(rect,path)[stroke]:not([stroke="none"]){stroke:#424649;stroke-opacity:.8}
-.ae-full-recall .ae-film-screen svg [data-zone] :is(rect,path)[fill]:not([fill="none"]):not([fill^="url("]){fill:#202326}
+.ae-full-recall .ae-film-screen svg [data-zone] :where(rect,path)[fill]:where(:not([fill="none"]):not([fill^="url("])){fill:#202326}
 .ae-full-recall .ae-film-screen svg [data-zone=station]>path{fill:#202326}
 .ae-full-recall .ae-film-screen svg [data-zone] image{filter:saturate(.55) brightness(.67)}
 .ae-full-recall .ae-film-screen svg [data-module]:not(.ae-cue-current)>rect:first-child{fill:#232628;stroke:#46494c;stroke-width:1px}
@@ -96,3 +96,10 @@
 .ae-full-recall .ae-film-screen svg .ae-continuous-glow{filter:brightness(var(--ae-focus-brightness,.72)) drop-shadow(0 0 var(--ae-glow-radius,1px) rgba(255,255,255,var(--ae-glow-alpha,0))) drop-shadow(0 0 2.4px rgba(255,255,255,var(--ae-glow-core,0)))}
 .ae-full-recall .ae-film-screen svg [data-module-completed]{stroke:#62696a;opacity:.7}
 .ae-full-recall .ae-film-screen svg [data-zone] [data-progress]>rect{fill:#79d1ad;stroke:#e1ffed}
+
+/* v64: active states override the neutral baseline, including inline SVG colors. */
+.ae-full-recall .ae-film-screen svg [data-module].ae-cue-current>rect:first-child{fill:#f0f4f2!important;stroke:#eef7ff!important;stroke-opacity:1!important}
+.ae-full-recall .ae-film-screen svg [data-module].ae-cue-current>text{fill:#152630!important;stroke:none!important}
+.ae-full-recall .ae-film-screen svg [data-track].ae-cue-result>rect:first-child{fill:#45494b!important;stroke:#f1f7fa!important;stroke-opacity:1!important}
+.ae-full-recall .ae-film-screen svg [data-module-example][data-warning-on=true]>rect:first-child{stroke:#ff555e!important;stroke-opacity:1!important}
+.ae-full-recall .ae-film-screen svg [data-progress]>rect{fill:#79d1ad!important;stroke:#e1ffed!important}
