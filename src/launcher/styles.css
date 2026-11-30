@@ -28,3 +28,6 @@
 .launcher-footer{display:flex;flex:none;justify-content:center;align-items:center;gap:8px}.launcher-footer .legacy{min-height:32px;padding:4px 10px}.launcher-footer .legacy[hidden]{display:none}#installHelp p{font-size:13px;line-height:1.5}#closeInstallHelp{min-height:44px;padding:8px 16px;border:1px solid #839ab3;border-radius:10px}
 
 .update-notice{flex:none;min-height:32px;background:#304f65;border:1px solid #90b9d8;border-radius:8px;font-size:12px;margin:4px 0;padding:6px}.update-notice[hidden],#layoutFile[hidden],#undoImport[hidden]{display:none}#layoutBackup .dialog-actions{flex-wrap:wrap}#backupStatus{min-height:18px}
+
+/* Wide widgets display short actions in two columns; maintain the same movable grid footprint. */
+.home-widget[data-widget-size^="4x"] .widget-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:4px}.home-widget[data-widget-size^="4x"] .widget-list button{min-height:36px;height:auto}.home-widget[data-widget-size="4x2"]{padding:7px 9px}.home-widget[data-widget-size="4x2"] .widget-handle{min-height:28px;padding-block:2px 4px}.home-widget[data-widget-size="4x2"] .widget-note{margin-bottom:4px}.home-widget[data-widget-size^="4x"] .widget-list button span:first-child{word-break:keep-all}.pages button[aria-current=true]{box-shadow:inset 0 -2px #a6ccee}
