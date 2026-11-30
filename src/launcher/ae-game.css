@@ -168,3 +168,11 @@
 .ae-full-recall .ae-unified-playhead{position:absolute;top:5px;bottom:5px;width:2px;left:0;transform:translateX(-50%);border-radius:2px;background:#fff;box-shadow:0 0 0 1px #2229;pointer-events:none;z-index:1}
 .ae-full-recall .ae-unified-rule-button{margin-top:5px;font-size:11px;min-height:28px}
 @media(max-width:350px){.ae-full-recall .ae-unified-phasebar{gap:3px}.ae-full-recall .ae-unified-phase{padding:5px 2px}.ae-full-recall .ae-unified-phase.active{padding:5px}.ae-full-recall .ae-phase-body{font-size:11.5px}.ae-full-recall .ae-unified-phase.active .ae-phase-subtitle{font-size:13px}.ae-full-recall .ae-unified-stage .ae-film-screen svg{max-height:55dvh}}
+
+/* Equal-width steps keep even brief actions accessible on a phone. */
+.ae-full-recall .ae-unified-segment{flex:1 1 0;display:flex;align-items:flex-start;justify-content:center;color:#adb2b7;font-size:10px;line-height:1.2;font-weight:600;padding-top:1px;white-space:nowrap;letter-spacing:-.5px}
+.ae-full-recall .ae-unified-segment::before{inset:15px 0 3px}
+.ae-full-recall .ae-unified-segment.current{color:#f1f2f3;font-weight:800}
+.ae-full-recall .ae-unified-segment[data-phase="1"]:nth-child(8){color:#d6a3a8}
+.ae-full-recall .ae-unified-playhead{top:13px;bottom:1px}
+@media(max-width:350px){.ae-full-recall .ae-unified-timeline{gap:4px}.ae-full-recall .ae-unified-segments{gap:1px}.ae-full-recall .ae-unified-segment{font-size:9px;letter-spacing:-.7px}}
