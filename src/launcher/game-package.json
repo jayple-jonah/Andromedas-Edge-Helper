@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "gameId": "andromedas-edge",
+  "title": "안드로메다 엣지",
+  "english": "Andromeda’s Edge",
+  "aliases": "andromedas edge ae 안엣 안드로메다",
+  "icon": "/icon-192-v3.png",
+  "version": "4.1",
+  "files": {
+    "manifest": "src/launcher/game-ae.js",
+    "screens": [
+      "src/launcher/ae-recall.js"
+    ],
+    "styles": [
+      "src/launcher/ae-game.css"
+    ],
+    "adapter": "src/launcher/game-adapter.js"
+  },
+  "precache": [
+    "/components/board-main-01.webp",
+    "/components/station-01.webp",
+    "/components/concept-ship-types.webp",
+    "/components/region-first-launch.webp",
+    "/components/concept-science-activation.webp",
+    "/components/concept-planet.webp",
+    "/components/ship-concept-fighter.webp",
+    "/components/module-concept-main.webp",
+    "/components/city-01.webp",
+    "/components/concept-track-science.webp",
+    "/components/concept-track-event.webp",
+    "/components/dice-player-01.webp",
+    "/components/appendix-faction-01.webp",
+    "/components/appendix-commander-01.webp",
+    "/components/raider-standees-01.webp",
+    "/components/appendix-event-01.webp",
+    "/components/appendix-module-01.webp",
+    "/components/appendix-tactics-01.webp",
+    "/components/transport-01.webp",
+    "/components/fighter-01.webp",
+    "/components/energy-01.webp",
+    "/components/board-scrap-01.webp",
+    "/components/module-01.webp",
+    "/components/concept-module-inactive.webp",
+    "/components/concept-ship-shields.webp",
+    "/components/concept-repair-barge.webp",
+    "/components/concept-core-modules.webp",
+    "/components/concept-moon-input.webp",
+    "/components/concept-moon-half.webp",
+    "/components/concept-module-anatomy.webp"
+  ],
+  "legacy": {
+    "ruleBase": "/index.html",
+    "assetPrefixes": [
+      "/components/",
+      "/symbols/"
+    ],
+    "iconPaths": [
+      "/icon-192-v3.png",
+      "/icon-512-v3.png",
+      "/icon-maskable-192-v3.png",
+      "/icon-maskable-512-v3.png"
+    ],
+    "otherPaths": [
+      "/share-card-v2.jpg",
+      "/share",
+      "/share-card",
+      "/share-preview-20261128.png"
+    ]
+  }
+}
