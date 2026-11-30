@@ -874,23 +874,23 @@ const overviewLabel=el('span','ae-overview-label');screen.append(overviewLabel);
 let lastGroup=-1,lastMode='';
 function updateTimeline(idx){const group=groupAt(idx),change=group!==lastGroup||mode!==lastMode;overviewBtn.setAttribute('aria-pressed',String(mode==='overview'));if(change){lastGroup=group;lastMode=mode;for(let i=0;i<stageButtons.length;i++){const b=stageButtons[i];b.classList.toggle('current',mode==='detail'&&i===group);b.classList.toggle('past',i<group||overviewFinished&&mode==='overview');b.setAttribute('aria-current',mode==='detail'&&i===group?'step':'false');}if(mode==='detail'){const b=stageButtons[group];const br=b.getBoundingClientRect(),sr=stageStrip.getBoundingClientRect();if(br.left<sr.left)stageStrip.scrollLeft+=br.left-sr.left-3;else if(br.right>sr.right)stageStrip.scrollLeft+=br.right-sr.right+3;}}const end=groups[group+1]?.[1]??beats.length;position.textContent=mode==='overview'?(overviewFinished?'전체흐름 완료':'전체흐름 · 21초'):(groups[group][0]+' '+(idx-groups[group][1]+1)+'/'+(end-groups[group][1]));overviewLabel.hidden=mode!=='overview';overviewLabel.textContent=overviewFinished?'회수 완료':idx<37?'모듈 활성화 · 보상 획득':idx<45?'함선 회수':'정리';}
 // Separate overview choreography. Same pieces and path geometry; grouped for an eight-second summary.
-const overviewShips={cruiser:[[1000,2500],[15800,17400]],fighter:[[1120,2620],[15920,17520]],transport:[[1240,2740],[16040,17640]],science:[[3500,4700],[5700,7200],[16160,17760]]};
+const overviewShips={cruiser:[[1350,2900],[15800,17400]],fighter:[[1500,3050],[15970,17570]],transport:[[1650,3200],[16140,17740]],science:[[3650,4900],[5900,7400],[16310,17910]]};
 const overviewTokens={
- e1:[[3500,4900,351,367,48,530],[8200,9600,48,530,277,479],[18400,19800,277,479,340,367]],
- e2:[[3500,4900,351,367,77,530]],
- e3:[[5900,7300,351,367,106,530]],
- ice:[[5900,7300,351,367,183,530]],
- credit:[[3500,4900,351,367,151,530],[10600,12000,151,530,351,367]],
+ e1:[[3550,5000,351,367,48,530],[8200,9600,48,530,277,479],[18400,19800,277,479,340,367]],
+ e2:[[3720,5170,351,367,77,530]],
+ e3:[[6050,7450,351,367,106,530]],
+ ice:[[6250,7650,351,367,183,530]],
+ credit:[[3900,5350,351,367,151,530],[10600,12000,151,530,351,367]],
  card:[[8200,9600,322,181,246,530]],
  sustain:[[18400,19800,342,530,382,181]]
 };
-const overviewModules={reactor:[0,5900],treasury:[0,5900],repair:[0,5700],architect:[4700,10600],science:[4900,10000],customs:[7200,14800]};
-const overviewDocks={reactor:[2500,15800],treasury:[2620,15920],repair:[2740,16040],architect:[7200,16160],customs:[9600,18400]};
+const overviewModules={reactor:[1350,6000],treasury:[1500,6350],repair:[1650,5900],architect:[5900,10600],science:[5170,10000],customs:[7400,14800]};
+const overviewDocks={reactor:[2900,15800],treasury:[3050,15970],repair:[3200,16140],architect:[7400,16310],customs:[9600,18400]};
 const overviewGlows={progress:[[13000,13800]],score:[[8300,9100]]};
 const overviewPieces=[...svg.querySelectorAll('[data-piece],[data-token]'),svg.querySelector('[data-progress]'),svg.querySelector('[data-score-marker]')];
 function clearOverviewGlow(){for(const g of overviewPieces){g.classList.remove('ae-overview-glow','ae-overview-bright');setGlow(g,0);}for(const box of Object.values(boxes))box.setAttribute('visibility','hidden')}
 // Continuous envelope: anticipation, flowing movement, landing and overlapping focus handoff.
-function glowEnvelope(a,b,t){const ramp=(x,y)=>ease(clamp((t-x)/(y-x)));const pre=ramp(a-1000,a-350)*(1-.72*ramp(a-180,a+420));const arrive=ramp(b-230,b+180)*(1-.82*ramp(b+350,b+1250));return clamp(Math.max(pre*(1-ramp(b+350,b+1250)),arrive)*(1-ramp(b+1250,b+1800)));}
+function glowEnvelope(a,b,t){const ramp=(x,y)=>ease(clamp((t-x)/(y-x)));const rise=ramp(a-1350,a-650);const travel=1-.70*ramp(a-200,a+Math.min(650,(b-a)*.55));const landing=.70*ramp(b-380,b+220);const tail=1-ramp(b+500,b+1750);return clamp(rise*(travel+landing)*tail);}
 function setGlow(node,v){v=clamp(v);const value=v.toFixed(3);if(node.dataset.glowLevel===value)return;node.dataset.glowLevel=value;node.style.setProperty('--ae-glow-radius',(1+v*3.2).toFixed(2)+'px');node.style.setProperty('--ae-glow-alpha',(v*.95).toFixed(3));node.style.setProperty('--ae-glow-core',(v*v*.85).toFixed(3));node.classList.add('ae-continuous-glow');}
 function overviewGlow(node,legs,t,shown=true){setGlow(node,shown?Math.max(0,...legs.map(([a,b])=>glowEnvelope(a,b,t))):0);}
 function drawOverview(clock){
@@ -900,8 +900,8 @@ function drawOverview(clock){
  mode='overview';root.dataset.mode=mode;root.dataset.overviewClock=String(Math.round(clock));root.dataset.overviewPhase=String(phase);root.dataset.overviewCycle=String(Math.floor(overviewCycles));root.dataset.readingPart=gap?'gap':'overview';root.dataset.phase=String(phase);root.dataset.beat=String(phase===1?1:phase===2?28:37);root.dataset.time=String(Math.round(t));root.dataset.playTime=String(Math.round(t));root.dataset.focusModule='';root.dataset.focusKind='overview';root.dataset.focusEffect='';root.dataset.focusTarget='';
  if(renderMode!=='overview'){clearOverviewGlow();for(const g of overviewPieces)g.classList.remove('ae-cue-piece','ae-cue-flash','ae-detail-glow','ae-detail-bright');ci=-1;renderMode='overview';}
  cueCard.setAttribute('visibility','hidden');let count=0;
- for(const tr of tracks){const legs=overviewShips[tr.id];let p;for(let i=0;i<legs.length;i++){const [a,b]=legs[i],path=svg.querySelector('[data-trail="'+tr.id+'-'+i+'"]');path.setAttribute('opacity',String(.4*ease(clamp((t-a)/280))* (1-ease(clamp((t-b+180)/450)))));if(!p||t>=a)p=point(path,(t-a)/(b-a));}const g=svg.querySelector('[data-piece="'+tr.id+'"]');g.setAttribute('transform','translate('+p.x+' '+p.y+')');overviewGlow(g,legs,t);if(tr.id==='cruiser'){const sh=svg.querySelector('[data-shield]');sh.setAttribute('transform','translate('+p.x+' '+p.y+')');sh.setAttribute('opacity',String(1-clamp((t-17760)/640)));}if(t>=legs.at(-1)[1])count++;}
- for(const [id,legs] of Object.entries(overviewTokens)){let leg=legs[0];for(const l of legs)if(t>=l[0])leg=l;const [a,b,x,y,X,Y]=leg;const alpha=(id==='sustain'?1:ease(clamp((t-(legs[0][0]-focusLead))/350)))*(id==='credit'?1-ease(clamp((t-12500)/500)):1);move(id,[x,y],[X,Y],a,b,t,alpha>0);const g=svg.querySelector('[data-token="'+id+'"]');g.setAttribute('opacity',String(alpha));overviewGlow(g,legs,t,alpha>0);}
+ for(const tr of tracks){const legs=overviewShips[tr.id];let p;for(let i=0;i<legs.length;i++){const [a,b]=legs[i],path=svg.querySelector('[data-trail="'+tr.id+'-'+i+'"]');path.setAttribute('opacity',String(.4*ease(clamp((t-a)/280))* (1-ease(clamp((t-b+180)/450)))));if(!p||t>=a)p=point(path,(t-a)/(b-a));}const g=svg.querySelector('[data-piece="'+tr.id+'"]');g.setAttribute('transform','translate('+p.x+' '+p.y+')');overviewGlow(g,legs,t);if(tr.id==='cruiser'){const sh=svg.querySelector('[data-shield]');sh.setAttribute('transform','translate('+p.x+' '+p.y+')');sh.setAttribute('opacity',String(1-clamp((t-17910)/640)));}if(t>=legs.at(-1)[1])count++;}
+ for(const [id,legs] of Object.entries(overviewTokens)){let leg=legs[0];for(const l of legs)if(t>=l[0])leg=l;const [a,b,x,y,X,Y]=leg;const alpha=(id==='sustain'?1:ease(clamp((t-(legs[0][0]-1350))/350)))*(id==='credit'?1-ease(clamp((t-12500)/500)):1);move(id,[x,y],[X,Y],a,b,t,alpha>0);const g=svg.querySelector('[data-token="'+id+'"]');g.setAttribute('opacity',String(alpha));overviewGlow(g,legs,t,alpha>0);}
  const marker=svg.querySelector('[data-progress]');marker.setAttribute('transform','translate('+(241+13*ease(clamp((t-13000)/800)))+' 149)');overviewGlow(marker,overviewGlows.progress,t);svg.querySelector('[data-track="상업"]').classList.toggle('ae-cue-result',t>=12000&&t<14800);
  const score=svg.querySelector('[data-score-marker]');score.setAttribute('transform','translate('+(65+23*ease(clamp((t-8300)/800)))+' 239)');overviewGlow(score,overviewGlows.score,t);
  for(const [id,m] of Object.entries(marks)){const [a,b]=overviewModules[id],state=t<a?'idle':t<b?'current':'used';m.group.dataset.moduleState=state;m.group.classList.toggle('ae-cue-current',state==='current');m.group.classList.toggle('ae-cue-used',state==='used');m.group.classList.remove('ae-cue-primary');m.ring.setAttribute('visibility',state==='current'?'visible':'hidden');m.check.setAttribute('visibility',state==='used'?'visible':'hidden');}
@@ -909,7 +909,7 @@ function drawOverview(clock){
  root.dataset.returned=String(count);root.dataset.energyUsed=t>=9600&&t<19800?'1':'0';root.dataset.damage=t>=18400?'removed':'present';
  [...stepbar.children].forEach((x,k)=>x.classList.toggle('active',k+1===phase));
  const idx=t<6500?1:t<14800?28:t<18400?37:t<21000?45:51;updateTimeline(idx);
- overviewLabel.textContent=t<1000?'회수 시작':t<3500?'① 함선 배치':t<6500?'① 수리 → 재배치':t<14800?'② 보상 획득 · 에너지 사용':t<18400?'③ 함선 회수':'③ 정리 · 회수 완료';
+ const label=t<1350?'회수 시작':t<3650?'① 함선 배치':t<6500?'① 수리 → 재배치':t<14800?'② 보상 획득 · 에너지 사용':t<18400?'③ 함선 회수':'③ 정리 · 회수 완료';if(overviewLabel.textContent!==label)overviewLabel.textContent=label;
  if(gap){overviewLabel.textContent='회수 완료';position.textContent='1초 후 다시 재생'}else position.textContent=phase+'/3 · 전체흐름';
 }
 let overviewCycles=0;
