@@ -31,3 +31,6 @@
 
 /* Wide widgets display short actions in two columns; maintain the same movable grid footprint. */
 .home-widget[data-widget-size^="4x"] .widget-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:4px}.home-widget[data-widget-size^="4x"] .widget-list button{min-height:36px;height:auto}.home-widget[data-widget-size="4x2"]{padding:7px 9px}.home-widget[data-widget-size="4x2"] .widget-handle{min-height:28px;padding-block:2px 4px}.home-widget[data-widget-size="4x2"] .widget-note{margin-bottom:4px}.home-widget[data-widget-size^="4x"] .widget-list button span:first-child{word-break:keep-all}.pages button[aria-current=true]{box-shadow:inset 0 -2px #a6ccee}
+
+/* Compact short screens without shrinking widget action targets or the fixed dock. */
+@media(max-height:700px){#shell{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}.preview-note{display:none}#pageTitle{margin:3px 0 4px}.home-search{margin:5px 0 0}.page-controls{margin:2px 0}.launcher-footer .legacy{min-height:28px;padding-block:2px}#dock{padding:5px 6px 2px}.dock .tile{min-height:60px}.dock .tile .symbol{width:min(100%,45px)}}
