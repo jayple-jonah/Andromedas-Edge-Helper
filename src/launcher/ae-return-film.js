@@ -785,7 +785,7 @@ ${[['과학','#83cd75'],['산업','#d9ab6e'],['패권','#d47782'],['상업','#e1
 <rect x="5" y="218" width="194" height="34" rx="3" fill="#091119" stroke="#667a88"/>
 <path d="M9 221H195M9 249H195" stroke="#3d596c" stroke-width=".8"/>
 <text x="12" y="231" class="film-mini" style="font-size:10px">승점</text><text x="12" y="243" class="film-mini" style="font-size:8px">트랙 일부</text>
-${[0,1,2,3,4,5].map((n,i)=>{const x=54+i*23;const special=n%5===0;return '<g data-score-cell="'+n+'"><path d="M'+(x+2)+' 222H'+(x+20)+'L'+(x+22)+' 225V245L'+(x+19)+' 248H'+(x+2)+'L'+x+' 245V225Z" fill="'+(special?'#f2f4f4':'#17232d')+'" stroke="'+(special?'#ced4da':'#52616b')+'" stroke-width=".8"/><text x="'+(x+11)+'" y="231" text-anchor="middle" font-size="8" font-weight="700" fill="'+(special?'#111a22':'#e0e6eb')+'">'+n+'</text></g>'}).join('')}
+<svg data-score-art="original-board" x="54" y="222" width="138" height="26" viewBox="2 1 108 20" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="/components/board-main-01.webp" x="0" y="0" width="476" height="600" preserveAspectRatio="none"/></svg>
 <g data-score-marker="" transform="translate(65 239)"><path d="M-6 -4H6V4L0 7-6 4Z" fill="#13666e" stroke="#09232c" stroke-width="1.4"/><path d="M-6 -5H6V3L0 5-6 3Z" fill="#79d1ad" stroke="#e1ffed" stroke-width="1.1"/></g></g>
 <g data-zone="supply">
 <rect x="203" y="218" width="212" height="34" rx="5" fill="#09151e" stroke="#8196a3" stroke-width="1.1"/>
