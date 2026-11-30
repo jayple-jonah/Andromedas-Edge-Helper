@@ -11,6 +11,9 @@ function draw(){const q=$('hubSearch').value;const ids=findGames(q).filter(id=>f
 function openCatalog(){$('hubSearch').value='';$('switchStatus').textContent='';filter='all';draw();$('hubCatalogDialog').showModal()}
 $('hubCatalog').onclick=openCatalog;$('hubCloseCatalog').onclick=()=>$('hubCatalogDialog').close();$('hubSearch').oninput=draw;$('hubFilters').onclick=e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;draw()}};$('hubGuide').onclick=()=>{$('hubCatalogDialog').close();$('hubGuideDialog').showModal()};$('closeHubGuide').onclick=()=>$('hubGuideDialog').close();$('hubSettings').onclick=()=>{$('hubCatalogDialog').close();returnHome();$('backupLayout').click()};
 // Root / restores the only integrated game for this milestone; explicit game routes select it.
+const VIEW_KEY='bgh.viewMode.v1';let viewMode='compact';try{if(localStorage.getItem(VIEW_KEY)==='wide')viewMode='wide'}catch{}
+function applyViewMode(mode,persist=true){viewMode=mode==='wide'?'wide':'compact';document.body.dataset.viewMode=viewMode;const b=$('viewMode');b.textContent=viewMode==='wide'?'기본 폭':'넓게';b.setAttribute('aria-pressed',String(viewMode==='wide'));b.setAttribute('aria-label',viewMode==='wide'?'스마트폰형 기본 폭으로 보기':'넓은 화면으로 보기');if(persist)try{localStorage.setItem(VIEW_KEY,viewMode)}catch{}}
+$('viewMode').onclick=()=>applyViewMode(viewMode==='wide'?'compact':'wide');applyViewMode(viewMode,false);
 activate();const m=location.pathname.match(/^\/g\/andromedas-edge\/r\/([A-Za-z0-9_-]+)\/?$/);if(m&&$('rulePane').hidden)openRule(m[1]);
 globalThis.BGH_PLATFORM=Object.freeze({catalog,findGames,snapshot:()=>copy(state),openCatalog});
 })();
