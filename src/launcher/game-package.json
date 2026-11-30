@@ -5,10 +5,11 @@
   "english": "Andromeda’s Edge",
   "aliases": "andromedas edge ae 안엣 안드로메다",
   "icon": "/icon-192-v3.png",
-  "version": "4.2",
+  "version": "4.3",
   "files": {
     "manifest": "src/launcher/game-ae.js",
     "screens": [
+      "src/launcher/ae-recall-demo.js",
       "src/launcher/ae-recall.js"
     ],
     "styles": [
