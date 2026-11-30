@@ -4,3 +4,6 @@
 @media(min-width:601px){body[data-view-mode=wide] .recall-actions{grid-template-columns:repeat(3,minmax(0,1fr))}body[data-view-mode=wide] .recall-action{padding:12px}body[data-view-mode=wide] .recall-asset img{height:46px;width:54px}body[data-view-mode=wide] .recall-wide-asset img{width:100%}body[data-view-mode=wide] .recall-branch strong{font-size:15px}}
 
 .recall-action-warning{display:block;color:#ffdaad;font-size:12px;line-height:1.3;text-align:center;margin-top:2px}.recall-action[data-kind=use] .recall-flow-group>.recall-asset:first-child{flex-basis:84px}.recall-action[data-kind=use] .recall-flow-group>.recall-asset:first-child .recall-asset-label{max-width:84px}
+
+/* Detail explanations are read in a popup without replacing the visual overview. */
+.recall-detail-content{max-width:none}.recall-detail-content .native-lead{margin-top:8px}.recall-detail-content .native-card{padding:10px}.recall-detail-content .native-figure img{max-height:200px}.recall-detail-content .recall-action{margin-bottom:8px}.recall-detail-content .native-related .native-link{flex:1 1 auto}
