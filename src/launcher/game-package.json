@@ -64,7 +64,8 @@
     "/components/ice-01.webp",
     "/components/nanocarbon-01.webp",
     "/components/titanium-01.webp",
-    "/components/vp-marker-01.webp"
+    "/components/vp-marker-01.webp",
+    "/components/appendix-module-13.webp"
   ],
   "legacy": {
     "ruleBase": "/index.html",
