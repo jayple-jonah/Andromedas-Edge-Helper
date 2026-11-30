@@ -55,7 +55,9 @@
     "/components/region-base-02.webp",
     "/components/module-05.webp",
     "/components/appendix-module-11.webp",
-    "/components/appendix-module-31.webp"
+    "/components/appendix-module-31.webp",
+    "/components/moon-planet-06.webp",
+    "/components/moon-planet-11.webp"
   ],
   "legacy": {
     "ruleBase": "/index.html",
