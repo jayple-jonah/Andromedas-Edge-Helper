@@ -1,0 +1,19 @@
+/* Local-only backup. Future account transport must use this explicit, validated data contract. */
+(()=>{
+'use strict';
+const FORMAT='board-game-helper-backup',SCHEMA=1,UNDO_KEY='bgh.backup.undo.v1',PREF_KEY='ae-config',LIMIT=1024*1024;
+const bools=['esc','gen','unity','destiny','team','shrine','genesisDeck','exotech','innovation','cosmicDebris','cosmicSwamp','swampLurker'];
+const enums={special:['none','quasar','vortex','stars'],eventDeck:['dawn','shadows'],nebulaMoons:['orphaned','both','ancient']};
+const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const fail=message=>{throw new Error(message)};
+function cleanPrefs(v){if(v===null)return null;if(!record(v))fail('게임 설정 형식이 올바르지 않습니다.');const out={};for(const k of bools)if(Object.hasOwn(v,k)){if(typeof v[k]!=='boolean')fail('게임 설정 값이 올바르지 않습니다.');out[k]=v[k]}for(const k of ['players','length'])if(Object.hasOwn(v,k)){if(!Number.isInteger(v[k])||!(k==='players'?[1,2,3,4,5]:[50,60,70]).includes(v[k]))fail('게임 설정 숫자가 올바르지 않습니다.');out[k]=v[k]}for(const k of Object.keys(enums))if(Object.hasOwn(v,k)){if(!enums[k].includes(v[k]))fail('게임 설정 선택값이 올바르지 않습니다.');out[k]=v[k]}return out}
+function cleanLayout(input){if(!record(input)||!Array.isArray(input.pages)||input.pages.length<1||input.pages.length>128||!Array.isArray(input.folders)||input.folders.length>128||!Array.isArray(input.dock)||input.dock.length>4)fail('홈 화면 형식이 올바르지 않습니다.');
+const label=v=>typeof v==='string'&&v.trim().length>0&&v.length<=24;const ident=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,96}$/.test(v);
+const items=v=>{if(!Array.isArray(v)||v.length>MAX_SLOT||!v.every(ident))fail('아이콘 목록이 올바르지 않습니다.');return [...v]};
+const common=v=>{if(!record(v)||!ident(v.id)||!label(v.name))fail('화면 또는 폴더 이름이 올바르지 않습니다.');return {id:v.id,name:v.name,originalName:label(v.originalName)?v.originalName:v.name,items:items(v.items)}};
+const widgetIds=new Set();
+const pages=input.pages.map(v=>{const p=common(v);if(v.slots!==undefined){if(!Array.isArray(v.slots)||v.slots.length>MAX_SLOT||!v.slots.every(id=>id===null||ident(id)))fail('아이콘 위치 형식이 올바르지 않습니다.');p.slots=[...v.slots]}if(v.widgets!==undefined){if(!Array.isArray(v.widgets)||v.widgets.length>128)fail('위젯 목록이 올바르지 않습니다.');const occupied=new Set();p.widgets=v.widgets.map(w=>{if(!record(w)||!ident(w.id)||widgetIds.has(w.id)||!Object.hasOwn(WIDGET_TYPES,w.type)||!WIDGET_SIZES.includes(w.size)||!label(w.name))fail('위젯 형식이 올바르지 않습니다.');const cells=rectCells(w.slot,w.size);if(!cells||cells.some(i=>occupied.has(i)))fail('위젯 위치가 겹치거나 올바르지 않습니다.');cells.forEach(i=>occupied.add(i));widgetIds.add(w.id);return {id:w.id,type:w.type,name:w.name,size:w.size,slot:w.slot}})}return p});
+const candidate={pages,folders:input.folders.map(common),dock:items(input.dock),names:cleanNames(input.names)};
+const reconciled=reconcileLayout(candidate);if(!reconciled)fail('아이콘이 중복되었거나 배치가 손상되었습니다.');for(const p of reconciled.pages){syncSlots(p);if(p.slots.length>MAX_SLOT)fail('화면의 저장 공간을 초과합니다.')}return reconciled}
+function parseBackup(raw){if(typeof raw!=='string'||raw.length>LIMIT)fail('백업 파일이 너무 큽니다.');let b;try{b=JSON.parse(raw)}catch{fail('올바른 JSON 백업 파일이 아닙니다.')}if(!record(b)||b.format!==FORMAT||b.schemaVersion!==SCHEMA||!record(b.games)||Object.keys(b.games).some(id=>id!==GAME.id)||!Object.hasOwn(b.games,GAME.id))fail('지원하지 않는 백업 버전 또는 게임입니다.');
+const entry=b.games[GAME.id];if(!record(entry))fail('게임 데이터가 없습니다.');const layout=cleanLayout(entry.layout),activePage=layout.pages.some(p=>p.id===entry.activePage)?entry.activePage:layout.pages[0].id;const hub=b.app?.hub===undefined?null:globalThis.BGH_HUB.validate(b.app.hub);return {hub,layout,activePage,preferences:cleanPrefs(entry.preferences??null),exportedAt:typeof b.exportedAt==='string'?b.exportedAt. --- TRUNCATED --- 8,101 chars
