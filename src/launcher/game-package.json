@@ -52,7 +52,8 @@
     "/components/damage-01.webp",
     "/components/region-planet-01.webp",
     "/components/region-planet-02.webp",
-    "/components/region-base-02.webp"
+    "/components/region-base-02.webp",
+    "/components/module-05.webp"
   ],
   "legacy": {
     "ruleBase": "/index.html",

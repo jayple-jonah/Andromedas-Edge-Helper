@@ -6,9 +6,9 @@
 const duration=7800,chapters=[0,900,2100,3300,4500,5700,6800,7800];
 const parts=[
  {id:'cruiser',type:'cruiser',start:900,end:2050,path:'M92 109 C100 228 329 212 345 365',origin:'map'},
- {id:'fighter',type:'fighter',start:2100,end:3250,path:'M355 475 C425 449 267 285 169 365',origin:'module'},
+ {id:'fighter',type:'fighter',start:2100,end:3250,path:'M355 505 C420 460 267 285 169 365',origin:'module'},
  {id:'science',type:'science',start:3300,end:4450,path:'M351 111 C405 201 312 268 257 365',origin:'scrap'},
- {id:'transport',type:'transport',start:4500,end:5650,path:'M351 205 C316 259 103 235 81 365',origin:'barge'}];
+ {id:'transport',type:'transport',start:4500,end:5650,path:'M351 166 C316 259 103 235 81 365',origin:'barge'}];
 const captions=[
  [0,'회수 시작','모듈 활성화를 끝냈습니다. 회수할 자기 함선 4기를 확인합니다.'],
  [900,'지도 → 발사 구역','방패 피해를 가진 중순양함도 돌아옵니다.'],
@@ -51,10 +51,10 @@ screen.innerHTML=`<svg viewBox="0 0 420 540" xmlns="http://www.w3.org/2000/svg" 
 <!-- Official scrapyard artwork with two distinct locations. -->
 <text x="345" y="22" text-anchor="middle" class="film-label">폐기장</text>
 <rect x="282" y="27" width="126" height="222" rx="7" fill="#213743" stroke="#89a4ab"/>
-<image href="/components/board-scrap-01.webp" x="284" y="29" width="122" height="218" preserveAspectRatio="none" clip-path="url(#scrapclip)"/>
+<image href="/components/board-scrap-01.webp" x="284" y="65" width="122" height="118" preserveAspectRatio="xMidYMid meet" clip-path="url(#scrapclip)"/>
 <rect x="288" y="47" width="114" height="23" rx="4" fill="#0d242d" opacity=".92"/><text x="345" y="63" text-anchor="middle" class="film-small">폐기장 위쪽</text>
-<rect x="288" y="163" width="114" height="23" rx="4" fill="#0d242d" opacity=".92"/><text x="345" y="179" text-anchor="middle" class="film-small">수리 바지선</text>
-<path d="M285 152H405" stroke="#def0ed" stroke-width="2"/>
+<rect x="288" y="197" width="114" height="23" rx="4" fill="#0d242d" opacity=".92"/><text x="345" y="213" text-anchor="middle" class="film-small">수리 바지선</text>
+<path d="M285 141H405" stroke="#def0ed" stroke-width="2"/>
 <!-- Station recreated from the real mat: four type-specific launch bays above, resources and modules below/right. -->
 <path d="M24 282H398L413 298V518L397 533H17L7 520V304Z" fill="url(#metal)" stroke="#8aa1a9" stroke-width="1.4"/>
 <path d="M18 305L36 289H388L403 304V519H20Z" fill="#14252c" stroke="#526d71"/>
@@ -62,7 +62,7 @@ screen.innerHTML=`<svg viewBox="0 0 420 540" xmlns="http://www.w3.org/2000/svg" 
 <path d="M32 317H389" stroke="#7ab77a" stroke-width="3"/>
 ${[[81,'수송선','#a4d576'],[169,'전투기','#e4a674'],[257,'과학선','#a0dbe1'],[345,'중순양함','#c9bfdc']].map(([x,label,color],i)=>'<g data-bay="'+i+'"><path d="M'+(x-37)+' 330H'+(x+37)+'L'+(x+42)+' 341V397L'+(x+33)+' 405H'+(x-33)+'L'+(x-42)+' 397V341Z" fill="#101e25" stroke="#617a80" stroke-width="1.3"/><path d="M'+(x-31)+' 394H'+(x+31)+'" stroke="'+color+'" stroke-width="4" stroke-linecap="round"/><g opacity=".23" transform="translate('+x+' 365) scale(.72)">'+shipArt(['transport','fighter','science','cruiser'][i])+'</g><text x="'+x+'" y="420" text-anchor="middle" class="film-small" fill="'+color+'">'+label+'</text></g>').join('')}
 <path d="M32 430H389" stroke="#627a76" stroke-width="1.2"/><path d="M25 444H268V514H25Z" fill="#152c32" stroke="#46636b"/><text x="37" y="460" class="film-small" fill="#8baab5">자원 보관 공간</text><circle cx="55" cy="487" r="14" fill="none" stroke="#6b838b"/><circle cx="90" cy="487" r="14" fill="none" stroke="#6b838b"/><path d="M122 474H243V503H122Z" fill="#1c3840" stroke="#4d6870"/>
-<g><text x="348" y="445" class="film-small" text-anchor="middle">정거장 모듈</text><rect x="301" y="452" width="94" height="67" rx="5" fill="#253640" stroke="#8da7a8"/><image href="/components/module-01.webp" x="303" y="454" width="90" height="63" preserveAspectRatio="xMidYMid meet"/></g>
+<g><text x="348" y="445" class="film-small" text-anchor="middle">정거장 모듈</text><rect x="301" y="452" width="94" height="67" rx="5" fill="#253640" stroke="#8da7a8"/><image href="/components/module-05.webp" x="321" y="448" width="68" height="70" preserveAspectRatio="xMidYMid meet"/></g>
 <g data-maintained="" transform="translate(123 210) scale(.63)">${model('transport','permanent')}</g>
 <g data-halo="permanent" transform="translate(123 210)"><circle r="24" fill="none" stroke="#b9e8cf" stroke-width="1.4" stroke-dasharray="4 3"/></g>
 <g data-paths="">${parts.map(p=>'<path data-trail="'+p.id+'" d="'+p.path+'" fill="none" stroke="#b9f2da" stroke-width="2.8" stroke-dasharray="5 5" stroke-linecap="round" opacity="0"/>').join('')}</g>
