@@ -29,7 +29,7 @@ function shipArt(type){
 }
 function model(type,id,scale=1){return '<g data-piece="'+id+'"><ellipse cy="17" rx="17" ry="7" fill="#000" opacity=".55"/><g transform="scale('+scale+')" filter="url(#shadow)">'+shipArt(type)+'</g></g>'}
 const sceneRefs=new Set();let sceneObserver=null;function watchScene(controller){const ref=typeof WeakRef==='function'?new WeakRef(controller):{deref:()=>controller};sceneRefs.add(ref);if(!sceneObserver){const scan=()=>{for(const r of sceneRefs){const c=r.deref();if(c)c.refresh();else sceneRefs.delete(r)}};sceneObserver=new MutationObserver(records=>{if(records.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1)))scan()});sceneObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden']});document.addEventListener('visibilitychange',scan)}controller.refresh()}
-function loopScene(root,screen,duration,draw,{chapters=[],speed=1,endGap=1600}={}){let t=0,raf=0,last=0,visible=false,userPaused=false,attached=false,observed=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const gap=endGap;const label=el('span','ae-film-touch-label');screen.append(label);screen.tabIndex=0;screen.setAttribute('role','button');screen.setAttribute('aria-label','시연 화면: 누르면 정지 또는 재개');function state(){root.dataset.playing=String(!userPaused&&visible&&attached&&!document.hidden&&!reduced);const msg=reduced?'터치 · 다음 장면':userPaused?'Ⅱ 일시정지 · 터치하여 재개':'터치 · 일시정지';if(label.textContent!==msg)label.textContent=msg;screen.setAttribute('aria-pressed',String(userPaused))}function stop(){cancelAnimationFrame(raf);raf=0;last=0;state()}function isActive(){const modal=document.querySelector('dialog[open]');return root.isConnected&&!root.closest('dialog:not([open])')&&!root.closest('[hidden]')&&(!modal||modal.contains(root))}function sync(){attached=isActive();if(attached&&visible&&!document.hidden&&!userPaused&&!reduced){if(!raf)raf=requestAnimationFrame(tick)}else stop();state()}function tick(now){raf=0;if(!isActive()||!visible||document.hidden||userPaused){sync();return}if(last)t+=Math.min(now-last,80)*speed;last=now;if(t>=duration+gap)t=0;draw(Math.min(t,duration));raf=requestAnimationFrame(tick)}function toggle(){if(reduced){const next=chapters.find(v=>v>t+1);t=next??0;draw(t);return}userPaused=!userPaused;sync()}screen.onclick=toggle;screen.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle()}};const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15});const controller={refresh(){if(root.isConnected&&!observed){observed=true;io.observe(screen)}else if(!root.isConnected&&observed){observed=false;visible=false;io.unobserve(screen)}sync()}};root.__filmController=controller;draw(0);watchScene(controller);state();return {pause:()=>{userPaused=true;sync()},seekTime(value){userPaused=true;t=clamp(Number(value)||0,0,duration);draw(t);sync()},seekChapter(dir){userPaused=true;const pos=Math.max(0,chapters.findLastIndex(v=>v<=t+1));const i=Math.max(0,Math.min(chapters.length-1,pos+dir));t=chapters[i]??0;draw(t);sync()},toggle};}
+function loopScene(root,screen,duration,draw,{chapters=[],speed=1,endGap=1600,paceAt=null}={}){let t=0,raf=0,last=0,visible=false,userPaused=false,attached=false,observed=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const gap=endGap;const label=el('span','ae-film-touch-label');screen.append(label);screen.tabIndex=0;screen.setAttribute('role','button');screen.setAttribute('aria-label','시연 화면: 누르면 정지 또는 재개');function state(){root.dataset.playing=String(!userPaused&&visible&&attached&&!document.hidden&&!reduced);const msg=reduced?'터치 · 다음 장면':userPaused?'Ⅱ 일시정지 · 터치하여 재개':'터치 · 일시정지';if(label.textContent!==msg)label.textContent=msg;screen.setAttribute('aria-pressed',String(userPaused))}function stop(){cancelAnimationFrame(raf);raf=0;last=0;state()}function isActive(){const modal=document.querySelector('dialog[open]');return root.isConnected&&!root.closest('dialog:not([open])')&&!root.closest('[hidden]')&&(!modal||modal.contains(root))}function sync(){attached=isActive();if(attached&&visible&&!document.hidden&&!userPaused&&!reduced){if(!raf)raf=requestAnimationFrame(tick)}else stop();state()}function tick(now){raf=0;if(!isActive()||!visible||document.hidden||userPaused){sync();return}if(last)t+=Math.min(now-last,80)*speed*(paceAt?paceAt(t):1);last=now;if(t>=duration+gap)t=0;draw(Math.min(t,duration));raf=requestAnimationFrame(tick)}function toggle(){if(reduced){const next=chapters.find(v=>v>t+1);t=next??0;draw(t);return}userPaused=!userPaused;sync()}screen.onclick=toggle;screen.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle()}};const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15});const controller={refresh(){if(root.isConnected&&!observed){observed=true;io.observe(screen)}else if(!root.isConnected&&observed){observed=false;visible=false;io.unobserve(screen)}sync()}};root.__filmController=controller;draw(0);watchScene(controller);state();return {pause:()=>{userPaused=true;sync()},seekTime(value){userPaused=true;t=clamp(Number(value)||0,0,duration);draw(t);sync()},seekChapter(dir){userPaused=true;const pos=Math.max(0,chapters.findLastIndex(v=>v<=t+1));const i=Math.max(0,Math.min(chapters.length-1,pos+dir));t=chapters[i]??0;draw(t);sync()},toggle};}
 let filmSerial=0;function namespaceSvg(svg){const prefix='ae-film-'+(++filmSerial)+'-';for(const n of svg.querySelectorAll('defs [id]')){const old=n.id;n.id=prefix+old;for(const e of svg.querySelectorAll('*'))for(const a of [...e.attributes])if(a.value.includes('url(#'+old+')'))e.setAttribute(a.name,a.value.replaceAll('url(#'+old+')','url(#'+prefix+old+')'))}}
 function render(){const root=el('section','ae-film');root.dataset.film='return';const top=el('div','ae-film-top');top.append(el('span','','실제 구성물 기반 축소 장면 · 회수 예시'));const screen=el('div','ae-film-screen');
 screen.innerHTML=`<svg viewBox="0 0 420 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="지도, 폐기장, 수리 바지선과 정거장 사이에서 함선이 이동하는 회수 시연">
@@ -89,7 +89,7 @@ const beats=[
  {
   "from": 0,
   "to": 0,
-  "ms": 2600,
+  "ms": 4100,
   "phase": 1,
   "title": "회수 시작",
   "effect": "발사 구역 확인",
@@ -101,7 +101,7 @@ const beats=[
  {
   "from": 1000,
   "to": 1000,
-  "ms": 2160,
+  "ms": 3400,
   "phase": 1,
   "title": "주 반응로",
   "effect": "활성화할 모듈",
@@ -113,19 +113,21 @@ const beats=[
  {
   "from": 1000,
   "to": 2000,
-  "ms": 750,
+  "ms": 2100,
   "phase": 1,
   "title": "주 반응로",
   "effect": "함선 배치",
   "desc": "함선을 모듈로 옮깁니다.",
   "kind": "piece",
   "id": "cruiser",
-  "short": "지도 → 주 반응로"
+  "short": "지도 → 주 반응로",
+  "motionMs": 750,
+  "leadMs": 1000
  },
  {
   "from": 2000,
   "to": 2000,
-  "ms": 1450,
+  "ms": 2900,
   "phase": 1,
   "title": "주 반응로",
   "effect": "에너지 +2",
@@ -137,19 +139,21 @@ const beats=[
  {
   "from": 2000,
   "to": 2800,
-  "ms": 750,
+  "ms": 2300,
   "phase": 1,
   "title": "주 반응로",
   "effect": "에너지 획득",
   "desc": "에너지 2개를 공급처에서 가져옵니다.",
   "kind": "pieces",
   "id": "e1,e2",
-  "short": "공급처 → 정거장"
+  "short": "공급처 → 정거장",
+  "motionMs": 750,
+  "leadMs": 1200
  },
  {
   "from": 2800,
   "to": 2800,
-  "ms": 1200,
+  "ms": 2700,
   "phase": 1,
   "title": "주 반응로",
   "effect": "에너지 +2",
@@ -161,7 +165,7 @@ const beats=[
  {
   "from": 2900,
   "to": 2900,
-  "ms": 2600,
+  "ms": 4700,
   "phase": 1,
   "title": "산소 분출구",
   "effect": "과학 모듈 활성화",
@@ -173,19 +177,21 @@ const beats=[
  {
   "from": 2900,
   "to": 3100,
-  "ms": 750,
+  "ms": 2200,
   "phase": 1,
   "title": "산소 분출구",
   "effect": "에너지 +1",
   "desc": "에너지 1개를 추가로 얻습니다.",
   "kind": "piece",
   "id": "e3",
-  "short": "에너지 1개 추가"
+  "short": "에너지 1개 추가",
+  "motionMs": 750,
+  "leadMs": 1100
  },
  {
   "from": 3100,
   "to": 3100,
-  "ms": 1100,
+  "ms": 2500,
   "phase": 1,
   "title": "산소 분출구",
   "effect": "에너지 +1",
@@ -197,7 +203,7 @@ const beats=[
  {
   "from": 3100,
   "to": 3100,
-  "ms": 2600,
+  "ms": 4300,
   "phase": 1,
   "title": "산소 분출구",
   "effect": "자기 도시 보상",
@@ -209,19 +215,21 @@ const beats=[
  {
   "from": 3100,
   "to": 3350,
-  "ms": 750,
+  "ms": 2100,
   "phase": 1,
   "title": "산소 분출구",
   "effect": "얼음 +1",
   "desc": "이 예시의 자기 도시 1개로 얼음 1개를 얻습니다.",
   "kind": "piece",
   "id": "ice",
-  "short": "얼음 1개 획득"
+  "short": "얼음 1개 획득",
+  "motionMs": 750,
+  "leadMs": 1000
  },
  {
   "from": 3350,
   "to": 3350,
-  "ms": 1000,
+  "ms": 2700,
   "phase": 1,
   "title": "산소 분출구",
   "effect": "얼음 +1",
@@ -233,7 +241,7 @@ const beats=[
  {
   "from": 3500,
   "to": 3500,
-  "ms": 1450,
+  "ms": 2500,
   "phase": 1,
   "title": "산소 분출구",
   "effect": "승점 +1",
@@ -245,7 +253,7 @@ const beats=[
  {
   "from": 3700,
   "to": 3700,
-  "ms": 2020,
+  "ms": 3100,
   "phase": 1,
   "title": "재무부",
   "effect": "활성화할 모듈",
@@ -257,19 +265,21 @@ const beats=[
  {
   "from": 3700,
   "to": 4650,
-  "ms": 750,
+  "ms": 2100,
   "phase": 1,
   "title": "재무부",
   "effect": "함선 배치",
   "desc": "함선을 재무부에 놓습니다.",
   "kind": "piece",
   "id": "fighter",
-  "short": "지도 → 재무부"
+  "short": "지도 → 재무부",
+  "motionMs": 750,
+  "leadMs": 1000
  },
  {
   "from": 4650,
   "to": 4650,
-  "ms": 1350,
+  "ms": 2500,
   "phase": 1,
   "title": "재무부",
   "effect": "크레딧 +1",
@@ -281,19 +291,21 @@ const beats=[
  {
   "from": 4650,
   "to": 5100,
-  "ms": 750,
+  "ms": 2400,
   "phase": 1,
   "title": "재무부",
   "effect": "크레딧 획득",
   "desc": "공급처에서 크레딧 1개를 가져옵니다.",
   "kind": "piece",
   "id": "credit",
-  "short": "공급처 → 자원 공간"
+  "short": "공급처 → 자원 공간",
+  "motionMs": 750,
+  "leadMs": 1300
  },
  {
   "from": 5100,
   "to": 5100,
-  "ms": 1500,
+  "ms": 3000,
   "phase": 1,
   "title": "재무부",
   "effect": "크레딧 +1",
@@ -305,7 +317,7 @@ const beats=[
  {
   "from": 7100,
   "to": 7100,
-  "ms": 2230,
+  "ms": 4500,
   "phase": 1,
   "title": "조선공",
   "effect": "수리 선택",
@@ -317,19 +329,21 @@ const beats=[
  {
   "from": 7100,
   "to": 8050,
-  "ms": 750,
+  "ms": 2400,
   "phase": 1,
   "title": "조선공",
   "effect": "함선 배치",
   "desc": "함선을 수리 바지선에서 조선공으로 옮깁니다.",
   "kind": "piece",
   "id": "transport",
-  "short": "수리 바지선 → 조선공"
+  "short": "수리 바지선 → 조선공",
+  "motionMs": 750,
+  "leadMs": 1300
  },
  {
   "from": 8200,
   "to": 8200,
-  "ms": 2020,
+  "ms": 3100,
   "phase": 1,
   "title": "조선공",
   "effect": "수리 대상",
@@ -341,19 +355,21 @@ const beats=[
  {
   "from": 8200,
   "to": 9100,
-  "ms": 750,
+  "ms": 2300,
   "phase": 1,
   "title": "조선공",
   "effect": "수리 1회",
   "desc": "과학선을 수리 바지선으로 옮깁니다.",
   "kind": "piece",
   "id": "science",
-  "short": "폐기장 → 수리 바지선"
+  "short": "폐기장 → 수리 바지선",
+  "motionMs": 750,
+  "leadMs": 1200
  },
  {
   "from": 9100,
   "to": 9100,
-  "ms": 2600,
+  "ms": 4600,
   "phase": 1,
   "title": "조선공",
   "effect": "수리 완료",
@@ -365,7 +381,7 @@ const beats=[
  {
   "from": 9700,
   "to": 9700,
-  "ms": 2230,
+  "ms": 3500,
   "phase": 1,
   "title": "설계자",
   "effect": "활성화할 모듈",
@@ -377,19 +393,21 @@ const beats=[
  {
   "from": 9700,
   "to": 10600,
-  "ms": 750,
+  "ms": 2400,
   "phase": 1,
   "title": "설계자",
   "effect": "함선 배치",
   "desc": "과학선을 설계자에 놓습니다.",
   "kind": "piece",
   "id": "science",
-  "short": "수리 바지선 → 설계자"
+  "short": "수리 바지선 → 설계자",
+  "motionMs": 750,
+  "leadMs": 1300
  },
  {
   "from": 10600,
   "to": 10600,
-  "ms": 2090,
+  "ms": 4200,
   "phase": 1,
   "title": "설계자",
   "effect": "전술 카드 +1",
@@ -401,19 +419,21 @@ const beats=[
  {
   "from": 10600,
   "to": 11400,
-  "ms": 1650,
+  "ms": 2550,
   "phase": 1,
   "title": "설계자",
   "effect": "카드 획득",
   "desc": "전술 카드 덱에서 카드 1장을 뽑습니다.",
   "kind": "piece",
   "id": "card",
-  "short": "전술 카드 덱 → 손패"
+  "short": "전술 카드 덱 → 손패",
+  "motionMs": 1650,
+  "leadMs": 550
  },
  {
   "from": 11400,
   "to": 11400,
-  "ms": 1000,
+  "ms": 2600,
   "phase": 1,
   "title": "설계자",
   "effect": "손패 +1",
@@ -425,7 +445,7 @@ const beats=[
  {
   "from": 11500,
   "to": 11500,
-  "ms": 2860,
+  "ms": 5400,
   "phase": 1,
   "title": "세관",
   "effect": "같은 문명 줄",
@@ -437,19 +457,21 @@ const beats=[
  {
   "from": 11500,
   "to": 12400,
-  "ms": 750,
+  "ms": 2500,
   "phase": 1,
   "title": "세관",
   "effect": "에너지 1 사용",
   "desc": "보관 에너지 1개를 세관에 놓습니다.",
   "kind": "piece",
   "id": "e1",
-  "short": "보관 에너지 → 세관"
+  "short": "보관 에너지 → 세관",
+  "motionMs": 750,
+  "leadMs": 1400
  },
  {
   "from": 12400,
   "to": 12400,
-  "ms": 1050,
+  "ms": 2500,
   "phase": 1,
   "title": "세관",
   "effect": "활성화 완료",
@@ -461,7 +483,7 @@ const beats=[
  {
   "from": 12500,
   "to": 12500,
-  "ms": 2600,
+  "ms": 4100,
   "phase": 1,
   "title": "세관",
   "effect": "크레딧 1 지불",
@@ -473,19 +495,21 @@ const beats=[
  {
   "from": 12500,
   "to": 12950,
-  "ms": 750,
+  "ms": 2400,
   "phase": 1,
   "title": "세관",
   "effect": "크레딧 지불",
   "desc": "크레딧을 공급처에 돌려놓습니다.",
   "kind": "piece",
   "id": "credit",
-  "short": "자원 공간 → 공급처"
+  "short": "자원 공간 → 공급처",
+  "motionMs": 750,
+  "leadMs": 1300
  },
  {
   "from": 12950,
   "to": 12950,
-  "ms": 1670,
+  "ms": 2500,
   "phase": 1,
   "title": "세관",
   "effect": "상업 진보 +1",
@@ -497,19 +521,21 @@ const beats=[
  {
   "from": 12950,
   "to": 13400,
-  "ms": 750,
+  "ms": 2300,
   "phase": 1,
   "title": "세관",
   "effect": "상업 진보 이동",
   "desc": "상업 진보 표식을 한 칸 옮깁니다.",
   "kind": "zone",
   "id": "commerce",
-  "short": "표식 한 칸 이동"
+  "short": "표식 한 칸 이동",
+  "motionMs": 750,
+  "leadMs": 1200
  },
  {
   "from": 13400,
   "to": 13400,
-  "ms": 1400,
+  "ms": 4100,
   "phase": 1,
   "title": "세관",
   "effect": "진보 완료",
@@ -521,7 +547,7 @@ const beats=[
  {
   "from": 13500,
   "to": 13500,
-  "ms": 2600,
+  "ms": 4900,
   "phase": 1,
   "title": "활성화 종료",
   "effect": "사용 완료",
@@ -533,7 +559,7 @@ const beats=[
  {
   "from": 14200,
   "to": 14200,
-  "ms": 2650,
+  "ms": 5400,
   "phase": 2,
   "title": "모든 함선 회수",
   "effect": "발사 구역",
@@ -545,55 +571,63 @@ const beats=[
  {
   "from": 14200,
   "to": 15000,
-  "ms": 650,
+  "ms": 1700,
   "phase": 2,
   "title": "함선 회수",
   "effect": "중순양함",
   "desc": "중순양함을 회수합니다.",
   "kind": "piece",
   "id": "cruiser",
-  "short": "중순양함 복귀"
+  "short": "중순양함 복귀",
+  "motionMs": 650,
+  "leadMs": 350
  },
  {
   "from": 15000,
   "to": 15800,
-  "ms": 650,
+  "ms": 1700,
   "phase": 2,
   "title": "함선 회수",
   "effect": "전투기",
   "desc": "전투기를 회수합니다.",
   "kind": "piece",
   "id": "fighter",
-  "short": "전투기 복귀"
+  "short": "전투기 복귀",
+  "motionMs": 650,
+  "leadMs": 350
  },
  {
   "from": 15800,
   "to": 16600,
-  "ms": 650,
+  "ms": 1700,
   "phase": 2,
   "title": "함선 회수",
   "effect": "수송선",
   "desc": "수송선을 회수합니다.",
   "kind": "piece",
   "id": "transport",
-  "short": "수송선 복귀"
+  "short": "수송선 복귀",
+  "motionMs": 650,
+  "leadMs": 350
  },
  {
   "from": 16600,
   "to": 17400,
-  "ms": 650,
+  "ms": 1700,
   "phase": 2,
   "title": "함선 회수",
   "effect": "과학선",
   "desc": "과학선을 회수합니다.",
   "kind": "piece",
   "id": "science",
-  "short": "과학선 복귀"
+  "short": "과학선 복귀",
+  "motionMs": 650,
+  "leadMs": 350
  },
  {
   "from": 17400,
   "to": 17400,
-  "ms": 1670,
+  "ms": 2600,
   "phase": 2,
   "title": "함선 회수",
   "effect": "함선 4기 복귀",
@@ -605,19 +639,21 @@ const beats=[
  {
   "from": 17400,
   "to": 18100,
-  "ms": 1200,
+  "ms": 2600,
   "phase": 2,
   "title": "방패 피해 제거",
   "effect": "피해 표식 제거",
   "desc": "방패 함선의 피해 표식을 제거합니다.",
   "kind": "zone",
   "id": "cruiserBay",
-  "short": "방패 피해 표식 제거"
+  "short": "방패 피해 표식 제거",
+  "motionMs": 1200,
+  "leadMs": 1050
  },
  {
   "from": 18100,
   "to": 18100,
-  "ms": 2090,
+  "ms": 4300,
   "phase": 2,
   "title": "개발시설",
   "effect": "수송선 유지",
@@ -629,7 +665,7 @@ const beats=[
  {
   "from": 18400,
   "to": 18400,
-  "ms": 2600,
+  "ms": 4300,
   "phase": 3,
   "title": "사용 에너지 정리",
   "effect": "사용한 에너지만",
@@ -641,19 +677,21 @@ const beats=[
  {
   "from": 18400,
   "to": 18900,
-  "ms": 750,
+  "ms": 2300,
   "phase": 3,
   "title": "사용 에너지 정리",
   "effect": "공급처로 반환",
   "desc": "사용 에너지를 공급처에 돌려놓습니다.",
   "kind": "piece",
   "id": "e1",
-  "short": "세관 → 공급처"
+  "short": "세관 → 공급처",
+  "motionMs": 750,
+  "leadMs": 1200
  },
  {
   "from": 18900,
   "to": 18900,
-  "ms": 1250,
+  "ms": 4400,
   "phase": 3,
   "title": "사용 에너지 정리",
   "effect": "미사용 에너지 유지",
@@ -665,7 +703,7 @@ const beats=[
  {
   "from": 18900,
   "to": 18900,
-  "ms": 1810,
+  "ms": 3100,
   "phase": 3,
   "title": "지속 카드 정리",
   "effect": "지속 전술 카드",
@@ -677,19 +715,21 @@ const beats=[
  {
   "from": 18900,
   "to": 19700,
-  "ms": 750,
+  "ms": 2700,
   "phase": 3,
   "title": "지속 카드 정리",
   "effect": "버림 더미로 이동",
   "desc": "지속 전술 카드를 버림 더미로 옮깁니다.",
   "kind": "piece",
   "id": "sustain",
-  "short": "지속 카드 → 버림 더미"
+  "short": "지속 카드 → 버림 더미",
+  "motionMs": 750,
+  "leadMs": 1600
  },
  {
   "from": 19700,
   "to": 19700,
-  "ms": 1000,
+  "ms": 2900,
   "phase": 3,
   "title": "지속 카드 정리",
   "effect": "버리기 완료",
@@ -701,7 +741,7 @@ const beats=[
  {
   "from": 20700,
   "to": 20700,
-  "ms": 3000,
+  "ms": 6500,
   "phase": 3,
   "title": "회수 완료",
   "effect": "최종 상태",
@@ -712,6 +752,11 @@ const beats=[
  }
 ];
 let elapsed=0;for(const b of beats){b.start=elapsed;elapsed+=b.ms;b.end=elapsed}const playbackDuration=elapsed;
+// Timing profile: keep kinematic speed unchanged, add reading holds on either side.
+let quickReading=false;const indexAt=time=>time>=playbackDuration?beats.length-1:Math.max(0,beats.findIndex(b=>time<b.end));
+function motionProgress(b,local){return b.from===b.to?0:clamp((local-b.leadMs)/b.motionMs)}
+function inMotion(b,local){return b.from!==b.to&&local>=b.leadMs&&local<b.leadMs+b.motionMs}
+function paceAt(time){if(!quickReading||time>=playbackDuration)return 1;const b=beats[indexAt(time)];return inMotion(b,time-b.start)?1:1.35}
 
 const mod=(x,y,name,sub,color,id)=>'<g data-module="'+id+'"><rect x="'+x+'" y="'+y+'" width="138" height="36" rx="4" fill="#101d24" stroke="'+color+'" stroke-width="1.4"/><path d="M'+(x+4)+' '+(y+2)+'H'+(x+134)+'" stroke="'+color+'" stroke-width="4"/><text x="'+(x+7)+'" y="'+(y+14)+'" class="film-small">'+name+'</text><text x="'+(x+7)+'" y="'+(y+29)+'" class="film-mini">'+sub+'</text><circle cx="'+(x+108)+'" cy="'+(y+21)+'" r="14" fill="#24363d" stroke="'+color+'" stroke-dasharray="2 2"/></g>';
 const tokenArt=(id,type)=>'<g data-token="'+id+'">'+(type==='energy'?'<path d="M-10 -11H10L12 -7V9L8 12H-8L-12 8V-7Z" fill="#57bf58" stroke="#d8ffd4" stroke-width="1.3"/><path d="M2 -8 -5 2H0L-3 8 7 -3H2Z" fill="#173b25"/>':type==='ice'?'<path d="M-10 -7 -2 -12 9 -9 12 3 6 11 -8 10 -12 2Z" fill="#82cbe8" stroke="#d9f8ff" stroke-width="1.4"/><path d="M-8 -6 5 -4 8 7M5 -4 9 -9" stroke="#e4f9ff" fill="none"/>':type==='credit'?'<path d="M0 -12 10 0 0 12 -10 0Z" fill="#eac45e" stroke="#fff1ba" stroke-width="1.4"/><circle r="4" fill="#765721"/>':'<rect x="-10" y="-14" width="20" height="28" rx="3" fill="'+(type==='sustain'?'#347452':'#a84550')+'" stroke="#f7d6c6" stroke-width="1.2"/><path d="M-6 -7H6M-6 -3H6M-6 6H6" stroke="#f5e9e2" stroke-width="1.5"/>')+'</g>';
@@ -794,15 +839,15 @@ function applyCues(beat,t,changed){
 }
 function point(path,p){return path.getPointAtLength(path.getTotalLength()*ease(clamp(p)))}
 function move(id,from,to,start,end,t,show=true){const g=svg.querySelector('[data-token="'+id+'"]'),p=ease(clamp((t-start)/(end-start)));g.setAttribute('transform','translate('+(from[0]+(to[0]-from[0])*p)+' '+(from[1]+(to[1]-from[1])*p)+')');g.setAttribute('opacity',show?'1':'0');}
-function draw(playTime){const i=Math.max(0,beats.findIndex(b=>playTime<b.end));const idx=playTime>=playbackDuration?beats.length-1:i;const beat=beats[idx];const t=beat.from+(beat.to-beat.from)*clamp((playTime-beat.start)/beat.ms);root.dataset.time=String(Math.round(t));root.dataset.beat=String(idx);root.dataset.playTime=String(Math.round(playTime));let count=0;for(const tr of tracks){let p;for(let i=0;i<tr.legs.length;i++){const [a,b]=tr.legs[i],path=svg.querySelector('[data-trail="'+tr.id+'-'+i+'"]');path.setAttribute('opacity',t>a&&t<b?'.85':'0');if(!p||t>=a)p=point(path,(t-a)/(b-a));}const g=svg.querySelector('[data-piece="'+tr.id+'"]');g.setAttribute('transform','translate('+p.x+' '+p.y+')');if(tr.id==='cruiser'){const sh=svg.querySelector('[data-shield]');sh.setAttribute('transform','translate('+p.x+' '+p.y+')');sh.setAttribute('opacity',String(1-clamp((t-17400)/700)))}if(t>=tr.legs.at(-1)[1])count++}
+function draw(playTime){const idx=indexAt(playTime);const beat=beats[idx],local=playTime-beat.start;const t=beat.from+(beat.to-beat.from)*motionProgress(beat,local);root.dataset.readingMode=quickReading?'quick':'normal';root.dataset.readingPart=beat.from===beat.to?'read':local<beat.leadMs?'before':inMotion(beat,local)?'move':'after';root.dataset.beatStart=String(beat.start);root.dataset.beatDuration=String(beat.ms);root.dataset.motionLead=String(beat.leadMs||0);root.dataset.motionDuration=String(beat.motionMs||0);root.dataset.time=String(Math.round(t));root.dataset.beat=String(idx);root.dataset.playTime=String(Math.round(playTime));let count=0;for(const tr of tracks){let p;for(let i=0;i<tr.legs.length;i++){const [a,b]=tr.legs[i],path=svg.querySelector('[data-trail="'+tr.id+'-'+i+'"]');path.setAttribute('opacity',t>a&&t<b?'.85':'0');if(!p||t>=a)p=point(path,(t-a)/(b-a));}const g=svg.querySelector('[data-piece="'+tr.id+'"]');g.setAttribute('transform','translate('+p.x+' '+p.y+')');if(tr.id==='cruiser'){const sh=svg.querySelector('[data-shield]');sh.setAttribute('transform','translate('+p.x+' '+p.y+')');sh.setAttribute('opacity',String(1-clamp((t-17400)/700)))}if(t>=tr.legs.at(-1)[1])count++}
 const e1=t<11500?[[351,367],[48,530],2000,2800]:t<18400?[[48,530],[277,479],11500,12400]:[[277,479],[340,367],18400,18900];move('e1',...e1,t,t>=2000);
 move('e2',[351,367],[77,530],2000,2800,t,t>=2000);move('e3',[351,367],[106,530],2900,3100,t,t>=2900);move('ice',[351,367],[183,530],3100,3350,t,t>=3100);svg.querySelector('[data-vp]').textContent=t>=3500?'승점 +1':'승점 +0';const credit=t<12500?[[351,367],[151,530],4650,5100]:[[151,530],[351,367],12500,12950];move('credit',...credit,t,t>=4650&&t<12950);
 move('card',[322,181],[246,530],10600,11400,t,t>=10600);move('sustain',[342,530],[382,181],18900,19700,t,true);svg.querySelector('[data-progress]').setAttribute('transform','translate('+(241+13*ease(clamp((t-12950)/450)))+' 149)');svg.querySelector('[data-track="상업"]').classList.toggle('ae-cue-result',beat.kind==='zone'&&beat.id==='commerce');
 updateTimeline(playTime,idx);const changed=idx!==ci;applyCues(beat,t,changed);if(changed){placeNote(beat);ci=idx;ttl.textContent=beat.title;effect.textContent=beat.effect;desc.textContent=beat.desc;cap.dataset.focusKind=beat.kind;[...stepbar.children].forEach((x,k)=>x.classList.toggle('active',k+1===beat.phase));root.dataset.phase=String(beat.phase)}root.dataset.returned=String(count);root.dataset.energyUsed=t>=12400&&t<18900?'1':'0';root.dataset.damage=t>=18100?'removed':'present';}
-const timeline=el('div','ae-scene-timeline');const rail=el('div','ae-scene-track');const segments=el('div','ae-scene-segments');segments.setAttribute('aria-hidden','true');const segmentNodes=beats.map(b=>{const n=el('span','ae-scene-segment');n.style.flexGrow=String(b.ms);n.dataset.phase=String(b.phase);segments.append(n);return n});const fill=el('div','ae-scene-progress-fill');const knob=el('div','ae-scene-progress-knob');const seek=el('input','ae-scene-seek');seek.type='range';seek.min='0';seek.max=String(playbackDuration);seek.step='1';seek.value='0';seek.setAttribute('aria-label','회수 시연 재생 위치');rail.append(segments,fill,knob,seek);const position=el('span','ae-scene-position');position.setAttribute('aria-hidden','true');timeline.append(rail,position);let lastTimelineBeat=-1;const fmtTime=ms=>{const sec=Math.floor(ms/1000);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};
+const timeline=el('div','ae-scene-timeline');const rail=el('div','ae-scene-track');const segments=el('div','ae-scene-segments');segments.setAttribute('aria-hidden','true');const segmentNodes=beats.map(b=>{const n=el('span','ae-scene-segment');n.style.flexGrow=String(b.ms);n.dataset.phase=String(b.phase);segments.append(n);return n});const fill=el('div','ae-scene-progress-fill');const knob=el('div','ae-scene-progress-knob');const seek=el('input','ae-scene-seek');seek.type='range';seek.min='0';seek.max=String(playbackDuration);seek.step='1';seek.value='0';seek.setAttribute('aria-label','회수 시연 재생 위치');rail.append(segments,fill,knob,seek);const position=el('span','ae-scene-position');position.setAttribute('aria-hidden','true');const pace=button('읽기',()=>{quickReading=!quickReading;root.dataset.readingMode=quickReading?'quick':'normal';pace.textContent=quickReading?'빠르게':'읽기';pace.setAttribute('aria-pressed',String(quickReading));pace.setAttribute('aria-label',quickReading?'빠른 복습 모드: 누르면 충분히 읽기 모드':'충분히 읽기 모드: 누르면 빠른 복습 모드')});pace.className='ae-reading-pace';pace.setAttribute('aria-pressed','false');pace.setAttribute('aria-label','충분히 읽기 모드: 누르면 빠른 복습 모드');pace.title='읽기 시간을 조절합니다. 기물 이동 속도는 유지합니다.';timeline.append(rail,position,pace);let lastTimelineBeat=-1;const fmtTime=ms=>{const sec=Math.floor(ms/1000);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};
 function updateTimeline(playTime,idx){const p=clamp(playTime/playbackDuration)*100;seek.value=String(Math.round(playTime));rail.style.setProperty('--ae-progress',p+'%');position.textContent=(idx+1)+'/'+beats.length;if(idx!==lastTimelineBeat){lastTimelineBeat=idx;for(let i=0;i<segmentNodes.length;i++){segmentNodes[i].classList.toggle('past',i<idx);segmentNodes[i].classList.toggle('current',i===idx)}seek.setAttribute('aria-valuetext',(idx+1)+' / '+beats.length+' · '+beats[idx].title+' · '+fmtTime(playTime)+' / '+fmtTime(playbackDuration));}}
 seek.addEventListener('input',()=>controller.seekTime(seek.value));seek.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();controller.seekChapter(e.key==='ArrowLeft'?-1:1)}});
-const nav=el('div','ae-scene-navigation');const prev=button('‹ 이전',()=>controller.seekChapter(-1)),next=button('다음 ›',()=>controller.seekChapter(1)),toggle=button('재생 / 정지',()=>controller.toggle());nav.append(prev,toggle,next);root.append(stepbar,screen,timeline,nav,cap,el('p','ae-film-note','기본판 예시 · 지도와 5개 진보 트랙, 별도 전술 카드 구역 및 정거장 축소 도해. 산소 분출구와 세관은 실제 모듈 예시이며, 다른 모듈과 선택에 따라 결과가 달라집니다.'),el('p','native-source','기본판 p.12–13,16,19,23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));const controller=loopScene(root,screen,playbackDuration,draw,{chapters:beats.map(b=>b.start),endGap:700});return root}
+const nav=el('div','ae-scene-navigation');const prev=button('‹ 이전',()=>controller.seekChapter(-1)),next=button('다음 ›',()=>controller.seekChapter(1)),toggle=button('재생 / 정지',()=>controller.toggle());nav.append(prev,toggle,next);root.append(stepbar,screen,timeline,nav,cap,el('p','ae-film-note','기본판 예시 · 지도와 5개 진보 트랙, 별도 전술 카드 구역 및 정거장 축소 도해. 산소 분출구와 세관은 실제 모듈 예시이며, 다른 모듈과 선택에 따라 결과가 달라집니다.'),el('p','native-source','기본판 p.12–13,16,19,23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));const controller=loopScene(root,screen,playbackDuration,draw,{chapters:beats.map(b=>b.start),endGap:1400,paceAt});return root}
 
 globalThis.AE_RETURN_FILM=Object.freeze({render,renderFull});
 })();
