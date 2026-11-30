@@ -133,16 +133,17 @@ function reuseRule(bridge,route){
   return true;
  }catch{return false}
 }
+function updatePlatformBar(active){$('edit').hidden=active;$('ruleBack').hidden=!active;$('homeReturn').hidden=!active}
 function openRule(route,searchText=''){
  guardBrowserBack();pendingSearch=searchText;requestedRoute=route||GAME.navigation?.defaultRoute||'';session++;showRuleStatus('');
  returnFocus=document.activeElement;returnFolder=$('folder').open?openFolder:null;if($('folder').open)$('folder').close();
- ruleUrl=ruleTarget(requestedRoute);$('externalRule').href=ruleUrl;$('rulePane').hidden=false;$('shell').inert=true;document.body.classList.add('rule-open');
+ ruleUrl=ruleTarget(requestedRoute);$('externalRule').href=ruleUrl;$('rulePane').hidden=false;$('shell').inert=true;document.body.classList.add('rule-open');updatePlatformBar(true);
  if(nav&&reuseRule(nav,requestedRoute)){onRuleReady();}else{nav=null;showLoading();$('ruleFrame').src=ruleUrl;}
  $('homeReturn').focus();
 }
 function closeRuleDialog(all=false){try{const doc=nav?.doc||$('ruleFrame').contentDocument;const dialogs=[...(doc?.querySelectorAll('dialog[open]')||[])];if(!dialogs.length)return false;const ordered=dialogs.reverse();if(all){for(const d of ordered)d.close()}else{const focused=doc.activeElement?.closest('dialog[open]');(focused||ordered[0]).close()}return true}catch{return false}}
 function returnHome(){
- if($('rulePane').hidden)return;closeRuleDialog(true);pendingSearch='';clearRuleTimer();showRuleStatus('');$('ruleLoading').hidden=true;$('rulePane').hidden=true;$('shell').inert=false;document.body.classList.remove('rule-open');
+ if($('rulePane').hidden)return;closeRuleDialog(true);pendingSearch='';clearRuleTimer();showRuleStatus('');$('ruleLoading').hidden=true;$('rulePane').hidden=true;$('shell').inert=false;document.body.classList.remove('rule-open');updatePlatformBar(false);
  if(!nav)$('ruleFrame').src='about:blank';
  if(returnFolder&&folder(returnFolder))showFolder(returnFolder);else if(returnFocus?.isConnected)returnFocus.focus();else $('edit').focus();returnFolder=null
 }
@@ -175,7 +176,7 @@ if(GAME.search?.selector&&GAME.search.route){
  $('homeSearch').addEventListener('submit',e=>{e.preventDefault();if(editing){$('status').textContent='편집을 완료한 후 검색해 주세요.';$('edit').focus();return}const q=$('homeSearchInput').value.trim();if(!q){$('homeSearchInput').focus();return}openRule(GAME.search.route,q)});
 }
 $('ruleBack').onclick=ruleBack;$('homeReturn').onclick=returnHome;$('legacyOpen').onclick=()=>{if(!editing)openRule('')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rulePane').hidden){e.preventDefault();returnHome()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rulePane').hidden&&!document.querySelector('dialog[open]')){e.preventDefault();ruleBack()}});
 
 // Move operations are transactional: never lose a rule shortcut.
 function dragMove(id,origin,to,targetId=null,after=false,slot=null){

@@ -1,0 +1,1 @@
+운영 bghelper.pages.dev 1.4.0 공개 파일 조사. hub.js 및 backup.js는 길이/구문 검사 완료. game-ae.js, manifest.webmanifest, sw.js는 전체 길이 반환. index.html/core.js/styles.css는 반환 제한으로 잘린 참고 조각이며 빌드 또는 복원에 사용 금지. 운영 원본 배포 및 소스 저장 경로 확보 필요.
