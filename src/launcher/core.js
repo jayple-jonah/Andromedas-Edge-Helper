@@ -93,6 +93,7 @@ function drawDrawer(){const ids=findIcons($('appSearch').value);$('drawerCount')
 $('allApps').onclick=()=>{$('appSearch').value='';drawDrawer();$('appDrawer').showModal()};$('closeDrawer').onclick=()=>$('appDrawer').close();$('appSearch').oninput=drawDrawer;
 
 // Keep one same-origin game document alive. Other games may opt out via their manifest.
+let nativeStack=[],nativeRoute=null;
 const RULE_BASE=GAME.ruleBase;let returnFolder=null,returnFocus=null,ruleUrl='',pendingSearch='',session=0,nav=null,requestedRoute='',loadingTimer=null;
 const SESSION_KEY='__helperLauncherSession',HOME_GUARD='__helperLauncherHomeGuard';
 function guardBrowserBack(){try{if(history.state?.[HOME_GUARD])return;history.pushState({...history.state,[HOME_GUARD]:true},'',location.href)}catch{}}
@@ -135,6 +136,8 @@ function reuseRule(bridge,route){
 }
 function updatePlatformBar(active){$('edit').hidden=active;$('ruleBack').hidden=!active;$('homeReturn').hidden=!active}
 function openRule(route,searchText=''){
+ if(!searchText&&BGH_SCREENS.has(GAME.id,route)){openNativeRule(route);return}
+ resetNativeView();
  guardBrowserBack();pendingSearch=searchText;requestedRoute=route||GAME.navigation?.defaultRoute||'';session++;showRuleStatus('');
  returnFocus=document.activeElement;returnFolder=$('folder').open?openFolder:null;if($('folder').open)$('folder').close();
  ruleUrl=ruleTarget(requestedRoute);$('externalRule').href=ruleUrl;$('rulePane').hidden=false;$('shell').inert=true;document.body.classList.add('rule-open');updatePlatformBar(true);
@@ -143,15 +146,15 @@ function openRule(route,searchText=''){
 }
 function closeRuleDialog(all=false){try{const doc=nav?.doc||$('ruleFrame').contentDocument;const dialogs=[...(doc?.querySelectorAll('dialog[open]')||[])];if(!dialogs.length)return false;const ordered=dialogs.reverse();if(all){for(const d of ordered)d.close()}else{const focused=doc.activeElement?.closest('dialog[open]');(focused||ordered[0]).close()}return true}catch{return false}}
 function returnHome(){
- if($('rulePane').hidden)return;closeRuleDialog(true);pendingSearch='';clearRuleTimer();showRuleStatus('');$('ruleLoading').hidden=true;$('rulePane').hidden=true;$('shell').inert=false;document.body.classList.remove('rule-open');updatePlatformBar(false);
+ if($('rulePane').hidden)return;resetNativeView();nativeStack=[];closeRuleDialog(true);pendingSearch='';clearRuleTimer();showRuleStatus('');$('ruleLoading').hidden=true;$('rulePane').hidden=true;$('shell').inert=false;document.body.classList.remove('rule-open');updatePlatformBar(false);
  if(!nav)$('ruleFrame').src='about:blank';
  if(returnFolder&&folder(returnFolder))showFolder(returnFolder);else if(returnFocus?.isConnected)returnFocus.focus();else $('edit').focus();returnFolder=null
 }
 function ruleBack(){
  if($('rulePane').hidden)return;
- if(closeRuleDialog())return;
+ if($('nativeDialog').open){$('nativeDialog').close();return}if(!$('nativeScreen').hidden){nativeBack();return}if(closeRuleDialog())return;
  try{if(nav&&sessionDepth(nav.win.history.state,nav.token)>0){nav.win.history.back();return}}catch{}
- returnHome()
+ if(nativeStack.length){const last=nativeStack.pop();showNative(last.route,last.scroll);return}returnHome()
 }
 function forwardRuleSearch(frame,selector,query){
  try{const doc=frame.contentDocument,field=doc?.querySelector(selector);if(!field||!frame.contentWindow)return false;field.value=query;field.dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));return true}catch{return false}
@@ -163,7 +166,7 @@ function onRuleReady(){
  if(!forwardRuleSearch($('ruleFrame'),GAME.search.selector,query))showRuleStatus('자동 검색 연결을 사용할 수 없습니다. 규칙 화면 검색창에 직접 입력하세요: '+query);
 }
 function onRuleLoad(){
- if($('rulePane').hidden)return;
+ if($('rulePane').hidden||!$('nativeScreen').hidden)return;
  const frame=$('ruleFrame');
  try{if(frame.contentWindow.location.href==='about:blank')return}catch{}
  const bridge=installNavigation(frame);
@@ -326,6 +329,15 @@ if('serviceWorker' in navigator){let controlled=!!navigator.serviceWorker.contro
 
 // Existing shared links such as /#B08-01 still open the exact rule after the launcher is introduced.
 function legacyRoute(hash){try{const id=decodeURIComponent(hash.replace(/^#/,''));return /^[A-Za-z0-9][A-Za-z0-9_-]{0,119}$/.test(id)?id:null}catch{return null}}
+
+function resetNativeView(){const d=$('nativeDialog');if(d.open)d.close();$('nativeScreen').hidden=true;$('ruleFrame').hidden=false;$('legacyStatus').hidden=false;nativeRoute=null}
+function nativePopup(title,fill){const d=$('nativeDialog'),body=$('nativeDialogBody');$('nativeDialogTitle').textContent=title;body.replaceChildren();fill(body);if(!d.open)d.showModal();body.scrollTop=0}
+function showNative(route,scroll=0){closeRuleDialog(true);if($('nativeDialog').open)$('nativeDialog').close();clearRuleTimer();$('ruleLoading').hidden=true;showRuleStatus('');$('rulePane').hidden=false;$('shell').inert=true;document.body.classList.add('rule-open');updatePlatformBar(true);$('ruleFrame').hidden=true;$('legacyStatus').hidden=true;const el=$('nativeScreen');el.hidden=false;nativeRoute=route;el.replaceChildren(BGH_SCREENS.render(GAME.id,route,{go:nativeGo,popup:nativePopup}));el.scrollTop=scroll;el.focus({preventScroll:true})}
+function openNativeRule(route){if($('rulePane').hidden){guardBrowserBack();returnFocus=document.activeElement;returnFolder=$('folder').open?openFolder:null;if($('folder').open)$('folder').close();nativeStack=[]}showNative(route)}
+function nativeGo(route){if($('nativeDialog').open)$('nativeDialog').close();if(nativeRoute)nativeStack.push({route:nativeRoute,scroll:$('nativeScreen').scrollTop});if(BGH_SCREENS.has(GAME.id,route))showNative(route);else{const savedFocus=returnFocus,savedFolder=returnFolder;openRule(route);returnFocus=savedFocus;returnFolder=savedFolder}}
+function nativeBack(){if(nativeStack.length){const prev=nativeStack.pop();showNative(prev.route,prev.scroll)}else returnHome()}
+$('closeNativeDialog').onclick=()=>$('nativeDialog').close();
+
 function followSharedRule(){const route=legacyRoute(location.hash);if(!route)return false;
  // Consume the incoming fragment once, so returning home or refreshing home does not reopen it.
  try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
