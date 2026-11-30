@@ -760,7 +760,7 @@ const groupAt=i=>Math.max(0,groups.findLastIndex(g=>g[1]<=i));
 const indexAt=time=>time>=playbackDuration?beats.length-1:Math.max(0,beats.findIndex(b=>time<b.end));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let mode='overview',overviewFinished=false,detailIndex=0,renderMode='',raf=0,last=0,elapsedScene=0,job=null,visible=false,observed=false;
-let overviewDuration=21000;const overviewGap=1000,focusLead=1000,focusArrival=1000,lightMaxSpeed=260,recognitionHold=1000,noteIgnition=350;
+let overviewDuration=21000;const overviewGap=1000,focusLead=450,focusArrival=500,recognitionHold=120,noteIgnition=75,relayNearMs=320,relayFarMs=225;
 const landing={4:'energy',7:'energy',10:'resource',16:'resource',21:'barge',26:'hand',32:'supply',34:'commerce',38:'cruiserBay',39:'fighterBay',40:'transportBay',41:'scienceBay',43:'cruiserBay',46:'supply',49:'discard'};
 const mod=(x,y,name,sub,color,id)=>'<g data-module="'+id+'"><rect x="'+x+'" y="'+y+'" width="138" height="36" rx="4" fill="#101d24" stroke="'+color+'" stroke-width="1.4"/><path d="M'+(x+4)+' '+(y+2)+'H'+(x+134)+'" stroke="'+color+'" stroke-width="4"/><text x="'+(x+7)+'" y="'+(y+14)+'" class="film-small">'+name+'</text><text x="'+(x+7)+'" y="'+(y+29)+'" class="film-mini">'+sub+'</text>'+'</g>';
 const tokenArt=(id,type)=>'<g data-token="'+id+'">'+(['energy','ice','credit'].includes(type)?'<image href="/components/'+type+'-01.webp" x="-12" y="-12" width="24" height="24" preserveAspectRatio="xMidYMid meet"/>':'<rect x="-10" y="-14" width="20" height="28" rx="3" fill="'+(type==='sustain'?'#347452':'#a84550')+'" stroke="#f7d6c6" stroke-width="1.2"/><path d="M-6 -7H6M-6 -3H6M-6 6H6" stroke="#f5e9e2" stroke-width="1.5"/>')+'</g>';
@@ -851,7 +851,7 @@ function placeNote(beat){
  const [x,y,w,h]=best?.rect||[198,367,202,height];for(const [k,v] of Object.entries({x,y,width:w,height:h}))cueCard.setAttribute(k,v);root.dataset.noteOverlap=String(best?.collision||0);root.dataset.noteText=beat.short;root.dataset.notePosition=x+','+y;
 }
 function applyCues(beat,t,changed,part,clock){
- const current=activeModule(beat),activationAt={reactor:2000,science:2900,treasury:4650,repair:8050,architect:10600,customs:12400};for(const [id,m] of Object.entries(marks)){const handoff=detailHandoffs[beats.indexOf(beat)];const receiving=handoff?.[1]===id&&part==='arrival'&&clock-(job?.lead||focusLead)-(job?.duration||1200)<(job?.handoff||650)*.65;const ready=t>=activationAt[id]&&!receiving&&!(id==='science'&&beat.id==='science'&&part==='focus'&&clock<(job?.travel||650));const state=id===current&&ready?'current':id!==current&&t>=completedAt[id]?'used':'idle';if(m.group.dataset.moduleState!==state){m.group.dataset.moduleState=state;m.group.classList.toggle('ae-cue-current',state==='current');m.group.classList.toggle('ae-cue-used',state==='used');m.check.setAttribute('visibility',state==='used'?'visible':'hidden');}m.ring.setAttribute('visibility',state==='current'||id===current&&beat.kind==='module'?'visible':'hidden');}
+ const current=activeModule(beat),activationAt={reactor:2000,science:2900,treasury:4650,repair:8050,architect:10600,customs:12400};for(const [id,m] of Object.entries(marks)){const handoff=detailHandoffs[beats.indexOf(beat)];const receiving=handoff?.[1]===id&&part==='arrival'&&clock-(job?.lead||focusLead)-(job?.duration||1200)<(job?.handoff||relayNearMs)*.65;const ready=t>=activationAt[id]&&!receiving&&!(id==='science'&&beat.id==='science'&&part==='focus'&&clock<(job?.travel||650));const state=id===current&&ready?'current':id!==current&&t>=completedAt[id]?'used':'idle';if(m.group.dataset.moduleState!==state){m.group.dataset.moduleState=state;m.group.classList.toggle('ae-cue-current',state==='current');m.group.classList.toggle('ae-cue-used',state==='used');m.check.setAttribute('visibility',state==='used'?'visible':'hidden');}m.ring.setAttribute('visibility',state==='current'||id===current&&beat.kind==='module'?'visible':'hidden');}
  for(const [id,m] of Object.entries(marks)){const primary=id===current&&beat.kind==='module'&&m.group.dataset.moduleState==='current';m.group.classList.toggle('ae-cue-primary',primary);m.ring.setAttribute('stroke-width',primary?'2.2':'1.8');m.ring.setAttribute('stroke','#eef7ff');}
  if(!changed)return;
  root.dataset.focusModule=current||'';root.dataset.focusEffect=beat.effect;root.dataset.focusKind=beat.kind;root.dataset.focusTarget=beat.id||'';for(const [id,box] of Object.entries(boxes))box.setAttribute('visibility',mode==='detail'&&beat.kind==='zone'&&beat.id===id?'visible':'hidden');
@@ -900,11 +900,17 @@ function paintRelay(events){
  if(reduced){hideRelay();return;}
  const visible=[];for(const ev of events){const p=clamp(ev.p);if(p<=0||p>=1)continue;for(const [from,to] of ev.edges){if(from===to)continue;const a=relayPoint(from),b=relayPoint(to);if(Math.hypot(a.x-b.x,a.y-b.y)<4)continue;visible.push({a,b,p,from,to,warning:ev.warning===true});}}
  const curve=(a,b,q)=>{const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),bend=Math.min(18,len*.13),nx=len?-dy/len:0,ny=len?dx/len:0;return{x:a.x+dx*q+nx*bend*Math.sin(Math.PI*q),y:a.y+dy*q+ny*bend*Math.sin(Math.PI*q)}};
- for(let i=0;i<relayNodes.length;i++){const n=relayNodes[i],v=visible[i];if(!v){writeAttr(n.g,'opacity','0');continue;}const {a,b}=v,p=v.p,alpha=ease(clamp(v.p/.13))*(1-ease(clamp((v.p-.82)/.18))),c=curve(a,b,p),back=curve(a,b,Math.max(0,p-.13)),mid=curve(a,b,Math.max(0,p-.065));n.g.setAttribute('opacity',String(alpha));const pending=v.from==='center'||v.from==='note',color=v.warning?'#ff555e':pending?'#a5afb7':'#ffffff';const lightState=v.warning?'warning':pending?'pending':'active';if(n.g.dataset.lightState!==lightState){n.g.dataset.lightState=lightState;writeAttr(n.tail,'stroke',color);writeAttr(n.halo,'fill',color);writeAttr(n.core,'fill',color);writeAttr(n.core,'stroke',color);n.tail.style.filter='drop-shadow(0 0 2px '+color+')';n.core.style.filter='drop-shadow(0 0 4px '+color+')';}n.tail.setAttribute('d','M'+back.x+' '+back.y+' Q'+mid.x+' '+mid.y+' '+c.x+' '+c.y);for(const dot of [n.halo,n.core]){dot.setAttribute('cx',c.x);dot.setAttribute('cy',c.y);}n.halo.setAttribute('r',String(6+alpha*5));}
+ for(let i=0;i<relayNodes.length;i++){const n=relayNodes[i],v=visible[i];if(!v){writeAttr(n.g,'opacity','0');continue;}const {a,b}=v,p=relayEase(v.p),alpha=ease(clamp(v.p/.14))*(1-ease(clamp((v.p-.82)/.18))),c=curve(a,b,p),back=curve(a,b,relayEase(Math.max(0,v.p-.18))),mid=curve(a,b,relayEase(Math.max(0,v.p-.09)));n.g.setAttribute('opacity',String(alpha));const pending=v.from==='center'||v.from==='note',color=pending?'#c4c6c9':v.warning?'#ff555e':'#ffffff';const lightState=pending?'pending':v.warning?'warning':'active';if(n.g.dataset.lightState!==lightState){n.g.dataset.lightState=lightState;writeAttr(n.tail,'stroke',color);writeAttr(n.halo,'fill',color);writeAttr(n.core,'fill',color);writeAttr(n.core,'stroke',color);n.tail.style.filter='drop-shadow(0 0 2px '+color+')';n.core.style.filter='drop-shadow(0 0 4px '+color+')';}n.tail.setAttribute('d','M'+back.x+' '+back.y+' Q'+mid.x+' '+mid.y+' '+c.x+' '+c.y);for(const dot of [n.halo,n.core]){dot.setAttribute('cx',c.x);dot.setAttribute('cy',c.y);}n.halo.setAttribute('r',String(6+alpha*5));}
  writeAttr(relayLayer,'data-count',Math.min(visible.length,relayNodes.length));writeAttr(relayLayer,'data-edges',visible.map(v=>v.from+'>'+v.to).join(','));writeAttr(relayLayer,'data-from',[...new Set(visible.map(v=>v.from))].join(','));writeAttr(relayLayer,'data-to',[...new Set(visible.map(v=>v.to))].join(','));
 }
 const edges=(from,...targets)=>targets.map(to=>[from,to]);
-function relayTravel(links,pointFn=relayPoint){return Math.max(650,...links.map(([a,b])=>{const x=pointFn(a),y=pointFn(b);return Math.ceil(Math.hypot(x.x-y.x,x.y-y.y)*1.12/lightMaxSpeed*1000);}));}
+// A short, soft presentation cue. Longer routes finish slightly sooner, independently of other rays.
+function relayEase(p){p=clamp(p);return p+.68*(p*p*(3-2*p)-p)+.12*p*(1-p)}
+function relayPlan(links,pointFn=relayPoint){return links.map(([from,to])=>{const a=pointFn(from),b=pointFn(to),distance=Math.hypot(a.x-b.x,a.y-b.y);return {from,to,distance,ms:Math.round(relayNearMs-(relayNearMs-relayFarMs)*clamp((distance-40)/220))}})}
+function planDuration(plan){return Math.max(0,...plan.map(e=>e.ms))}
+function relayTravel(links,pointFn=relayPoint){return planDuration(relayPlan(links,pointFn))}
+function relayEvents(plan,elapsed,warning=false){return plan.map(e=>({edges:[[e.from,e.to]],p:clamp(elapsed/e.ms),warning}))}
+function recordRelayPlan(plan){writeAttr(root,'data-relay-plan',plan.map(e=>e.from+'>'+e.to+':'+Math.round(e.distance)+'/'+e.ms).join(','))}
 const warningLinks=edges('note','w:damaged','w:empty');
 function setNoteLight(kind,level){const v=String(clamp(level));if(note.dataset.lightState!==kind)note.dataset.lightState=kind;if(note.style.getPropertyValue('--ae-note-light')!==v)note.style.setProperty('--ae-note-light',v);}
 function setWarning(level){const v=clamp(level).toFixed(3);for(const id of ['damaged','empty']){const g=svg.querySelector('[data-module-example="'+id+'"]');if(g.dataset.warningLevel===v)continue;g.style.setProperty('--ae-warning',v);g.style.filter=level>0?'':'none';g.dataset.warningLevel=v;g.dataset.warningOn=String(level>.03);}}
@@ -919,9 +925,9 @@ function buildOverview(){
  let time=0;
  const scene=(label,phase,links,actions=[],options={})=>{
   const begin=time,warning=!!options.warning,hasNote=links.some(e=>e[0]==='note'),ignition=hasNote?noteIgnition:0;
-  const start=begin+ignition,end=start+relayTravel(links,at)+(hasNote?200:0);
-  const motionStart=end+recognitionHold;let finish=motionStart;
-  if(links.length)relayStages.push({start,end,edges:links,warning,holdUntil:motionStart});
+  const plan=relayPlan(links,at),start=begin+ignition,end=start+planDuration(plan);
+  const motionStart=end+(options.warning?720:recognitionHold);let finish=motionStart;
+  if(links.length)relayStages.push({start,end,edges:links,plan,warning,holdUntil:motionStart});
   for(const act of actions){const [id,duration,...coords]=act;const a=motionStart,b=a+duration;finish=Math.max(finish,b);
    if(overviewShips[id]){const i=overviewShips[id].length;overviewShips[id].push([a,b]);const p=point(trail(id,i),1);pts[id]={x:p.x,y:p.y};}
    else if(overviewTokens[id]){overviewTokens[id].push([a,b,...coords]);const p=tokenPoint(id,coords.slice(2));pts[id]={x:p[0],y:p[1]};}
@@ -931,7 +937,7 @@ function buildOverview(){
   const activationEnd=options.handoffs?Math.max(finish,...moduleHandoffs.filter(h=>h.start===finish).map(h=>h.end)):finish;
   if(options.activate)for(const m of options.activate)overviewModules[m]=[end,Infinity];
   if(options.complete)for(const m of options.complete)overviewModules[m][1]=activationEnd+350;
-  time=activationEnd+(actions.length?350:100);overviewScenes.push({begin,end:time,label,phase,warning,ignition,start,arrival:end,holdUntil:motionStart});
+  time=activationEnd+(actions.length?350:options.warning?300:850);overviewScenes.push({begin,end:time,label,phase,warning,ignition,start,arrival:end,holdUntil:motionStart});
   return {begin,start:motionStart,finish,end:time};
  };
  scene('① 함선 배치',1,edges('note','cruiser','fighter','transport'),[['cruiser',1550],['fighter',1550],['transport',1550]],{handoffs:[['cruiser','reactor'],['fighter','treasury'],['transport','repair']]});
@@ -952,12 +958,13 @@ function buildOverview(){
  overviewEnd=time+650;overviewDuration=overviewEnd;
 }
 function overviewRelay(t){
- const events=relayStages.filter(e=>t>=e.start&&t<e.end).map(e=>({...e,p:(t-e.start)/(e.end-e.start)}));for(const h of moduleHandoffs)if(t>=h.start&&t<h.end)events.push({edges:[[h.piece,'m:'+h.module]],p:(t-h.start)/(h.end-h.start)});paintRelay(events);
+ const events=relayStages.filter(e=>t>=e.start&&t<e.end).flatMap(e=>relayEvents(e.plan,t-e.start,e.warning));for(const h of moduleHandoffs)if(t>=h.start&&t<h.end)events.push({edges:[[h.piece,'m:'+h.module]],p:(t-h.start)/(h.end-h.start)});paintRelay(events);
  const scene=overviewScenes.findLast(x=>t>=x.begin);
- const pending=scene&&relayStages.some(e=>e.start===scene.start&&e.edges.some(x=>x[0]==='note'));
- setNoteLight(scene?.warning?'warning':pending?'pending':'',pending&&t<scene.arrival?ease(clamp((t-scene.begin)/noteIgnition)):0);
- const warning=relayStages.find(e=>e.warning);setWarning(t>=warning.end&&t<warning.holdUntil? .65+.35*Math.sin(Math.PI*clamp((t-warning.end)/recognitionHold)):0);
- for(const stage of relayStages){if(t<stage.start||t>stage.holdUntil)continue;const p=clamp((t-stage.start)/(stage.end-stage.start));for(const [,id] of stage.edges){const n=focusNodeMap[id];if(n)setGlow(n,p<1?ease(clamp((p-.8)/.2)):1);}}
+ const stage=scene&&relayStages.find(e=>e.start===scene.start),pending=stage?.edges.some(x=>x[0]==='note');
+ if(stage)recordRelayPlan(stage.plan);
+ setNoteLight(pending?'pending':'',pending&&t<scene.arrival?ease(clamp((t-scene.begin)/noteIgnition))*(1-ease(clamp((t-scene.start)/Math.max(1,scene.arrival-scene.start)))):0);
+ const warning=relayStages.find(e=>e.warning);setWarning(t>=warning.end&&t<warning.holdUntil? .65+.35*Math.sin(Math.PI*clamp((t-warning.end)/Math.max(1,warning.holdUntil-warning.end))):0);
+ for(const stage of relayStages){if(t<stage.start||t>stage.holdUntil)continue;for(const edge of stage.plan){const p=clamp((t-stage.start)/edge.ms),n=focusNodeMap[edge.to];if(n)setGlow(n,p<1?ease(clamp((p-.75)/.25)):1);}}
  for(const h of moduleHandoffs)if(t>=h.start&&t<h.until)setGlow(focusNodeMap[h.piece],.85*(1-ease(clamp((t-h.start)/(h.end-h.start)))));
  root.dataset.relayArrival=String(scene?.arrival||0);root.dataset.motionStart=String(scene?.holdUntil||0);root.dataset.overviewScene=scene?.label||'';
 }
@@ -968,12 +975,12 @@ function detailEdges(beat,idx){const source=detailSources[idx];return edges(!sou
 function detailRelay(beat,idx,part,clock){
  const links=detailEdges(beat,idx),warning=idx===36,hasNote=links.some(e=>e[0]==='note');
  if(reduced||clock===null||part==='hold'){hideRelay();setNoteLight('',0);setWarning(warning?.7:0);return;}
- const ignition=hasNote?noteIgnition:0,travel=job?.travel||650,p=clamp((clock-ignition)/travel),handoff=detailHandoffs[idx],lead=job?.lead||focusLead;
- setNoteLight(warning?'warning':hasNote?'pending':'',hasNote&&clock<ignition+travel?ease(clamp(clock/Math.max(1,ignition))):0);
+ const ignition=hasNote?noteIgnition:0,plan=job?.plan||[],travel=job?.travel||relayNearMs,p=clamp((clock-ignition)/travel),handoff=detailHandoffs[idx],lead=job?.lead||focusLead;
+ setNoteLight(hasNote?'pending':'',hasNote&&clock<ignition+travel?ease(clamp(clock/Math.max(1,ignition)))*(1-ease(p)):0);
  setWarning(warning&&p>=1?.65+.35*Math.sin(Math.PI*clamp((clock-ignition-travel)/recognitionHold)):0);
- if(handoff&&part==='arrival'){const [piece,module]=handoff,q=clamp((clock-lead-(job?.duration||1200))/(job?.handoff||650));paintRelay([{edges:[[piece,'m:'+module]],p:q}]);setGlow(focusNodeMap[piece],.85*(1-ease(q)));return;}
- paintRelay([{edges:links,p,warning}]);
- for(const [from,id] of links){const n=focusNodeMap[id];if(n){const v=+n.dataset.glowLevel||0;setGlow(n,clock<ignition+travel?ease(clamp((p-.8)/.2)):clock<lead?1:Math.max(v,.25));}}
+ if(handoff&&part==='arrival'){const [piece,module]=handoff,q=clamp((clock-lead-(job?.duration||1200))/(job?.handoff||relayNearMs));paintRelay([{edges:[[piece,'m:'+module]],p:q}]);setGlow(focusNodeMap[piece],.85*(1-ease(q)));return;}
+ paintRelay(relayEvents(plan,clock-ignition,warning));
+ for(const edge of plan){const n=focusNodeMap[edge.to],q=clamp((clock-ignition)/edge.ms);if(n){const v=+n.dataset.glowLevel||0;setGlow(n,q<1?ease(clamp((q-.75)/.25)):clock<lead?1:Math.max(v,.25));}}
 }
 function clearOverviewGlow(){hideRelay();setWarning(0);setNoteLight('',0);for(const g of overviewPieces){g.classList.remove('ae-overview-glow','ae-overview-bright');setGlow(g,0);}for(const box of Object.values(boxes))box.setAttribute('visibility','hidden')}
 // Continuous envelope: anticipation, flowing movement, landing and overlapping focus handoff.
@@ -1030,8 +1037,8 @@ function sync(){if(job&&eligible()){if(!raf)raf=requestAnimationFrame(tick)}else
 function tick(now){raf=0;if(!job||!eligible()){sync();return}if(last)elapsedScene+=Math.min(80,Math.max(0,now-last));last=now;const task=job;if(task.type==='overview'){const cycle=overviewDuration+overviewGap;if(elapsedScene>=cycle){overviewCycles+=Math.floor(elapsedScene/cycle);elapsedScene%=cycle;}drawOverview(elapsedScene);}
 else if(task.type==='focus'){const b=beats[detailIndex],done=elapsedScene>=task.lead;draw(detailIndex,b.to,done?'hold':'focus',elapsedScene);if(done){cancel();setStatus();return}}
 else{const b=beats[detailIndex];const lead=task.lead,duration=task.duration;const p=clamp((elapsedScene-lead)/duration);const done=elapsedScene>=lead+duration+focusArrival;draw(detailIndex,b.from+(b.to-b.from)*p,elapsedScene<lead?'before':p<1?'move':done?'hold':'arrival',elapsedScene);if(done){cancel();setStatus();return}}raf=requestAnimationFrame(tick);}
-function startOverview(){cancel();detailFocusIds=[];hideRelay();mode='overview';overviewFinished=false;detailIndex=0;lastGroup=-1;overviewCycles=0;stageStrip.scrollLeft=0;root.dataset.overviewDuration=String(overviewDuration);root.dataset.overviewGap=String(overviewGap);if(reduced){overviewFinished=true;drawOverview(overviewDuration);position.textContent='전체흐름 완료';setStatus();return}drawOverview(0);job={type:'overview'};preparePlaybackAssets();sync()}
-function selectStep(index,back=false){const fromOverview=mode==='overview';cancel();if(fromOverview)clearOverviewGlow();detailFromIds=fromOverview||!detailFocusIds.length?['center']:detailFocusIds.slice();mode='detail';overviewFinished=false;detailIndex=detailSteps.find(i=>i>=index)??detailSteps.at(-1);const b=beats[detailIndex];detailFocusIds=detailIds(b,detailIndex);if(!back&&!reduced&&b.from!==b.to){job={type:'detail',duration:Math.max(1200,(b.motionMs||750)*1.25),lead:focusLead,handoff:650};draw(detailIndex,b.from,'before',0);const links=detailEdges(b,detailIndex);job.travel=relayTravel(links);job.lead=job.travel+(links.some(e=>e[0]==='note')?noteIgnition:0)+recognitionHold;root.dataset.motionLead=String(job.lead);sync()}else if(!back&&!reduced&&detailFromIds.join(',')!==detailFocusIds.join(',')){job={type:'focus',lead:focusLead};draw(detailIndex,b.to,'focus',0);const links=detailEdges(b,detailIndex);job.travel=relayTravel(links);job.lead=job.travel+(links.some(e=>e[0]==='note')?noteIgnition:0)+recognitionHold;sync()}else{draw(detailIndex,b.to,'hold');setStatus()}}
+function startOverview(){cancel();detailFocusIds=[];hideRelay();mode='overview';overviewFinished=false;detailIndex=0;lastGroup=-1;overviewCycles=0;stageStrip.scrollLeft=0;root.dataset.motionVersion='68';root.dataset.overviewDuration=String(overviewDuration);root.dataset.overviewGap=String(overviewGap);if(reduced){overviewFinished=true;drawOverview(overviewDuration);position.textContent='전체흐름 완료';setStatus();return}drawOverview(0);job={type:'overview'};preparePlaybackAssets();sync()}
+function selectStep(index,back=false){const fromOverview=mode==='overview';cancel();if(fromOverview)clearOverviewGlow();detailFromIds=fromOverview||!detailFocusIds.length?['center']:detailFocusIds.slice();mode='detail';overviewFinished=false;detailIndex=detailSteps.find(i=>i>=index)??detailSteps.at(-1);const b=beats[detailIndex];detailFocusIds=detailIds(b,detailIndex);if(!back&&!reduced&&b.from!==b.to){job={type:'detail',duration:Math.max(1200,(b.motionMs||750)*1.25),lead:focusLead,handoff:relayNearMs};draw(detailIndex,b.from,'before',0);const links=detailEdges(b,detailIndex);job.plan=relayPlan(links);recordRelayPlan(job.plan);job.travel=planDuration(job.plan);job.lead=job.travel+(links.some(e=>e[0]==='note')?noteIgnition:0)+(detailIndex===36?720:recognitionHold);root.dataset.motionLead=String(job.lead);sync()}else if(!back&&!reduced&&detailFromIds.join(',')!==detailFocusIds.join(',')){job={type:'focus',lead:focusLead};draw(detailIndex,b.to,'focus',0);const links=detailEdges(b,detailIndex);job.plan=relayPlan(links);recordRelayPlan(job.plan);job.travel=planDuration(job.plan);job.lead=job.travel+(links.some(e=>e[0]==='note')?noteIgnition:0)+(detailIndex===36?720:recognitionHold);sync()}else{draw(detailIndex,b.to,'hold');setStatus()}}
 function go(dir){if(mode==='overview'){selectStep(0);return}if(job&&dir>0)return;const n=detailSteps.indexOf(detailIndex)+dir;if(n<0||n>=detailSteps.length)return;selectStep(detailSteps[n],dir<0)}
 screen.onclick=()=>go(1);screen.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(1)}};
 const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15});
