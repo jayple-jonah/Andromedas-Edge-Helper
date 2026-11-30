@@ -59,7 +59,11 @@
     "/components/moon-planet-06.webp",
     "/components/moon-planet-11.webp",
     "/components/appendix-module-02.webp",
-    "/components/appendix-module-04.webp"
+    "/components/appendix-module-04.webp",
+    "/components/credit-01.webp",
+    "/components/ice-01.webp",
+    "/components/nanocarbon-01.webp",
+    "/components/titanium-01.webp"
   ],
   "legacy": {
     "ruleBase": "/index.html",
