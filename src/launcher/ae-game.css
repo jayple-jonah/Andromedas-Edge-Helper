@@ -103,3 +103,22 @@
 .ae-full-recall .ae-film-screen svg [data-track].ae-cue-result>rect:first-child{fill:#45494b!important;stroke:#f1f7fa!important;stroke-opacity:1!important}
 .ae-full-recall .ae-film-screen svg [data-module-example][data-warning-on=true]>rect:first-child{stroke:#ff555e!important;stroke-opacity:1!important}
 .ae-full-recall .ae-film-screen svg [data-progress]>rect{fill:#79d1ad!important;stroke:#e1ffed!important}
+
+/* v68: high-contrast narration; light leaves the card, never changes its text. */
+.ae-full-recall .ae-scene-note,
+.ae-full-recall .ae-scene-note[data-moving=true],
+.ae-full-recall .ae-scene-note[data-kind=module],
+.ae-full-recall .ae-scene-note[data-layout=overview]{
+ background:#e9eaec;color:#111111;border:1px solid #b5b8bd;
+ box-shadow:0 1px 3px #0003,0 0 10px rgba(185,188,192,calc(var(--ae-note-light,0)*.45));
+}
+.ae-full-recall .ae-scene-note strong,
+.ae-full-recall .ae-scene-note[data-layout=overview] strong,
+.ae-full-recall .ae-scene-note[data-layout=overview][data-light-state=warning] strong,
+.ae-full-recall .ae-scene-note[data-light-state=pending] strong,
+.ae-full-recall .ae-scene-note[data-light-state=warning] strong{
+ background:transparent;color:#111111!important;text-shadow:none;box-shadow:none;
+}
+.ae-full-recall .ae-scene-note span,
+.ae-full-recall .ae-scene-note[data-layout=overview] span{color:#111111;text-shadow:none}
+.ae-full-recall [data-scene-note]{overflow:visible}
