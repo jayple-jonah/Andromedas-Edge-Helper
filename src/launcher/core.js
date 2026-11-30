@@ -146,7 +146,7 @@ function openRule(route,searchText=''){
 }
 function closeRuleDialog(all=false){try{const doc=nav?.doc||$('ruleFrame').contentDocument;const dialogs=[...(doc?.querySelectorAll('dialog[open]')||[])];if(!dialogs.length)return false;const ordered=dialogs.reverse();if(all){for(const d of ordered)d.close()}else{const focused=doc.activeElement?.closest('dialog[open]');(focused||ordered[0]).close()}return true}catch{return false}}
 function returnHome(){
- if($('rulePane').hidden)return;resetNativeView();nativeStack=[];closeRuleDialog(true);pendingSearch='';clearRuleTimer();showRuleStatus('');$('ruleLoading').hidden=true;$('rulePane').hidden=true;$('shell').inert=false;document.body.classList.remove('rule-open');updatePlatformBar(false);
+ if($('rulePane').hidden)return;try{if(location.pathname.startsWith('/g/'+GAME.id+'/r/'))history.replaceState({...history.state,bghNativeRoute:null},'', '/')}catch{}resetNativeView();nativeStack=[];closeRuleDialog(true);pendingSearch='';clearRuleTimer();showRuleStatus('');$('ruleLoading').hidden=true;$('rulePane').hidden=true;$('shell').inert=false;document.body.classList.remove('rule-open');updatePlatformBar(false);
  if(!nav)$('ruleFrame').src='about:blank';
  if(returnFolder&&folder(returnFolder))showFolder(returnFolder);else if(returnFocus?.isConnected)returnFocus.focus();else $('edit').focus();returnFolder=null
 }
@@ -176,7 +176,7 @@ function onRuleLoad(){
 $('ruleFrame').addEventListener('load',onRuleLoad);
 if(GAME.search?.selector&&GAME.search.route){
  $('homeSearch').hidden=false;
- $('homeSearch').addEventListener('submit',e=>{e.preventDefault();if(editing){$('status').textContent='편집을 완료한 후 검색해 주세요.';$('edit').focus();return}const q=$('homeSearchInput').value.trim();if(!q){$('homeSearchInput').focus();return}openRule(GAME.search.route,q)});
+ $('homeSearch').addEventListener('submit',e=>{e.preventDefault();if(editing){$('status').textContent='편집을 완료한 후 검색해 주세요.';$('edit').focus();return}const q=$('homeSearchInput').value.trim();if(!q){$('homeSearchInput').focus();return}const matches=globalThis.AE_NATIVE_RECALL_SEARCH?.find(q)||[];const exact=matches.filter(m=>m.terms.some(t=>t.replace(/\s/g,'').toLowerCase()===q.replace(/\s/g,'').toLowerCase()));if(exact.length===1){openNativeRule(exact[0].route);nativePopup(exact[0].terms[0],body=>{const p=document.createElement('p');p.textContent=exact[0].answer||'해당 단계의 규칙을 확인하세요.';body.append(p)});return}openRule(GAME.search.route,q)});
 }
 $('ruleBack').onclick=ruleBack;$('homeReturn').onclick=returnHome;$('legacyOpen').onclick=()=>{if(!editing)openRule('')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rulePane').hidden&&!document.querySelector('dialog[open]')){e.preventDefault();ruleBack()}});
@@ -332,7 +332,7 @@ function legacyRoute(hash){try{const id=decodeURIComponent(hash.replace(/^#/,'')
 
 function resetNativeView(){const d=$('nativeDialog');if(d.open)d.close();$('nativeScreen').hidden=true;$('ruleFrame').hidden=false;$('legacyStatus').hidden=false;nativeRoute=null}
 function nativePopup(title,fill){const d=$('nativeDialog'),body=$('nativeDialogBody');$('nativeDialogTitle').textContent=title;body.replaceChildren();fill(body);if(!d.open)d.showModal();body.scrollTop=0}
-function showNative(route,scroll=0){closeRuleDialog(true);if($('nativeDialog').open)$('nativeDialog').close();clearRuleTimer();$('ruleLoading').hidden=true;showRuleStatus('');$('rulePane').hidden=false;$('shell').inert=true;document.body.classList.add('rule-open');updatePlatformBar(true);$('ruleFrame').hidden=true;$('legacyStatus').hidden=true;const el=$('nativeScreen');el.hidden=false;nativeRoute=route;el.replaceChildren(BGH_SCREENS.render(GAME.id,route,{go:nativeGo,popup:nativePopup}));el.scrollTop=scroll;el.focus({preventScroll:true})}
+function showNative(route,scroll=0){try{history.replaceState({...history.state,bghNativeRoute:route},'', '/g/'+GAME.id+'/r/'+encodeURIComponent(route))}catch{}closeRuleDialog(true);if($('nativeDialog').open)$('nativeDialog').close();clearRuleTimer();$('ruleLoading').hidden=true;showRuleStatus('');$('rulePane').hidden=false;$('shell').inert=true;document.body.classList.add('rule-open');updatePlatformBar(true);$('ruleFrame').hidden=true;$('legacyStatus').hidden=true;const el=$('nativeScreen');el.hidden=false;nativeRoute=route;el.replaceChildren(BGH_SCREENS.render(GAME.id,route,{go:nativeGo,popup:nativePopup}));el.scrollTop=scroll;el.focus({preventScroll:true})}
 function openNativeRule(route){if($('rulePane').hidden){guardBrowserBack();returnFocus=document.activeElement;returnFolder=$('folder').open?openFolder:null;if($('folder').open)$('folder').close();nativeStack=[]}showNative(route)}
 function nativeGo(route){if($('nativeDialog').open)$('nativeDialog').close();if(nativeRoute)nativeStack.push({route:nativeRoute,scroll:$('nativeScreen').scrollTop});if(BGH_SCREENS.has(GAME.id,route))showNative(route);else{const savedFocus=returnFocus,savedFolder=returnFolder;openRule(route);returnFocus=savedFocus;returnFolder=savedFolder}}
 function nativeBack(){if(nativeStack.length){const prev=nativeStack.pop();showNative(prev.route,prev.scroll)}else returnHome()}
