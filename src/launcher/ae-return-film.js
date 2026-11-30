@@ -785,8 +785,10 @@ ${[['과학','#83cd75'],['산업','#d9ab6e'],['패권','#d47782'],['상업','#e1
 <rect x="5" y="218" width="194" height="34" rx="3" fill="#091119" stroke="#667a88"/>
 <path d="M9 221H195M9 249H195" stroke="#3d596c" stroke-width=".8"/>
 <text x="12" y="231" class="film-mini" style="font-size:10px">승점</text><text x="12" y="243" class="film-mini" style="font-size:8px">트랙 일부</text>
-<svg data-score-art="original-board" x="54" y="222" width="138" height="26" viewBox="2 1 108 20" preserveAspectRatio="xMidYMid meet" overflow="hidden"><image href="/components/board-main-01.webp" x="0" y="0" width="476" height="600" preserveAspectRatio="none"/></svg>
-<g data-score-marker="" transform="translate(65 239)"><path d="M-6 -4H6V4L0 7-6 4Z" fill="#13666e" stroke="#09232c" stroke-width="1.4"/><path d="M-6 -5H6V3L0 5-6 3Z" fill="#79d1ad" stroke="#e1ffed" stroke-width="1.1"/></g></g>
+<g data-score-art="board-inspired-vector">
+<rect x="52" y="221" width="140" height="28" rx="2.5" fill="#080d12" stroke="#7e8e97" stroke-width=".7"/>
+${Array.from({length:6},(_,n)=>{const x=54+n*23,light=n===0||n===5;const d=light?'M'+x+' 223H'+(x+21)+'V244L'+(x+10.5)+' 247L'+x+' 244Z':'M'+x+' 223H'+(x+21)+'V245H'+x+'Z';return '<g data-score-cell="'+n+'"><path d="'+d+'" fill="'+(light?'#f0f3f3':'#151c22')+'" stroke="'+(light?'#c5d0d5':'#5b6770')+'" stroke-width=".8"/><path d="M'+(x+2)+' 225H'+(x+19)+'" stroke="'+(light?'#fff':'#35434c')+'" stroke-width=".7"/><text x="'+(x+10.5)+'" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="800" fill="'+(light?'#172028':'#f5f8fa')+'">'+n+'</text></g>'}).join('')}
+</g><g data-score-marker="" transform="translate(65 239)"><image href="/components/vp-marker-01.webp" x="-6.5" y="-6.5" width="13" height="13" preserveAspectRatio="xMidYMid meet"/></g></g>
 <g data-zone="supply">
 <rect x="203" y="218" width="212" height="34" rx="5" fill="#09151e" stroke="#8196a3" stroke-width="1.1"/>
 <rect x="205" y="220" width="208" height="30" rx="4" fill="#415361" stroke="#a1b3bc" stroke-width=".65"/>
