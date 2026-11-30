@@ -865,28 +865,17 @@ const e1=t<11500?[[351,367],[48,530],2000,2800]:t<18400?[[48,530],[277,479],1150
 move('e2',[351,367],[77,530],2000,2800,t,t>=2000);move('e3',[351,367],[106,530],2900,3100,t,t>=2900);move('ice',[351,367],[183,530],3100,3350,t,t>=3100);svg.querySelector('[data-score-marker]').setAttribute('transform','translate('+(65+23*ease(clamp((t-3350)/150)))+' 239)');const credit=t<12500?[[351,367],[151,530],4650,5100]:[[151,530],[351,367],12500,12950];move('credit',...credit,t,t>=4650&&(t<12950||idx===32&&part!=='hold'));
 move('card',[322,181],[246,530],10600,11400,t,t>=10600);move('sustain',[342,530],[382,181],18900,19700,t,true);svg.querySelector('[data-progress]').setAttribute('transform','translate('+(241+13*ease(clamp((t-12950)/450)))+' 149)');svg.querySelector('[data-track="상업"]').classList.toggle('ae-cue-result',beat.kind==='zone'&&beat.id==='commerce');
 if(mode==='detail'){const ids=beat.kind==='piece'||beat.kind==='pieces'?beat.id.split(','):[];for(const item of overviewPieces){const key=item.dataset.piece||item.dataset.token;const active=ids.includes(key)||item.hasAttribute('data-score-marker')&&(idx===10||idx===12)||item.hasAttribute('data-progress')&&idx===34;item.classList.toggle('ae-detail-glow',active);item.classList.remove('ae-detail-bright');const moving=beat.from!==beat.to;const strength=!active?0:reduced?.28:sceneClock===null||part==='hold'?.28:moving?Math.max(.28,glowEnvelope(job?.lead||focusLead,(job?.lead||focusLead)+(job?.duration||1200),sceneClock)):.28;setGlow(item,detailHandoffs[idx]?.[0]===key&&part==='hold'?0:strength);}detailRelay(beat,idx,part,sceneClock);}updateTimeline(idx);const changed=idx!==ci||renderMode!==mode;applyCues(beat,t,changed,part,sceneClock);if(changed){if(mode==='detail'){cueCard.setAttribute('visibility','visible');placeNote(beat)}else cueCard.setAttribute('visibility','hidden');ci=idx;renderMode=mode;ttl.textContent=beat.title;effect.textContent=beat.effect;desc.textContent=beat.desc;cap.dataset.focusKind=beat.kind;[...stepbar.children].forEach((x,k)=>x.classList.toggle('active',k+1===beat.phase));root.dataset.phase=String(beat.phase)}if(mode==='detail'&&landing[idx]){const targets=idx===38?['launch']:idx===10?['resource','vp']:[landing[idx]];for(const id of targets){const target=boxes[id];if(target)target.setAttribute('visibility',part==='hold'||part==='arrival'||beat.kind==='zone'&&beat.id===id?'visible':'hidden')}}root.dataset.returned=String(count);root.dataset.energyUsed=t>=12400&&t<18900?'1':'0';root.dataset.damage=t>=18100?'removed':'present';}
-const timeline=el('div','ae-stage-timeline'),overviewBtn=button('전체흐름',()=>startOverview()),stageStrip=el('div','ae-stage-strip');overviewBtn.className='ae-overview-button';overviewBtn.setAttribute('aria-label','21초 전체 흐름 반복 보기');stageStrip.setAttribute('role','group');stageStrip.setAttribute('aria-label','회수 단계 선택');const stageButtons=groups.map(([name,start],i)=>{const b=button(name,()=>selectStep(start));b.className='ae-stage-button';b.dataset.stageIndex=String(i);b.dataset.beatStart=String(start);stageStrip.append(b);return b});timeline.append(overviewBtn,stageStrip);
+const timeline=el('div','ae-stage-timeline'),overviewBtn=button('전체흐름',()=>startOverview()),stageStrip=el('div','ae-stage-strip');overviewBtn.className='ae-overview-button';overviewBtn.setAttribute('aria-label','전체 흐름 반복 보기');stageStrip.setAttribute('role','group');stageStrip.setAttribute('aria-label','회수 단계 선택');const stageButtons=groups.map(([name,start],i)=>{const b=button(name,()=>selectStep(start));b.className='ae-stage-button';b.dataset.stageIndex=String(i);b.dataset.beatStart=String(start);stageStrip.append(b);return b});timeline.append(overviewBtn,stageStrip);
 const nav=el('div','ae-scene-navigation');const prev=button('‹ 이전',()=>go(-1)),next=button('다음 ›',()=>go(1)),position=el('span','ae-stage-position');nav.append(prev,position,next);
 const touchLabel=el('span','ae-film-touch-label');screen.append(touchLabel);screen.tabIndex=0;screen.setAttribute('role','button');screen.setAttribute('aria-label','화면을 누르면 다음 장면을 한 번 재생합니다.');
 const overviewLabel=el('span','ae-overview-label');screen.append(overviewLabel);
 let lastGroup=-1,lastMode='';
-function updateTimeline(idx){const group=groupAt(idx),change=group!==lastGroup||mode!==lastMode;overviewBtn.setAttribute('aria-pressed',String(mode==='overview'));if(change){lastGroup=group;lastMode=mode;for(let i=0;i<stageButtons.length;i++){const b=stageButtons[i];b.classList.toggle('current',mode==='detail'&&i===group);b.classList.toggle('past',i<group||overviewFinished&&mode==='overview');b.setAttribute('aria-current',mode==='detail'&&i===group?'step':'false');}if(mode==='detail'){const b=stageButtons[group];const br=b.getBoundingClientRect(),sr=stageStrip.getBoundingClientRect();if(br.left<sr.left)stageStrip.scrollLeft+=br.left-sr.left-3;else if(br.right>sr.right)stageStrip.scrollLeft+=br.right-sr.right+3;}}const end=groups[group+1]?.[1]??beats.length,steps=detailSteps.filter(i=>i>=groups[group][1]&&i<end);position.textContent=mode==='overview'?(overviewFinished?'전체흐름 완료':'전체흐름 · 21초'):(groups[group][0]+' '+(steps.indexOf(idx)+1)+'/'+steps.length);root.dataset.stepCount=String(detailSteps.length);root.dataset.stepIndex=String(detailSteps.indexOf(idx));overviewLabel.hidden=mode!=='overview';overviewLabel.textContent=overviewFinished?'회수 완료':idx<37?'모듈 활성화 · 보상 획득':idx<45?'함선 회수':'정리';}
+function updateTimeline(idx){const group=groupAt(idx),change=group!==lastGroup||mode!==lastMode;overviewBtn.setAttribute('aria-pressed',String(mode==='overview'));if(change){lastGroup=group;lastMode=mode;for(let i=0;i<stageButtons.length;i++){const b=stageButtons[i];b.classList.toggle('current',mode==='detail'&&i===group);b.classList.toggle('past',i<group||overviewFinished&&mode==='overview');b.setAttribute('aria-current',mode==='detail'&&i===group?'step':'false');}if(mode==='detail'){const b=stageButtons[group];const br=b.getBoundingClientRect(),sr=stageStrip.getBoundingClientRect();if(br.left<sr.left)stageStrip.scrollLeft+=br.left-sr.left-3;else if(br.right>sr.right)stageStrip.scrollLeft+=br.right-sr.right+3;}}const end=groups[group+1]?.[1]??beats.length,steps=detailSteps.filter(i=>i>=groups[group][1]&&i<end);position.textContent=mode==='overview'?(overviewFinished?'전체흐름 완료':'전체흐름'):(groups[group][0]+' '+(steps.indexOf(idx)+1)+'/'+steps.length);root.dataset.stepCount=String(detailSteps.length);root.dataset.stepIndex=String(detailSteps.indexOf(idx));overviewLabel.hidden=mode!=='overview';if(mode!=='overview')overviewLabel.textContent='';}
 // Separate overview choreography. Same pieces and path geometry; grouped for an eight-second summary.
-const overviewShips={cruiser:[[1350,2900],[15800,17400]],fighter:[[1500,3050],[15970,17570]],transport:[[1650,3200],[16140,17740]],science:[[3650,4900],[5900,7400],[16310,17910]]};
-const overviewTokens={
- e1:[[3550,5000,351,367,48,530],[8200,9600,48,530,277,479],[18400,19800,277,479,340,367]],
- e2:[[3720,5170,351,367,77,530]],
- e3:[[6550,7950,351,367,106,530]],
- ice:[[6750,8150,351,367,183,530]],
- credit:[[3900,5350,351,367,151,530],[10600,12000,151,530,351,367]],
- card:[[8200,9600,322,181,246,530]],
- sustain:[[18400,19800,342,530,382,181]]
-};
-const overviewModules={reactor:[3050,5900],treasury:[3200,6350],repair:[3350,5450],architect:[7550,10600],science:[5650,10000],customs:[9750,14800]};
-const moduleHandoffs=[{piece:'cruiser',module:'reactor',start:2900,end:3150,until:14500},{piece:'fighter',module:'treasury',start:3050,end:3300,until:14500},{piece:'transport',module:'repair',start:3200,end:3450,until:14500},{piece:'science',module:'architect',start:7400,end:7650,until:14500},{piece:'e1',module:'customs',start:9600,end:9850,until:17300}];
+const overviewShips={cruiser:[],fighter:[],transport:[],science:[]},overviewTokens={e1:[],e2:[],e3:[],ice:[],credit:[],card:[],sustain:[]},overviewModules={},moduleHandoffs=[],overviewGlows={progress:[],score:[]};
 const detailHandoffs={2:['cruiser','reactor'],14:['fighter','treasury'],19:['transport','repair'],24:['science','architect'],29:['e1','customs']};
-
-const overviewGlows={progress:[[13000,13800]],score:[[8300,9100]]};
+const overviewScenes=[],relayStages=[];
+let overviewEnd=0,overviewPhase2=0,overviewPhase3=0,overviewCreditFade=0,overviewDamageAt=0,overviewEnergyAt=0,overviewEnergyEnd=0;
 const overviewPieces=[...svg.querySelectorAll('[data-piece],[data-token]'),svg.querySelector('[data-progress]'),svg.querySelector('[data-score-marker]')];
 // A pooled white light relay: guide the eye from the previous targets to the next.
 const relayCenter={x:210,y:301};
@@ -915,28 +904,56 @@ function setNoteLight(kind,level){const el=mode==='overview'?overviewLabel:note;
 function setWarning(level){for(const id of ['damaged','empty']){const g=svg.querySelector('[data-module-example="'+id+'"]');g.style.setProperty('--ae-warning',String(clamp(level)));g.dataset.warningLevel=clamp(level).toFixed(3);}}
 // Only genuine cause/effect links. New independent actions originate at center;
 // a reward light is copied from its own module while the physical token still moves from supply.
-const relayStages=[
- {start:0,end:900,edges:edges('center','cruiser','fighter','transport')},
- {start:3150,end:3500,edges:edges('m:reactor','e1','e2')},
- {start:3300,end:3850,edges:edges('m:treasury','credit')},
- {start:3450,end:3650,edges:edges('m:repair','science')},
- {start:5170,end:5650,edges:edges('m:reactor','m:science')},
- {start:5650,end:6450,edges:edges('m:science','e3','ice')},
- {start:7650,end:8100,edges:edges('m:architect','card')},
- {start:7200,end:8100,edges:edges('center','e1')},
- {start:7350,end:8250,edges:edges('m:science','score')},
- {start:9850,end:10500,edges:edges('m:customs','credit')},
- {start:12100,end:12900,edges:edges('m:customs','progress')},
- {start:14500,end:15500,edges:edges('center','cruiser','fighter','transport','science')},
- {start:17300,end:18200,edges:edges('center','e1','sustain')}
-];
+function buildOverview(){
+ const pts={note:{x:210,y:20}};
+ for(const tr of tracks){const p=svg.querySelector('[data-trail="'+tr.id+'-0"]').getPointAtLength(0);pts[tr.id]={x:p.x,y:p.y};}
+ for(const [id,xy] of Object.entries({e1:[351,367],e2:[351,367],e3:[351,367],ice:[351,367],credit:[351,367],card:[322,181],sustain:[342,530]})){const p=tokenPoint(id,xy);pts[id]={x:p[0],y:p[1]};}
+ pts.score={x:65,y:239};pts.progress={x:241,y:149};
+ const at=id=>pts[id]||relayPoint(id);
+ let time=0;
+ const scene=(label,phase,links,actions=[],options={})=>{
+  const begin=time,warning=!!options.warning,hasNote=links.some(e=>e[0]==='note'),ignition=hasNote?noteIgnition:0;
+  const start=begin+ignition,end=start+relayTravel(links,at)+(hasNote?200:0);
+  const motionStart=end+recognitionHold;let finish=motionStart;
+  if(links.length)relayStages.push({start,end,edges:links,warning,holdUntil:motionStart});
+  for(const act of actions){const [id,duration,...coords]=act;const a=motionStart,b=a+duration;finish=Math.max(finish,b);
+   if(overviewShips[id]){const i=overviewShips[id].length;overviewShips[id].push([a,b]);const path=svg.querySelector('[data-trail="'+id+'-'+i+'"]'),p=path.getPointAtLength(path.getTotalLength());pts[id]={x:p.x,y:p.y};}
+   else if(overviewTokens[id]){overviewTokens[id].push([a,b,...coords]);const p=tokenPoint(id,coords.slice(2));pts[id]={x:p[0],y:p[1]};}
+   else {overviewGlows[id].push([a,b]);pts[id]=id==='score'?{x:88,y:239}:{x:254,y:149};}
+  }
+  if(options.handoffs)for(const [piece,module] of options.handoffs){const a=finish,b=a+relayTravel([[piece,'m:'+module]],at);moduleHandoffs.push({piece,module,start:a,end:b,until:Infinity});overviewModules[module]=[b,Infinity];}
+  const activationEnd=options.handoffs?Math.max(finish,...moduleHandoffs.filter(h=>h.start===finish).map(h=>h.end)):finish;
+  if(options.activate)for(const m of options.activate)overviewModules[m]=[end,Infinity];
+  if(options.complete)for(const m of options.complete)overviewModules[m][1]=activationEnd+350;
+  time=activationEnd+(actions.length?350:100);overviewScenes.push({begin,end:time,label,phase,warning,ignition,start,arrival:end,holdUntil:motionStart});
+  return {begin,start:motionStart,finish,end:time};
+ };
+ scene('① 함선 배치',1,edges('note','cruiser','fighter','transport'),[['cruiser',1550],['fighter',1550],['transport',1550]],{handoffs:[['cruiser','reactor'],['fighter','treasury'],['transport','repair']]});
+ scene('① 에너지 · 크레딧 획득 / 수리',1,[...edges('m:reactor','e1','e2'),...edges('m:treasury','credit'),...edges('m:repair','science')],[['e1',1450,351,367,48,530],['e2',1450,351,367,77,530],['credit',1450,351,367,151,530],['science',1250]],{complete:['treasury','repair']});
+ overviewPhase2=time;
+ scene('② 산소 분출구 활성화',2,edges('m:reactor','m:science'),[],{activate:['science'],complete:['reactor']});
+ scene('② 도시 보상 · 수리한 함선 배치',2,[...edges('m:science','e3','ice','score'),...edges('note','science')],[['e3',1400,351,367,106,530],['ice',1400,351,367,183,530],['score',850],['science',1500]],{handoffs:[['science','architect']],complete:['science']});
+ const e=scene('② 전술 카드 획득 · 세관 활성화',2,[...edges('m:architect','card'),...edges('note','e1')],[['card',1400,322,181,246,530],['e1',1400,48,530,277,479]],{handoffs:[['e1','customs']],complete:['architect']});overviewEnergyAt=e.finish;
+ const pay=scene('② 크레딧 지불',2,edges('m:customs','credit'),[['credit',1350,151,530,351,367]]);overviewCreditFade=pay.finish+250;
+ scene('② 상업 진보 +1',2,edges('m:customs','progress'),[['progress',900]],{complete:['customs']});
+ scene('활성 불가 · 피해 / 빈 입력 위성',2,warningLinks,[],{warning:true});
+ overviewPhase3=time;
+ const ret=scene('③ 함선 4기 회수',3,edges('note','cruiser','fighter','transport','science'),[['cruiser',1600],['fighter',1600],['transport',1600],['science',1600]]);
+ for(const h of moduleHandoffs)if(h.piece!=='e1')h.until=ret.begin;
+ overviewDamageAt=ret.finish;
+ const clean=scene('③ 사용 에너지 · 지속 카드 정리',3,edges('note','e1','sustain'),[['e1',1450,277,479,340,367],['sustain',1450,342,530,382,181]]);
+ moduleHandoffs.find(h=>h.piece==='e1').until=clean.begin;overviewEnergyEnd=clean.finish;
+ overviewEnd=time+650;overviewDuration=overviewEnd;
+}
 function overviewRelay(t){
  const events=relayStages.filter(e=>t>=e.start&&t<e.end).map(e=>({...e,p:(t-e.start)/(e.end-e.start)}));for(const h of moduleHandoffs)if(t>=h.start&&t<h.end)events.push({edges:[[h.piece,'m:'+h.module]],p:(t-h.start)/(h.end-h.start)});paintRelay(events);
- for(const stage of relayStages){if(t<stage.start||t>stage.end+900)continue;const p=clamp((t-stage.start)/(stage.end-stage.start)),strength=p<1?ease(clamp((p-.30)/.70)):.98*(1-.7*ease(clamp((t-stage.end)/900)));
- for(const [,id] of stage.edges){const n=focusNodeMap[id];if(n)setGlow(n,Math.max(+n.dataset.glowLevel||0,strength));}}
- // A repaired ship is the same piece: carry its light through the pause on the repair barge.
- if(t>=4900&&t<5900){const n=focusNodeMap.science;setGlow(n,Math.max(.35,+n.dataset.glowLevel||0));}
- for(const h of moduleHandoffs){if(t>=h.start&&t<h.until){const n=focusNodeMap[h.piece];setGlow(n,(1-ease(clamp((t-h.start)/(h.end-h.start))))*.85);}}
+ const scene=overviewScenes.findLast(x=>t>=x.begin);
+ const pending=scene&&relayStages.some(e=>e.start===scene.start&&e.edges.some(x=>x[0]==='note'));
+ setNoteLight(scene?.warning?'warning':pending?'pending':'',pending&&t<scene.arrival?ease(clamp((t-scene.begin)/noteIgnition)):0);
+ const warning=relayStages.find(e=>e.warning);setWarning(t>=warning.end&&t<warning.holdUntil? .65+.35*Math.sin(Math.PI*clamp((t-warning.end)/recognitionHold)):0);
+ for(const stage of relayStages){if(t<stage.start||t>stage.holdUntil)continue;const p=clamp((t-stage.start)/(stage.end-stage.start));for(const [,id] of stage.edges){const n=focusNodeMap[id];if(n)setGlow(n,p<1?ease(clamp((p-.8)/.2)):1);}}
+ for(const h of moduleHandoffs)if(t>=h.start&&t<h.until)setGlow(focusNodeMap[h.piece],.85*(1-ease(clamp((t-h.start)/(h.end-h.start)))));
+ root.dataset.relayArrival=String(scene?.arrival||0);root.dataset.motionStart=String(scene?.holdUntil||0);root.dataset.overviewScene=scene?.label||'';
 }
 let detailFocusIds=[],detailFromIds=['center'];
 function detailIds(beat,idx){if(idx===36)return ['w:damaged','w:empty'];if(idx===10)return ['ice','score'];if(idx===12)return ['score'];if(idx===34)return ['progress'];if(beat.kind==='piece'||beat.kind==='pieces')return beat.id.split(',');if(beat.kind==='module')return ['m:'+beat.id];if(beat.kind==='zone')return ['z:'+beat.id];return [];}
@@ -959,21 +976,20 @@ function setGlow(node,v){v=clamp(v);const value=v.toFixed(3);if(node.dataset.glo
 function overviewGlow(node,legs,t,shown=true){const id=node.dataset.piece||node.dataset.token||(node.hasAttribute('data-progress')?'progress':'score');setGlow(node,shown?Math.max(0,...legs.map(([a,b])=>{let v=glowEnvelope(a,b,t);if(t<a){const relay=relayStages.findLast(e=>e.end<=a&&a-e.end<1500&&e.edges.some(edge=>edge[1]===id));if(relay)v*=ease(clamp((t-relay.start)/(relay.end-relay.start)));}return v;})):0);}
 function drawOverview(clock){
  const t=Math.min(clock,overviewDuration),gap=clock>=overviewDuration;
- const phase=t<6500?1:t<14800?2:3;
+ const phase=t<overviewPhase2?1:t<overviewPhase3?2:3;
  // Overview is not a rules execution engine: parallel visuals summarize the legal detailed example.
  mode='overview';root.dataset.mode=mode;root.dataset.overviewClock=String(Math.round(clock));root.dataset.overviewPhase=String(phase);root.dataset.overviewCycle=String(Math.floor(overviewCycles));root.dataset.readingPart=gap?'gap':'overview';root.dataset.phase=String(phase);root.dataset.beat=String(phase===1?1:phase===2?28:37);root.dataset.time=String(Math.round(t));root.dataset.playTime=String(Math.round(t));root.dataset.focusModule='';root.dataset.focusKind='overview';root.dataset.focusEffect='';root.dataset.focusTarget='';
  if(renderMode!=='overview'){clearOverviewGlow();for(const g of overviewPieces)g.classList.remove('ae-cue-piece','ae-cue-flash','ae-detail-glow','ae-detail-bright');ci=-1;renderMode='overview';}
- cueCard.setAttribute('visibility','hidden');let count=0;
- for(const tr of tracks){const legs=overviewShips[tr.id];let p;for(let i=0;i<legs.length;i++){const [a,b]=legs[i],path=svg.querySelector('[data-trail="'+tr.id+'-'+i+'"]');path.setAttribute('opacity',String(.4*ease(clamp((t-a)/280))* (1-ease(clamp((t-b+180)/450)))));if(!p||t>=a)p=point(path,(t-a)/(b-a));}const g=svg.querySelector('[data-piece="'+tr.id+'"]');g.setAttribute('transform','translate('+p.x+' '+p.y+')');overviewGlow(g,legs,t);if(tr.id==='cruiser'){const sh=svg.querySelector('[data-shield]');sh.setAttribute('transform','translate('+p.x+' '+p.y+')');sh.setAttribute('opacity',String(1-clamp((t-17910)/640)));}if(t>=legs.at(-1)[1])count++;}
- for(const [id,legs] of Object.entries(overviewTokens)){let leg=legs[0];for(const l of legs)if(t>=l[0])leg=l;const [a,b,x,y,X,Y]=leg;const alpha=(id==='sustain'?1:ease(clamp((t-(legs[0][0]-1350))/350)))*(id==='credit'?1-ease(clamp((t-12500)/500)):1);move(id,[x,y],[X,Y],a,b,t,alpha>0);const g=svg.querySelector('[data-token="'+id+'"]');g.setAttribute('opacity',String(alpha));overviewGlow(g,legs,t,alpha>0);}
- const marker=svg.querySelector('[data-progress]');marker.setAttribute('transform','translate('+(241+13*ease(clamp((t-13000)/800)))+' 149)');overviewGlow(marker,overviewGlows.progress,t);svg.querySelector('[data-track="상업"]').classList.toggle('ae-cue-result',t>=12000&&t<14800);
- const score=svg.querySelector('[data-score-marker]');score.setAttribute('transform','translate('+(65+23*ease(clamp((t-8300)/800)))+' 239)');overviewGlow(score,overviewGlows.score,t);
+ cueCard.setAttribute('visibility','hidden');const scene=overviewScenes.findLast(x=>t>=x.begin);overviewLabel.hidden=false;const sceneLabel=gap?'회수 완료':scene?.label||'회수 시작';if(overviewLabel.textContent!==sceneLabel)overviewLabel.textContent=sceneLabel;let count=0;
+ for(const tr of tracks){const legs=overviewShips[tr.id];let p;for(let i=0;i<legs.length;i++){const [a,b]=legs[i],path=svg.querySelector('[data-trail="'+tr.id+'-'+i+'"]');path.setAttribute('opacity',String(.4*ease(clamp((t-a)/280))* (1-ease(clamp((t-b+180)/450)))));if(!p||t>=a)p=point(path,(t-a)/(b-a));}const g=svg.querySelector('[data-piece="'+tr.id+'"]');g.setAttribute('transform','translate('+p.x+' '+p.y+')');overviewGlow(g,legs,t);if(tr.id==='cruiser'){const sh=svg.querySelector('[data-shield]');sh.setAttribute('transform','translate('+p.x+' '+p.y+')');sh.setAttribute('opacity',String(1-clamp((t-overviewDamageAt)/640)));}if(t>=legs.at(-1)[1])count++;}
+ for(const [id,legs] of Object.entries(overviewTokens)){let leg=legs[0];for(const l of legs)if(t>=l[0])leg=l;const [a,b,x,y,X,Y]=leg;const alpha=(id==='sustain'?1:ease(clamp((t-(legs[0][0]-1350))/350)))*(id==='credit'?1-ease(clamp((t-overviewCreditFade)/500)):1);move(id,[x,y],[X,Y],a,b,t,alpha>0);const g=svg.querySelector('[data-token="'+id+'"]');g.setAttribute('opacity',String(alpha));overviewGlow(g,legs,t,alpha>0);}
+ const marker=svg.querySelector('[data-progress]');marker.setAttribute('transform','translate('+(241+13*ease(clamp((t-overviewGlows.progress[0][0])/(overviewGlows.progress[0][1]-overviewGlows.progress[0][0]))))+' 149)');overviewGlow(marker,overviewGlows.progress,t);svg.querySelector('[data-track="상업"]').classList.toggle('ae-cue-result',t>=overviewGlows.progress[0][0]-recognitionHold&&t<overviewGlows.progress[0][1]+350);
+ const score=svg.querySelector('[data-score-marker]');score.setAttribute('transform','translate('+(65+23*ease(clamp((t-overviewGlows.score[0][0])/(overviewGlows.score[0][1]-overviewGlows.score[0][0]))))+' 239)');overviewGlow(score,overviewGlows.score,t);
  for(const [id,m] of Object.entries(marks)){const [a,b]=overviewModules[id],state=t<a?'idle':t<b?'current':'used';m.group.dataset.moduleState=state;m.group.classList.toggle('ae-cue-current',state==='current');m.group.classList.toggle('ae-cue-used',state==='used');m.group.classList.remove('ae-cue-primary');m.ring.setAttribute('stroke','#eef7ff');m.ring.setAttribute('visibility',state==='current'?'visible':'hidden');m.check.setAttribute('visibility',state==='used'?'visible':'hidden');}
 
- overviewRelay(t);root.dataset.returned=String(count);root.dataset.energyUsed=t>=9600&&t<19800?'1':'0';root.dataset.damage=t>=18400?'removed':'present';
+ overviewRelay(t);root.dataset.returned=String(count);root.dataset.energyUsed=t>=overviewEnergyAt&&t<overviewEnergyEnd?'1':'0';root.dataset.damage=t>=overviewDamageAt+640?'removed':'present';
  [...stepbar.children].forEach((x,k)=>x.classList.toggle('active',k+1===phase));
- const idx=t<6500?2:t<14800?29:t<18400?38:t<21000?46:51;updateTimeline(idx);
- const label=t<1350?'회수 시작':t<3650?'① 함선 배치':t<6500?'① 수리 → 재배치':t<14800?'② 보상 획득 · 에너지 사용':t<18400?'③ 함선 회수':'③ 정리 · 회수 완료';if(overviewLabel.textContent!==label)overviewLabel.textContent=label;
+ const idx=phase===1?2:phase===2?29:t<overviewEnergyEnd?38:46;updateTimeline(idx);
  if(gap){overviewLabel.textContent='회수 완료';position.textContent='1초 후 다시 재생'}else position.textContent=phase+'/3 · 전체흐름';
 }
 let overviewCycles=0;
@@ -990,7 +1006,7 @@ function go(dir){if(mode==='overview'){selectStep(0);return}if(job&&dir>0)return
 screen.onclick=()=>go(1);screen.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(1)}};
 const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15});
 const controller={refresh(){if(root.isConnected&&!observed){observed=true;io.observe(screen)}else if(!root.isConnected&&observed){observed=false;visible=false;io.unobserve(screen)}sync()}};root.__filmController=controller;
-root.append(stepbar,screen,timeline,nav,cap,el('p','ae-film-note','기본판 예시 · 전체흐름은 21초 요약 후 1초 쉬고 반복합니다. 독립 동작은 중앙에서 회색 안내광이 시작되고, 활성화된 모듈의 보상은 흰빛으로 표시됩니다. 함선·에너지를 놓으면 빛이 모듈로 전달되고 기물은 발광을 멈춥니다. 모듈은 효과가 끝나면 원래 색으로 돌아갑니다. 요약에서 여러 동작을 묶어 보여주며, 단계별 시연은 같은 설명·동작·결과를 한 장면으로 묶은 22개 장면입니다. 함선·에너지는 모듈 위에 놓으며, 위성은 위성 슬롯에 장착합니다. 원소 구체는 이번 회수에서 사용하지 않으며, 빈 입력 위성의 차원문과 손상된 모듈 조립기는 활성화할 수 없습니다.'),el('p','native-source','기본판 p.12–13,16,19,23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));watchScene(controller);startOverview();return root}
+root.append(stepbar,screen,timeline,nav,cap,el('p','ae-film-note','기본판 예시 · 전체흐름은 빛 도착 후 1초간 기물을 강조하고, 완료 후 1초 쉬고 반복합니다. 독립 동작은 설명에서 회색 안내광이 시작되고, 활성화된 모듈의 보상은 흰빛, 활성 불가 대상은 붉은빛으로 표시됩니다. 함선·에너지를 놓으면 빛이 모듈로 전달되고 기물은 발광을 멈춥니다. 모듈은 효과가 끝나면 원래 색으로 돌아갑니다. 요약에서 여러 동작을 묶어 보여주며, 단계별 시연은 같은 설명·동작·결과를 한 장면으로 묶은 22개 장면입니다. 함선·에너지는 모듈 위에 놓으며, 위성은 위성 슬롯에 장착합니다. 원소 구체는 이번 회수에서 사용하지 않으며, 빈 입력 위성의 차원문과 손상된 모듈 조립기는 활성화할 수 없습니다.'),el('p','native-source','기본판 p.12–13,16,19,23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));buildOverview();watchScene(controller);startOverview();return root}
 
 globalThis.AE_RETURN_FILM=Object.freeze({render,renderFull});
 })();
