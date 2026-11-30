@@ -856,17 +856,17 @@ const overviewLabel=el('span','ae-overview-label');screen.append(overviewLabel);
 let lastGroup=-1,lastMode='';
 function updateTimeline(idx){const group=groupAt(idx),change=group!==lastGroup||mode!==lastMode;overviewBtn.setAttribute('aria-pressed',String(mode==='overview'));if(change){lastGroup=group;lastMode=mode;for(let i=0;i<stageButtons.length;i++){const b=stageButtons[i];b.classList.toggle('current',mode==='detail'&&i===group);b.classList.toggle('past',i<group||overviewFinished&&mode==='overview');b.setAttribute('aria-current',mode==='detail'&&i===group?'step':'false');}if(mode==='detail'){const b=stageButtons[group];const br=b.getBoundingClientRect(),sr=stageStrip.getBoundingClientRect();if(br.left<sr.left)stageStrip.scrollLeft+=br.left-sr.left-3;else if(br.right>sr.right)stageStrip.scrollLeft+=br.right-sr.right+3;}}const end=groups[group+1]?.[1]??beats.length;position.textContent=mode==='overview'?(overviewFinished?'전체흐름 완료':'전체흐름 · 8초'):(groups[group][0]+' '+(idx-groups[group][1]+1)+'/'+(end-groups[group][1]));overviewLabel.hidden=mode!=='overview';overviewLabel.textContent=overviewFinished?'회수 완료':idx<37?'모듈 활성화 · 보상 획득':idx<45?'함선 회수':'정리';}
 // Separate overview choreography. Same pieces and path geometry; grouped for an eight-second summary.
-const overviewShips={cruiser:[[750,1650],[5750,6550]],fighter:[[850,1750],[5750,6550]],transport:[[950,1850],[5750,6550]],science:[[2150,2600],[2800,3400],[5750,6550]]};
+const overviewShips={cruiser:[[750,1650],[5750,6550]],fighter:[[850,1750],[5750,6550]],transport:[[950,1850],[5750,6550]],science:[[2050,2500],[2700,3400],[5750,6550]]};
 const overviewTokens={
- e1:[[1850,2550,351,367,48,530],[3500,4100,48,530,277,479],[6650,7300,277,479,340,367]],
- e2:[[1850,2550,351,367,77,530]],
+ e1:[[1850,2450,351,367,48,530],[3500,4100,48,530,277,479],[6650,7300,277,479,340,367]],
+ e2:[[1850,2450,351,367,77,530]],
  e3:[[3050,3650,351,367,106,530]],
  ice:[[3200,3850,351,367,183,530]],
  credit:[[3100,3650,351,367,151,530],[4200,4550,151,530,351,367]],
  card:[[3550,4250,322,181,246,530]],
  sustain:[[6650,7300,342,530,382,181]]
 };
-const overviewModules={reactor:[750,2550],treasury:[850,3650],repair:[950,2600],architect:[2800,4250],science:[2600,3900],customs:[3500,4900]};
+const overviewModules={reactor:[750,2450],treasury:[850,3650],repair:[950,2500],architect:[2700,4250],science:[2500,3900],customs:[3500,4900]};
 const overviewDocks={reactor:[1650,5750],treasury:[1750,5750],repair:[1850,5750],architect:[3400,5750],customs:[4100,6650]};
 const overviewGlows=Object.fromEntries([...Object.entries(overviewShips),...Object.entries(overviewTokens),['progress',[[4600,4900]]]]);
 const overviewPieces=[...svg.querySelectorAll('[data-piece],[data-token]'),svg.querySelector('[data-progress]')];
@@ -874,21 +874,21 @@ function clearOverviewGlow(){for(const g of overviewPieces){g.classList.remove('
 function overviewGlow(node,legs,t,shown=true){let bright=false,weak=false;if(shown)for(const [a,b] of legs){const end=a<2700?2950:a<5000?5450:8000;if(t>=a-220&&t<=end){weak=true;if(t<a||t>=b&&t<b+220)bright=true;}}node.classList.toggle('ae-overview-glow',weak);node.classList.toggle('ae-overview-bright',bright);}
 function drawOverview(clock){
  const t=Math.min(clock,overviewDuration),gap=clock>=overviewDuration;
- const phase=t<2700?1:t<5500?2:3;
+ const phase=t<3000?1:t<5500?2:3;
  // Overview is not a rules execution engine: parallel visuals summarize the legal detailed example.
  mode='overview';root.dataset.mode=mode;root.dataset.overviewClock=String(Math.round(clock));root.dataset.overviewPhase=String(phase);root.dataset.overviewCycle=String(Math.floor(overviewCycles));root.dataset.readingPart=gap?'gap':'overview';root.dataset.phase=String(phase);root.dataset.beat=String(phase===1?1:phase===2?28:37);root.dataset.time=String(Math.round(t));root.dataset.playTime=String(Math.round(t));root.dataset.focusModule='';root.dataset.focusKind='overview';root.dataset.focusEffect='';root.dataset.focusTarget='';
  if(renderMode!=='overview'){clearOverviewGlow();for(const g of overviewPieces)g.classList.remove('ae-cue-piece','ae-cue-flash');ci=-1;renderMode='overview';}
  cueCard.setAttribute('visibility','hidden');let count=0;
  for(const tr of tracks){const legs=overviewShips[tr.id];let p;for(let i=0;i<legs.length;i++){const [a,b]=legs[i],path=svg.querySelector('[data-trail="'+tr.id+'-'+i+'"]');path.setAttribute('opacity',t>a&&t<b?'.4':'0');if(!p||t>=a)p=point(path,(t-a)/(b-a));}const g=svg.querySelector('[data-piece="'+tr.id+'"]');g.setAttribute('transform','translate('+p.x+' '+p.y+')');overviewGlow(g,legs,t);if(tr.id==='cruiser'){const sh=svg.querySelector('[data-shield]');sh.setAttribute('transform','translate('+p.x+' '+p.y+')');sh.setAttribute('opacity',String(1-clamp((t-6550)/180)));}if(t>=legs.at(-1)[1])count++;}
- for(const [id,legs] of Object.entries(overviewTokens)){let leg=legs[0];for(const l of legs)if(t>=l[0])leg=l;const [a,b,x,y,X,Y]=leg;const shown=id==='sustain'||t>=legs[0][0]-220&&(id!=='credit'||t<4550);move(id,[x,y],[X,Y],a,b,t,shown);const g=svg.querySelector('[data-token="'+id+'"]');overviewGlow(g,legs,t,shown);}
+ for(const [id,legs] of Object.entries(overviewTokens)){let leg=legs[0];for(const l of legs)if(t>=l[0])leg=l;const [a,b,x,y,X,Y]=leg;const shown=id==='sustain'||t>=legs[0][0]-220&&(id!=='credit'||t<4770);move(id,[x,y],[X,Y],a,b,t,shown);const g=svg.querySelector('[data-token="'+id+'"]');overviewGlow(g,legs,t,shown);}
  const marker=svg.querySelector('[data-progress]');marker.setAttribute('transform','translate('+(241+13*ease(clamp((t-4600)/300)))+' 149)');overviewGlow(marker,overviewGlows.progress,t);svg.querySelector('[data-track="상업"]').classList.toggle('ae-cue-result',t>=4380&&t<5120);
  svg.querySelector('[data-vp]').textContent=t>=3900?'승점 +1':'승점 +0';
  for(const [id,m] of Object.entries(marks)){const [a,b]=overviewModules[id],state=t<a?'idle':t<b?'current':'used';m.group.dataset.moduleState=state;m.group.classList.toggle('ae-cue-current',state==='current');m.group.classList.toggle('ae-cue-used',state==='used');m.group.classList.remove('ae-cue-primary');m.ring.setAttribute('visibility',state==='current'?'visible':'hidden');m.check.setAttribute('visibility',state==='used'?'visible':'hidden');}
  for(const [id,[a,b]] of Object.entries(overviewDocks))svg.querySelector('[data-dock="'+id+'"]').dataset.dockOccupied=String(t>=a&&t<=b);
  root.dataset.returned=String(count);root.dataset.energyUsed=t>=4100&&t<7300?'1':'0';root.dataset.damage=t>=6730?'removed':'present';
  [...stepbar.children].forEach((x,k)=>x.classList.toggle('active',k+1===phase));
- const idx=t<2700?1:t<5500?28:t<6650?37:t<8000?45:51;updateTimeline(idx);
- overviewLabel.textContent=t<500?'회수 시작':t<2150?'① 함선 배치':t<3000?'수리 → 재배치':t<5500?'② 보상 획득 · 에너지 사용':t<6650?'③ 함선 회수':'③ 정리 · 회수 완료';
+ const idx=t<3000?1:t<5500?28:t<6650?37:t<8000?45:51;updateTimeline(idx);
+ overviewLabel.textContent=t<500?'회수 시작':t<2050?'① 함선 배치':t<3000?'수리 → 재배치':t<5500?'② 보상 획득 · 에너지 사용':t<6650?'③ 함선 회수':'③ 정리 · 회수 완료';
  if(gap){overviewLabel.textContent='회수 완료';position.textContent='1초 후 다시 재생'}else position.textContent=phase+'/3 · 전체흐름';
 }
 let overviewCycles=0;
