@@ -125,7 +125,7 @@ const beats=[
  {
   "from": 2000,
   "to": 2000,
-  "ms": 1880,
+  "ms": 1450,
   "phase": 1,
   "title": "주 반응로",
   "effect": "에너지 +2",
@@ -149,7 +149,7 @@ const beats=[
  {
   "from": 2800,
   "to": 2800,
-  "ms": 1740,
+  "ms": 1200,
   "phase": 1,
   "title": "주 반응로",
   "effect": "에너지 +2",
@@ -185,7 +185,7 @@ const beats=[
  {
   "from": 3100,
   "to": 3100,
-  "ms": 1460,
+  "ms": 1100,
   "phase": 1,
   "title": "산소 분출구",
   "effect": "에너지 +1",
@@ -221,7 +221,7 @@ const beats=[
  {
   "from": 3350,
   "to": 3350,
-  "ms": 1670,
+  "ms": 1000,
   "phase": 1,
   "title": "산소 분출구",
   "effect": "얼음 +1",
@@ -233,7 +233,7 @@ const beats=[
  {
   "from": 3500,
   "to": 3500,
-  "ms": 1600,
+  "ms": 1450,
   "phase": 1,
   "title": "산소 분출구",
   "effect": "승점 +1",
@@ -269,7 +269,7 @@ const beats=[
  {
   "from": 4650,
   "to": 4650,
-  "ms": 1740,
+  "ms": 1350,
   "phase": 1,
   "title": "재무부",
   "effect": "크레딧 +1",
@@ -293,7 +293,7 @@ const beats=[
  {
   "from": 5100,
   "to": 5100,
-  "ms": 1750,
+  "ms": 1500,
   "phase": 1,
   "title": "재무부",
   "effect": "크레딧 +1",
@@ -401,7 +401,7 @@ const beats=[
  {
   "from": 10600,
   "to": 11400,
-  "ms": 750,
+  "ms": 1650,
   "phase": 1,
   "title": "설계자",
   "effect": "카드 획득",
@@ -413,7 +413,7 @@ const beats=[
  {
   "from": 11400,
   "to": 11400,
-  "ms": 1740,
+  "ms": 1000,
   "phase": 1,
   "title": "설계자",
   "effect": "손패 +1",
@@ -449,7 +449,7 @@ const beats=[
  {
   "from": 12400,
   "to": 12400,
-  "ms": 1670,
+  "ms": 1050,
   "phase": 1,
   "title": "세관",
   "effect": "활성화 완료",
@@ -509,7 +509,7 @@ const beats=[
  {
   "from": 13400,
   "to": 13400,
-  "ms": 2090,
+  "ms": 1400,
   "phase": 1,
   "title": "세관",
   "effect": "진보 완료",
@@ -605,7 +605,7 @@ const beats=[
  {
   "from": 17400,
   "to": 18100,
-  "ms": 750,
+  "ms": 1200,
   "phase": 2,
   "title": "방패 피해 제거",
   "effect": "피해 표식 제거",
@@ -653,7 +653,7 @@ const beats=[
  {
   "from": 18900,
   "to": 18900,
-  "ms": 1750,
+  "ms": 1250,
   "phase": 3,
   "title": "사용 에너지 정리",
   "effect": "미사용 에너지 유지",
@@ -689,7 +689,7 @@ const beats=[
  {
   "from": 19700,
   "to": 19700,
-  "ms": 1670,
+  "ms": 1000,
   "phase": 3,
   "title": "지속 카드 정리",
   "effect": "버리기 완료",
@@ -758,7 +758,7 @@ const cueCard=makeSvg('foreignObject',{x:198,y:367,width:202,height:90,'data-sce
 const note=document.createElementNS('http://www.w3.org/1999/xhtml','div');note.setAttribute('class','ae-scene-note');const noteTitle=document.createElementNS('http://www.w3.org/1999/xhtml','strong'),noteBody=document.createElementNS('http://www.w3.org/1999/xhtml','span');note.append(noteTitle,noteBody);cueCard.append(note);overlay.append(cueCard);
 const candidates=[[198,367,202],[198,409,202],[198,218,202],[8,218,202],[8,9,194],[8,116,194],[198,116,202],[8,325,194],[8,412,194],[198,24,202],[8,240,194],[198,310,202],[105,175,202],[198,270,202]];
 const occupied=[...Object.values(moduleRects),focusRects.launch,focusRects.energy,focusRects.resource,focusRects.hand,focusRects.sustained,focusRects.city,focusRects.scrap,focusRects.barge,focusRects.deck,focusRects.discard,focusRects.commerce,focusRects.supply,[8,24,195,180]];
-const overlap=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3]));
+const overlap=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
 const pieceBox=(x,y,r=24)=>[x-r,y-r,r*2,r*2];
 const tokenLegs={e1:[[2000,2800,351,367,48,530],[11500,12400,48,530,277,479],[18400,18900,277,479,340,367]],e2:[[2000,2800,351,367,77,530]],e3:[[2900,3100,351,367,106,530]],ice:[[3100,3350,351,367,183,530]],credit:[[4650,5100,351,367,151,530],[12500,12950,151,530,351,367]],card:[[10600,11400,322,181,246,530]],sustain:[[18900,19700,342,530,382,181]]};
 function protectedRects(beat){
@@ -774,13 +774,13 @@ function protectedRects(beat){
  return result;
 }
 function placeNote(beat){
- const moving=beat.from!==beat.to;const title=beat.title===beat.effect?beat.title:beat.title+' · '+beat.effect;
+ const moving=beat.from!==beat.to;
  noteTitle.textContent=moving?beat.effect:beat.title;noteBody.textContent=beat.short;
  note.dataset.kind=beat.kind;note.dataset.moving=String(moving);
  const bodyLines=Math.max(1,Math.ceil([...beat.short].reduce((n,c)=>n+(/[\u3130-\uD7A3]/.test(c)?1:.55),0)/11.0));
- const height=Math.min(130,Math.max(moving?52:63,34+bodyLines*20));
+ cueCard.setAttribute('width','194');cueCard.setAttribute('height','160');const measured=note.offsetHeight||0;const height=Math.max(moving?54:66,42+bodyLines*21,measured+5);
  const blocked=protectedRects(beat).filter(Boolean);const center=blocked.length?blocked[Math.floor(blocked.length/2)]:[198,367,202,60];
- let best=null;for(const [x,y,w] of candidates){if(y+height>554)continue;const rect=[x,y,w,height];const collision=blocked.reduce((n,b)=>n+overlap(rect,b),0);const clutter=occupied.reduce((n,b)=>n+overlap(rect,b),0);const dist=Math.hypot(x+w/2-center[0]-center[2]/2,y+height/2-center[1]-center[3]/2);const score=collision*10000+clutter*.15+dist*1.7;if(!best||score<best.score)best={rect,score,collision};}
+ let best=null;for(const [x,y,w] of candidates){if(y+height>554)continue;const rect=[x,y,w,height];const collision=blocked.reduce((n,b)=>n+overlap(rect,b),0);const clutter=occupied.reduce((n,b)=>n+overlap(rect,b),0);const dist=Math.hypot(x+w/2-center[0]-center[2]/2,y+height/2-center[1]-center[3]/2);const previous=cueCard.getAttribute('x')==x&&cueCard.getAttribute('y')==y;const score=collision*10000+clutter*.11+dist*2.7-(previous?45:0);if(!best||score<best.score)best={rect,score,collision};}
  const [x,y,w,h]=best?.rect||[198,367,202,height];for(const [k,v] of Object.entries({x,y,width:w,height:h}))cueCard.setAttribute(k,v);root.dataset.noteOverlap=String(best?.collision||0);root.dataset.noteText=beat.short;root.dataset.notePosition=x+','+y;
 }
 function applyCues(beat,t,changed){
