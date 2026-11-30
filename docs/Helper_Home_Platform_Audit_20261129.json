@@ -75,5 +75,26 @@
     "Actual physical touch, cross-page/dock drag, all routes/search/popup/return and PC viewport not fully tested.",
     "Per-card/per-term deep links, free grid position and resize handles, complete content validation, Europa adapter and export/import pending."
   ],
-  "next": "Verify production-independent preview with proper origin, persistence, PC and touch interaction. Refactor portable core and add stable card/term shortcut adapters before any deployment."
+  "next": "Verify production-independent preview with proper origin, persistence, PC and touch interaction. Refactor portable core and add stable card/term shortcut adapters before any deployment.",
+  "followups": [
+    {
+      "date": "2026-11-30",
+      "sourceCommit": "6959baef53ddc25420abc5ceb5fe78d19b3f2788",
+      "sourceBlob": "f9a3c6f354927e4c5a92be2b2be0c9af82a774da",
+      "implementation": [
+        "home layout backup export and two-step import preview/confirmation, undo",
+        "game-specific version envelope, 250000 character import bound, robust own-key and reference validation"
+      ],
+      "tests": {
+        "layoutAndBackupUnit": 18,
+        "inlineScriptSyntax": 43,
+        "readback": true,
+        "browser": "not run"
+      },
+      "preservation": "Only launcher CSS and script modified. main and glossary-setup-v0946 unchanged.",
+      "production": "Not deployed. Cloudflare list reports latest successful production deployment 3e67c9e2-0f5b-426f-9d7d-068540c9512e, different from README; reconcile before deployment.",
+      "branchComparison": "Connector reported home branch diverged: 8 ahead, 82 behind main before this change. Verify ancestry and integrate latest main plus glossary branch before release.",
+      "next": "Real origin preview: test backup restore, persistence, PC, touch and routes. Resolve branch ancestry before integration; portable core and stable individual term/card routes pending."
+    }
+  ]
 }
