@@ -851,9 +851,9 @@ function placeNote(beat){
  let best=null;for(const [x,y,w] of candidates){if(y+height>592)continue;const rect=[x,y,w,height];const collision=blocked.reduce((n,b)=>n+overlap(rect,b),0);const clutter=occupied.reduce((n,b)=>n+overlap(rect,b),0);const dist=Math.hypot(x+w/2-center[0]-center[2]/2,y+height/2-center[1]-center[3]/2);const previous=cueCard.getAttribute('x')==x&&cueCard.getAttribute('y')==y;const score=collision*10000+clutter*.11+dist*2.7-(previous?45:0);if(!best||score<best.score)best={rect,score,collision};}
  const [x,y,w,h]=best?.rect||[198,367,202,height];for(const [k,v] of Object.entries({x,y,width:w,height:h}))cueCard.setAttribute(k,v);root.dataset.noteOverlap=String(best?.collision||0);root.dataset.noteText=beat.short;root.dataset.notePosition=x+','+y;
 }
-function applyCues(beat,t,changed){
- const current=activeModule(beat);for(const [id,m] of Object.entries(marks)){const state=id===current?'current':t>=completedAt[id]?'used':'idle';if(m.group.dataset.moduleState!==state){m.group.dataset.moduleState=state;m.group.classList.toggle('ae-cue-current',state==='current');m.group.classList.toggle('ae-cue-used',state==='used');m.ring.setAttribute('visibility',state==='current'?'visible':'hidden');m.check.setAttribute('visibility',state==='used'?'visible':'hidden');}}
- for(const [id,m] of Object.entries(marks)){const primary=id===current&&beat.kind==='module';m.group.classList.toggle('ae-cue-primary',primary);m.ring.setAttribute('stroke-width',primary?'2.2':'1.8');m.ring.setAttribute('stroke','#eef7ff');}
+function applyCues(beat,t,changed,part,clock){
+ const current=activeModule(beat),activationAt={reactor:2000,science:2900,treasury:4650,repair:8050,architect:10600,customs:12400};for(const [id,m] of Object.entries(marks)){const ready=t>=activationAt[id]&&!(id==='science'&&beat.id==='science'&&part==='focus'&&clock<850);const state=id===current&&ready?'current':id!==current&&t>=completedAt[id]?'used':'idle';if(m.group.dataset.moduleState!==state){m.group.dataset.moduleState=state;m.group.classList.toggle('ae-cue-current',state==='current');m.group.classList.toggle('ae-cue-used',state==='used');m.check.setAttribute('visibility',state==='used'?'visible':'hidden');}m.ring.setAttribute('visibility',state==='current'||id===current&&beat.kind==='module'?'visible':'hidden');}
+ for(const [id,m] of Object.entries(marks)){const primary=id===current&&beat.kind==='module'&&m.group.dataset.moduleState==='current';m.group.classList.toggle('ae-cue-primary',primary);m.ring.setAttribute('stroke-width',primary?'2.2':'1.8');m.ring.setAttribute('stroke','#eef7ff');}
  if(!changed)return;
  root.dataset.focusModule=current||'';root.dataset.focusEffect=beat.effect;root.dataset.focusKind=beat.kind;root.dataset.focusTarget=beat.id||'';for(const [id,box] of Object.entries(boxes))box.setAttribute('visibility',mode==='detail'&&beat.kind==='zone'&&beat.id===id?'visible':'hidden');
  const activePieces=mode==='detail'&&(beat.kind==='piece'||beat.kind==='pieces')?beat.id.split(','):[];for(const item of svg.querySelectorAll('[data-piece],[data-token]')){const active=activePieces.includes(item.dataset.piece||item.dataset.token);item.classList.toggle('ae-cue-piece',active);item.classList.remove('ae-cue-flash');if(active&&!reduced)item.classList.add('ae-cue-flash')}
@@ -866,7 +866,7 @@ function draw(idx,t,part='hold',sceneClock=null){const beat=beats[idx];root.data
 const e1=t<11500?[[351,367],[48,530],2000,2800]:t<18400?[[48,530],[277,479],11500,12400]:[[277,479],[340,367],18400,18900];move('e1',...e1,t,t>=2000);
 move('e2',[351,367],[77,530],2000,2800,t,t>=2000);move('e3',[351,367],[106,530],2900,3100,t,t>=2900);move('ice',[351,367],[183,530],3100,3350,t,t>=3100);svg.querySelector('[data-score-marker]').setAttribute('transform','translate('+(65+23*ease(clamp((t-3350)/150)))+' 239)');const credit=t<12500?[[351,367],[151,530],4650,5100]:[[151,530],[351,367],12500,12950];move('credit',...credit,t,t>=4650&&(t<12950||idx===32&&part!=='hold'));
 move('card',[322,181],[246,530],10600,11400,t,t>=10600);move('sustain',[342,530],[382,181],18900,19700,t,true);svg.querySelector('[data-progress]').setAttribute('transform','translate('+(241+13*ease(clamp((t-12950)/450)))+' 149)');svg.querySelector('[data-track="상업"]').classList.toggle('ae-cue-result',beat.kind==='zone'&&beat.id==='commerce');
-if(mode==='detail'){const ids=beat.kind==='piece'||beat.kind==='pieces'?beat.id.split(','):[];for(const item of overviewPieces){const key=item.dataset.piece||item.dataset.token;const active=ids.includes(key)||item.hasAttribute('data-score-marker')&&idx===12||item.hasAttribute('data-progress')&&idx===34;item.classList.toggle('ae-detail-glow',active);item.classList.remove('ae-detail-bright');const moving=beat.from!==beat.to;const strength=!active?0:reduced?.28:sceneClock===null||part==='hold'?.28:moving?Math.max(.28,glowEnvelope(focusLead,focusLead+(job?.duration||1200),sceneClock)):.28;setGlow(item,strength);}detailRelay(beat,idx,part,sceneClock);}updateDocks(t);updateTimeline(idx);const changed=idx!==ci||renderMode!==mode;applyCues(beat,t,changed);if(changed){if(mode==='detail'){cueCard.setAttribute('visibility','visible');placeNote(beat)}else cueCard.setAttribute('visibility','hidden');ci=idx;renderMode=mode;ttl.textContent=beat.title;effect.textContent=beat.effect;desc.textContent=beat.desc;cap.dataset.focusKind=beat.kind;[...stepbar.children].forEach((x,k)=>x.classList.toggle('active',k+1===beat.phase));root.dataset.phase=String(beat.phase)}if(mode==='detail'&&landing[idx]){const target=boxes[landing[idx]];if(target)target.setAttribute('visibility',part==='hold'||part==='arrival'||beat.kind==='zone'&&beat.id===landing[idx]?'visible':'hidden')}root.dataset.returned=String(count);root.dataset.energyUsed=t>=12400&&t<18900?'1':'0';root.dataset.damage=t>=18100?'removed':'present';}
+if(mode==='detail'){const ids=beat.kind==='piece'||beat.kind==='pieces'?beat.id.split(','):[];for(const item of overviewPieces){const key=item.dataset.piece||item.dataset.token;const active=ids.includes(key)||item.hasAttribute('data-score-marker')&&idx===12||item.hasAttribute('data-progress')&&idx===34;item.classList.toggle('ae-detail-glow',active);item.classList.remove('ae-detail-bright');const moving=beat.from!==beat.to;const strength=!active?0:reduced?.28:sceneClock===null||part==='hold'?.28:moving?Math.max(.28,glowEnvelope(focusLead,focusLead+(job?.duration||1200),sceneClock)):.28;setGlow(item,strength);}detailRelay(beat,idx,part,sceneClock);}updateDocks(t);updateTimeline(idx);const changed=idx!==ci||renderMode!==mode;applyCues(beat,t,changed,part,sceneClock);if(changed){if(mode==='detail'){cueCard.setAttribute('visibility','visible');placeNote(beat)}else cueCard.setAttribute('visibility','hidden');ci=idx;renderMode=mode;ttl.textContent=beat.title;effect.textContent=beat.effect;desc.textContent=beat.desc;cap.dataset.focusKind=beat.kind;[...stepbar.children].forEach((x,k)=>x.classList.toggle('active',k+1===beat.phase));root.dataset.phase=String(beat.phase)}if(mode==='detail'&&landing[idx]){const target=boxes[landing[idx]];if(target)target.setAttribute('visibility',part==='hold'||part==='arrival'||beat.kind==='zone'&&beat.id===landing[idx]?'visible':'hidden')}root.dataset.returned=String(count);root.dataset.energyUsed=t>=12400&&t<18900?'1':'0';root.dataset.damage=t>=18100?'removed':'present';}
 const timeline=el('div','ae-stage-timeline'),overviewBtn=button('전체흐름',()=>startOverview()),stageStrip=el('div','ae-stage-strip');overviewBtn.className='ae-overview-button';overviewBtn.setAttribute('aria-label','21초 전체 흐름 반복 보기');stageStrip.setAttribute('role','group');stageStrip.setAttribute('aria-label','회수 단계 선택');const stageButtons=groups.map(([name,start],i)=>{const b=button(name,()=>selectStep(start));b.className='ae-stage-button';b.dataset.stageIndex=String(i);b.dataset.beatStart=String(start);stageStrip.append(b);return b});timeline.append(overviewBtn,stageStrip);
 const nav=el('div','ae-scene-navigation');const prev=button('‹ 이전',()=>go(-1)),next=button('다음 ›',()=>go(1)),position=el('span','ae-stage-position');nav.append(prev,position,next);
 const touchLabel=el('span','ae-film-touch-label');screen.append(touchLabel);screen.tabIndex=0;screen.setAttribute('role','button');screen.setAttribute('aria-label','화면을 누르면 다음 장면을 한 번 재생합니다.');
@@ -884,7 +884,7 @@ const overviewTokens={
  card:[[8200,9600,322,181,246,530]],
  sustain:[[18400,19800,342,530,382,181]]
 };
-const overviewModules={reactor:[1350,6000],treasury:[1500,6350],repair:[1650,5900],architect:[5900,10600],science:[5170,10000],customs:[7400,14800]};
+const overviewModules={reactor:[2900,5900],treasury:[3050,6350],repair:[3200,5450],architect:[7400,10600],science:[5650,10000],customs:[9600,14800]};
 const overviewDocks={reactor:[2900,15800],treasury:[3050,15970],repair:[3200,16140],architect:[7400,16310],customs:[9600,18400]};
 const overviewGlows={progress:[[13000,13800]],score:[[8300,9100]]};
 const overviewPieces=[...svg.querySelectorAll('[data-piece],[data-token]'),svg.querySelector('[data-progress]'),svg.querySelector('[data-score-marker]')];
@@ -897,51 +897,50 @@ const focusNodeMap=Object.fromEntries(overviewPieces.map(g=>[g.dataset.piece||g.
 function relayPoint(id){
  if(id==='center')return relayCenter;
  const node=focusNodeMap[id];if(node){const m=node.getAttribute('transform')?.match(/translate\(([-.\d]+)[ ,]+([-.\d]+)/);if(m)return{x:+m[1],y:+m[2]};}
- const r=moduleRects[id]||focusRects[id];return r?{x:r[0]+r[2]/2,y:r[1]+r[3]/2}:relayCenter;
+ const r=id.startsWith('m:')?moduleRects[id.slice(2)]:id.startsWith('z:')?focusRects[id.slice(2)]:null;return r?{x:r[0]+r[2]/2,y:r[1]+r[3]/2}:relayCenter;
 }
-const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const nearest=(p,arr)=>arr.reduce((best,v)=>dist(p,v)<dist(p,best)?v:best,arr[0]);
-function relayPairs(from,to){
- const sources=(from.length?from:['center']).map(relayPoint),targets=(to.length?to:['center']).map(relayPoint);
- // Match nearest unused pairs first, then split or merge from/to the closest available point.
- const A=sources.map((p,i)=>({p,i})),B=targets.map((p,i)=>({p,i})),pairs=[];
- while(A.length&&B.length){let ai=0,bi=0,d=Infinity;for(let i=0;i<A.length;i++)for(let j=0;j<B.length;j++){const v=dist(A[i].p,B[j].p);if(v<d){d=v;ai=i;bi=j;}}pairs.push([A.splice(ai,1)[0].p,B.splice(bi,1)[0].p]);}
- for(const {p} of A)pairs.push([p,nearest(p,targets)]);for(const {p} of B)pairs.push([nearest(p,sources),p]);return pairs;
-}
-function hideRelay(){for(const n of relayNodes)n.g.setAttribute('opacity','0');relayLayer.dataset.count='0';}
-function paintRelay(from,to,progress){
- if(reduced||progress<=0||progress>=1){hideRelay();return;}
- const pairs=relayPairs(from,to),p=ease(clamp(progress)),alpha=ease(clamp(progress/.17))*(1-ease(clamp((progress-.75)/.25)));
+// Explicit directed edges, never infer a rule relationship from visual proximity.
+function hideRelay(){for(const n of relayNodes)n.g.setAttribute('opacity','0');relayLayer.dataset.count='0';relayLayer.dataset.edges='';}
+function paintRelay(events){
+ if(reduced){hideRelay();return;}
+ const visible=[];for(const ev of events){const p=clamp(ev.p);if(p<=0||p>=1)continue;for(const [from,to] of ev.edges){if(from===to)continue;const a=relayPoint(from),b=relayPoint(to);if(Math.hypot(a.x-b.x,a.y-b.y)<4)continue;visible.push({a,b,p,from,to});}}
  const curve=(a,b,q)=>{const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy),bend=Math.min(18,len*.13),nx=len?-dy/len:0,ny=len?dx/len:0;return{x:a.x+dx*q+nx*bend*Math.sin(Math.PI*q),y:a.y+dy*q+ny*bend*Math.sin(Math.PI*q)}};
- for(let i=0;i<relayNodes.length;i++){const n=relayNodes[i],pair=pairs[i];if(!pair){n.g.setAttribute('opacity','0');continue;}const [a,b]=pair,c=curve(a,b,p),back=curve(a,b,Math.max(0,p-.11)),mid=curve(a,b,Math.max(0,p-.055));n.g.setAttribute('opacity',String(alpha));n.tail.setAttribute('d','M'+back.x+' '+back.y+' Q'+mid.x+' '+mid.y+' '+c.x+' '+c.y);for(const dot of [n.halo,n.core]){dot.setAttribute('cx',c.x);dot.setAttribute('cy',c.y);}n.halo.setAttribute('r',String(6+alpha*4));}
- relayLayer.dataset.count=String(pairs.length);relayLayer.dataset.progress=progress.toFixed(3);
+ for(let i=0;i<relayNodes.length;i++){const n=relayNodes[i],v=visible[i];if(!v){n.g.setAttribute('opacity','0');continue;}const {a,b}=v,p=ease(v.p),alpha=ease(clamp(v.p/.13))*(1-ease(clamp((v.p-.82)/.18))),c=curve(a,b,p),back=curve(a,b,Math.max(0,p-.13)),mid=curve(a,b,Math.max(0,p-.065));n.g.setAttribute('opacity',String(alpha));n.tail.setAttribute('d','M'+back.x+' '+back.y+' Q'+mid.x+' '+mid.y+' '+c.x+' '+c.y);for(const dot of [n.halo,n.core]){dot.setAttribute('cx',c.x);dot.setAttribute('cy',c.y);}n.halo.setAttribute('r',String(6+alpha*5));}
+ relayLayer.dataset.count=String(Math.min(visible.length,relayNodes.length));relayLayer.dataset.edges=visible.map(v=>v.from+'>'+v.to).join(',');relayLayer.dataset.from=[...new Set(visible.map(v=>v.from))].join(',');relayLayer.dataset.to=[...new Set(visible.map(v=>v.to))].join(',');
 }
-// The relay precedes each physical action; retain nearby sources for splitting and merging.
+const edges=(from,...targets)=>targets.map(to=>[from,to]);
+// Only genuine cause/effect links. New independent actions originate at center;
+// a reward light is copied from its own module while the physical token still moves from supply.
 const relayStages=[
- {start:0,end:650,ids:['cruiser','fighter','transport']},
- {start:2050,end:3050,ids:['science','e1','e2','credit']},
- {start:4450,end:5450,ids:['science','e3','ice']},
- {start:6750,end:7750,ids:['e1','card','score']},
- {start:9400,end:10400,ids:['credit']},
- {start:11800,end:12800,ids:['progress']},
- {start:14500,end:15500,ids:['cruiser','fighter','transport','science']},
- {start:17250,end:18250,ids:['e1','sustain']}
+ {start:0,end:900,edges:edges('center','cruiser','fighter','transport')},
+ {start:2900,end:3500,edges:edges('m:reactor','e1','e2')},
+ {start:3050,end:3850,edges:edges('m:treasury','credit')},
+ {start:3200,end:3650,edges:edges('m:repair','science')},
+ {start:5170,end:5650,edges:edges('m:reactor','m:science')},
+ {start:5650,end:6050,edges:edges('m:science','e3','ice')},
+ {start:7400,end:8100,edges:edges('m:architect','card')},
+ {start:7200,end:8100,edges:edges('center','e1')},
+ {start:7350,end:8250,edges:edges('m:science','score')},
+ {start:9700,end:10500,edges:edges('m:customs','credit')},
+ {start:12100,end:12900,edges:edges('m:customs','progress')},
+ {start:14500,end:15500,edges:edges('center','cruiser','fighter','transport','science')},
+ {start:17300,end:18200,edges:edges('center','e1','sustain')}
 ];
 function overviewRelay(t){
- const i=relayStages.findLastIndex(x=>t>=x.start);if(i<0){hideRelay();return;}const stage=relayStages[i],from=i?relayStages[i-1].ids:['center'];
- const p=clamp((t-stage.start)/(stage.end-stage.start));paintRelay(from,stage.ids,p);
- relayLayer.dataset.from=from.join(',');relayLayer.dataset.to=stage.ids.join(',');
- // Outgoing light fades while incoming light strengthens. Do not light unrelated targets.
- if(p<1){const q=ease(p);for(const id of from){const n=focusNodeMap[id];if(n&&!stage.ids.includes(id))setGlow(n,Math.max(+n.dataset.glowLevel||0,.85*(1-q)));}for(const id of stage.ids){const n=focusNodeMap[id];if(n)setGlow(n,Math.max(+n.dataset.glowLevel||0,.96*ease(clamp((p-.25)/.75))));}}
- else if(t<stage.end+650){for(const id of stage.ids){const n=focusNodeMap[id];if(n)setGlow(n,Math.max(+n.dataset.glowLevel||0,.98*(1-.5*ease(clamp((t-stage.end)/650)))));}}
+ const events=relayStages.filter(e=>t>=e.start&&t<e.end).map(e=>({...e,p:(t-e.start)/(e.end-e.start)}));paintRelay(events);
+ for(const stage of relayStages){if(t<stage.start||t>stage.end+900)continue;const p=clamp((t-stage.start)/(stage.end-stage.start)),strength=p<1?ease(clamp((p-.30)/.70)):.98*(1-.7*ease(clamp((t-stage.end)/900)));
+ for(const [,id] of stage.edges){const n=focusNodeMap[id];if(n)setGlow(n,Math.max(+n.dataset.glowLevel||0,strength));}}
+ // A repaired ship is the same piece: carry its light through the pause on the repair barge.
+ if(t>=4900&&t<5900){const n=focusNodeMap.science;setGlow(n,Math.max(.35,+n.dataset.glowLevel||0));}
 }
 let detailFocusIds=[],detailFromIds=['center'];
-function detailIds(beat,idx){if(idx===12)return ['score'];if(idx===34)return ['progress'];if(beat.kind==='piece'||beat.kind==='pieces')return beat.id.split(',');if(beat.kind==='module'||beat.kind==='zone')return [beat.id];return [activeModule(beat)||'center'];}
+function detailIds(beat,idx){if(idx===12)return ['score'];if(idx===34)return ['progress'];if(beat.kind==='piece'||beat.kind==='pieces')return beat.id.split(',');if(beat.kind==='module')return ['m:'+beat.id];if(beat.kind==='zone')return ['z:'+beat.id];return [];}
+const detailSources={3:'cruiser',4:'m:reactor',5:'e1',6:'m:reactor',7:'m:science',8:'e3',9:'m:science',10:'m:science',11:'ice',12:'m:science',15:'fighter',16:'m:treasury',17:'credit',20:'m:repair',21:'m:repair',22:'science',24:'science',25:'science',26:'m:architect',27:'card',29:'center',30:'e1',31:'m:customs',32:'m:customs',33:'m:customs',34:'m:customs',35:'progress',42:'z:launch',43:'cruiser',46:'e1',50:'sustain'};
+function detailEdges(beat,idx){return edges(detailSources[idx]||'center',...detailIds(beat,idx));}
 function detailRelay(beat,idx,part,clock){
- const ids=detailIds(beat,idx);if(reduced||clock===null||part==='hold'){hideRelay();return;}
- const p=clamp(clock/850);paintRelay(detailFromIds,ids,p);relayLayer.dataset.from=detailFromIds.join(',');relayLayer.dataset.to=ids.join(',');
- for(const id of detailFromIds){const n=focusNodeMap[id];if(n&&!ids.includes(id))setGlow(n,.65*(1-ease(p)));}
- for(const id of ids){const n=focusNodeMap[id];if(n)setGlow(n,Math.max(+n.dataset.glowLevel||0,ease(p)*.95*(1-.7*ease(clamp((clock-850)/650)))));}
+ const links=detailEdges(beat,idx);if(reduced||clock===null||part==='hold'){hideRelay();return;}
+ const p=clamp(clock/850);paintRelay([{edges:links,p}]);
+ for(const [from,id] of links){const n=focusNodeMap[id];if(n)setGlow(n,Math.max(+n.dataset.glowLevel||0,ease(p)*.98*(1-.7*ease(clamp((clock-850)/650)))));}
 }
 function clearOverviewGlow(){hideRelay();for(const g of overviewPieces){g.classList.remove('ae-overview-glow','ae-overview-bright');setGlow(g,0);}for(const box of Object.values(boxes))box.setAttribute('visibility','hidden')}
 // Continuous envelope: anticipation, flowing movement, landing and overlapping focus handoff.
@@ -959,7 +958,7 @@ function drawOverview(clock){
  for(const [id,legs] of Object.entries(overviewTokens)){let leg=legs[0];for(const l of legs)if(t>=l[0])leg=l;const [a,b,x,y,X,Y]=leg;const alpha=(id==='sustain'?1:ease(clamp((t-(legs[0][0]-1350))/350)))*(id==='credit'?1-ease(clamp((t-12500)/500)):1);move(id,[x,y],[X,Y],a,b,t,alpha>0);const g=svg.querySelector('[data-token="'+id+'"]');g.setAttribute('opacity',String(alpha));overviewGlow(g,legs,t,alpha>0);}
  const marker=svg.querySelector('[data-progress]');marker.setAttribute('transform','translate('+(241+13*ease(clamp((t-13000)/800)))+' 149)');overviewGlow(marker,overviewGlows.progress,t);svg.querySelector('[data-track="상업"]').classList.toggle('ae-cue-result',t>=12000&&t<14800);
  const score=svg.querySelector('[data-score-marker]');score.setAttribute('transform','translate('+(65+23*ease(clamp((t-8300)/800)))+' 239)');overviewGlow(score,overviewGlows.score,t);
- for(const [id,m] of Object.entries(marks)){const [a,b]=overviewModules[id],state=t<a?'idle':t<b?'current':'used';m.group.dataset.moduleState=state;m.group.classList.toggle('ae-cue-current',state==='current');m.group.classList.toggle('ae-cue-used',state==='used');m.group.classList.remove('ae-cue-primary');m.ring.setAttribute('visibility',state==='current'?'visible':'hidden');m.check.setAttribute('visibility',state==='used'?'visible':'hidden');}
+ for(const [id,m] of Object.entries(marks)){const [a,b]=overviewModules[id],state=t<a?'idle':t<b?'current':'used';m.group.dataset.moduleState=state;m.group.classList.toggle('ae-cue-current',state==='current');m.group.classList.toggle('ae-cue-used',state==='used');m.group.classList.remove('ae-cue-primary');m.ring.setAttribute('stroke','#eef7ff');m.ring.setAttribute('visibility',state==='current'?'visible':'hidden');m.check.setAttribute('visibility',state==='used'?'visible':'hidden');}
  for(const [id,[a,b]] of Object.entries(overviewDocks))svg.querySelector('[data-dock="'+id+'"]').dataset.dockOccupied=String(t>=a&&t<=b);
  overviewRelay(t);root.dataset.returned=String(count);root.dataset.energyUsed=t>=9600&&t<19800?'1':'0';root.dataset.damage=t>=18400?'removed':'present';
  [...stepbar.children].forEach((x,k)=>x.classList.toggle('active',k+1===phase));
@@ -981,7 +980,7 @@ function go(dir){if(mode==='overview'){selectStep(0);return}if(job&&dir>0)return
 screen.onclick=()=>go(1);screen.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(1)}};
 const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15});
 const controller={refresh(){if(root.isConnected&&!observed){observed=true;io.observe(screen)}else if(!root.isConnected&&observed){observed=false;visible=false;io.unobserve(screen)}sync()}};root.__filmController=controller;
-root.append(stepbar,screen,timeline,nav,cap,el('p','ae-film-note','기본판 예시 · 전체흐름은 21초 요약 후 1초 쉬고 반복합니다. 흰빛이 중앙에서 출발해 현재 기물로 나뉘고 다음 기물로 이어집니다. 요약에서 여러 동작을 묶어 보여주며, 정확한 개별 처리 순서는 단계별 시연에서 확인합니다. 열린 도킹에는 함선·에너지를 놓고 원형 위성 슬롯에는 위성을 장착합니다. 차원문에 장착된 위성은 이번 회수에 사용하지 않으며, 손상된 모듈 조립기는 활성화할 수 없습니다.'),el('p','native-source','기본판 p.12–13,16,19,23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));watchScene(controller);startOverview();return root}
+root.append(stepbar,screen,timeline,nav,cap,el('p','ae-film-note','기본판 예시 · 전체흐름은 21초 요약 후 1초 쉬고 반복합니다. 독립 동작은 중앙에서 빛이 시작되고, 보상은 해당 모듈에서 빛이 나옵니다. 함선·에너지 도착 시 모듈이 밝아지며 효과가 끝나면 원래 색으로 돌아갑니다. 요약에서 여러 동작을 묶어 보여주며, 정확한 개별 처리 순서는 단계별 시연에서 확인합니다. 열린 도킹에는 함선·에너지를 놓고 원형 위성 슬롯에는 위성을 장착합니다. 차원문에 장착된 위성은 이번 회수에 사용하지 않으며, 손상된 모듈 조립기는 활성화할 수 없습니다.'),el('p','native-source','기본판 p.12–13,16,19,23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));watchScene(controller);startOverview();return root}
 
 globalThis.AE_RETURN_FILM=Object.freeze({render,renderFull});
 })();
