@@ -47,7 +47,9 @@
     "/components/concept-core-modules.webp",
     "/components/concept-moon-input.webp",
     "/components/concept-moon-half.webp",
-    "/components/concept-module-anatomy.webp"
+    "/components/concept-module-anatomy.webp",
+    "/components/cruiser-01.webp",
+    "/components/damage-01.webp"
   ],
   "legacy": {
     "ruleBase": "/index.html",
