@@ -40,3 +40,6 @@
 
 /* v47: grouped overview choreography, two brief white accents and quiet residual glow. */
 .ae-full-recall[data-mode=overview] .ae-overview-glow{filter:drop-shadow(0 0 1.6px #fff9)}.ae-full-recall[data-mode=overview] .ae-overview-glow.ae-overview-bright{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 1.5px #fff)}.ae-full-recall[data-mode=overview] .ae-overview-label{font-size:11px;padding:4px 7px}.ae-full-recall[data-mode=overview] .ae-film-touch-label{background:#182c39db;color:#edf4f6;padding:2px 4px;border-radius:3px}
+
+/* v53: one-second recognition windows, independent of motion. */
+.ae-full-recall[data-mode=detail] .ae-cue-flash{animation:none}.ae-full-recall[data-mode=detail] .ae-detail-glow{filter:drop-shadow(0 0 1.8px #ffffffaa)}.ae-full-recall[data-mode=detail] .ae-detail-glow.ae-detail-bright{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 1.5px #fff)}.ae-full-recall[data-mode=detail][data-reading-part=arrival] [data-cue-target][visibility=visible]{stroke-width:2.2;opacity:1}
