@@ -878,8 +878,8 @@ const overviewShips={cruiser:[[1350,2900],[15800,17400]],fighter:[[1500,3050],[1
 const overviewTokens={
  e1:[[3550,5000,351,367,48,530],[8200,9600,48,530,277,479],[18400,19800,277,479,340,367]],
  e2:[[3720,5170,351,367,77,530]],
- e3:[[6050,7450,351,367,106,530]],
- ice:[[6250,7650,351,367,183,530]],
+ e3:[[6550,7950,351,367,106,530]],
+ ice:[[6750,8150,351,367,183,530]],
  credit:[[3900,5350,351,367,151,530],[10600,12000,151,530,351,367]],
  card:[[8200,9600,322,181,246,530]],
  sustain:[[18400,19800,342,530,382,181]]
@@ -917,7 +917,7 @@ const relayStages=[
  {start:3050,end:3850,edges:edges('m:treasury','credit')},
  {start:3200,end:3650,edges:edges('m:repair','science')},
  {start:5170,end:5650,edges:edges('m:reactor','m:science')},
- {start:5650,end:6050,edges:edges('m:science','e3','ice')},
+ {start:5650,end:6450,edges:edges('m:science','e3','ice')},
  {start:7400,end:8100,edges:edges('m:architect','card')},
  {start:7200,end:8100,edges:edges('center','e1')},
  {start:7350,end:8250,edges:edges('m:science','score')},
@@ -940,13 +940,13 @@ function detailEdges(beat,idx){return edges(detailSources[idx]||'center',...deta
 function detailRelay(beat,idx,part,clock){
  const links=detailEdges(beat,idx);if(reduced||clock===null||part==='hold'){hideRelay();return;}
  const p=clamp(clock/850);paintRelay([{edges:links,p}]);
- for(const [from,id] of links){const n=focusNodeMap[id];if(n)setGlow(n,Math.max(+n.dataset.glowLevel||0,ease(p)*.98*(1-.7*ease(clamp((clock-850)/650)))));}
+ for(const [from,id] of links){const n=focusNodeMap[id];if(n&&from!==id){const v=+n.dataset.glowLevel||0;setGlow(n,p<1?Math.max(v*ease(p),ease(clamp((p-.25)/.75))*.98):Math.max(v,.98*(1-.7*ease(clamp((clock-850)/650)))));}}
 }
 function clearOverviewGlow(){hideRelay();for(const g of overviewPieces){g.classList.remove('ae-overview-glow','ae-overview-bright');setGlow(g,0);}for(const box of Object.values(boxes))box.setAttribute('visibility','hidden')}
 // Continuous envelope: anticipation, flowing movement, landing and overlapping focus handoff.
 function glowEnvelope(a,b,t){const ramp=(x,y)=>ease(clamp((t-x)/(y-x)));const rise=ramp(a-1350,a-650);const travel=1-.70*ramp(a-200,a+Math.min(650,(b-a)*.55));const landing=.70*ramp(b-380,b+220);const tail=1-ramp(b+500,b+1750);return clamp(rise*(travel+landing)*tail);}
 function setGlow(node,v){v=clamp(v);const value=v.toFixed(3);if(node.dataset.glowLevel===value)return;node.dataset.glowLevel=value;node.style.setProperty('--ae-glow-radius',(1+v*5.6).toFixed(2)+'px');node.style.setProperty('--ae-glow-alpha',Math.min(1,v*1.15).toFixed(3));node.style.setProperty('--ae-glow-core',Math.min(1,v*v*1.2).toFixed(3));node.classList.add('ae-continuous-glow');}
-function overviewGlow(node,legs,t,shown=true){setGlow(node,shown?Math.max(0,...legs.map(([a,b])=>glowEnvelope(a,b,t))):0);}
+function overviewGlow(node,legs,t,shown=true){const id=node.dataset.piece||node.dataset.token||(node.hasAttribute('data-progress')?'progress':'score');setGlow(node,shown?Math.max(0,...legs.map(([a,b])=>{let v=glowEnvelope(a,b,t);if(t<a){const relay=relayStages.findLast(e=>e.end<=a&&a-e.end<1500&&e.edges.some(edge=>edge[1]===id));if(relay)v*=ease(clamp((t-relay.start)/(relay.end-relay.start)));}return v;})):0);}
 function drawOverview(clock){
  const t=Math.min(clock,overviewDuration),gap=clock>=overviewDuration;
  const phase=t<6500?1:t<14800?2:3;
