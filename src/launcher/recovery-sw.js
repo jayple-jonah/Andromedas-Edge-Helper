@@ -1,5 +1,5 @@
 /* Recovery candidate: server must first serve legacy rules at root. Keep all user storage and old caches. */
-const CACHE='ae-launcher-recovery-21';
+const CACHE='ae-launcher-recovery-22';
 const KEYS=['/','/index.html','/manifest.webmanifest','/icon-192-v3.png','/icon-512-v3.png','/icon-maskable-192-v3.png','/icon-maskable-512-v3.png','/share-card-v2.jpg'];
 const imagePath=p=>/^\/(components|symbols)\/[a-zA-Z0-9_.-]+\.webp$/.test(p);
 async function installRecovery(){const c=await caches.open(CACHE);for(const p of KEYS){const r=await fetch(new Request(p,{cache:'reload'}));if(!r.ok)throw Error('Recovery fetch failed '+p);if(p==='/'||p==='/index.html'){const body=await r.clone().text();if(!body.includes('id="termSearch"')||body.includes('id="homeSearchInput"'))throw Error('Legacy rules not available '+p)}await c.put(p,r)}await self.skipWaiting()}

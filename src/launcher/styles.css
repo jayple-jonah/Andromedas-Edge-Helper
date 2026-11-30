@@ -34,3 +34,5 @@
 
 /* Compact short screens without shrinking widget action targets or the fixed dock. */
 @media(max-height:700px){#shell{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}.preview-note{display:none}#pageTitle{margin:3px 0 4px}.home-search{margin:5px 0 0}.page-controls{margin:2px 0}.launcher-footer .legacy{min-height:28px;padding-block:2px}#dock{padding:5px 6px 2px}.dock .tile{min-height:60px}.dock .tile .symbol{width:min(100%,45px)}}
+
+.empty-slot-button{width:100%;height:100%;min-height:44px;border:0;background:transparent;color:#a7bed9;font-size:24px;touch-action:pan-y;border-radius:14px}.empty-slot-button:focus-visible{outline:2px solid #f4ce94;outline-offset:-3px}#slotPicker label{display:block;margin:8px 0}#slotPicker select,#slotPicker input{width:100%}#slotAddWidget{width:100%;min-height:44px;margin:4px 0 10px}#slotChoices .widget-choice{min-height:44px}.is-editing .widget-list button{border:1px dashed #a3bad280}.is-editing .home-search button:disabled,.is-editing .legacy:disabled{opacity:.45}
