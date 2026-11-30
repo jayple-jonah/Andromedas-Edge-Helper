@@ -109,7 +109,7 @@
 .ae-full-recall .ae-scene-note[data-moving=true],
 .ae-full-recall .ae-scene-note[data-kind=module],
 .ae-full-recall .ae-scene-note[data-layout=overview]{
- background:#e9eaec;color:#111111;border:1px solid #b5b8bd;
+ background:#cfd1d3;color:#111111;border:1px solid #a7aaad;
  box-shadow:0 1px 3px #0003,0 0 10px rgba(185,188,192,calc(var(--ae-note-light,0)*.45));
 }
 .ae-full-recall .ae-scene-note strong,
@@ -122,3 +122,15 @@
 .ae-full-recall .ae-scene-note span,
 .ae-full-recall .ae-scene-note[data-layout=overview] span{color:#111111;text-shadow:none}
 .ae-full-recall [data-scene-note]{overflow:visible}
+
+/* v70: visibly gray card, red title only for the full warning scene. */
+.ae-full-recall .ae-scene-note[data-warning=true] strong,
+.ae-full-recall .ae-scene-note[data-layout=overview][data-warning=true] strong,
+.ae-full-recall .ae-scene-note[data-layout=overview][data-warning=true][data-light-state=warning] strong{
+ background:#dba4aa;color:#661b24!important;border-radius:3px;
+ text-shadow:none;box-shadow:0 0 8px rgba(196,53,65,calc(var(--ae-note-light,0)*.4));
+}
+.ae-full-recall .ae-scene-note[data-warning=true]{
+ box-shadow:0 1px 3px #0003,0 0 9px rgba(198,53,65,calc(var(--ae-note-light,0)*.28));
+}
+.ae-full-recall .ae-scene-note[data-warning=true] span{color:#111111;text-shadow:none}
