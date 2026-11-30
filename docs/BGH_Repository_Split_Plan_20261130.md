@@ -29,3 +29,6 @@
 
 ## 이관 1차
 신규 비공개 Board-Game-Helper 접근 및 쓰기 권한 확인. AE 전용 CSS·검색 어댑터·게임 패키지 계약을 별도 파일로 추가. 기존 통합 시험판 파일은 복구/이전 검수용으로 유지. 새로운 공통 플랫폼에서 이 커밋을 고정하여 조립한다.
+
+## 1차 검수 완료
+공통 플랫폼의 기준 원본은 https://github.com/jayple-jonah/Board-Game-Helper 로 이전. 게임 패키지는 AE 저장소에서 관리. 검수 원장: https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Repository_Split_Verification_20261130.md . 기존 통합 시험 주소는 두 저장소 조립본(v30)으로 갱신. 기존 소스는 복구용 보존, 운영 변경 없음. 완전 분리/실기기 업데이트/다중 게임 동적 실행은 미완료.
