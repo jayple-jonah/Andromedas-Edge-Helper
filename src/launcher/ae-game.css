@@ -58,3 +58,37 @@
 
 /* v62: fixed narration within the spare module column; no outside duplicate captions. */
 .ae-full-recall .ae-scene-note[data-layout=overview]{padding:5px 5px 6px;gap:5px;border:1px solid #91a8b566;border-radius:5px;background:#172c37eb;box-shadow:none;line-height:1.24;min-height:80px;word-break:keep-all;overflow-wrap:anywhere}.ae-full-recall .ae-scene-note[data-layout=overview] strong{font-size:14px;line-height:1.16;padding:3px 4px;align-self:stretch;text-align:center;background:#dce6e9;color:#182b35!important}.ae-full-recall .ae-scene-note[data-layout=overview] span{font-size:13.5px;line-height:1.29;color:#e3eef3}.ae-full-recall .ae-scene-note[data-layout=overview][data-light-state=warning] strong{background:#f0c3c7;color:#68242b!important}.ae-full-recall .ae-film-touch-label[hidden],.ae-full-recall .ae-overview-label[hidden]{display:none}.ae-full-recall .ae-recall-sources{margin:4px 2px 0;color:var(--app-muted);font-size:11px}.ae-full-recall .ae-recall-sources summary{cursor:pointer;width:fit-content}.ae-full-recall .ae-recall-sources p{margin:4px 0 0}
+
+/* v63: subdued grayscale scenery, selective full-luminance focus. Scoped to the full recall film. */
+.ae-full-recall .ae-film-screen{background:#111315;border-color:#363a3e;box-shadow:none}
+.ae-full-recall .ae-film-screen svg>rect:first-of-type{fill:#151719}
+.ae-full-recall .ae-film-screen svg>rect:nth-of-type(2){opacity:.09}
+.ae-full-recall .ae-film-screen svg [data-zone] text{fill:#777b7e!important;stroke:none;paint-order:normal}
+.ae-full-recall .ae-film-screen svg [data-zone] :is(rect,path)[stroke]:not([stroke="none"]){stroke:#424649;stroke-opacity:.8}
+.ae-full-recall .ae-film-screen svg [data-zone] :is(rect,path)[fill]:not([fill="none"]):not([fill^="url("]){fill:#202326}
+.ae-full-recall .ae-film-screen svg [data-zone=station]>path{fill:#202326}
+.ae-full-recall .ae-film-screen svg [data-zone] image{filter:saturate(.55) brightness(.67)}
+.ae-full-recall .ae-film-screen svg [data-module]:not(.ae-cue-current)>rect:first-child{fill:#232628;stroke:#46494c;stroke-width:1px}
+.ae-full-recall .ae-film-screen svg [data-module]:not(.ae-cue-current)>path{stroke:#505356;stroke-width:2px}
+.ae-full-recall .ae-film-screen svg [data-module].ae-cue-current>rect:first-child{fill:#f0f4f2;stroke:#fff;stroke-opacity:1;stroke-width:1.5px}
+.ae-full-recall .ae-film-screen svg [data-module].ae-cue-current>text{fill:#152630!important;stroke:none}
+.ae-full-recall .ae-film-screen svg [data-module].ae-cue-current>path{stroke:#9ea8ac;stroke-opacity:1}
+.ae-full-recall .ae-film-screen svg [data-module].ae-cue-current>image{filter:none}
+.ae-full-recall .ae-film-screen svg [data-track].ae-cue-result>rect:first-child{fill:#45494b;stroke:#f1f7fa;stroke-opacity:1}
+.ae-full-recall .ae-film-screen svg [data-track].ae-cue-result>text{fill:#fff!important}
+.ae-full-recall .ae-film-screen svg [data-track].ae-cue-result>path,.ae-full-recall .ae-film-screen svg [data-track].ae-cue-result>rect:not(:first-child){stroke:#c5c9cc;stroke-opacity:1}
+.ae-full-recall .ae-film-screen svg [data-progress]>rect{fill:#79d1ad;stroke:#e1ffed}
+.ae-full-recall .ae-film-screen svg [data-progress],.ae-full-recall .ae-film-screen svg [data-score-marker],.ae-full-recall .ae-film-screen svg [data-piece],.ae-full-recall .ae-film-screen svg [data-token]{opacity:var(--ae-piece-opacity,1)}
+.ae-full-recall .ae-film-screen svg [data-score-marker]>image{filter:none}
+.ae-full-recall .ae-film-screen svg [data-module-example][data-warning-on=true]>rect:first-child{stroke:#ff555e;stroke-opacity:1;stroke-width:1.8px}
+.ae-full-recall .ae-film-screen svg [data-module-example][data-warning-on=true]>text{fill:#ffadb2!important}
+.ae-full-recall .ae-film-screen svg [data-module-example][data-warning-on=true]>image{filter:none}
+.ae-full-recall .ae-film-screen svg [data-module-completed]{stroke:#62696a}
+.ae-full-recall .ae-scene-note,.ae-full-recall .ae-scene-note[data-moving=true],.ae-full-recall .ae-scene-note[data-kind=module],.ae-full-recall .ae-scene-note[data-layout=overview]{background:#26282bf5;border:1px solid #696c70;box-shadow:none;color:#c9cbce}
+.ae-full-recall .ae-scene-note strong,.ae-full-recall .ae-scene-note[data-layout=overview] strong{background:#3c3f42;color:#e1e3e4!important}
+.ae-full-recall .ae-scene-note span,.ae-full-recall .ae-scene-note[data-layout=overview] span{color:#c5c8ca}
+.ae-full-recall .ae-scene-note[data-layout=overview][data-light-state=warning] strong{background:#4b3337;color:#f5b7bb!important}
+.ae-full-recall .ae-full-stepbar span,.ae-full-recall .ae-full-stepbar button,.ae-full-recall .ae-stage-button,.ae-full-recall .ae-stage-button.past,.ae-full-recall .ae-overview-button,.ae-full-recall .ae-scene-navigation button,.ae-full-recall .ae-scene-navigation button:first-child{background:#24272a;color:#92969a;border-color:#42464a;box-shadow:none}
+.ae-full-recall .ae-full-stepbar .active{background:#34383b;color:#e6e8e9;border-color:#9a9ea1}
+.ae-full-recall .ae-stage-button.current,.ae-full-recall .ae-overview-button[aria-pressed=true]{background:#e1e4e5;color:#202427;border-color:#c8ccce}
+.ae-full-recall .ae-stage-position,.ae-full-recall .ae-recall-sources{color:#8c9094}
