@@ -78,7 +78,7 @@
 .ae-full-recall .ae-film-screen svg [data-track].ae-cue-result>text{fill:#fff!important}
 .ae-full-recall .ae-film-screen svg [data-track].ae-cue-result>path,.ae-full-recall .ae-film-screen svg [data-track].ae-cue-result>rect:not(:first-child){stroke:#c5c9cc;stroke-opacity:1}
 .ae-full-recall .ae-film-screen svg [data-progress]>rect{fill:#79d1ad;stroke:#e1ffed}
-.ae-full-recall .ae-film-screen svg [data-progress],.ae-full-recall .ae-film-screen svg [data-score-marker],.ae-full-recall .ae-film-screen svg [data-piece],.ae-full-recall .ae-film-screen svg [data-token]{opacity:var(--ae-piece-opacity,1)}
+
 .ae-full-recall .ae-film-screen svg [data-score-marker]>image{filter:none}
 .ae-full-recall .ae-film-screen svg [data-module-example][data-warning-on=true]>rect:first-child{stroke:#ff555e;stroke-opacity:1;stroke-width:1.8px}
 .ae-full-recall .ae-film-screen svg [data-module-example][data-warning-on=true]>text{fill:#ffadb2!important}
@@ -92,3 +92,7 @@
 .ae-full-recall .ae-full-stepbar .active{background:#34383b;color:#e6e8e9;border-color:#9a9ea1}
 .ae-full-recall .ae-stage-button.current,.ae-full-recall .ae-overview-button[aria-pressed=true]{background:#e1e4e5;color:#202427;border-color:#c8ccce}
 .ae-full-recall .ae-stage-position,.ae-full-recall .ae-recall-sources{color:#8c9094}
+
+.ae-full-recall .ae-film-screen svg .ae-continuous-glow{filter:brightness(var(--ae-focus-brightness,.72)) drop-shadow(0 0 var(--ae-glow-radius,1px) rgba(255,255,255,var(--ae-glow-alpha,0))) drop-shadow(0 0 2.4px rgba(255,255,255,var(--ae-glow-core,0)))}
+.ae-full-recall .ae-film-screen svg [data-module-completed]{stroke:#62696a;opacity:.7}
+.ae-full-recall .ae-film-screen svg [data-zone] [data-progress]>rect{fill:#79d1ad;stroke:#e1ffed}
