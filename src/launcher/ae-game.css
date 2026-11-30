@@ -134,3 +134,37 @@
  box-shadow:0 1px 3px #0003,0 0 9px rgba(198,53,65,calc(var(--ae-note-light,0)*.28));
 }
 .ae-full-recall .ae-scene-note[data-warning=true] span{color:#111111;text-shadow:none}
+
+/* v71: one narration row, one board, one seekable playback strip. */
+.ae-full-recall .ae-unified-stage{position:relative;isolation:isolate;min-width:0}
+.ae-full-recall .ae-unified-phasebar{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr) minmax(0,1fr);gap:4px;margin:3px 0 5px;align-items:stretch}
+.ae-full-recall .ae-unified-phasebar[data-active-phase="2"]{grid-template-columns:minmax(0,1fr) minmax(0,3.2fr) minmax(0,1fr)}
+.ae-full-recall .ae-unified-phasebar[data-active-phase="3"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,3.2fr)}
+.ae-full-recall .ae-unified-phase{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:3px;min-width:0;min-height:99px;padding:6px 4px;border:1px solid #72777c;border-radius:6px;background:#34383b;color:#c6c8ca;text-align:center;line-height:1.24;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;box-shadow:none;cursor:pointer}
+.ae-full-recall .ae-unified-phase.past{background:#383c40;color:#a9adb0}
+.ae-full-recall .ae-unified-phase.active{padding:5px 7px;background:#cfd1d3;color:#111;border-color:#a7aaad;text-align:left;box-shadow:0 1px 3px #0003,0 0 10px rgba(185,188,192,calc(var(--ae-note-light,0)*.45))}
+.ae-full-recall .ae-phase-heading{display:block;font-size:12px;font-weight:800;line-height:1.25;color:inherit}
+.ae-full-recall .ae-phase-subtitle{display:block;font-size:11px;color:inherit;font-weight:700;line-height:1.25}
+.ae-full-recall .ae-unified-phase.active .ae-phase-heading{padding-bottom:3px;border-bottom:1px solid #a9adb1}
+.ae-full-recall .ae-unified-phase.active .ae-phase-subtitle{font-size:14px;color:#111;line-height:1.25}
+.ae-full-recall .ae-phase-body{display:block;font-size:12px;font-weight:500;line-height:1.3;color:#111;word-break:keep-all;overflow-wrap:anywhere}
+.ae-full-recall .ae-phase-body[hidden]{display:none!important}
+.ae-full-recall .ae-unified-phase[data-warning=true] .ae-phase-subtitle{background:#dba4aa;color:#661b24;border-radius:3px;padding:2px 4px}
+.ae-full-recall .ae-unified-phase[data-warning=true]{box-shadow:0 1px 3px #0003,0 0 9px rgba(198,53,65,calc(var(--ae-note-light,0)*.28))}
+.ae-full-recall .ae-unified-relay{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:block;z-index:2;pointer-events:none;overflow:visible}
+.ae-full-recall .ae-unified-stage .ae-film-screen svg{max-height:57dvh}
+.ae-full-recall .ae-unified-timeline{display:flex;align-items:center;gap:7px;margin:4px 0 0;min-width:0;min-height:30px}
+.ae-full-recall .ae-unified-play{display:flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;min-height:28px;padding:0;background:#34383b;color:#dce0e2;border:1px solid #696e73;border-radius:5px;font-size:12px;font-weight:700}
+.ae-full-recall .ae-unified-track{position:relative;flex:1;min-width:0;height:30px}
+.ae-full-recall .ae-unified-segments{position:absolute;inset:0;display:flex;gap:2px;align-items:stretch;overflow:visible}
+.ae-full-recall .ae-unified-segment{position:relative;min-width:0;flex-basis:0;min-height:30px;background:transparent;border:0;padding:0;cursor:pointer;border-radius:0;box-shadow:none}
+.ae-full-recall .ae-unified-segment::before{content:"";position:absolute;inset:9px 0;border-radius:2px;background:#555c63;border:1px solid #777e84}
+.ae-full-recall .ae-unified-segment.past::before{background:#8d969b;border-color:#a9b1b5}
+.ae-full-recall .ae-unified-segment.current::before{background:#e0e2e3;border-color:#f3f4f4}
+.ae-full-recall .ae-unified-segment[data-phase="2"]::before{background:#657e7c}
+.ae-full-recall .ae-unified-segment[data-phase="3"]::before{background:#726e7e}
+.ae-full-recall .ae-unified-segment[data-phase="2"].current::before,.ae-full-recall .ae-unified-segment[data-phase="3"].current::before{background:#e0e2e3}
+.ae-full-recall .ae-unified-segment:focus-visible,.ae-full-recall .ae-unified-phase:focus-visible,.ae-full-recall .ae-unified-play:focus-visible{outline:2px solid #cfd1d3;outline-offset:1px}
+.ae-full-recall .ae-unified-playhead{position:absolute;top:5px;bottom:5px;width:2px;left:0;transform:translateX(-50%);border-radius:2px;background:#fff;box-shadow:0 0 0 1px #2229;pointer-events:none;z-index:1}
+.ae-full-recall .ae-unified-rule-button{margin-top:5px;font-size:11px;min-height:28px}
+@media(max-width:350px){.ae-full-recall .ae-unified-phasebar{gap:3px}.ae-full-recall .ae-unified-phase{padding:5px 2px}.ae-full-recall .ae-unified-phase.active{padding:5px}.ae-full-recall .ae-phase-body{font-size:11.5px}.ae-full-recall .ae-unified-phase.active .ae-phase-subtitle{font-size:13px}.ae-full-recall .ae-unified-stage .ae-film-screen svg{max-height:55dvh}}
