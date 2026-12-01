@@ -926,13 +926,23 @@ function buildOverview(){
   const initial=Array.from(new Set(links.map(([from,to])=>from==='note'?to:from))).map(to=>['note',to]);const start=begin+ignition,leadPlan=relayPlan(initial,at),leadEnd=start+planDuration(leadPlan);const downstream=links.filter(([from])=>from!=='note'),plan=relayPlan(downstream,at),end=leadEnd+planDuration(plan);
   const motionStart=end+(options.warning?720:recognitionHold);let finish=motionStart;
   if(initial.length)relayStages.push({start,end:leadEnd,edges:initial,plan:leadPlan,warning,holdUntil:downstream.length?leadEnd:motionStart});if(downstream.length)relayStages.push({start:leadEnd,end,edges:downstream,plan,warning,holdUntil:motionStart});
-  for(const act of actions){const [id,duration,...coords]=act;const a=motionStart,b=a+duration;finish=Math.max(finish,b);
-   if(overviewShips[id]){const i=overviewShips[id].length;overviewShips[id].push([a,b]);const p=point(trail(id,i),1);pts[id]={x:p.x,y:p.y};}
-   else if(overviewTokens[id]){overviewTokens[id].push([a,b,...coords]);const p=tokenPoint(id,coords.slice(2));pts[id]={x:p[0],y:p[1]};}
-   else {overviewGlows[id].push([a,b]);pts[id]=id==='score'?{x:88,y:239}:{x:progressPosition.x,y:progressPosition.toY};}
-  }
+  const runActions=(list,atTime)=>{let done=atTime;
+   for(const act of list){const [id,duration,...coords]=act;const a=atTime,b=a+duration;done=Math.max(done,b);
+    if(overviewShips[id]){const i=overviewShips[id].length;overviewShips[id].push([a,b]);const p=point(trail(id,i),1);pts[id]={x:p.x,y:p.y};}
+    else if(overviewTokens[id]){overviewTokens[id].push([a,b,...coords]);const p=tokenPoint(id,coords.slice(2));pts[id]={x:p[0],y:p[1]};}
+    else {overviewGlows[id].push([a,b]);pts[id]=id==='score'?{x:88,y:239}:{x:progressPosition.x,y:progressPosition.toY};}
+   }return done;
+  };
+  finish=runActions(actions,motionStart);options.onFinish?.(finish);
   if(options.handoffs)for(const [piece,module] of options.handoffs){const a=finish,b=a+relayTravel([[piece,'m:'+module]],at);moduleHandoffs.push({piece,module,start:a,end:b,until:Infinity});overviewModules[module]=[b,Infinity];}
-  const activationEnd=options.handoffs?Math.max(finish,...moduleHandoffs.filter(h=>h.start===finish).map(h=>h.end)):finish;
+  let activationEnd=options.handoffs?Math.max(finish,...moduleHandoffs.filter(h=>h.start===finish).map(h=>h.end)):finish;
+  // A single scene may contain ordered dependent effects. Each effect starts only after
+  // the preceding token movement/handoff has finished, without a new narration or reading pause.
+  for(const follow of options.followups||[]){
+   const nextStart=activationEnd+250,nextPlan=relayPlan(follow.links,at),nextEnd=nextStart+planDuration(nextPlan),nextMotion=nextEnd+recognitionHold;
+   relayStages.push({start:nextStart,end:nextEnd,edges:follow.links,plan:nextPlan,warning:false,holdUntil:nextMotion});
+   activationEnd=runActions(follow.actions,nextMotion);follow.onFinish?.(activationEnd);
+  }
   if(options.activate)for(const m of options.activate)overviewModules[m]=[end,Infinity];
   if(options.complete)for(const m of options.complete)overviewModules[m][1]=activationEnd+350;
   const text=overviewCopy[label]?.[1]||'',typingMs=Math.max(360,Math.min(1150,Array.from(text).length*28)),resultAt=activationEnd+(phase===2?700:options.warning?400:400),readingHold=resultReadingMs(text,options.warning);time=resultAt+typingMs+readingHold;overviewScenes.push({begin,end:time,label,phase,warning,ignition,start,arrival:leadEnd,lightEnd:end,holdUntil:motionStart,resultAt,typingMs,readingHold});
@@ -943,9 +953,14 @@ function buildOverview(){
  overviewPhase2=time;
  scene('② 산소 분출구 활성화',1,edges('m:reactor','m:science'),[],{activate:['science'],complete:['reactor']});
  scene('② 도시 보상 · 수리한 함선 배치',1,[...edges('m:science','e3','ice','score'),...edges('note','science')],[['e3',1400,351,367,106,530],['ice',1400,351,367,183,530],['score',850],['science',1500]],{handoffs:[['science','architect']],complete:['science']});
- const e=scene('② 전술 카드 획득 · 세관 활성화',1,[...edges('m:architect','card'),...edges('note','e1')],[['card',1400,322,181,246,530],['e1',1400,48,530,289,480]],{handoffs:[['e1','customs']],complete:['architect']});overviewEnergyAt=e.finish;
- const pay=scene('② 크레딧 지불',1,edges('m:customs','credit'),[['credit',1350,151,530,351,367]]);overviewCreditFade=pay.finish+250;
- scene('② 상업 진보 +1',1,edges('m:customs','progress'),[['progress',900]],{complete:['customs']});
+ scene('② 전술 카드 획득',1,edges('m:architect','card'),[['card',1400,322,181,246,530]],{complete:['architect']});
+ scene('② 세관 활성화 · 비용 · 상업 진보',1,edges('note','e1'),[['e1',1400,48,530,289,480]],{
+  handoffs:[['e1','customs']],onFinish:at=>{overviewEnergyAt=at;},
+  followups:[
+   {links:edges('m:customs','credit'),actions:[['credit',1350,151,530,351,367]],onFinish:at=>{overviewCreditFade=at+250;}},
+   {links:edges('m:customs','progress'),actions:[['progress',900]]}
+  ],complete:['customs']
+ });
  scene('활성 불가 · 피해 / 빈 입력 위성',1,warningLinks,[],{warning:true});
  overviewPhase3=time;
  const ret=scene('③ 함선 4기 회수',2,edges('note','cruiser','fighter','transport','science'),[['cruiser',1600],['fighter',1600],['transport',1600],['science',1600]]);
@@ -980,9 +995,8 @@ const overviewCopy={
  '① 에너지 · 크레딧 획득 / 수리':['보상 · 수리','각 핵심 모듈의 효과를 처리합니다.',[['에너지 +2','m:reactor,e1,e2'],['크레딧 +1','m:treasury,credit'],['과학선 수리','m:repair,science']]],
  '② 산소 분출구 활성화':['과학 모듈 활성화','주 반응로 작동 후 과학 모듈을 선택합니다.',[['주 반응로','m:reactor'],['산소 분출구','m:science']]],
  '② 도시 보상 · 수리한 함선 배치':['도시 보상 · 설계자','도시당 얼음·승점 1씩 획득합니다.',[['에너지 +1 · 얼음 +1 · 승점 +1','m:science,e3,ice,score'],['과학선 → 설계자','science,m:architect']]],
- '② 전술 카드 획득 · 세관 활성화':['전술 카드 · 세관','같은 문명 줄에 함선이 있어 에너지로 세관을 활성화할 수 있습니다.',[['전술 카드 +1','m:architect,card'],['에너지 → 세관','e1,m:customs']]],
- '② 크레딧 지불':['비용 지불','세관 효과의 비용을 공급처에 반환합니다.',[['세관','m:customs'],['크레딧 -1','credit']]],
- '② 상업 진보 +1':['상업 진보','도착 칸의 보너스가 있다면 처리합니다.',[['세관','m:customs'],['상업 진보 +1','progress']]],
+ '② 전술 카드 획득':['전술 카드 획득','설계자 효과로 전술 카드 1장을 획득합니다.',[['전술 카드 +1','m:architect,card']]],
+ '② 세관 활성화 · 비용 · 상업 진보':['세관 · 비용 · 진보','같은 문명 줄의 함선으로 세관을 활성화합니다. 크레딧 1개를 지불하고 상업 진보 1칸 상승. 도착 칸 보너스가 있다면 처리합니다.',[['에너지 → 세관','e1,m:customs'],['크레딧 -1','credit'],['상업 진보 +1','progress']]],
  '활성 불가 · 피해 / 빈 입력 위성':['활성 불가','피해·점유·빈 입력 위성 모듈은 활성화할 수 없습니다.',[['피해 모듈','w:damaged'],['빈 입력 슬롯','w:empty']]],
  '③ 함선 4기 회수':['함선 회수 · 피해 제거','방패 피해 제거. 개발시설의 수송선은 유지합니다.',[['함선 4기 → 발사 구역','cruiser,fighter,transport,science']]],
  '③ 사용 에너지 · 지속 카드 정리':['사용분 정리','미사용 에너지는 유지합니다.',[['사용 에너지 반환','e1'],['지속 전술 카드 버림','sustain']]],
@@ -1008,7 +1022,7 @@ function revealCue(scene,t){
 function showUnifiedScene(scene,index){if(currentScene===index)return;currentScene=index;const phase=scene.phase;activePhase=phase;activeCard=phaseCards[phase-1];stepbar.dataset.activePhase=String(phase);for(let i=0;i<phaseCards.length;i++){const {card,sub,body}=phaseCards[i],active=i===phase-1;card.classList.toggle('active',active);card.classList.toggle('past',i<phase-1);writeAttr(card,'aria-current',active?'step':'false');writeAttr(card,'data-warning',active&&scene.warning?'true':'false');writeAttr(card,'data-light-state','');card.style.setProperty('--ae-note-light','0');const copy=active?(overviewCopy[scene.label]||[scene.label,'',[]]):[i<phase-1?'완료':'','',[]];writeText(sub,copy[0]);sub.hidden=!copy[0];if(active)drawCueCopy(body,copy);else body.replaceChildren();body.hidden=!active;card.hidden=!active;}
 for(let i=0;i<segmentButtons.length;i++){const b=segmentButtons[i];b.classList.toggle('current',i===index);b.classList.toggle('past',i<index);writeAttr(b,'aria-current',i===index?'step':'false')}
 root.dataset.phase=String(phase);root.dataset.stepIndex=String(index);root.dataset.stepCount=String(overviewScenes.length);root.dataset.focusEffect=activeCard.sub.textContent;layoutDirty=true;updateRelayGeometry()}
-function setupSegments(){for(const [i,scene] of overviewScenes.entries()){const [title]=overviewCopy[scene.label]||[scene.label];const b=el('button','ae-unified-segment',['배치','보상','과학','도시','카드','비용','진보','불가','회수','정리','완료'][i]||String(i+1));b.type='button';b.dataset.segment=String(i);b.dataset.phase=String(scene.phase);b.title=title;b.setAttribute('aria-label',phaseNames[scene.phase-1]+' · '+title+' 재생');b.addEventListener('click',()=>seekSegment(i));segments.append(b);segmentButtons.push(b)}}
+function setupSegments(){for(const [i,scene] of overviewScenes.entries()){const [title]=overviewCopy[scene.label]||[scene.label];const b=el('button','ae-unified-segment',['배치','보상','과학','도시','카드','비용','불가','회수','정리','완료'][i]||String(i+1));b.type='button';b.dataset.segment=String(i);b.dataset.phase=String(scene.phase);b.dataset.warning=String(scene.warning);b.title=title;b.setAttribute('aria-label',phaseNames[scene.phase-1]+' · '+title+' 재생');b.addEventListener('click',()=>seekSegment(i));segments.append(b);segmentButtons.push(b)}}
 function drawOverview(clock){
  const t=Math.min(clock,overviewDuration),gap=clock>=overviewDuration;
  const sceneIndex=Math.max(0,overviewScenes.findLastIndex(x=>t>=x.begin)),scene=overviewScenes[sceneIndex],phase=scene.phase;
@@ -1047,7 +1061,7 @@ function togglePlayback(){if(reduced){seekSegment((currentScene+1)%overviewScene
 screen.onclick=togglePlayback;screen.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();togglePlayback()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seekSegment(clamp(currentScene+(e.key==='ArrowLeft'?-1:1),0,overviewScenes.length-1))}};
 const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15});
 const resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(()=>{layoutDirty=true;updateRelayGeometry()}):null;const controller={refresh(){if(root.isConnected&&!observed){observed=true;io.observe(screen);resizeObserver?.observe(stageWrap);resizeObserver?.observe(stepbar);resizeObserver?.observe(svg);layoutDirty=true;updateRelayGeometry()}else if(!root.isConnected&&observed){observed=false;visible=false;io.unobserve(screen);resizeObserver?.disconnect()}sync()}};root.__filmController=controller;
-const sources=el('details','ae-recall-sources'),sourceTitle=el('summary','','규칙 근거');sources.append(sourceTitle,el('p','native-source','기본판 p.12–13, 16, 19, 23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));if(openDetail){const more=button('현재 단계 상세 규칙 ›',()=>openDetail('B08-0'+activePhase));more.className='ae-unified-rule-button';sources.append(more)}root.append(stageWrap,sources);buildOverview();setupSegments();root.dataset.motionVersion='85';root.dataset.overviewDuration=String(overviewDuration);root.dataset.overviewGap='0';drawOverview(0);watchScene(controller);if(reduced){paused=true;setStatus()}else preparePlaybackAssets();return root}
+const sources=el('details','ae-recall-sources'),sourceTitle=el('summary','','규칙 근거');sources.append(sourceTitle,el('p','native-source','기본판 p.12–13, 16, 19, 23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));if(openDetail){const more=button('현재 단계 상세 규칙 ›',()=>openDetail('B08-0'+activePhase));more.className='ae-unified-rule-button';sources.append(more)}root.append(stageWrap,sources);buildOverview();setupSegments();root.dataset.motionVersion='86';root.dataset.overviewDuration=String(overviewDuration);root.dataset.overviewGap='0';drawOverview(0);watchScene(controller);if(reduced){paused=true;setStatus()}else preparePlaybackAssets();return root}
 
 globalThis.AE_RETURN_FILM=Object.freeze({render,renderFull});
 })();
