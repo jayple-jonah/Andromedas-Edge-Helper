@@ -86,7 +86,7 @@ function createFilm(config,ctx){
 }
 
 
-// Free v5: a single fixed teaching board, independent examples, shared coordinates.
+// Free v6: a single fixed teaching board, independent examples, shared coordinates.
 // B1 pp.3,7,13; B2 pp.14,16–17. CITY, Targeting Computers and Zodian
 // No Quarter are concrete original card examples. Do not imply an action order.
 const FREE_ACTIONS=[
@@ -101,7 +101,7 @@ const FREE_ACTIONS=[
 ];
 const freeR=(t,a,b)=>ease(clamp((t-a)/Math.max(1,b-a)));
 const FREE_POS={
- moonGreen:[49,362],moonYellow:[84,362],tactic:[279,502],dev:[387,503],discovery:[280,551],leader:[70,122],bonusIce:[175,122],faction:[132,515],diplomacy:[316,502],
+ moonGreen:[49,362],moonYellow:[84,362],tactic:[279,502],dev:[387,503],discovery:[280,551],leader:[70,122],bonusIce:[175,122],faction:[132,523],diplomacy:[316,502],
  moduleSlot:[334,306],sustain:[371,388],targeting:[132,270],marketModule:[270,63],newModule:[383,293],
  tokenDiscard:[272,137],moonDiscard:[372,137],leaderRegion:[62,90],bonusRegion:[175,90],leaders:[214,362],
  rewardE1:[28,205],rewardE2:[45,205],rewardE3:[62,205],rewardNano:[232,205],energy:[39,438],energyA:[23,436],energyB:[39,436],energyC:[55,436],nano:[178,438],nanoA:[178,436],ice:[132,438],iceA:[132,436],
@@ -114,8 +114,29 @@ const FREE_PIECES={
 };
 function freePlan(a){const land=Math.max(...a.moves.map(m=>m[3]),a.flip?.[2]||0),echo=land+220,returnEnd=echo+680,result=returnEnd+280,typing=Math.max(360,Math.min(1150,Array.from(a.copy).length*28)),read=Math.max(2500,Math.min(10000,600+Array.from(a.copy.replace(/\s/g,'')).length*150));return{land,echo,returnEnd,result,typing,read,end:result+typing+read}}
 function freePieceState(id,a,t,reduced=false,plan=freePlan(a)){const start=FREE_POS[id],at=reduced?plan.end:t,m=a.moves.find(m=>m[0]===id),q=m?freeR(at,m[2],m[3]):0,dest=m?FREE_POS[m[1]]:start,turn=a.flip?.[0]===id?freeR(at,a.flip[1],a.flip[2]):0;return {x:start[0]+(dest[0]-start[0])*q,y:start[1]+(dest[1]-start[1])*q,q,turn,face:turn>=.5,used:id==='dev'&&turn>=.5,visible:!FREE_PIECES[id].supply||!!m&&at>=m[2],scale:turn>0&&turn<1?Math.max(.025,Math.abs(Math.cos(Math.PI*turn))):1,shrink:id==='moonGreen'&&m?1-.48*q:1}}
+// Same continuous, selective lighting as recall v99. Region and piece IDs
+// are independent: never illuminate the entire board for one action.
+const FREE_REGION_BY_PIECE={moonGreen:'moonGreenHome',moonYellow:'moonYellowHome',tactic:'hand',dev:'devHome',discovery:'tokenHome',leader:'leaderRegion',bonusIce:'bonusRegion',faction:'faction',diplomacy:'hand',marketModule:'marketModule',rewardE1:'supplyEnergy',rewardE2:'supplyEnergy',rewardE3:'supplyEnergy',rewardNano:'supplyNano',draw1:'tacticDeck',draw2:'tacticDeck'};
+const FREE_REGION_BY_DEST={energyA:'energy',energyB:'energy',energyC:'energy',nanoA:'nano',iceA:'ice',handA:'hand',handB:'hand'};
+function freeSceneLights(a,t,plan,reduced=false,reset=0){
+ const ramp=(lo,hi)=>reduced?1:freeR(t,lo,hi),reading=reduced?1:1-.65*freeR(t,plan.result+plan.typing,plan.end),gain=reading*(1-reset),regions={},pieces={};
+ const set=(obj,id,v)=>{if(id)obj[id]=Math.max(obj[id]||0,clamp(v)*gain)};
+ const src=ramp(1100,1600),target=ramp(1400,1750);
+ set(pieces,a.source,src);set(regions,FREE_REGION_BY_PIECE[a.source],src);
+ set(regions,a.target,target);if(FREE_PIECES[a.target])set(pieces,a.target,target);
+ if(a.id==='slot')set(regions,'moduleSlot',target);
+ if(a.id==='leader')set(regions,'leaderRegion',target);
+ if(a.id==='bonus')set(regions,'bonusRegion',target);
+ for(const [id,dest,start,end] of a.moves){
+  const moving=ramp(start-300,start+220),arrive=ramp(end-260,end+180);
+  set(pieces,id,moving);set(regions,FREE_REGION_BY_PIECE[id],moving*(1-.65*ramp(start,end)));
+  set(regions,FREE_REGION_BY_DEST[dest]||dest,arrive);
+ }
+ set(regions,a.result,ramp(plan.land-260,plan.land+180));
+ return {regions,pieces};
+}
 function createFreeFilm(ctx){
- const root=el('section','ae-film ae-full-recall ae-progress-film ae-free-film');root.dataset.film='free-actions-v5';root.dataset.freeAction='overview';
+ const root=el('section','ae-film ae-full-recall ae-progress-film ae-free-film');root.dataset.film='free-actions-v6';root.dataset.freeAction='overview';
  const wrap=el('div','ae-unified-stage'),screen=el('div','ae-film-screen ae-free-board'),svg=svgEl('svg',{viewBox:'0 0 420 580',role:'img',preserveAspectRatio:'xMidYMid meet','aria-label':'은하 지도와 개인 정거장에서 자유행동을 순서대로 시연'});screen.append(svg);
  const style=el('style');style.textContent=
  '.ae-free-film>.ae-unified-stage{position:relative;min-width:0;isolation:isolate}'+
@@ -127,7 +148,8 @@ function createFreeFilm(ctx){
  '.ae-free-film .ae-free-choice:first-child{grid-row:span 2;font-size:13px}'+
  '.ae-free-film .ae-free-choice:active{transform:translateY(1px)}.ae-free-film .ae-free-choice:focus-visible{outline:2px solid #d3fff3;outline-offset:2px}'+
  '.ae-free-film .ae-free-choice[aria-pressed=true]{color:#e4fff7;border-color:#8fd9cc;background:linear-gradient(#365b55,#203d39);box-shadow:inset 0 1px 0 #6faaa0,0 0 5px #86f4df44}'+
- '.ae-free-film .ae-free-choice[data-pulse=true]{color:#d9fff5;border-color:#86f4df;box-shadow:0 0 6px rgba(134,244,223,var(--free-light,.3))}'+
+ '.ae-free-film .ae-free-choice[data-pulse=true]{color:color-mix(in srgb,#b3c4c6,#e4fff7 var(--free-light-pct,0%));border-color:color-mix(in srgb,#53666a,#86f4df var(--free-light-pct,0%));box-shadow:0 0 6px rgba(134,244,223,var(--free-light,0))}'+
+ '.ae-free-film [data-free-region],.ae-free-film [data-free-piece]{filter:brightness(.42) saturate(.60);transition:none}'+
  '.ae-free-film .ae-unified-stage .ae-free-panel{height:144px;min-height:144px;max-height:144px;padding:5px 7px;box-sizing:border-box;overflow:auto;display:flex;flex-direction:column;gap:5px;background:#151b20;border:1px solid #596d72;border-top:0;border-radius:0 0 7px 7px}'+
  '.ae-free-film .ae-free-heading{font-size:13px;font-weight:800;color:#e7f5f3;line-height:1.2;padding-right:70px}'+
  '.ae-free-film .ae-free-keywords{display:flex;align-items:center;gap:3px;flex-wrap:wrap;font-size:11px;color:#92a5a8}'+
@@ -150,35 +172,38 @@ function createFreeFilm(ctx){
  const rect=(x,y,w,h,fill='#14242c',stroke='#627a80',rx=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".85"/>';
  const zone=(x,y,w,h,title)=>rect(x,y,w,h,'#14242d','#607c86',7)+local(x+w/2,y+14,title,11);
  const cut=(x,y,w,h)=>'<path d="M'+(x+6)+' '+y+'H'+(x+w-6)+'L'+(x+w)+' '+(y+6)+'V'+(y+h-6)+'L'+(x+w-6)+' '+(y+h)+'H'+(x+6)+'L'+x+' '+(y+h-6)+'V'+(y+6)+'Z" fill="#17252b" stroke="#68828a" stroke-width="1"/>';
+ const region=(id,body)=>'<g data-free-region="'+id+'">'+body+'</g>';
  const marker=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:#b9d2cf;font-size:9px;font-weight:700">'+t+'</text>';
  function drawBoard(){
-  let art='<defs><linearGradient id="free-metal" x2="0" y2="1"><stop stop-color="#263b43"/><stop offset="1" stop-color="#101d24"/></linearGradient><radialGradient id="free-space"><stop stop-color="#132a40"/><stop offset="1" stop-color="#08131d"/></radialGradient></defs><rect width="420" height="580" rx="9" fill="url(#free-space)"/>';
+  let art='<defs><linearGradient id="free-metal" x2="0" y2="1"><stop stop-color="#182024"/><stop offset="1" stop-color="#0b1014"/></linearGradient><radialGradient id="free-space"><stop stop-color="#101a23"/><stop offset="1" stop-color="#070c11"/></radialGradient></defs><rect width="420" height="580" rx="9" fill="url(#free-space)"/>';
   // Main map: leaders at an Alliance Base; ice is an event-provided resource on a planet.
-  art+=zone(5,4,224,167,'은하 지도')+pic('region-base-02',62,86,108,111)+pic('region-planet-01',174,86,108,111)+pic('transport-03',53,66,31,31)+pic('transport-03',166,66,31,31)+marker(62,156,'동맹 기지')+marker(174,156,'행성 · 보너스 자원');
+  art+=region('mapFrame',zone(5,4,224,167,'은하 지도'))+region('leaderRegion',pic('region-base-02',62,86,108,111)+pic('transport-03',53,66,31,31)+marker(62,156,'동맹 기지'))+region('bonusRegion',pic('region-planet-01',174,86,108,111)+pic('transport-03',166,66,31,31)+marker(174,156,'행성 · 보너스 자원'));
   // Cards and discards are in the shared area, never inside the station.
-  art+=zone(234,4,181,167,'공용 카드 · 버림')+rect(239,26,62,72)+marker(270,38,'판매 모듈')+rect(308,26,55,72)+marker(335,38,'전술 덱')+pic('tactics-06',335,64,27,41)+rect(367,26,43,72)+marker(388,38,'버림')+rect(377,45,24,38,'#111c23','#607a80',2)+rect(239,108,76,56,'#111e25','#72878d')+marker(277,120,'토큰 버림')+rect(324,108,86,56,'#111e25','#72878d')+marker(367,120,'위성 버림');
-  art+=zone(5,175,410,54,'공용 자원 공급처');
+  art+=region('cardsFrame',zone(234,4,181,167,'공용 카드 · 버림'))+region('marketModule',rect(239,26,62,72)+marker(270,38,'판매 모듈'))+region('tacticDeck',rect(308,26,55,72)+marker(335,38,'전술 덱')+pic('tactics-06',335,64,27,41))+region('tacticDiscard',rect(367,26,43,72)+marker(388,38,'버림')+rect(377,45,24,38,'#111c23','#607a80',2))+region('tokenDiscard',rect(239,108,76,56,'#111e25','#72878d')+marker(277,120,'토큰 버림'))+region('moonDiscard',rect(324,108,86,56,'#111e25','#72878d')+marker(367,120,'위성 버림'));
+  art+=region('supplyFrame',zone(5,175,410,54,'공용 자원 공급처'));
   for(const [name,label,x] of [['energy','에너지',14],['ice','얼음',99],['nanocarbon','나노카본',184],['titanium','티타늄',269],['credit','크레딧',348]]){
-   art+=rect(x,192,name==='credit'?57:73,32,'#172630','#617b84',3)+marker(x+(name==='credit'?28:36),220,label);
-   for(let j=0;j<3;j++)if(name!=='energy'&&!(name==='nanocarbon'&&j===2))art+=pic(name+'-01',x+14+j*17,205,14,14);
+   let cell=rect(x,192,name==='credit'?57:73,32,'#172630','#617b84',3)+marker(x+(name==='credit'?28:36),220,label);
+   for(let j=0;j<3;j++)if(name!=='energy'&&!(name==='nanocarbon'&&j===2))cell+=pic(name+'-01',x+14+j*17,205,14,14);
+   art+=region(name==='energy'?'supplyEnergy':name==='nanocarbon'?'supplyNano':'supply-'+name,cell);
   }
   // Station: launch bay, acquired moons, recruited leaders, storage and faction.
   art+='<path d="M16 235H404L415 247V565L404 576H16L5 565V247Z" fill="url(#free-metal)" stroke="#829ba1" stroke-width="1.3"/>'+local(210,249,'개인 정거장',12);
-  art+=rect(14,257,237,65,'#13232c','#78918e',5)+marker(132,270,'발사 구역');
-  for(const [i,l] of ['수송선','전투기','과학선','중순양함'].entries()){const x=19+i*57;art+=cut(x,275,53,40)+marker(x+26.5,312,l);if(i===0)art+=pic('transport-03',x+26,288,25,24)}
-  art+=rect(14,328,94,67,'#17242c','#789b91')+marker(61,340,'확보 위성')+'<circle cx="49" cy="362" r="15" fill="#0d1920" stroke="#526c70" stroke-dasharray="2 2"/><circle cx="84" cy="362" r="15" fill="#0d1920" stroke="#526c70" stroke-dasharray="2 2"/>';
-  art+=rect(112,328,139,67,'#17242c','#789b91')+marker(181,340,'지도자 구역')+pic('leader-01',143,362,30,14)+rect(194,351,40,23,'#0f1c22','#63867f',3);
-  art+=rect(14,399,237,64,'#17242c','#789b91')+marker(132,409,'자원 저장 구역');
-  for(const [i,[name,label]] of [['energy','에너지'],['titanium','티타늄'],['ice','얼음'],['nanocarbon','나노카본'],['credit','크레딧']].entries()){const x=16+i*47;art+=cut(x,414,45,42)+marker(x+22.5,451,label);if(['titanium','credit'].includes(name))art+=pic(name+'-01',x+22,434,15,15)}
-  art+=rect(14,468,237,97,'#111d24','#789b91')+marker(132,480,'세력 카드 · 조디안 전쟁광')+pic('faction-02',132,515,224,75);
+  let launch=rect(14,257,237,65,'#13232c','#78918e',5)+marker(132,270,'발사 구역');
+  for(const [i,l] of ['수송선','전투기','과학선','중순양함'].entries()){const x=19+i*57;launch+=cut(x,275,53,40)+marker(x+26.5,312,l);if(i===0)launch+=pic('transport-03',x+26,288,25,24)}art+=region('targeting',launch);
+  art+=region('moonFrame',rect(14,328,94,67,'#17242c','#789b91')+marker(61,340,'확보 위성'))+region('moonGreenHome','<circle cx="49" cy="362" r="15" fill="#0d1920" stroke="#526c70" stroke-dasharray="2 2"/>')+region('moonYellowHome','<circle cx="84" cy="362" r="15" fill="#0d1920" stroke="#526c70" stroke-dasharray="2 2"/>');
+  art+=region('leaders',rect(112,328,139,67,'#17242c','#789b91')+marker(181,340,'지도자 구역')+pic('leader-01',143,362,30,14)+rect(194,351,40,23,'#0f1c22','#63867f',3));
+  art+=region('storageFrame',rect(14,399,237,64,'#17242c','#789b91')+marker(132,409,'자원 저장 구역'));
+  for(const [i,[name,label]] of [['energy','에너지'],['titanium','티타늄'],['ice','얼음'],['nanocarbon','나노카본'],['credit','크레딧']].entries()){const x=16+i*47;art+=region(name==='nanocarbon'?'nano':name,cut(x,414,45,42)+marker(x+22.5,451,label)+(['titanium','credit'].includes(name)?pic(name+'-01',x+22,434,15,15):''))}
+  // Keep the full title in its own header above the card: art y=488..558, title baseline=481.
+  art+=region('faction',rect(14,468,237,97,'#111d24','#789b91')+pic('faction-02',132,523,224,70)+marker(132,481,'세력 카드 · 조디안 전쟁광'));
   // Module columns follow the station's four core modules. Science module acquisition
   // extends the same science row; sustained cards remain in a distinct area.
-  art+=rect(255,257,154,203,'#13242b','#789b91')+marker(332,269,'정거장 모듈');
-  for(const [i,[label,color]] of [['주 반응로','#71a76c'],['조선공','#b08a4b'],['재무부','#b8a960'],['설계자','#6a9fbb']].entries()){const y=274+i*43;art+=rect(260,y,49,38,'#15232a',color,4)+marker(284,y+15,label)+ '<path d="M269 '+(y+24)+'h30" stroke="'+color+'" stroke-width="2" stroke-linecap="round"/>';}
-  art+=rect(313,274,43,38,'#17292a','#7fb894',3)+pic('module-01',334,293,41,41)+'<circle cx="334" cy="306" r="8" fill="#11221d" stroke="#a7d0aa" stroke-dasharray="2 1.5"/>'+rect(360,274,45,38,'#0f1d23','#789b91',3)+marker(383,300,'빈 연결부');
-  art+=rect(316,344,89,109,'#18282e','#7c9b9f',4)+marker(360,357,'지속 전술 카드')+rect(348,362,45,48,'#101d24','#5c777c',3)+marker(360,440,'회수까지 유지');
+  art+=region('moduleFrame',rect(255,257,154,203,'#13242b','#789b91')+marker(332,269,'정거장 모듈'));
+  for(const [i,[label,color]] of [['주 반응로','#71a76c'],['조선공','#b08a4b'],['재무부','#b8a960'],['설계자','#6a9fbb']].entries()){const y=274+i*43;art+=region('core-'+i,rect(260,y,49,38,'#15232a',color,4)+marker(284,y+15,label)+ '<path d="M269 '+(y+24)+'h30" stroke="'+color+'" stroke-width="2" stroke-linecap="round"/>');}
+  art+=region('moduleSlot',rect(313,274,43,38,'#17292a','#7fb894',3)+pic('module-01',334,293,41,41)+'<circle cx="334" cy="306" r="8" fill="#11221d" stroke="#a7d0aa" stroke-dasharray="2 1.5"/>')+region('newModule',rect(360,274,45,38,'#0f1d23','#789b91',3)+marker(383,300,'빈 연결부'));
+  art+=region('sustain',rect(316,344,89,109,'#18282e','#7c9b9f',4)+marker(360,357,'지속 전술 카드')+rect(348,362,45,48,'#101d24','#5c777c',3)+marker(360,440,'회수까지 유지'));
   // Cards and claimed tokens near the station, separate from resource storage.
-  art+=rect(255,466,154,99,'#111f29','#7b969c')+marker(300,477,'손의 전술 카드')+marker(385,477,'개발 카드')+pic('supremacy-01',326,551,26,26)+marker(366,555,'보유 토큰');
+  art+=region('personalCardsFrame',rect(255,466,154,99,'#111f29','#7b969c'))+region('hand',marker(300,477,'손의 전술 카드'))+region('devHome',marker(385,477,'개발 카드'))+region('tokenHome',pic('supremacy-01',326,551,26,26)+marker(366,555,'보유 토큰'));
   for(const [id,box] of Object.entries(FREE_BOXES))art+='<rect data-free-highlight="'+id+'" x="'+box[0]+'" y="'+box[1]+'" width="'+box[2]+'" height="'+box[3]+'" rx="5" fill="none" stroke="#86f4df" stroke-width="1.5" opacity="0" pointer-events="none"/>';
   art+='<g data-free-pieces="">'+Object.entries(FREE_PIECES).map(([id,p])=>{const [x,y]=pos(id),im=p.uri?'<image href="'+p.uri+'" x="'+(-p.w/2)+'" y="'+(-p.h/2)+'" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet"/>':pic(p.art,0,0,p.w,p.h);
    return '<g data-free-piece="'+id+'" transform="translate('+x+' '+y+')" opacity="'+(p.supply?0:1)+'"><g data-free-face-a="">'+im+'</g>'+(p.face?'<g data-free-face-b="" opacity="0">'+pic(p.face,0,0,p.w,p.h)+'</g>':'')+(p.used?'<g data-free-used="" opacity="0"><rect x="-18" y="-7" width="36" height="14" rx="3" fill="#07090a" fill-opacity=".82" stroke="#86b0ad" stroke-width=".7"/>'+local(0,3,'사용 완료',8)+'</g>':'')+'</g>';
@@ -188,6 +213,7 @@ function createFreeFilm(ctx){
  }
  drawBoard();
  const nodes=Object.fromEntries(Object.keys(FREE_PIECES).map(id=>{const g=svg.querySelector('[data-free-piece="'+id+'"]');return[id,{g,a:g.querySelector('[data-free-face-a]'),b:g.querySelector('[data-free-face-b]'),used:g.querySelector('[data-free-used]')}]}));
+ const regionNodes=Object.fromEntries([...svg.querySelectorAll('[data-free-region]')].map(n=>[n.getAttribute('data-free-region'),n]));
  const highlights=Object.fromEntries(Object.keys(FREE_BOXES).map(id=>[id,svg.querySelector('[data-free-highlight="'+id+'"]')]));
  const targeting=svg.querySelector('[data-free-targeting]'),pieceLayer=svg.querySelector('[data-free-pieces]');if(!targeting||!pieceLayer||Object.values(nodes).some(n=>!n.g||!n.a)||Object.values(highlights).some(n=>!n))throw Error('자유행동 구성물 연결 오류');
  const attr=(n,k,v)=>{if(!n)return;v=String(v);if(n.getAttribute(k)!==v)n.setAttribute(k,v)};
@@ -195,7 +221,7 @@ function createFreeFilm(ctx){
  function rebuild(){const a=FREE_ACTIONS[index];plan=freePlan(a);heading.textContent=(index+1)+'/8 · '+a.label+' · '+(a.any?'어느 턴이든':'자기 턴');keywords.replaceChildren();keyNodes=[];
   for(const [i,k] of a.keys.entries()){if(i)keywords.append(el('span','','›'));const n=el('strong','ae-free-key',k);keyNodes.push(n);keywords.append(n)}
   currentCopy=a.copy;reserve.textContent=currentCopy;typed.textContent='';result.setAttribute('aria-label',currentCopy);root.dataset.freeAction=a.id;root.dataset.freeMode=selected<0?'auto':'single';
-  for(const [j,b] of buttons.entries()){b.setAttribute('aria-pressed',String(j===(selected<0?0:index+1)));b.dataset.pulse=String(j===index+1);b.style.setProperty('--free-light','0')}
+  for(const [j,b] of buttons.entries()){b.setAttribute('aria-pressed',String(j===(selected<0?0:index+1)));b.dataset.pulse=String(j===index+1);b.style.setProperty('--free-light','0');b.style.setProperty('--free-light-pct','0%')}
   dirty=true;
  }
  function measure(){if(!dirty&&geometry)return geometry;const w=wrap.getBoundingClientRect(),bounds=svg.getBoundingClientRect();if(!root.isConnected||!w.width||!w.height||!bounds.width||!bounds.height)return null;const scale=Math.min(bounds.width/420,bounds.height/580);if(!Number.isFinite(scale)||scale<=0)return null;let map=(x,y)=>[(x-bounds.left-(bounds.width-420*scale)/2)/scale,(y-bounds.top-(bounds.height-580*scale)/2)/scale];try{const matrix=svg.getScreenCTM();if(matrix&&typeof DOMPoint==='function'){const inv=matrix.inverse();if([inv.a,inv.b,inv.c,inv.d,inv.e,inv.f].every(Number.isFinite))map=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(inv);return[p.x,p.y]}}}catch(_){/* detached/zero-size SVG: preserve the measured letterbox mapping */}const aPoint=map(w.left,w.top);if(!aPoint.every(Number.isFinite))return null;const a=map(w.left,w.top),b=map(w.right,w.bottom),center=n=>{const r=n.getBoundingClientRect();return map(r.left+r.width/2,r.top+r.height/2)};overlay.setAttribute('viewBox',[a[0],a[1],b[0]-a[0],b[1]-a[1]].join(' '));geometry={keys:keyNodes.map(center)};dirty=false;return geometry}
@@ -204,14 +230,17 @@ function createFreeFilm(ctx){
  function draw(){
   if(disposed||!plan)return;const a=FREE_ACTIONS[index],t=reduced?plan.end:Math.min(elapsed,plan.end),reset=selected<0&&!reduced?freeR(elapsed,plan.end,plan.end+420):0,g=measure();
   const lead=reduced?1:freeR(t,420,720),target=reduced?1:freeR(t,1400,1750),effect=reduced?1:freeR(t,plan.land-260,plan.land+180),echo=reduced?1:freeR(t,plan.returnEnd,plan.returnEnd+180)*(1-freeR(t,plan.returnEnd+420,plan.returnEnd+1450)),reading=1-.65*freeR(t,plan.result+plan.typing,plan.end);
-  for(const [id,n] of Object.entries(nodes)){const touched=a.moves.some(m=>m[0]===id)||a.flip?.[0]===id,returning=touched&&reset>=.5,fade=touched?Math.abs(1-reset*2):1,v=freePieceState(id,a,returning?0:t,reduced,plan),light=(id===a.source?lead:touched?target:0)*reading*(1-reset);
-   attr(n.g,'transform','translate('+v.x.toFixed(2)+' '+v.y.toFixed(2)+') scale('+(v.scale*v.shrink).toFixed(3)+' '+v.shrink.toFixed(3)+')');attr(n.g,'opacity',v.visible?fade.toFixed(3):'0');css(n.g,'filter',light>.005?'drop-shadow(0 0 '+(light*3).toFixed(1)+'px rgba(134,244,223,'+(.8*light).toFixed(2)+'))':'none');
+  const lights=freeSceneLights(a,t,plan,reduced,reset);
+  const filter=(v,glow=false)=>'brightness('+(.42+.58*v).toFixed(3)+') saturate('+(.60+.40*v).toFixed(3)+')'+(glow&&v>.005?' drop-shadow(0 0 '+(v*3).toFixed(1)+'px rgba(134,244,223,'+(.65*v).toFixed(2)+'))':'');
+  for(const [id,n] of Object.entries(regionNodes))css(n,'filter',filter(lights.regions[id]||0));
+  for(const [id,n] of Object.entries(nodes)){const touched=a.moves.some(m=>m[0]===id)||a.flip?.[0]===id,returning=touched&&reset>=.5,fade=touched?Math.abs(1-reset*2):1,v=freePieceState(id,a,returning?0:t,reduced,plan),light=lights.pieces[id]||0;
+   attr(n.g,'transform','translate('+v.x.toFixed(2)+' '+v.y.toFixed(2)+') scale('+(v.scale*v.shrink).toFixed(3)+' '+v.shrink.toFixed(3)+')');attr(n.g,'opacity',v.visible?fade.toFixed(3):'0');css(n.g,'filter',filter(light,true));
    if(n.b){attr(n.a,'opacity',v.face?'0':'1');attr(n.b,'opacity',v.face?'1':'0')}if(n.used)attr(n.used,'opacity',v.used?'1':'0');
   }
-  for(const [id,n] of Object.entries(highlights)){const v=id===a.result?effect:id===a.target?target:id===a.source?lead:0;attr(n,'opacity',(v*.85*reading*(1-reset)).toFixed(3))}
+  for(const [id,n] of Object.entries(highlights)){const v=Math.max(lights.regions[id]||0,lights.pieces[id]||0);attr(n,'opacity',(v*.75).toFixed(3))}
   attr(targeting,'opacity',(a.id==='tactics'?effect*(1-reset):0).toFixed(3));
   const keyL=[lead*(1-.8*freeR(t,1750,plan.land)),target*(1-.5*effect),Math.max(effect*.75,echo)];
-  keyL.forEach((v,i)=>lightKey(keyNodes[i],v*reading*(1-reset)));buttons[index+1].style.setProperty('--free-light',String(Math.max(lead,effect)*reading*(1-reset)));
+  keyL.forEach((v,i)=>lightKey(keyNodes[i],v*reading*(1-reset)));const buttonLight=Math.max(lead,effect)*reading*(1-reset);buttons[index+1].style.setProperty('--free-light',buttonLight.toFixed(3));buttons[index+1].style.setProperty('--free-light-pct',(buttonLight*100).toFixed(1)+'%');
   for(const ray of rays)ray.g.setAttribute('opacity','0');
   if(g&&!reset){const rewardStart=a.id==='development'?a.moves[0][2]:a.moves.length>1?a.moves[1][2]:a.moves[0][2];const links=[[g.keys[0],pos(a.source),720,1400],[g.keys[0],g.keys[1],1400,1750],[g.keys[1],g.keys[2],rewardStart,rewardStart+680],[pos(a.result),g.keys[2],plan.echo,plan.returnEnd]];
    for(const [from,to,start,end] of links)if(t>start&&t<end)paintRay(rays[0],from,to,(t-start)/(end-start));
