@@ -961,7 +961,7 @@ function overviewRelay(t){
  const stage=scene&&relayStages.find(e=>e.start===scene.start),pending=stage?.edges.some(x=>x[0]==='note');
  if(stage)recordRelayPlan(stage.plan);
  setNoteLight(scene?.warning?'warning':pending?'pending':'',pending&&t<scene.arrival?ease(clamp((t-scene.begin)/noteIgnition))*(1-ease(clamp((t-scene.start)/Math.max(1,scene.arrival-scene.start)))):0);
- const warning=relayStages.find(e=>e.warning);setWarning(t>=warning.end&&t<warning.holdUntil? .65+.35*Math.sin(Math.PI*clamp((t-warning.end)/Math.max(1,warning.holdUntil-warning.end))):0);
+ const warning=relayStages.find(e=>e.warning);setWarning(scene?.warning&&t>=warning.end? .65+.35*Math.sin(Math.PI*clamp((t-warning.end)/Math.max(1,warning.holdUntil-warning.end))):0);
  for(const stage of relayStages){if(t<stage.start||t>stage.holdUntil)continue;for(const edge of stage.plan){const p=clamp((t-stage.start)/edge.ms),n=focusNodeMap[edge.to];if(n)setGlow(n,p<1?ease(clamp((p-.75)/.25)):1);}}
  for(const h of moduleHandoffs)if(t>=h.start&&t<h.until)setGlow(focusNodeMap[h.piece],.85*(1-ease(clamp((t-h.start)/(h.end-h.start)))));
  root.dataset.relayArrival=String(scene?.arrival||0);root.dataset.motionStart=String(scene?.holdUntil||0);root.dataset.overviewScene=scene?.label||'';
