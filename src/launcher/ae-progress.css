@@ -260,14 +260,21 @@ body.ae-has-quick-dock.ae-dock-expanded #nativeScreen:has(.ae-progress-page)::af
 .ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-zone=station][data-scene-light]>[data-launch-heading]{fill:color-mix(in srgb,#718568,#b8f28e var(--ae-scene-light-pct,0%))!important}
 .ae-full-recall.ae-progress-film .ae-film-screen svg [data-demo-piece][data-scene-light]{filter:brightness(calc(.4 + .6 * var(--ae-scene-light,0))) saturate(calc(.7 + .3 * var(--ae-scene-light,0))) drop-shadow(0 0 calc(3px * var(--ae-scene-light,0)) rgba(134,244,223,calc(.6 * var(--ae-scene-light,0))));transition:none}
 
-/* v1.5.19: the approved highlight remains intact at full strength.
-   During reading, only the light band and shadow decay. Text stays opaque. */
-.ae-full-recall .ae-cue-context[data-result-light]:not([data-result-light="1.000"]) .ae-result-ink:not(:empty){
- color:var(--ae-result-reading-ink,#e3ecec);
- background-image:
- linear-gradient(180deg,transparent 0%,color-mix(in srgb,rgba(196,229,222,.82) var(--ae-result-light-pct),transparent) 12%,color-mix(in srgb,#e5f1ed var(--ae-result-light-pct),transparent) 30%,color-mix(in srgb,#d9ebe5 var(--ae-result-light-pct),transparent) 72%,color-mix(in srgb,rgba(182,222,212,.8) var(--ae-result-light-pct),transparent) 88%,transparent 100%),
- radial-gradient(ellipse at right center,color-mix(in srgb,#e5f1ed var(--ae-result-light-pct),transparent) 0%,color-mix(in srgb,rgba(217,235,229,.97) var(--ae-result-light-pct),transparent) 55%,color-mix(in srgb,rgba(189,225,217,.4) var(--ae-result-light-pct),transparent) 80%,transparent 100%),
- radial-gradient(ellipse at left center,color-mix(in srgb,#e5f1ed var(--ae-result-light-pct),transparent) 0%,color-mix(in srgb,rgba(217,235,229,.97) var(--ae-result-light-pct),transparent) 55%,color-mix(in srgb,rgba(189,225,217,.4) var(--ae-result-light-pct),transparent) 80%,transparent 100%);
- box-shadow:0 0 calc(2px + 3px * var(--ae-result-glow,0)) .6px rgba(175,230,216,calc((.12 + .15 * var(--ae-result-glow,0)) * var(--ae-result-light,1)));
+/* v1.5.21: user-approved white text / black interior / feathered luminous edge.
+   Only the border and its glow follow the reading clock. No text color/opacity change.
+   Preserve the existing inline geometry, whitespace, and cloned line fragments. */
+.ae-full-recall .ae-cue-context[data-result-light] .ae-result-ink:not(:empty){
+ color:#fff;
+ background:#07090a;
+ border-radius:4px;
+ box-shadow:
+  0 0 0 .65px rgba(195,235,224,calc(.72 * var(--ae-result-light,1))),
+  0 0 2px 1px rgba(181,231,217,calc(.30 * var(--ae-result-light,1))),
+  0 0 calc(3px + 2px * var(--ae-result-glow,0)) 1.2px rgba(166,222,209,calc((.17 + .10 * var(--ae-result-glow,0)) * var(--ae-result-light,1))),
+  inset 0 0 1.5px .25px rgba(189,230,220,calc(.20 * var(--ae-result-light,1)));
 }
-.ae-full-recall .ae-cue-context[data-result-light="0.000"] .ae-result-ink:not(:empty){background-image:none;box-shadow:none;color:#e3ecec}
+.ae-full-recall .ae-cue-context[data-result-light="0.000"] .ae-result-ink:not(:empty){box-shadow:none}
+@media(prefers-reduced-motion:reduce){
+ .ae-full-recall .ae-cue-context[data-result-light] .ae-result-ink:not(:empty){box-shadow:0 0 0 .65px rgba(195,235,224,calc(.72 * var(--ae-result-light,1)))}
+ .ae-full-recall .ae-cue-context[data-result-light="0.000"] .ae-result-ink:not(:empty){box-shadow:none}
+}
