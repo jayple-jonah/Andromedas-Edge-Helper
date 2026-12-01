@@ -890,6 +890,7 @@ const relayNodes=Array.from({length:8},()=>{const g=makeSvg('g',{opacity:0});con
 const focusNodeMap=Object.fromEntries(overviewPieces.map(g=>[g.dataset.piece||g.dataset.token||(g.hasAttribute('data-progress')?'progress':'score'),g]));
 function updateRelayGeometry(){if(!layoutDirty)return;const matrix=svg.getScreenCTM(),wrap=stageWrap.getBoundingClientRect(),card=activeCard.card.getBoundingClientRect();if(!matrix||!wrap.width||!wrap.height||!card.width)return;const inv=matrix.inverse(),a=new DOMPoint(wrap.left,wrap.top).matrixTransform(inv),b=new DOMPoint(wrap.right,wrap.bottom).matrixTransform(inv);const title=activeCard.sub.getBoundingClientRect();sourcePoint=new DOMPoint(title.left+title.width/2,title.top+title.height/2).matrixTransform(inv);cuePoints={};for(const n of activeCard.body.querySelectorAll('[data-cue-key]')){const b=n.getBoundingClientRect(),p=new DOMPoint(b.left+b.width/2,b.top+b.height/2).matrixTransform(inv);for(const k of n.dataset.cueKey.split(','))cuePoints[k]=p;}relayCanvas.setAttribute('viewBox',[a.x,a.y,b.x-a.x,b.y-a.y].join(' '));layoutDirty=false}
 function relayPoint(id){
+ if(id.startsWith('limit:')){const n=svg.querySelector('[data-limit="'+id.slice(6)+'"]');return {x:Number(n.getAttribute('x')),y:Number(n.getAttribute('y'))-4};}
  if(id==='center'||id==='note'){updateRelayGeometry();return sourcePoint;}if(id.startsWith('w:')){const r=warningRects[id.slice(2)];return{x:r[0]+r[2]/2,y:r[1]+r[3]/2};}
  const node=focusNodeMap[id];if(node){const m=node.getAttribute('transform')?.match(/translate\(([-.\d]+)[ ,]+([-.\d]+)/);if(m)return{x:+m[1],y:+m[2]};}
  const r=id.startsWith('m:')?moduleRects[id.slice(2)]:id.startsWith('z:')?focusRects[id.slice(2)]:null;return r?{x:r[0]+r[2]/2,y:r[1]+r[3]/2}:relayCenter;
@@ -912,6 +913,8 @@ function relayTravel(links,pointFn=relayPoint){return planDuration(relayPlan(lin
 function relayEvents(plan,elapsed,warning=false){return plan.map(e=>({edges:[[e.from,e.to]],p:clamp(elapsed/e.ms),warning}))}
 function recordRelayPlan(plan){writeAttr(root,'data-relay-plan',plan.map(e=>e.from+'>'+e.to+':'+Math.round(e.distance)+'/'+e.ms).join(','))}
 const warningLinks=edges('note','w:damaged','w:empty');
+const storageKeys=['energy','ice','nanocarbon','titanium','credit'].map(id=>'limit:'+id);
+const storageLinks=edges('note',...storageKeys);
 function setNoteLight(kind,level){const card=activeCard.card,v=clamp(level).toFixed(3);writeAttr(card,'data-light-state',kind);if(card.style.getPropertyValue('--ae-note-light')!==v)card.style.setProperty('--ae-note-light',v);}
 function setWarning(level){const v=clamp(level).toFixed(3);for(const id of ['damaged','empty']){const g=svg.querySelector('[data-module-example="'+id+'"]');if(g.dataset.warningLevel===v)continue;g.style.setProperty('--ae-warning',v);g.style.filter=level>0?'':'none';g.dataset.warningLevel=v;g.dataset.warningOn=String(level>.03);}}
 // Only genuine cause/effect links. New independent actions originate at center;
@@ -944,7 +947,7 @@ function buildOverview(){
   // the preceding token movement/handoff has finished, without a new narration or reading pause.
   for(const follow of options.followups||[]){
    const nextStart=activationEnd+250,nextPlan=relayPlan(follow.links,at),nextEnd=nextStart+planDuration(nextPlan),nextMotion=nextEnd+recognitionHold;
-   relayStages.push({start:nextStart,end:nextEnd,edges:follow.links,plan:nextPlan,warning:false,holdUntil:nextMotion});
+   relayStages.push({start:nextStart,end:nextEnd,edges:follow.links,plan:nextPlan,warning:!!follow.warning,holdUntil:nextMotion});
    activationEnd=runActions(follow.actions,nextMotion);follow.onFinish?.(activationEnd);
   }
   if(options.activate)for(const m of options.activate)overviewModules[m]=[end,Infinity];
@@ -979,7 +982,7 @@ function buildOverview(){
  const ret=scene('③ 함선 4기 회수',2,edges('note','cruiser','fighter','transport','science'),[['cruiser',1600],['fighter',1600],['transport',1600],['science',1600]]);
  for(const h of moduleHandoffs)if(h.piece!=='e1')h.until=ret.begin;
  overviewDamageAt=ret.finish;
- const clean=scene('③ 정리 · 회수 완료',3,edges('note','e1','sustain'),[['e1',1450,289,480,340,367],['sustain',1450,342,530,382,181]],{showLimits:true});
+ const clean=scene('③ 정리 · 회수 완료',3,edges('note','e1','sustain'),[['e1',1450,289,480,340,367],['sustain',1450,342,530,382,181]],{showLimits:true,followups:[{links:storageLinks,actions:[],warning:true}]});
  moduleHandoffs.find(h=>h.piece==='e1').until=clean.begin;overviewEnergyEnd=clean.finish;
  overviewEnd=time;overviewDuration=overviewEnd;
  // Chapters are navigation units; scenes remain focused, sequential teaching beats.
@@ -1023,7 +1026,7 @@ const overviewCopy={
  '② 세관 · 상업 진보':['세관 · 활성화와 상업 진보','설계자와 같은 줄에 에너지 1개를 놓아 세관을 활성화합니다. 자원 1개(예시: 크레딧)를 지불하고 상업 진보 1칸 이동 후 칸 보너스를 확인합니다.',[['에너지 → 세관','e1,m:customs'],['자원 1개 지불','credit'],['상업 진보 +1','progress']]],
  '활성 불가 · 피해 / 빈 입력 위성':['활성 불가','피해·점유·빈 입력 위성 모듈은 활성화할 수 없습니다.',[['피해 모듈','w:damaged'],['빈 입력 슬롯','w:empty']]],
  '③ 함선 4기 회수':['함선 회수 · 피해 제거','방패 피해 제거. 개발시설의 수송선은 유지합니다.',[['함선 4기 → 발사 구역','cruiser,fighter,transport,science']]],
- '③ 정리 · 회수 완료':['정리 · 회수 완료','미사용 에너지·새 카드는 유지. 한도 초과 자원만 반환.',[['사용 에너지 반환','e1'],['지속 카드 버림','sustain'],['보관 한도','']]]
+ '③ 정리 · 회수 완료':['정리 · 회수 완료','미사용 에너지·새 카드는 유지. 한도 초과 자원만 반환.',[['사용 에너지 반환','e1'],['지속 카드 버림','sustain'],['보관 한도','limit:energy,limit:ice,limit:nanocarbon,limit:titanium,limit:credit']]]
 };
 // One continuous inline highlight, including spaces. The unread suffix reserves the final wrapping.
 function prepareResultText(node,copy){
@@ -1042,7 +1045,7 @@ function setSceneLight(node,v){const val=clamp(v).toFixed(3);if(node.dataset.sce
 function revealCue(scene,t,reading){
  const card=activeCard.card,dt=t-scene.begin,title=activeCard.sub,words=activeCard.body.querySelectorAll('.ae-cue-word'),alpha=(start,duration)=>reduced?1:ease(clamp((dt-start)/duration));
  title.style.setProperty('--ae-cue-opacity',String(.55+.45*reading));
- for(const [i,n] of [...words].entries()){const enter=100+i*100;const flash=ease(clamp((dt-enter-130)/110))*(1-ease(clamp((dt-enter-300)/170)));n.style.setProperty('--ae-cue-opacity',String(alpha(enter,150)*(.55+.45*reading)));n.style.setProperty('--ae-cue-flash',String(reduced?0:flash));n.classList.toggle('cue-lit',!reduced&&dt>=enter&&t<scene.arrival);if(scene.parallel){const keys=n.dataset.cueKey.split(','),family=effectFamily(scene,keys[0]);setEffectFamily(n,family);const light=Math.max(0,...keys.map(id=>sceneTargetLight(scene,t,id,reading)),flash*reading);n.style.setProperty('--ae-family-light',light.toFixed(3));n.style.setProperty('--ae-family-light-pct',(light*100).toFixed(1)+'%');}}
+ for(const [i,n] of [...words].entries()){const enter=100+i*100;const flash=ease(clamp((dt-enter-130)/110))*(1-ease(clamp((dt-enter-300)/170)));n.style.setProperty('--ae-cue-opacity',String(alpha(enter,150)*(.55+.45*reading)));n.style.setProperty('--ae-cue-flash',String(reduced?0:flash));n.classList.toggle('cue-lit',!reduced&&dt>=enter&&t<scene.arrival);if(n.dataset.cueKey.startsWith('limit:')){const st=relayStages.find(x=>x.start>=scene.begin&&x.start<scene.resultAt&&x.edges.some(([,to])=>to.startsWith('limit:')));const red=st?(reduced?1:ease(clamp((t-st.start+300)/300))*reading):0;n.style.color='color-mix(in srgb,#87969a,#ffadb2 '+(red*100).toFixed(1)+'%)';n.style.borderColor='color-mix(in srgb,#374b48,#ff555e '+(red*100).toFixed(1)+'%)';n.style.background='rgba(255,85,94,'+(.12*red).toFixed(3)+')';n.style.boxShadow='0 0 '+(6*red).toFixed(2)+'px rgba(255,85,94,'+(.55*red).toFixed(3)+')';n.style.textShadow='0 0 '+(3*red).toFixed(2)+'px rgba(255,85,94,'+(.45*red).toFixed(3)+')';}if(scene.parallel){const keys=n.dataset.cueKey.split(','),family=effectFamily(scene,keys[0]);setEffectFamily(n,family);const light=Math.max(0,...keys.map(id=>sceneTargetLight(scene,t,id,reading)),flash*reading);n.style.setProperty('--ae-family-light',light.toFixed(3));n.style.setProperty('--ae-family-light-pct',(light*100).toFixed(1)+'%');}}
  const context=activeCard.body.querySelector('.ae-cue-context');if(context){const started=reduced||t>=scene.resultAt,chars=Array.from(context.dataset.copy||''),count=reduced?chars.length:Math.floor(clamp((t-scene.resultAt)/scene.typingMs)*chars.length);context.style.setProperty('--ae-cue-opacity',started?'1':'0');const level=reading.toFixed(3);if(context.dataset.resultLight!==level){context.dataset.resultLight=level;context.style.setProperty('--ae-result-light',level);context.style.setProperty('--ae-result-light-pct',(Number(level)*100).toFixed(1)+'%');context.style.setProperty('--ae-result-reading-ink',reading>=.46?'#152629':'#e3ecec');}paintResultText(context.querySelector('.ae-result-typed'),count,reduced?0:clamp((t-scene.resultAt)/180)*(1-ease(clamp((t-scene.resultAt-scene.typingMs)/360))));context.dataset.typing=String(started&&count<chars.length);context.setAttribute('aria-hidden',String(!started));}
  const next=activeCard.body.querySelector('.ae-result-next'),ready=(reduced||t>=scene.resultAt+scene.typingMs)&&currentScene<overviewScenes.length-1;if(next){if(next.hidden===ready)next.hidden=!ready;const auto=!reduced&&(selectedEnd===null||selectedEnd>scene.end)&&!(paused&&t>=scene.end-1);next.style.setProperty('--ae-next-opacity',String(auto?Math.max(.06,reading):1));next.dataset.autoAdvance=String(auto);}root.dataset.readingHold=String(scene.readingHold);card.dataset.reading=String(t>=scene.resultAt||reduced);root.dataset.cuePart=t<scene.start?'text':t<scene.lightEnd?'light':t<scene.resultAt?'action':t<scene.resultAt+scene.typingMs?'result':'hold';
 }
@@ -1068,8 +1071,9 @@ function drawOverview(clock){
  if(m.group.dataset.moduleState!==state)m.group.dataset.moduleState=state;
  m.group.classList.toggle('ae-cue-current',lit);m.group.classList.toggle('ae-cue-used',state==='used'&&!lit);m.group.classList.remove('ae-cue-primary');setSceneLight(m.group,light);const family=effectFamily(scene,key);setEffectFamily(m.group,family);writeAttr(m.ring,'stroke',family?effectFamilies[family].color:'#86f4df');writeAttr(m.ring,'opacity',light.toFixed(3));writeAttr(m.ring,'visibility',lit?'visible':'hidden');writeAttr(m.check,'visibility',state==='used'?'visible':'hidden');}
 
- const limits=svg.querySelector('[data-storage-limits]');const limitAlpha=scene.showLimits?(reduced?1:ease(clamp((t-scene.resultAt)/350))*reading):0;
+ const limits=svg.querySelector('[data-storage-limits]');const limitStage=scene.showLimits?relayStages.find(st=>st.start>=scene.begin&&st.start<scene.resultAt&&st.edges.some(([,to])=>to.startsWith('limit:'))):null;const limitAlpha=limitStage?(reduced?1:ease(clamp((t-limitStage.start)/240))*reading):0;
  writeAttr(limits,'opacity',limitAlpha.toFixed(3));writeAttr(limits,'visibility',limitAlpha>.001?'visible':'hidden');root.dataset.storageLimits=limitAlpha>.001?'visible':'hidden';
+ for(const key of storageKeys){const n=svg.querySelector('[data-limit="'+key.slice(6)+'"]'),edge=limitStage?.plan.find(e=>e.to===key),light=edge?(reduced?1:ease(clamp((t-limitStage.start-edge.ms*.8)/240))*reading):0;writeAttr(n,'opacity',String(.22+.78*light));n.style.fill=light>.5?'#ffb0b7':'#ff8389';n.style.filter='drop-shadow(0 0 '+(1+4*light).toFixed(2)+'px rgba(255,85,94,'+(.2+.65*light).toFixed(2)+'))';}
  overviewRelay(t);for(const [id,node] of Object.entries(focusNodeMap)){const own=sceneTargetLight(scene,t,id,reading);setEffectFamily(node,effectFamily(scene,id));setGlow(node,own);}const warningLight=scene.warning?Math.min(sceneTargetLight(scene,t,'w:damaged',reading),sceneTargetLight(scene,t,'w:empty',reading)):0;setWarning(warningLight);for(const id of ['damaged','empty'])setSceneLight(svg.querySelector('[data-module-example="'+id+'"]'),warningLight);const glowFrame=pendingGlow;pendingGlow=null;for(const [node,value] of glowFrame)applyGlow(node,value);root.dataset.returned=String(count);root.dataset.energyUsed=t>=overviewEnergyAt&&t<overviewEnergyEnd?'1':'0';root.dataset.damage=t>=overviewDamageAt+640?'removed':'present';
  const chapter=recallChapters[scene.chapter];playhead.style.left=((scene.chapter+clamp((t-chapter.begin)/Math.max(1,chapter.end-chapter.begin)))/recallChapters.length*100).toFixed(3)+'%';
 }
@@ -1090,7 +1094,7 @@ function togglePlayback(){if(reduced){seekSegment((currentScene+1)%overviewScene
 screen.onclick=togglePlayback;screen.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();togglePlayback()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seekSegment(clamp(currentScene+(e.key==='ArrowLeft'?-1:1),0,overviewScenes.length-1))}};
 const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15});
 const resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(()=>{layoutDirty=true;updateRelayGeometry()}):null;const controller={refresh(){if(root.isConnected&&!observed){observed=true;io.observe(screen);resizeObserver?.observe(stageWrap);resizeObserver?.observe(stepbar);resizeObserver?.observe(svg);layoutDirty=true;updateRelayGeometry()}else if(!root.isConnected&&observed){observed=false;visible=false;io.unobserve(screen);resizeObserver?.disconnect()}sync()}};root.__filmController=controller;
-const sources=el('details','ae-recall-sources'),sourceTitle=el('summary','','규칙 근거');sources.append(sourceTitle,el('p','native-source','기본판 p.12–13, 16, 19, 23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));if(openDetail){const more=button('현재 단계 상세 규칙 ›',()=>openDetail('B08-0'+activePhase));more.className='ae-unified-rule-button';sources.append(more)}root.append(stageWrap,sources);buildOverview();setupSegments();root.dataset.motionVersion='94';root.dataset.overviewDuration=String(overviewDuration);root.dataset.overviewGap='0';drawOverview(0);watchScene(controller);if(reduced){paused=true;setStatus()}else preparePlaybackAssets();return root}
+const sources=el('details','ae-recall-sources'),sourceTitle=el('summary','','규칙 근거');sources.append(sourceTitle,el('p','native-source','기본판 p.12–13, 16, 19, 23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));if(openDetail){const more=button('현재 단계 상세 규칙 ›',()=>openDetail('B08-0'+activePhase));more.className='ae-unified-rule-button';sources.append(more)}root.append(stageWrap,sources);buildOverview();setupSegments();root.dataset.motionVersion='95';root.dataset.overviewDuration=String(overviewDuration);root.dataset.overviewGap='0';drawOverview(0);watchScene(controller);if(reduced){paused=true;setStatus()}else preparePlaybackAssets();return root}
 
 globalThis.AE_RETURN_FILM=Object.freeze({render,renderFull});
 })();
