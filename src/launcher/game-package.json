@@ -10,10 +10,12 @@
     "manifest": "src/launcher/game-ae.js",
     "screens": [
       "src/launcher/ae-return-film.js",
-      "src/launcher/ae-recall.js"
+      "src/launcher/ae-recall.js",
+      "src/launcher/ae-progress.js"
     ],
     "styles": [
-      "src/launcher/ae-game.css"
+      "src/launcher/ae-game.css",
+      "src/launcher/ae-progress.css"
     ],
     "adapter": "src/launcher/game-adapter.js"
   },
