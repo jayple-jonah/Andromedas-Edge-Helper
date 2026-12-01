@@ -156,9 +156,9 @@ function createFreeFilm(ctx){
    for(const [assetId,label,col,row] of cells){
     const bx=x+4+col*(bw+2),cy=by+row*(bh+1),selected=assetId==='ice-01';
     art+='<rect '+(selected?'data-free-receive="" ':'')+'x="'+bx+'" y="'+cy+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+(selected?'#1e3c41':'#101b20')+'" stroke="'+(selected?'#75c6c7':'#486367')+'" stroke-width=".65"/>';
-    const iy=cy+bh*.46,sz=Math.min(bh*.54,bw*.49);
-    art+=centered(assetId,bx+bw/2,iy,sz,sz)+local(bx+bw/2,cy+bh-1.8,label,focus?6.8:5.7);
-    if(selected){dest=[bx+bw/2,iy];ringR=Math.min(bw*.45,bh*.45);}
+    const iy=cy+bh*(focus?.69:.62),sz=Math.min(bh*(focus?.48:.36),bw*.49);
+    art+=local(bx+bw/2,cy+(focus?8:4.8),label,focus?6.8:4.8);
+    if(selected){art+='<circle cx="'+(bx+bw/2)+'" cy="'+iy+'" r="'+(sz*.58)+'" fill="#0b171c" stroke="#75c6c7" stroke-width=".65" stroke-dasharray="2 1.5"/>';dest=[bx+bw/2,iy];ringR=sz*.68;}else art+=centered(assetId,bx+bw/2,iy,sz,sz);
    }
   }
   return {art:art+'</g>',dest,ringR};
@@ -173,12 +173,12 @@ function createFreeFilm(ctx){
    moving=centered('discovery-01',0,0,...size);front=centered('discovery-04',0,0,...size);
    reward='<g data-free-token-reward="" opacity="0">'+[31,43,55].map(px=>centered('energy-01',px,127,12,12)).join('')+local(73,130,'+3',9)+'</g>';
   }else{
-   const lead=a.id==='leader',station=wide?freeStationPanel(a,86,38,109,68,true):freeStationPanel(a,4,72,92,41,false);
+   const lead=a.id==='leader',station=wide?freeStationPanel(a,86,33,109,80,true):freeStationPanel(a,4,68,92,46,false);
    source=wide?[35,74]:[50,54];dest=station.dest;resultPos=dest;ringR=station.ringR;
    const mapX=wide?35:50,mapY=wide?66:48,mapW=wide?66:46,mapH=wide?63:40;
    art=centered(lead?'region-base-02':'region-planet-01',mapX,mapY,mapW,mapH)+centered('transport-03',mapX-(wide?13:13),mapY-(wide?9:7),wide?29:20,wide?25:17)+station.art;
    art+=wide?local(35,108,'자기 함선 지역',8.5):local(24,39,'자기 함선',6.8);
-   size=lead?[wide?32:24,wide?13:10]:[wide?17:13,wide?17:13];
+   size=lead?[wide?32:24,wide?13:10]:[wide?13:5.5,wide?13:5.5];
    moving=centered(a.art,0,0,...size);
   }
   group.innerHTML='<rect x="1" y="1" width="'+(w-2)+'" height="148" rx="9" fill="#101d26" stroke="#30444c" stroke-width=".6" data-free-bg=""/>'+local(w/2,14,a.label,a.label.length>7?10:11)+'<text x="'+w/2+'" y="27" text-anchor="middle" font-size="8.2" fill="#a9b8c0">자기 턴</text>'+art+
