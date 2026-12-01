@@ -915,7 +915,7 @@ function buildOverview(){
   const activationEnd=options.handoffs?Math.max(finish,...moduleHandoffs.filter(h=>h.start===finish).map(h=>h.end)):finish;
   if(options.activate)for(const m of options.activate)overviewModules[m]=[end,Infinity];
   if(options.complete)for(const m of options.complete)overviewModules[m][1]=activationEnd+350;
-  const text=overviewCopy[label]?.[1]||'',typingMs=Math.max(360,Math.min(1150,Array.from(text).length*28)),resultAt=activationEnd+Math.max(250,options.warning?280:400),readingHold=options.warning?1300:1100;time=resultAt+typingMs+readingHold;overviewScenes.push({begin,end:time,label,phase,warning,ignition,start,arrival:leadEnd,lightEnd:end,holdUntil:motionStart,resultAt,typingMs,readingHold});
+  const text=overviewCopy[label]?.[1]||'',typingMs=Math.max(360,Math.min(1150,Array.from(text).length*28)),resultAt=activationEnd+(phase===2?700:options.warning?400:400),readingHold=options.warning?1300:1100;time=resultAt+typingMs+readingHold;overviewScenes.push({begin,end:time,label,phase,warning,ignition,start,arrival:leadEnd,lightEnd:end,holdUntil:motionStart,resultAt,typingMs,readingHold});
   return {begin,start:motionStart,finish,end:time};
  };
  scene('① 함선 배치',1,edges('note','cruiser','fighter','transport'),[['cruiser',1550],['fighter',1550],['transport',1550]],{handoffs:[['cruiser','reactor'],['fighter','treasury'],['transport','repair']]});
@@ -994,7 +994,7 @@ function drawOverview(clock){
  const score=focusNodeMap.score;writeAttr(score,'transform','translate('+(65+23*ease(clamp((t-overviewGlows.score[0][0])/(overviewGlows.score[0][1]-overviewGlows.score[0][0]))))+' 239)');overviewGlow(score,overviewGlows.score,t);
  for(const [id,m] of Object.entries(marks)){const [a,b]=overviewModules[id],state=t<a?'idle':t<b?'current':'used';if(m.group.dataset.moduleState!==state){m.group.dataset.moduleState=state;m.group.classList.toggle('ae-cue-current',state==='current');m.group.classList.toggle('ae-cue-used',state==='used');}m.group.classList.remove('ae-cue-primary');writeAttr(m.ring,'stroke','#eef7ff');writeAttr(m.ring,'visibility',state==='current'?'visible':'hidden');writeAttr(m.check,'visibility',state==='used'?'visible':'hidden');}
 
- overviewRelay(t);const glowFrame=pendingGlow;pendingGlow=null;for(const [node,value] of glowFrame)applyGlow(node,value);root.dataset.returned=String(count);root.dataset.energyUsed=t>=overviewEnergyAt&&t<overviewEnergyEnd?'1':'0';root.dataset.damage=t>=overviewDamageAt+640?'removed':'present';
+ overviewRelay(t);const quietAt=scene.resultAt-400,quiet=1-ease(clamp((t-quietAt)/400));if(quiet<1)for(const [node,value] of pendingGlow)pendingGlow.set(node,value*quiet);const glowFrame=pendingGlow;pendingGlow=null;for(const [node,value] of glowFrame)applyGlow(node,value);root.dataset.returned=String(count);root.dataset.energyUsed=t>=overviewEnergyAt&&t<overviewEnergyEnd?'1':'0';root.dataset.damage=t>=overviewDamageAt+640?'removed':'present';
  playhead.style.left=((sceneIndex+clamp((t-scene.begin)/Math.max(1,scene.end-scene.begin)))/overviewScenes.length*100).toFixed(3)+'%';
 }
 let overviewCycles=0,assetsReady=false,assetsPreparing=false;
