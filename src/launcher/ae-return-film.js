@@ -861,7 +861,7 @@ const overlay=svg.querySelector('[data-focus-overlay]');const makeSvg=(tag,attrs
 const boxes={};for(const [key,[x,y,w,h]] of Object.entries(focusRects)){const q=makeSvg('rect',{x:x+1,y:y+1,width:w-2,height:h-2,rx:4,fill:'none',stroke:'#f4fbff','stroke-width':1.8,'stroke-dasharray':'4 2',visibility:'hidden','data-cue-target':key});overlay.append(q);boxes[key]=q}
 const marks={};for(const [id,[x,y,w,h]] of Object.entries(moduleRects)){const group=svg.querySelector('[data-module="'+id+'"]');const ring=makeSvg('rect',{x:x+.5,y:y+.5,width:w-1,height:h-1,rx:4,fill:'none',stroke:'#ffd278','stroke-width':2.7,visibility:'hidden'});const check=makeSvg('path',{d:'M'+(x+w-12)+' '+(y+8)+'l3 3 5-6',fill:'none',stroke:'#a5dacb','data-module-completed':'','stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round',visibility:'hidden'});overlay.append(ring,check);marks[id]={group,ring,check};}
 // Narration is exclusively in the active upper phase card.
-let activeCard=phaseCards[0],activePhase=1,layoutDirty=true,sourcePoint={x:210,y:650},cuePoints={};
+let activeCard=phaseCards[0],activePhase=1,layoutDirty=true,sourcePoint={x:210,y:650},cuePoints={},rewardCuePoints={};
 const relayCanvas=makeSvg('svg',{'class':'ae-unified-relay','aria-hidden':'true','preserveAspectRatio':'none'});stageWrap.append(relayCanvas);
 const warningRects={damaged:liftRect(moduleBounds('damaged')),empty:liftRect(moduleBounds('empty'))};const occupied=[liftRect(moduleBounds('moon')),...Object.values(moduleRects),focusRects.launch,focusRects.energy,focusRects.resource,focusRects.hand,focusRects.sustained,focusRects.city,focusRects.scrap,focusRects.barge,focusRects.deck,focusRects.discard,focusRects.commerce,focusRects.supply,focusRects.vp,liftRect(moduleBounds('damaged')),liftRect(moduleBounds('empty')),[8,24,195,180]];
 // Preserve existing piece motion and module geometry.
@@ -879,7 +879,7 @@ const segmentButtons=[],recallChapters=[];let currentScene=-1,selectedEnd=null,p
 // Separate overview choreography. Same pieces and path geometry; grouped for an eight-second summary.
 const overviewShips={cruiser:[],fighter:[],transport:[],science:[]},overviewTokens={e1:[],e2:[],e3:[],ice:[],credit:[],card:[],sustain:[]},overviewModules={},moduleHandoffs=[],overviewGlows={progress:[],score:[]};
 const detailHandoffs={2:['cruiser','reactor'],14:['fighter','treasury'],19:['transport','repair'],24:['science','architect'],29:['e1','customs']};
-const overviewScenes=[],relayStages=[];
+const overviewScenes=[],relayStages=[],rewardRelays=[];
 let overviewEnd=0,overviewPhase2=0,overviewPhase3=0,overviewCreditFade=0,overviewDamageAt=0,overviewEnergyAt=0,overviewEnergyEnd=0;
 const overviewPieces=[...svg.querySelectorAll('[data-piece],[data-token]'),svg.querySelector('[data-progress]'),svg.querySelector('[data-score-marker]')];
 // A pooled white light relay: guide the eye from the previous targets to the next.
@@ -888,8 +888,9 @@ const relayLayer=makeSvg('g',{'data-focus-relay':'','pointer-events':'none','ari
 relayCanvas.append(relayLayer);
 const relayNodes=Array.from({length:8},()=>{const g=makeSvg('g',{opacity:0});const tail=makeSvg('path',{fill:'none',stroke:'#f4fbff','stroke-width':2.2,'stroke-linecap':'round',opacity:.7});const halo=makeSvg('circle',{r:9,fill:'#ffffff',opacity:.18});const core=makeSvg('circle',{r:3.1,fill:'#ffffff',stroke:'#ffffff','stroke-width':1.5});g.append(tail,halo,core);relayLayer.append(g);return {g,tail,halo,core};});
 const focusNodeMap=Object.fromEntries(overviewPieces.map(g=>[g.dataset.piece||g.dataset.token||(g.hasAttribute('data-progress')?'progress':'score'),g]));
-function updateRelayGeometry(){if(!layoutDirty)return;const matrix=svg.getScreenCTM(),wrap=stageWrap.getBoundingClientRect(),card=activeCard.card.getBoundingClientRect();if(!matrix||!wrap.width||!wrap.height||!card.width)return;const inv=matrix.inverse(),a=new DOMPoint(wrap.left,wrap.top).matrixTransform(inv),b=new DOMPoint(wrap.right,wrap.bottom).matrixTransform(inv);const title=activeCard.sub.getBoundingClientRect();sourcePoint=new DOMPoint(title.left+title.width/2,title.top+title.height/2).matrixTransform(inv);cuePoints={};for(const n of activeCard.body.querySelectorAll('[data-cue-key]')){const b=n.getBoundingClientRect(),p=new DOMPoint(b.left+b.width/2,b.top+b.height/2).matrixTransform(inv);for(const k of n.dataset.cueKey.split(','))cuePoints[k]=p;}relayCanvas.setAttribute('viewBox',[a.x,a.y,b.x-a.x,b.y-a.y].join(' '));layoutDirty=false}
+function updateRelayGeometry(){if(!layoutDirty)return;const matrix=svg.getScreenCTM(),wrap=stageWrap.getBoundingClientRect(),card=activeCard.card.getBoundingClientRect();if(!matrix||!wrap.width||!wrap.height||!card.width)return;const inv=matrix.inverse(),a=new DOMPoint(wrap.left,wrap.top).matrixTransform(inv),b=new DOMPoint(wrap.right,wrap.bottom).matrixTransform(inv);const title=activeCard.sub.getBoundingClientRect();sourcePoint=new DOMPoint(title.left+title.width/2,title.top+title.height/2).matrixTransform(inv);cuePoints={};rewardCuePoints={};for(const n of activeCard.body.querySelectorAll('[data-cue-key]')){const b=n.getBoundingClientRect(),p=new DOMPoint(b.left+b.width/2,b.top+b.height/2).matrixTransform(inv);for(const k of n.dataset.cueKey.split(',')){if(n.dataset.cueRole==='reward')rewardCuePoints[k]=p;else cuePoints[k]=p;}}relayCanvas.setAttribute('viewBox',[a.x,a.y,b.x-a.x,b.y-a.y].join(' '));layoutDirty=false}
 function relayPoint(id){
+ if(id.startsWith('cue:')){updateRelayGeometry();return rewardCuePoints[id.slice(4)]||sourcePoint;}
  if(id.startsWith('limit:')){const n=svg.querySelector('[data-limit="'+id.slice(6)+'"]');return {x:Number(n.getAttribute('x')),y:Number(n.getAttribute('y'))-4};}
  if(id==='center'||id==='note'){updateRelayGeometry();return sourcePoint;}if(id.startsWith('w:')){const r=warningRects[id.slice(2)];return{x:r[0]+r[2]/2,y:r[1]+r[3]/2};}
  const node=focusNodeMap[id];if(node){const m=node.getAttribute('transform')?.match(/translate\(([-.\d]+)[ ,]+([-.\d]+)/);if(m)return{x:+m[1],y:+m[2]};}
@@ -940,6 +941,17 @@ function buildOverview(){
     else {overviewGlows[id].push([a,b]);pts[id]=id==='score'?{x:88,y:239}:{x:progressPosition.x,y:progressPosition.toY};}
    }return done;
   };
+  // Rewards stay on the board; only a copy of their light travels back to their own keyword.
+  const rewardIds=new Set((overviewCopy[label]?.[2]||[]).filter(c=>c[2]==='reward').flatMap(c=>c[1].split(',')));
+  const sendRewards=(list,landed)=>{
+   const ids=list.map(a=>a[0]).filter(id=>rewardIds.has(id));
+   let done=landed;
+   for(const [i,id] of ids.entries()){
+    const start=landed+220+i*150,ms=relayTravel([[id,'note']],at),end=start+ms;
+    rewardRelays.push({id,landed,start,end,label});done=Math.max(done,end);
+   }
+   return done;
+  };
   finish=runActions(actions,motionStart);options.onFinish?.(finish);
   if(options.handoffs)for(const [piece,module] of options.handoffs){const a=finish,b=a+relayTravel([[piece,'m:'+module]],at);moduleHandoffs.push({piece,module,start:a,end:b,until:Infinity});overviewModules[module]=[b,Infinity];}
   let activationEnd=options.handoffs?Math.max(finish,...moduleHandoffs.filter(h=>h.start===finish).map(h=>h.end)):finish;
@@ -948,7 +960,7 @@ function buildOverview(){
   for(const follow of options.followups||[]){
    const nextStart=activationEnd+250,nextPlan=relayPlan(follow.links,at),nextEnd=nextStart+planDuration(nextPlan),nextMotion=nextEnd+recognitionHold;
    relayStages.push({start:nextStart,end:nextEnd,edges:follow.links,plan:nextPlan,warning:!!follow.warning,holdUntil:nextMotion});
-   activationEnd=runActions(follow.actions,nextMotion);follow.onFinish?.(activationEnd);
+   const landed=runActions(follow.actions,nextMotion);activationEnd=sendRewards(follow.actions,landed);follow.onFinish?.(landed,activationEnd);
   }
   if(options.activate)for(const m of options.activate)overviewModules[m]=[end,Infinity];
   if(options.complete)for(const m of options.complete)overviewModules[m][1]=activationEnd+350;
@@ -974,7 +986,7 @@ function buildOverview(){
  });
  scene('② 세관 · 상업 진보',1,edges('note','e1'),[['e1',1400,48,530,289,480]],{
   handoffs:[['e1','customs']],moduleFocus:['customs'],parallel:true,onFinish:finish=>{overviewEnergyAt=finish;},
-  followups:[{links:edges('m:customs','credit'),actions:[['credit',1350,151,530,351,367]],onFinish:finish=>{overviewCreditFade=finish+200;}},{links:edges('m:customs','progress'),actions:[['progress',900]]}],
+  followups:[{links:edges('m:customs','credit'),actions:[['credit',1350,151,530,351,367]],onFinish:(landed,feedbackEnd)=>{overviewCreditFade=feedbackEnd+200;}},{links:edges('m:customs','progress'),actions:[['progress',900]]}],
   complete:['customs']
  });
  scene('활성 불가 · 피해 / 빈 입력 위성',1,warningLinks,[],{warning:true});
@@ -991,7 +1003,7 @@ function buildOverview(){
  for(const sc of overviewScenes){const times=new Map(),put=(id,at)=>{if(id==='note'||id==='center')return;if(sc.moduleFocus&&id.startsWith('m:')&&!sc.moduleFocus.includes(id.slice(2)))return;times.set(id,Math.min(times.get(id)??Infinity,at));};for(const st of relayStages){if(st.start<sc.begin||st.start>=sc.resultAt)continue;for(const edge of st.plan){put(edge.from,st.start);put(edge.to,st.start+edge.ms*.8);}}for(const h of moduleHandoffs){if(h.start<sc.begin||h.start>=sc.resultAt)continue;put(h.piece,h.start);put('m:'+h.module,h.end);}for(const entries of [overviewShips,overviewTokens,overviewGlows])for(const [id,legs] of Object.entries(entries))for(const [a] of legs)if(a>=sc.begin&&a<sc.resultAt)put(id,a);sc.focusTimes=times;}
 }
 function overviewRelay(t){
- const events=relayStages.filter(e=>t>=e.start&&t<e.end).flatMap(e=>relayEvents(e.plan,t-e.start,e.warning));for(const h of moduleHandoffs)if(t>=h.start&&t<h.end)events.push({edges:[[h.piece,'m:'+h.module]],p:(t-h.start)/(h.end-h.start)});paintRelay(events);
+ const events=relayStages.filter(e=>t>=e.start&&t<e.end).flatMap(e=>relayEvents(e.plan,t-e.start,e.warning));for(const h of moduleHandoffs)if(t>=h.start&&t<h.end)events.push({edges:[[h.piece,'m:'+h.module]],p:(t-h.start)/(h.end-h.start)});for(const r of rewardRelays)if(t>=r.start&&t<r.end)events.push({edges:[[r.id,'cue:'+r.id]],p:(t-r.start)/(r.end-r.start)});paintRelay(events);
  const scene=overviewScenes.findLast(x=>t>=x.begin);
  const stage=scene&&relayStages.find(e=>e.start===scene.start),pending=stage?.edges.some(x=>x[0]==='note');
  if(stage)recordRelayPlan(stage.plan);
@@ -1020,10 +1032,10 @@ const familyById=Object.fromEntries(Object.entries(effectFamilies).flatMap(([nam
 function effectFamily(scene,id){return scene?.parallel?familyById[id]||'':'';}
 function setEffectFamily(node,name){if((node.dataset.effectFamily||'')===name)return;if(name){node.dataset.effectFamily=name;node.style.setProperty('--ae-family-color',effectFamilies[name].color);node.style.setProperty('--ae-family-rgb',effectFamilies[name].rgb);}else{delete node.dataset.effectFamily;node.style.removeProperty('--ae-family-color');node.style.removeProperty('--ae-family-rgb');}}
 const overviewCopy={
- '① 핵심 모듈 배치 · 보상':['핵심 모듈 · 배치와 보상','함선으로 핵심 모듈을 활성화해 에너지 2개·크레딧 1개를 얻고 과학선을 수리합니다.',[['순양함 → 주 반응로','cruiser,m:reactor,e1,e2'],['전투기 → 재무부','fighter,m:treasury,credit'],['수송선 → 조선공','transport,m:repair,science']]],
- '② 산소 분출구 · 보상':['산소 분출구 · 활성화와 보상','주 반응로 사용으로 산소 분출구를 활성화합니다. 에너지 1개와 자기 도시마다 얼음 1개·승점 1점을 얻습니다.',[['주 반응로 → 산소 분출구','m:reactor,m:science'],['에너지·얼음·승점','e3,ice,score']]],
- '② 설계자 · 카드 획득':['설계자 · 활성화와 카드','수리한 과학선을 설계자에 놓아 활성화하고 카드 1장을 뽑아 손에 넣습니다.',[['과학선 → 설계자','science,m:architect'],['카드 1장','card']]],
- '② 세관 · 상업 진보':['세관 · 활성화와 상업 진보','설계자와 같은 줄에 에너지 1개를 놓아 세관을 활성화합니다. 자원 1개(예시: 크레딧)를 지불하고 상업 진보 1칸 이동 후 칸 보너스를 확인합니다.',[['에너지 → 세관','e1,m:customs'],['자원 1개 지불','credit'],['상업 진보 +1','progress']]],
+ '① 핵심 모듈 배치 · 보상':['핵심 모듈 · 배치와 보상','함선으로 핵심 모듈을 활성화해 에너지 2개·크레딧 1개를 얻고 과학선을 수리합니다.',[['순양함 → 주 반응로','cruiser,m:reactor'],['전투기 → 재무부','fighter,m:treasury'],['수송선 → 조선공','transport,m:repair'],['에너지 2개','e1,e2','reward'],['크레딧 1개','credit','reward'],['과학선 수리','science','reward']]],
+ '② 산소 분출구 · 보상':['산소 분출구 · 활성화와 보상','주 반응로 사용으로 산소 분출구를 활성화합니다. 에너지 1개와 자기 도시마다 얼음 1개·승점 1점을 얻습니다.',[['주 반응로 → 산소 분출구','m:reactor,m:science'],['에너지 +1','e3','reward'],['얼음 +1/도시','ice','reward'],['승점 +1/도시','score','reward']]],
+ '② 설계자 · 카드 획득':['설계자 · 활성화와 카드','수리한 과학선을 설계자에 놓아 활성화하고 카드 1장을 뽑아 손에 넣습니다.',[['과학선 → 설계자','science,m:architect'],['카드 1장','card','reward']]],
+ '② 세관 · 상업 진보':['세관 · 활성화와 상업 진보','설계자와 같은 줄에 에너지 1개를 놓아 세관을 활성화합니다. 자원 1개(예시: 크레딧)를 지불하고 상업 진보 1칸 이동 후 칸 보너스를 확인합니다.',[['에너지 → 세관','e1,m:customs'],['자원 1개 지불','credit','reward'],['상업 진보 +1','progress','reward']]],
  '활성 불가 · 피해 / 빈 입력 위성':['활성 불가','피해·점유·빈 입력 위성 모듈은 활성화할 수 없습니다.',[['피해 모듈','w:damaged'],['빈 입력 슬롯','w:empty']]],
  '③ 함선 4기 회수':['함선 회수 · 피해 제거','방패 피해 제거. 개발시설의 수송선은 유지합니다.',[['함선 4기 → 발사 구역','cruiser,fighter,transport,science']]],
  '③ 정리 · 회수 완료':['정리 · 회수 완료','미사용 에너지·새 카드는 유지. 한도 초과 자원만 반환.',[['사용 에너지 반환','e1'],['지속 카드 버림','sustain'],['보관 한도','limit:energy,limit:ice,limit:nanocarbon,limit:titanium,limit:credit']]]
@@ -1037,15 +1049,38 @@ function paintResultText(node,count,glow){
  if(node.__resultCount!==count){node.__resultCount=count;const chars=node.__resultChars,shown=chars.slice(0,count).join(''),rest=chars.slice(count).join('');if(node.__resultInk.textContent!==shown)node.__resultInk.textContent=shown;if(node.__resultUnread.textContent!==rest)node.__resultUnread.textContent=rest;node.dataset.revealed=String(count);}
  const value=glow.toFixed(3);if(node.dataset.glow!==value){node.dataset.glow=value;node.style.setProperty('--ae-result-glow',value);}
 }
-function drawCueCopy(body,copy){body.replaceChildren();const words=el('span','ae-cue-words');for(const [label,key] of copy[2]||[]){const n=el('strong','ae-cue-word',label);n.dataset.cueKey=key;words.append(n)}const context=el('span','ae-cue-context'),full=el('span','ae-result-reserve',copy[1]||''),typed=el('span','ae-result-typed');full.setAttribute('aria-hidden','true');typed.setAttribute('aria-hidden','true');context.setAttribute('aria-label',copy[1]||'');context.dataset.copy=copy[1]||'';prepareResultText(typed,copy[1]||'');context.append(full,typed);const footer=el('span','ae-result-footer'),next=el('button','ae-result-next','다음 ›');next.type='button';next.hidden=true;next.setAttribute('aria-label','다음 세부 단계');next.addEventListener('click',()=>{const scene=overviewScenes[currentScene];if(!scene||currentScene>=overviewScenes.length-1||(!reduced&&elapsedScene<scene.resultAt+scene.typingMs))return;const upcoming=overviewScenes[currentScene+1];if(reduced){seekSegment(currentScene+1);return}if(selectedEnd!==null&&upcoming.begin<selectedEnd){elapsedScene=upcoming.begin;paused=false;last=0;drawOverview(elapsedScene);sync();return}if(paused||selectedEnd!==null){if(upcoming.chapter!==scene.chapter){seekChapter(upcoming.chapter);return}selectedEnd=recallChapters[upcoming.chapter].end;paused=false;}elapsedScene=upcoming.begin;last=0;drawOverview(elapsedScene);sync()});footer.append(next);body.append(words,context,footer);}
+function drawCueCopy(body,copy){body.replaceChildren();const words=el('span','ae-cue-words');for(const [label,key,role] of copy[2]||[]){const n=el('strong','ae-cue-word',label);n.dataset.cueKey=key;n.dataset.cueRole=role||'source';words.append(n)}const context=el('span','ae-cue-context'),full=el('span','ae-result-reserve',copy[1]||''),typed=el('span','ae-result-typed');full.setAttribute('aria-hidden','true');typed.setAttribute('aria-hidden','true');context.setAttribute('aria-label',copy[1]||'');context.dataset.copy=copy[1]||'';prepareResultText(typed,copy[1]||'');context.append(full,typed);const footer=el('span','ae-result-footer'),next=el('button','ae-result-next','다음 ›');next.type='button';next.hidden=true;next.setAttribute('aria-label','다음 세부 단계');next.addEventListener('click',()=>{const scene=overviewScenes[currentScene];if(!scene||currentScene>=overviewScenes.length-1||(!reduced&&elapsedScene<scene.resultAt+scene.typingMs))return;const upcoming=overviewScenes[currentScene+1];if(reduced){seekSegment(currentScene+1);return}if(selectedEnd!==null&&upcoming.begin<selectedEnd){elapsedScene=upcoming.begin;paused=false;last=0;drawOverview(elapsedScene);sync();return}if(paused||selectedEnd!==null){if(upcoming.chapter!==scene.chapter){seekChapter(upcoming.chapter);return}selectedEnd=recallChapters[upcoming.chapter].end;paused=false;}elapsedScene=upcoming.begin;last=0;drawOverview(elapsedScene);sync()});footer.append(next);body.append(words,context,footer);}
 // Automatic reading dwell uses one shared linear envelope for all linked highlights.
 function sceneReadingLight(scene,t){const final=scene===overviewScenes.at(-1);if(reduced)return 1;if(!final&&((selectedEnd!==null&&selectedEnd<=scene.end)||(paused&&t>=scene.end-1)))return 1;return clamp(1-(t-scene.resultAt-scene.typingMs)/scene.readingHold);}
 function sceneTargetLight(scene,t,id,reading){const at=scene.focusTimes.get(id);if(at===undefined)return 0;return (reduced?1:ease(clamp((t-at)/280)))*reading;}
 function setSceneLight(node,v){const val=clamp(v).toFixed(3);if(node.dataset.sceneLight===val)return;node.dataset.sceneLight=val;node.style.setProperty('--ae-scene-light',val);node.style.setProperty('--ae-scene-light-pct',(100*Number(val)).toFixed(1)+'%');node.style.setProperty('--ae-scene-text',v>.48?'#152630':'#748185');}
+// Independent reward feedback, entirely driven by the playback clock (pause and seek safe).
+function feedbackFor(scene,keys){return rewardRelays.filter(r=>r.label===scene.label&&keys.includes(r.id));}
+function rewardKeywordLight(scene,t,keys,reading){
+ const own=feedbackFor(scene,keys);if(!own.length)return 0;if(reduced)return 1;
+ return Math.max(0,...own.map(r=>{
+  const next=rewardRelays.find(q=>q.label===scene.label&&q.start>r.start&&!keys.includes(q.id));
+  const fadeAt=Math.max(r.end+650,next?.start??scene.resultAt+scene.typingMs);
+  return ease(clamp((t-r.end)/220))*(1-ease(clamp((t-fadeAt)/1450)))*reading;
+ }));
+}
+function rewardBoardLight(scene,t,id,reading,base){
+ const r=feedbackFor(scene,[id])[0];if(!r||t<r.landed||reduced)return base;
+ return Math.max(.22*reading,(1-ease(clamp((t-r.end-180)/1250)))*reading);
+}
+function paintRewardKeyword(n,scene,t,reading){
+ const keys=n.dataset.cueKey.split(','),family=effectFamily(scene,keys[0]),light=rewardKeywordLight(scene,t,keys,reading),color=family?effectFamilies[family].color:'#86f4df',rgb=family?effectFamilies[family].rgb:'134,244,223';
+ setEffectFamily(n,family);n.classList.remove('cue-lit');n.dataset.rewardLight=light.toFixed(3);
+ n.style.color='color-mix(in srgb,#a9b8bb,'+color+' '+(light*100).toFixed(1)+'%)';
+ n.style.borderColor='color-mix(in srgb,#374b48,'+color+' '+(light*100).toFixed(1)+'%)';
+ n.style.background='rgba('+rgb+','+(.11*light).toFixed(3)+')';
+ n.style.boxShadow='0 0 '+(6*light).toFixed(2)+'px rgba('+rgb+','+(.55*light).toFixed(3)+')';
+ n.style.textShadow='0 0 '+(3*light).toFixed(2)+'px rgba('+rgb+','+(.5*light).toFixed(3)+')';
+}
 function revealCue(scene,t,reading){
  const card=activeCard.card,dt=t-scene.begin,title=activeCard.sub,words=activeCard.body.querySelectorAll('.ae-cue-word'),alpha=(start,duration)=>reduced?1:ease(clamp((dt-start)/duration));
  title.style.setProperty('--ae-cue-opacity',String(.55+.45*reading));
- for(const [i,n] of [...words].entries()){const enter=100+i*100;const flash=ease(clamp((dt-enter-130)/110))*(1-ease(clamp((dt-enter-300)/170)));n.style.setProperty('--ae-cue-opacity',String(alpha(enter,150)*(.55+.45*reading)));n.style.setProperty('--ae-cue-flash',String(reduced?0:flash));n.classList.toggle('cue-lit',!reduced&&dt>=enter&&t<scene.arrival);if(n.dataset.cueKey.startsWith('limit:')){const st=relayStages.find(x=>x.start>=scene.begin&&x.start<scene.resultAt&&x.edges.some(([,to])=>to.startsWith('limit:')));const red=st?(reduced?1:ease(clamp((t-st.start+300)/300))*reading):0;n.style.color='color-mix(in srgb,#87969a,#ffadb2 '+(red*100).toFixed(1)+'%)';n.style.borderColor='color-mix(in srgb,#374b48,#ff555e '+(red*100).toFixed(1)+'%)';n.style.background='rgba(255,85,94,'+(.12*red).toFixed(3)+')';n.style.boxShadow='0 0 '+(6*red).toFixed(2)+'px rgba(255,85,94,'+(.55*red).toFixed(3)+')';n.style.textShadow='0 0 '+(3*red).toFixed(2)+'px rgba(255,85,94,'+(.45*red).toFixed(3)+')';}if(scene.parallel){const keys=n.dataset.cueKey.split(','),family=effectFamily(scene,keys[0]);setEffectFamily(n,family);const light=Math.max(0,...keys.map(id=>sceneTargetLight(scene,t,id,reading)),flash*reading);n.style.setProperty('--ae-family-light',light.toFixed(3));n.style.setProperty('--ae-family-light-pct',(light*100).toFixed(1)+'%');}}
+ for(const [i,n] of [...words].entries()){const enter=100+i*100;const flash=ease(clamp((dt-enter-130)/110))*(1-ease(clamp((dt-enter-300)/170)));n.style.setProperty('--ae-cue-opacity',String(alpha(enter,150)*(.55+.45*reading)));n.style.setProperty('--ae-cue-flash',String(reduced?0:flash));n.classList.toggle('cue-lit',!reduced&&dt>=enter&&t<scene.arrival);if(n.dataset.cueRole==='reward'){paintRewardKeyword(n,scene,t,reading);continue;}if(n.dataset.cueKey.startsWith('limit:')){const st=relayStages.find(x=>x.start>=scene.begin&&x.start<scene.resultAt&&x.edges.some(([,to])=>to.startsWith('limit:')));const red=st?(reduced?1:ease(clamp((t-st.start+300)/300))*reading):0;n.style.color='color-mix(in srgb,#87969a,#ffadb2 '+(red*100).toFixed(1)+'%)';n.style.borderColor='color-mix(in srgb,#374b48,#ff555e '+(red*100).toFixed(1)+'%)';n.style.background='rgba(255,85,94,'+(.12*red).toFixed(3)+')';n.style.boxShadow='0 0 '+(6*red).toFixed(2)+'px rgba(255,85,94,'+(.55*red).toFixed(3)+')';n.style.textShadow='0 0 '+(3*red).toFixed(2)+'px rgba(255,85,94,'+(.45*red).toFixed(3)+')';}if(scene.parallel){const keys=n.dataset.cueKey.split(','),family=effectFamily(scene,keys[0]);setEffectFamily(n,family);const light=Math.max(0,...keys.map(id=>sceneTargetLight(scene,t,id,reading)),flash*reading);n.style.setProperty('--ae-family-light',light.toFixed(3));n.style.setProperty('--ae-family-light-pct',(light*100).toFixed(1)+'%');}}
  const context=activeCard.body.querySelector('.ae-cue-context');if(context){const started=reduced||t>=scene.resultAt,chars=Array.from(context.dataset.copy||''),count=reduced?chars.length:Math.floor(clamp((t-scene.resultAt)/scene.typingMs)*chars.length);context.style.setProperty('--ae-cue-opacity',started?'1':'0');const level=reading.toFixed(3);if(context.dataset.resultLight!==level){context.dataset.resultLight=level;context.style.setProperty('--ae-result-light',level);context.style.setProperty('--ae-result-light-pct',(Number(level)*100).toFixed(1)+'%');context.style.setProperty('--ae-result-reading-ink',reading>=.46?'#152629':'#e3ecec');}paintResultText(context.querySelector('.ae-result-typed'),count,reduced?0:clamp((t-scene.resultAt)/180)*(1-ease(clamp((t-scene.resultAt-scene.typingMs)/360))));context.dataset.typing=String(started&&count<chars.length);context.setAttribute('aria-hidden',String(!started));}
  const next=activeCard.body.querySelector('.ae-result-next'),ready=(reduced||t>=scene.resultAt+scene.typingMs)&&currentScene<overviewScenes.length-1;if(next){if(next.hidden===ready)next.hidden=!ready;const auto=!reduced&&(selectedEnd===null||selectedEnd>scene.end)&&!(paused&&t>=scene.end-1);next.style.setProperty('--ae-next-opacity',String(auto?Math.max(.06,reading):1));next.dataset.autoAdvance=String(auto);}root.dataset.readingHold=String(scene.readingHold);card.dataset.reading=String(t>=scene.resultAt||reduced);root.dataset.cuePart=t<scene.start?'text':t<scene.lightEnd?'light':t<scene.resultAt?'action':t<scene.resultAt+scene.typingMs?'result':'hold';
 }
@@ -1074,7 +1109,7 @@ function drawOverview(clock){
  const limits=svg.querySelector('[data-storage-limits]');const limitStage=scene.showLimits?relayStages.find(st=>st.start>=scene.begin&&st.start<scene.resultAt&&st.edges.some(([,to])=>to.startsWith('limit:'))):null;const limitAlpha=limitStage?(reduced?1:ease(clamp((t-limitStage.start)/240))*reading):0;
  writeAttr(limits,'opacity',limitAlpha.toFixed(3));writeAttr(limits,'visibility',limitAlpha>.001?'visible':'hidden');root.dataset.storageLimits=limitAlpha>.001?'visible':'hidden';
  for(const key of storageKeys){const n=svg.querySelector('[data-limit="'+key.slice(6)+'"]'),edge=limitStage?.plan.find(e=>e.to===key),light=edge?(reduced?1:ease(clamp((t-limitStage.start-edge.ms*.8)/240))*reading):0;writeAttr(n,'opacity',String(.22+.78*light));n.style.fill=light>.5?'#ffb0b7':'#ff8389';n.style.filter='drop-shadow(0 0 '+(1+4*light).toFixed(2)+'px rgba(255,85,94,'+(.2+.65*light).toFixed(2)+'))';}
- overviewRelay(t);for(const [id,node] of Object.entries(focusNodeMap)){const own=sceneTargetLight(scene,t,id,reading);setEffectFamily(node,effectFamily(scene,id));setGlow(node,own);}const warningLight=scene.warning?Math.min(sceneTargetLight(scene,t,'w:damaged',reading),sceneTargetLight(scene,t,'w:empty',reading)):0;setWarning(warningLight);for(const id of ['damaged','empty'])setSceneLight(svg.querySelector('[data-module-example="'+id+'"]'),warningLight);const glowFrame=pendingGlow;pendingGlow=null;for(const [node,value] of glowFrame)applyGlow(node,value);root.dataset.returned=String(count);root.dataset.energyUsed=t>=overviewEnergyAt&&t<overviewEnergyEnd?'1':'0';root.dataset.damage=t>=overviewDamageAt+640?'removed':'present';
+ overviewRelay(t);for(const [id,node] of Object.entries(focusNodeMap)){const own=sceneTargetLight(scene,t,id,reading);setEffectFamily(node,effectFamily(scene,id));setGlow(node,rewardBoardLight(scene,t,id,reading,own));}const warningLight=scene.warning?Math.min(sceneTargetLight(scene,t,'w:damaged',reading),sceneTargetLight(scene,t,'w:empty',reading)):0;setWarning(warningLight);for(const id of ['damaged','empty'])setSceneLight(svg.querySelector('[data-module-example="'+id+'"]'),warningLight);const glowFrame=pendingGlow;pendingGlow=null;for(const [node,value] of glowFrame)applyGlow(node,value);root.dataset.returned=String(count);root.dataset.energyUsed=t>=overviewEnergyAt&&t<overviewEnergyEnd?'1':'0';root.dataset.damage=t>=overviewDamageAt+640?'removed':'present';
  const chapter=recallChapters[scene.chapter];playhead.style.left=((scene.chapter+clamp((t-chapter.begin)/Math.max(1,chapter.end-chapter.begin)))/recallChapters.length*100).toFixed(3)+'%';
 }
 let overviewCycles=0,assetsReady=false,assetsPreparing=false;
@@ -1094,7 +1129,7 @@ function togglePlayback(){if(reduced){seekSegment((currentScene+1)%overviewScene
 screen.onclick=togglePlayback;screen.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();togglePlayback()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seekSegment(clamp(currentScene+(e.key==='ArrowLeft'?-1:1),0,overviewScenes.length-1))}};
 const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15});
 const resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(()=>{layoutDirty=true;updateRelayGeometry()}):null;const controller={refresh(){if(root.isConnected&&!observed){observed=true;io.observe(screen);resizeObserver?.observe(stageWrap);resizeObserver?.observe(stepbar);resizeObserver?.observe(svg);layoutDirty=true;updateRelayGeometry()}else if(!root.isConnected&&observed){observed=false;visible=false;io.unobserve(screen);resizeObserver?.disconnect()}sync()}};root.__filmController=controller;
-const sources=el('details','ae-recall-sources'),sourceTitle=el('summary','','규칙 근거');sources.append(sourceTitle,el('p','native-source','기본판 p.12–13, 16, 19, 23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));if(openDetail){const more=button('현재 단계 상세 규칙 ›',()=>openDetail('B08-0'+activePhase));more.className='ae-unified-rule-button';sources.append(more)}root.append(stageWrap,sources);buildOverview();setupSegments();root.dataset.motionVersion='95';root.dataset.overviewDuration=String(overviewDuration);root.dataset.overviewGap='0';drawOverview(0);watchScene(controller);if(reduced){paused=true;setStatus()}else preparePlaybackAssets();return root}
+const sources=el('details','ae-recall-sources'),sourceTitle=el('summary','','규칙 근거');sources.append(sourceTitle,el('p','native-source','기본판 p.12–13, 16, 19, 23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));if(openDetail){const more=button('현재 단계 상세 규칙 ›',()=>openDetail('B08-0'+activePhase));more.className='ae-unified-rule-button';sources.append(more)}root.append(stageWrap,sources);buildOverview();setupSegments();root.dataset.motionVersion='96';root.dataset.overviewDuration=String(overviewDuration);root.dataset.overviewGap='0';drawOverview(0);watchScene(controller);if(reduced){paused=true;setStatus()}else preparePlaybackAssets();return root}
 
 globalThis.AE_RETURN_FILM=Object.freeze({render,renderFull});
 })();
