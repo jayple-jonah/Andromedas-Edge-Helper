@@ -133,7 +133,86 @@ function createFreeFilm(ctx){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let selected=-1,elapsed=0,frame=0,last=0,paused=reduced,ended=false,visible=false,disposed=false,mounted=false,dirty=true,geometry=null,tiles=[],keyNodes=[],currentCopy='',typing=0,read=0;
  const local=(x,y,t,size=9)=>text(x,y,t,size);
  const centered=(a,x,y,w,h)=>asset(a,x-w/2,y-h/2,w,h);
+
+ // B1 p.3: discovery-01 is the green science back (xref 39);
+ // discovery-04 is the black three-energy reward face (xref 42).
+ // B1 p.7: station resource storage and leaders area. Expanded vector views
+ // show only the relevant station area; dashed marks are teaching highlights,
+ // not additional rules about physical slots or storage capacity.
+ function freeStationPanel(a,x,y,w,h,focus){
+  const leader=a.id==='leader',head=focus?12:10,fs=focus?8.4:6.4;
+  let art='<g data-free-station=""><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="#18282d" stroke="#7a9b96" stroke-width=".8"/><path d="M'+(x+5)+' '+(y+head+3)+'H'+(x+w-5)+'" stroke="#516e6e" stroke-width=".7"/>'+local(x+w/2,y+head,'개인 정거장 · '+(leader?'지도자':'자원 저장'),fs);
+  let dest,ringR;
+  if(leader){
+   const bx=x+5,by=y+head+7,bw=w-10,bh=h-head-12;
+   art+='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="4" fill="#101b20" stroke="#648c80" stroke-width=".7"/>';
+   const cx=bx+bw*.31,cy=by+bh*.51;
+   art+=centered('leader-01',cx,cy,Math.min(31,bw*.38),Math.min(13,bh*.48));
+   dest=[bx+bw*.73,cy];ringR=Math.min(15,bh*.45);
+   art+='<rect data-free-receive="" x="'+(dest[0]-Math.min(15,bw*.18))+'" y="'+(cy-Math.min(8,bh*.34))+'" width="'+(2*Math.min(15,bw*.18))+'" height="'+(2*Math.min(8,bh*.34))+'" rx="3" fill="#213a35" fill-opacity=".7" stroke="#709e93" stroke-dasharray="2 2" stroke-width=".65"/>';
+  }else{
+   const bw=(w-12)/3,bh=(h-head-12)/2,by=y+head+5;
+   const cells=[['energy-01','에너지',0,0],['titanium-01','티타늄',1,0],['ice-01','얼음',2,0],['nanocarbon-01','나노카본',0,1],['credit-01','크레딧',1,1]];
+   for(const [assetId,label,col,row] of cells){
+    const bx=x+4+col*(bw+2),cy=by+row*(bh+1),selected=assetId==='ice-01';
+    art+='<rect '+(selected?'data-free-receive="" ':'')+'x="'+bx+'" y="'+cy+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+(selected?'#1e3c41':'#101b20')+'" stroke="'+(selected?'#75c6c7':'#486367')+'" stroke-width=".65"/>';
+    const iy=cy+bh*.46,sz=Math.min(bh*.54,bw*.49);
+    art+=centered(assetId,bx+bw/2,iy,sz,sz)+local(bx+bw/2,cy+bh-1.8,label,focus?6.8:5.7);
+    if(selected){dest=[bx+bw/2,iy];ringR=Math.min(bw*.45,bh*.45);}
+   }
+  }
+  return {art:art+'</g>',dest,ringR};
+ }
+ function specialFreeTile(a,i,focus){
+  const wide=focus&&a.kind==='region',w=wide?200:100,x=focus?(wide?10:110):5+(i%4)*104,y=focus?10:8+Math.floor(i/4)*159,scale=focus?2:1;
+  const group=svgEl('g',{transform:'translate('+x+' '+y+') scale('+scale+')','data-free-scene':a.id,'data-free-expanded':String(wide)});
+  const token=a.id==='token';let source,dest,resultPos,art='',moving='',front='',ringR=14,receive='',reward='',size;
+  if(token){
+   source=[25,65];dest=[75,65];resultPos=[50,127];size=[32,32];
+   art='<rect x="56" y="42" width="38" height="48" rx="4" fill="#16262d" stroke="#728a8b" stroke-width=".75" stroke-dasharray="2 2"/>'+local(25,94,'발견 토큰',8)+local(75,94,'사용·버림',8)+local(50,106,'패권 토큰도 동일',7.5);
+   moving=centered('discovery-01',0,0,...size);front=centered('discovery-04',0,0,...size);
+   reward='<g data-free-token-reward="" opacity="0">'+[31,43,55].map(px=>centered('energy-01',px,127,12,12)).join('')+local(73,130,'+3',9)+'</g>';
+  }else{
+   const lead=a.id==='leader',station=wide?freeStationPanel(a,86,38,109,68,true):freeStationPanel(a,4,72,92,41,false);
+   source=wide?[35,74]:[50,54];dest=station.dest;resultPos=dest;ringR=station.ringR;
+   const mapX=wide?35:50,mapY=wide?66:48,mapW=wide?66:46,mapH=wide?63:40;
+   art=centered(lead?'region-base-02':'region-planet-01',mapX,mapY,mapW,mapH)+centered('transport-03',mapX-(wide?13:13),mapY-(wide?9:7),wide?29:20,wide?25:17)+station.art;
+   art+=wide?local(35,108,'자기 함선 지역',8.5):local(24,39,'자기 함선',6.8);
+   size=lead?[wide?32:24,wide?13:10]:[wide?17:13,wide?17:13];
+   moving=centered(a.art,0,0,...size);
+  }
+  group.innerHTML='<rect x="1" y="1" width="'+(w-2)+'" height="148" rx="9" fill="#101d26" stroke="#30444c" stroke-width=".6" data-free-bg=""/>'+local(w/2,14,a.label,a.label.length>7?10:11)+'<text x="'+w/2+'" y="27" text-anchor="middle" font-size="8.2" fill="#a9b8c0">자기 턴</text>'+art+
+   '<g data-free-reset="" opacity="0" transform="translate('+source.join(' ')+')">'+moving+'</g><g data-free-moving="" transform="translate('+source.join(' ')+')">'+moving+'</g>'+
+   (token?'<g data-free-token-front="" opacity="0" transform="translate('+source.join(' ')+')">'+front+'</g>':'')+
+   '<g data-free-effect=""><rect x="8" y="116" width="'+(w-16)+'" height="22" rx="5" fill="#0d171b" stroke="#455e62" stroke-width=".7"/>'+(token?'<g data-free-token-label="">'+local(50,130,'표시 보상',10)+'</g>'+reward:local(w/2,130,a.id==='leader'?'지도자 구역에 모집':'얼음 저장 칸에 획득',10))+'</g>'+
+   '<circle data-free-ring="" cx="'+dest[0]+'" cy="'+dest[1]+'" r="'+ringR+'" fill="none" stroke="#86f4df" stroke-width="1.3" opacity="0"/>';
+  svg.append(group);
+  const q=k=>group.querySelector('[data-free-'+k+']');
+  return{group,source,dest,resultPos,x,y,scale,moving:q('moving'),reset:q('reset'),back:null,ring:q('ring'),effect:q('effect'),bg:q('bg'),front:q('token-front'),reward:q('token-reward'),tokenLabel:q('token-label'),receive:q('receive'),action:a,detailKind:token?'token':'station'};
+ }
+ function paintSpecialFreeTile(tile,t,isReduced,overview){
+  const d=FREE_DETAIL,f=freeActionFrame(t,isReduced),reset=overview&&!isReduced?freeR(t,4200,4800):0,fade=1-reset,active=(isReduced?.6:f.before)*fade,token=tile.detailKind==='token';
+  // Turn the real green back into the real black reward face before discarding.
+  const turn=token?(isReduced?1:freeR(t,d.move,d.move+450)):1;
+  const move=token?(isReduced?1:freeR(t,d.move+450,d.land)):f.motion;
+  const pos=tile.source.map((v,i)=>v+(tile.dest[i]-v)*move);
+  const flip=token?Math.max(.02,Math.abs(Math.cos(Math.PI*turn))):1;
+  const transform='translate('+pos.join(' ')+') scale('+flip+' 1)';
+  tile.reset.setAttribute('opacity',String(reset));tile.moving.setAttribute('transform',transform);
+  tile.moving.setAttribute('opacity',String((token&&turn>=.5?0:1)*fade));
+  if(tile.front){tile.front.setAttribute('transform',transform);tile.front.setAttribute('opacity',String((turn>=.5?1:0)*fade));}
+  const rewardLight=isReduced?1:freeR(t,d.land,d.echo);
+  if(tile.reward){tile.reward.setAttribute('opacity',String(rewardLight*fade));tile.tokenLabel.setAttribute('opacity',String(1-rewardLight*fade));}
+  const landing=token?rewardLight:(isReduced?1:freeR(t,d.land-250,d.land+180));
+  tile.ring.setAttribute('opacity',String(.72*landing*fade));
+  if(tile.receive){tile.receive.setAttribute('stroke','color-mix(in srgb,#648c80,#86f4df '+(landing*fade*100).toFixed(1)+'%)');tile.receive.setAttribute('stroke-width',String(.65+.65*landing*fade));}
+  tile.bg.setAttribute('stroke','color-mix(in srgb,#30444c,#86f4df '+(active*70).toFixed(1)+'%)');
+  tile.effect.setAttribute('opacity',String(.38+.62*(token?rewardLight:f.result)*fade));
+  const light='drop-shadow(0 0 '+(2*active).toFixed(2)+'px rgba(134,244,223,'+(.8*active).toFixed(2)+'))';tile.moving.style.filter=light;if(tile.front)tile.front.style.filter=light;
+  return f;
+ }
  function tile(a,i,focus){
+  if(['token','leader','bonus'].includes(a.id))return specialFreeTile(a,i,focus);
   const x=focus?110:5+(i%4)*104,y=focus?10:8+Math.floor(i/4)*159,scale=focus?2:1;
   const group=svgEl('g',{transform:'translate('+x+' '+y+') scale('+scale+')','data-free-scene':a.id});
   // Coordinates are relative to each mini scene. No fixed visible grid lines.
@@ -154,7 +233,7 @@ function createFreeFilm(ctx){
   svg.append(group);return{group,source,dest,resultPos:[50,127],x,y,scale,moving:group.querySelector('[data-free-moving]'),reset:group.querySelector('[data-free-reset]'),back:group.querySelector('[data-free-back]'),ring:group.querySelector('[data-free-ring]'),effect:group.querySelector('[data-free-effect]'),bg:group.querySelector('[data-free-bg]'),action:a};
  }
  function boardPoint(tile,p){return[tile.x+p[0]*tile.scale,tile.y+p[1]*tile.scale]}
- function effectPoint(tile){return boardPoint(tile,['slot','region'].includes(tile.action.kind)?tile.dest:tile.resultPos)}
+ function effectPoint(tile){return boardPoint(tile,tile.detailKind?tile.resultPos:['slot','region'].includes(tile.action.kind)?tile.dest:tile.resultPos)}
  function rebuild(){
   svg.replaceChildren(svgEl('rect',{width:420,height:332,rx:9,fill:'#0a141d'}));tiles=selected<0?FREE_ACTIONS.map((a,i)=>tile(a,i,false)):[tile(FREE_ACTIONS[selected],selected,true)];
   heading.textContent=selected<0?'자유행동 8가지 · 개요':FREE_ACTIONS[selected].label;keywords.replaceChildren();keyNodes=[];
@@ -164,7 +243,7 @@ function createFreeFilm(ctx){
  }
  function measure(){if(!dirty&&geometry)return geometry;const matrix=svg.getScreenCTM(),w=wrap.getBoundingClientRect();if(!matrix||!w.width||!w.height)return null;const inv=matrix.inverse(),map=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(inv);return[p.x,p.y]},a=map(w.left,w.top),b=map(w.right,w.bottom),center=n=>{const r=n.getBoundingClientRect();return map(r.left+r.width/2,r.top+r.height/2)};overlay.setAttribute('viewBox',[a[0],a[1],b[0]-a[0],b[1]-a[1]].join(' '));geometry={buttons:buttons.map(center),keys:keyNodes.map(center)};dirty=false;return geometry}
  function lightKey(n,v){if(!n)return;n.style.color='color-mix(in srgb,#a4b6b9,#d6fff4 '+(v*100).toFixed(1)+'%)';n.style.borderColor='color-mix(in srgb,#3f5559,#86f4df '+(v*100).toFixed(1)+'%)';n.style.boxShadow='0 0 '+(5*v).toFixed(1)+'px rgba(134,244,223,'+(.55*v).toFixed(2)+')'}
- function tileFrame(tile,t,isReduced,overview){const d=FREE_DETAIL,f=freeActionFrame(t,isReduced),fade=overview&&!isReduced?1-freeR(t,4200,4800):1,active=(isReduced?.6:f.before)*fade,move=f.motion;
+ function tileFrame(tile,t,isReduced,overview){if(tile.detailKind)return paintSpecialFreeTile(tile,t,isReduced,overview);const d=FREE_DETAIL,f=freeActionFrame(t,isReduced),fade=overview&&!isReduced?1-freeR(t,4200,4800):1,active=(isReduced?.6:f.before)*fade,move=f.motion;
   const a=tile.action;let x=tile.source[0]+(tile.dest[0]-tile.source[0])*move,y=tile.source[1]+(tile.dest[1]-tile.source[1])*move;
   const flip=a.kind==='flip'?Math.abs(Math.cos(Math.PI*move)):1,reset=overview&&!isReduced?freeR(t,4200,4800):0;tile.reset.setAttribute('opacity',String(reset));
   tile.moving.setAttribute('transform','translate('+x+' '+y+') scale('+Math.max(.02,flip)+' 1)');tile.moving.setAttribute('opacity',a.kind==='flip'&&move>=.5?'0':String((1-reset)*(1-.18*move*(a.kind==='token'?1:0))));
