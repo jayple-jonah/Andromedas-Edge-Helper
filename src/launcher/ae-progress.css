@@ -1,0 +1,35 @@
+/* Progress workspace: fixed tab row, one film, compact transport strip. */
+.ae-progress-page{margin:0!important;padding:0!important;min-width:0}
+.ae-progress-tabs{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:3px 0 5px;background:var(--app-bg,#122232)}
+.ae-progress-tab{min-width:0;min-height:35px;padding:4px 2px;border:1px solid #65727e;border-radius:5px 5px 2px 2px;background:#29333d;color:#c9d1d9;font-size:13px;font-weight:700;white-space:nowrap}
+.ae-progress-tab.selected{background:#cfd1d3;border-color:#a8b1b7;color:#111;border-bottom:3px solid #5d9292}
+.ae-progress-content{min-width:0}
+.ae-progress-page .ae-unified-stage .ae-film-screen svg{max-height:calc(100dvh - 245px)}
+.ae-progress-extra{margin:4px 0 10px;color:var(--app-muted,#b4c0c9);font-size:12px}
+.ae-progress-extra summary{cursor:pointer;padding:5px 1px}
+.ae-progress-page .ae-unified-phasebar{margin-top:1px}
+.ae-progress-page .ae-unified-phase{min-height:91px}
+.ae-progress-page .ae-recall-sources{margin-top:3px}
+/* Dock is outside the inert home shell so it works on native and embedded rule pages. */
+body.ae-has-quick-dock{--ae-dock-collapsed:calc(16px + env(safe-area-inset-bottom,0px));--ae-dock-open:calc(69px + env(safe-area-inset-bottom,0px))}
+body.ae-has-quick-dock #shell:not(.is-editing) #dock{display:none!important}
+body.ae-has-quick-dock #shell{padding-bottom:calc(var(--ae-dock-open) + 4px)}
+body.ae-has-quick-dock #rulePane{bottom:var(--ae-dock-collapsed)}
+body.ae-has-quick-dock.ae-dock-expanded #rulePane{bottom:var(--ae-dock-open)}
+body.ae-has-quick-dock #rulePane:not([hidden]) #nativeScreen{padding-bottom:8px}
+body.ae-has-quick-dock #rulePane:has(.ae-progress-page) #nativeScreen{padding-top:0!important}
+.ae-quick-dock[hidden]{display:none!important}
+.ae-quick-dock{position:fixed;z-index:640;left:50%;bottom:0;transform:translateX(-50%);width:var(--app-width,min(100%,520px));max-width:100%;box-sizing:border-box;background:#192632f7;border-top:1px solid #53636d;padding:0 8px env(safe-area-inset-bottom,0px);color:#d8e1e7;border-radius:10px 10px 0 0}
+.ae-quick-dock[data-expanded="false"]{width:72px;border-radius:9px 9px 0 0;padding-inline:5px;background:#27333d}
+.ae-dock-handle{display:flex;align-items:center;justify-content:center;width:100%;height:15px;padding:0;background:none;border:0;touch-action:none}
+.ae-dock-handle[hidden]{display:none!important}
+.ae-dock-grip{display:block;width:35px;height:3px;border-radius:3px;background:#a2adb5}
+.ae-dock-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center;height:53px;overflow:hidden}
+.ae-quick-dock[data-home=true] .ae-dock-buttons{height:68px}
+.ae-quick-dock[data-expanded=false] .ae-dock-buttons{height:0;visibility:hidden}
+.ae-dock-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#aebbc6;background:transparent;border:0;border-radius:7px;min-width:0;min-height:44px;padding:2px 1px;font-size:11px;font-weight:650;white-space:nowrap}
+.ae-dock-button.active{color:#eef3f6;background:#3a4b59}
+.ae-dock-button[data-quick=home] svg{width:26px;height:26px}
+.ae-dock-button:focus-visible,.ae-dock-handle:focus-visible,.ae-progress-tab:focus-visible{outline:2px solid #d4d8da;outline-offset:-2px}
+@media(max-width:350px){.ae-progress-tab{font-size:12px}.ae-progress-page .ae-unified-stage .ae-film-screen svg{max-height:calc(100dvh - 230px)}}
+@media(max-height:600px){.ae-progress-page .ae-unified-stage .ae-film-screen svg{max-height:calc(100dvh - 235px);min-height:180px}}
