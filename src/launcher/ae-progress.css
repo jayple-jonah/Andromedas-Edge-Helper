@@ -197,8 +197,8 @@ body.ae-has-quick-dock.ae-dock-expanded #nativeScreen:has(.ae-progress-page)::af
 .ae-full-recall .ae-unified-stage .ae-unified-phase.active{border-color:#596d72}
 .ae-full-recall .ae-unified-stage .ae-phase-heading{color:#879a9f}
 .ae-full-recall .ae-progress-rule-link{color:#899da2}
-.ae-full-recall .ae-unified-phase[data-reading=true] .ae-phase-subtitle{color:#a8b9be}
+.ae-full-recall .ae-unified-stage .ae-unified-phase.active[data-reading=true] .ae-phase-subtitle{color:#a8b9be}
 .ae-full-recall .ae-unified-phase[data-reading=true] .ae-cue-word{color:#829e98;border-color:#374b48}
-.ae-full-recall .ae-unified-phase[data-reading=true][data-warning=true] .ae-phase-subtitle{color:#bf9398}
+.ae-full-recall .ae-unified-stage .ae-unified-phase.active[data-reading=true][data-warning=true] .ae-phase-subtitle{color:#bf9398}
 .ae-full-recall .ae-unified-phase[data-reading=true][data-warning=true] .ae-cue-word{color:#bd9298;border-color:#604047}
 @media(prefers-reduced-motion:reduce){.ae-full-recall .ae-film-screen svg [data-vector-track],.ae-full-recall .ae-film-screen svg [data-vector-launch],.ae-full-recall .ae-film-screen svg [data-demo-piece]{transition:none!important}}
