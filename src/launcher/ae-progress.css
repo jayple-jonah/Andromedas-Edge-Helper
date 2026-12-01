@@ -150,3 +150,15 @@ body.ae-has-quick-dock.ae-dock-expanded #nativeScreen:has(.ae-progress-page)::af
 .ae-full-recall .ae-result-next{opacity:var(--ae-next-opacity,1)}
 .ae-full-recall .ae-result-next:focus-visible,.ae-full-recall .ae-result-next:active{opacity:1}
 @media(prefers-reduced-motion:reduce){.ae-full-recall .ae-result-next{opacity:1!important}}
+
+/* v1.5.10 — continuous light band. No word boxes, no solid white panel. */
+.ae-full-recall .ae-result-reserve,.ae-full-recall .ae-result-typed{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.ae-full-recall .ae-result-ink{
+ display:inline;color:#152629;border-radius:0;
+ background:linear-gradient(180deg,rgba(189,225,217,0) 0%,rgba(196,229,222,.82) 12%,#e5f1ed 30%,#d9ebe5 72%,rgba(182,222,212,.8) 88%,rgba(175,220,207,0) 100%);
+ box-decoration-break:clone;-webkit-box-decoration-break:clone;
+ box-shadow:0 0 calc(2px + 3px * var(--ae-result-glow,0)) rgba(175,230,216,calc(.12 + .15 * var(--ae-result-glow,0)));
+}
+.ae-full-recall .ae-result-ink:empty{background:none;box-shadow:none}
+.ae-full-recall .ae-result-unread{display:inline;visibility:hidden}
+@media(prefers-reduced-motion:reduce){.ae-full-recall .ae-result-ink{box-shadow:none}}
