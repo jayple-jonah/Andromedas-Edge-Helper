@@ -243,21 +243,21 @@ body.ae-has-quick-dock.ae-dock-expanded #nativeScreen:has(.ae-progress-page)::af
 /* v1.5.18: all activated targets use the same playback-clock envelope.
    No secondary CSS timing: pause and seek must freeze/reset the whole scene together.
    Keep the approved result gradient, geometry, and idle colors unchanged. */
-.ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-module-tile][data-scene-light]>rect:first-child{
+.ae-full-recall[data-motion-version="91"] .ae-film-screen svg [data-module-tile][data-scene-light]>rect:first-child{
  fill:color-mix(in srgb,#11191d,#dcebe6 var(--ae-scene-light-pct,0%))!important;
  stroke:color-mix(in srgb,#46494c,#86f4df var(--ae-scene-light-pct,0%))!important;
  stroke-opacity:calc(.48 + .52 * var(--ae-scene-light,0))!important;transition:none
 }
-.ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-module-tile][data-scene-light]>text{fill:var(--ae-scene-text,#748185)!important;transition:none}
-.ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-module-tile][data-scene-light] [data-module-art]{filter:brightness(calc(.42 + .58 * var(--ae-scene-light,0))) saturate(calc(.6 + .4 * var(--ae-scene-light,0)));transition:none}
-.ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-module-tile][data-scene-light] [data-ship-berth]{fill:color-mix(in srgb,#111c23,#d2dedf var(--ae-scene-light-pct,0%));stroke:color-mix(in srgb,#343d40,#62787d var(--ae-scene-light-pct,0%));transition:none}
-.ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-module-example][data-scene-light]>rect:first-child{fill:color-mix(in srgb,#11191d,#342328 var(--ae-scene-light-pct,0%))!important;stroke:color-mix(in srgb,#343d40,#ff555e var(--ae-scene-light-pct,0%))!important}
-.ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-module-example][data-scene-light]>text{fill:color-mix(in srgb,#748185,#ffadb2 var(--ae-scene-light-pct,0%))!important}
-.ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-vector-track][data-scene-light]{opacity:calc(.49 + .51 * var(--ae-scene-light,0));transition:none}
-.ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-vector-track][data-scene-light] [data-track-label]{opacity:calc(.72 + .28 * var(--ae-scene-light,0))}
-.ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-vector-track][data-scene-light]>rect:first-child{fill:color-mix(in srgb,#20272a,#45494b var(--ae-scene-light-pct,0%))!important;stroke:color-mix(in srgb,#343d40,#f1f7fa var(--ae-scene-light-pct,0%))!important}
-.ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-vector-launch][data-scene-light]{opacity:calc(.48 + .52 * var(--ae-scene-light,0));transition:none}
-.ae-full-recall[data-motion-version="90"] .ae-film-screen svg [data-zone=station][data-scene-light]>[data-launch-heading]{fill:color-mix(in srgb,#718568,#b8f28e var(--ae-scene-light-pct,0%))!important}
+.ae-full-recall[data-motion-version="91"] .ae-film-screen svg [data-module-tile][data-scene-light]>text{fill:var(--ae-scene-text,#748185)!important;transition:none}
+.ae-full-recall[data-motion-version="91"] .ae-film-screen svg [data-module-tile][data-scene-light] [data-module-art]{filter:brightness(calc(.42 + .58 * var(--ae-scene-light,0))) saturate(calc(.6 + .4 * var(--ae-scene-light,0)));transition:none}
+.ae-full-recall[data-motion-version="91"] .ae-film-screen svg [data-module-tile][data-scene-light] [data-ship-berth]{fill:color-mix(in srgb,#111c23,#d2dedf var(--ae-scene-light-pct,0%));stroke:color-mix(in srgb,#343d40,#62787d var(--ae-scene-light-pct,0%));transition:none}
+.ae-full-recall[data-motion-version="91"] .ae-film-screen svg [data-module-example][data-scene-light]>rect:first-child{fill:color-mix(in srgb,#11191d,#342328 var(--ae-scene-light-pct,0%))!important;stroke:color-mix(in srgb,#343d40,#ff555e var(--ae-scene-light-pct,0%))!important}
+.ae-full-recall[data-motion-version="91"] .ae-film-screen svg [data-module-example][data-scene-light]>text{fill:color-mix(in srgb,#748185,#ffadb2 var(--ae-scene-light-pct,0%))!important}
+.ae-full-recall[data-motion-version="91"] .ae-film-screen svg [data-vector-track][data-scene-light]{opacity:calc(.49 + .51 * var(--ae-scene-light,0));transition:none}
+.ae-full-recall[data-motion-version="91"] .ae-film-screen svg [data-vector-track][data-scene-light] [data-track-label]{opacity:calc(.72 + .28 * var(--ae-scene-light,0))}
+.ae-full-recall[data-motion-version="91"] .ae-film-screen svg [data-vector-track][data-scene-light]>rect:first-child{fill:color-mix(in srgb,#20272a,#45494b var(--ae-scene-light-pct,0%))!important;stroke:color-mix(in srgb,#343d40,#f1f7fa var(--ae-scene-light-pct,0%))!important}
+.ae-full-recall[data-motion-version="91"] .ae-film-screen svg [data-vector-launch][data-scene-light]{opacity:calc(.48 + .52 * var(--ae-scene-light,0));transition:none}
+.ae-full-recall[data-motion-version="91"] .ae-film-screen svg [data-zone=station][data-scene-light]>[data-launch-heading]{fill:color-mix(in srgb,#718568,#b8f28e var(--ae-scene-light-pct,0%))!important}
 .ae-full-recall.ae-progress-film .ae-film-screen svg [data-demo-piece][data-scene-light]{filter:brightness(calc(.4 + .6 * var(--ae-scene-light,0))) saturate(calc(.7 + .3 * var(--ae-scene-light,0))) drop-shadow(0 0 calc(3px * var(--ae-scene-light,0)) rgba(134,244,223,calc(.6 * var(--ae-scene-light,0))));transition:none}
 
 /* v1.5.21: user-approved white text / black interior / feathered luminous edge.
@@ -277,4 +277,24 @@ body.ae-has-quick-dock.ae-dock-expanded #nativeScreen:has(.ae-progress-page)::af
 @media(prefers-reduced-motion:reduce){
  .ae-full-recall .ae-cue-context[data-result-light] .ae-result-ink:not(:empty){box-shadow:0 0 0 .65px rgba(195,235,224,calc(.72 * var(--ae-result-light,1)))}
  .ae-full-recall .ae-cue-context[data-result-light="0.000"] .ae-result-ink:not(:empty){box-shadow:none}
+}
+
+/* v1.5.22 — parallel effects: same hue on keyword, ray halo, module and reward.
+   White core and restrained tint; the established result-outline design is untouched. */
+.ae-full-recall[data-parallel-effects=true] .ae-cue-word[data-effect-family]{
+ color:color-mix(in srgb,#87969a,var(--ae-family-color) var(--ae-family-light-pct,0%));
+ background:rgba(var(--ae-family-rgb),calc(.065 * var(--ae-family-light,0)));
+ border-color:color-mix(in srgb,#374b48,var(--ae-family-color) var(--ae-family-light-pct,0%));
+ box-shadow:0 0 5px rgba(var(--ae-family-rgb),calc(.23 * var(--ae-family-light,0)));
+ text-shadow:none
+}
+.ae-full-recall[data-parallel-effects=true] .ae-film-screen svg [data-module-tile][data-effect-family][data-scene-light]>rect:first-child{
+ fill:color-mix(in srgb,#11191d,color-mix(in srgb,#e2e9e8 68%,var(--ae-family-color)) var(--ae-scene-light-pct,0%))!important;
+ stroke:color-mix(in srgb,#46494c,var(--ae-family-color) var(--ae-scene-light-pct,0%))!important
+}
+.ae-full-recall[data-parallel-effects=true] .ae-film-screen svg [data-effect-family].ae-continuous-glow{
+ filter:brightness(var(--ae-focus-brightness,.4)) drop-shadow(0 0 var(--ae-glow-radius,1px) rgba(var(--ae-family-rgb),calc(.7 * var(--ae-glow-alpha,0)))) drop-shadow(0 0 1.4px rgba(255,255,255,var(--ae-glow-core,0)))
+}
+.ae-full-recall[data-parallel-effects=true] .ae-film-screen svg [data-vector-track][data-effect-family][data-scene-light]>rect:first-child{
+ stroke:color-mix(in srgb,#343d40,var(--ae-family-color) var(--ae-scene-light-pct,0%))!important
 }
