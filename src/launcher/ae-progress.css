@@ -97,3 +97,9 @@ body.ae-has-quick-dock.ae-dock-expanded #nativeScreen:has(.ae-progress-page)::af
 .ae-progress-tabs{padding-top:2px}
 .ae-progress-rule-material{color:var(--app-ink,#d4dde3);font-size:13px}
 .ae-progress-rule-material details{margin:6px 0}
+
+/* Recall v76: preserve the source artwork and reserve a separate berth for the ship. */
+.ae-full-recall .ae-film-screen svg [data-module-tile] [data-module-art]{filter:brightness(.88) saturate(.92)}
+.ae-full-recall .ae-film-screen svg [data-module-tile].ae-cue-current [data-module-art],.ae-full-recall .ae-film-screen svg [data-module-tile][data-warning-on=true] [data-module-art]{filter:none}
+.ae-full-recall .ae-film-screen svg [data-module-tile].ae-cue-current [data-ship-berth]{fill:#d2dedf;stroke:#62787d}
+.ae-full-recall .ae-film-screen svg [data-module-tile] [data-ship-berth]{transition:fill .42s ease,stroke .42s ease}
