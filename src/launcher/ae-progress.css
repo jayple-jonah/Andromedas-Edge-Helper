@@ -84,3 +84,16 @@ body.ae-has-quick-dock.ae-dock-expanded #nativeScreen:has(.ae-progress-page)::af
 .ae-progress-page .ae-unified-stage .ae-film-screen svg{max-height:var(--ae-board-max,calc(100dvh - 260px))!important}
 @media(max-width:350px){.ae-full-recall .ae-unified-stage .ae-unified-phase.active{height:120px;min-height:120px;max-height:120px}.ae-full-recall .ae-cue-word{font-size:12px}.ae-full-recall .ae-cue-context{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.ae-full-recall .ae-cue-word,.ae-full-recall .ae-cue-context,.ae-full-recall .ae-unified-stage .ae-phase-subtitle{opacity:1!important}}
+
+/* Align the integrated control stack with the lower main tabs, without stretching the board artwork. */
+.ae-progress-content:has(>.ae-full-recall){display:flex;flex-direction:column}
+.ae-progress-content>.ae-full-recall{display:flex;flex-direction:column;flex:1;min-height:0;margin:0!important}
+.ae-progress-content>.ae-full-recall>.ae-unified-stage{display:flex;flex-direction:column;flex:1;min-height:0}
+.ae-progress-content>.ae-full-recall>.ae-unified-stage>.ae-film-screen{flex:1;min-height:100px;display:grid;place-items:center}
+.ae-progress-content>.ae-full-recall>.ae-unified-stage>.ae-unified-phasebar,.ae-progress-content>.ae-full-recall>.ae-unified-stage>.ae-unified-timeline{flex:none}
+.ae-full-recall .ae-unified-phasebar{position:relative}
+.ae-full-recall .ae-unified-phasebar:has(.ae-progress-rule-link) .ae-phase-heading{padding-right:84px}
+.ae-progress-rule-link{position:absolute;right:7px;top:3px;z-index:5;border:0;background:transparent;color:#45525a;font-size:11px;font-weight:650;min-height:20px;padding:0 2px}
+.ae-progress-tabs{padding-top:2px}
+.ae-progress-rule-material{color:var(--app-ink,#d4dde3);font-size:13px}
+.ae-progress-rule-material details{margin:6px 0}
