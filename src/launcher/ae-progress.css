@@ -139,3 +139,14 @@ body.ae-has-quick-dock.ae-dock-expanded #nativeScreen:has(.ae-progress-page)::af
 .ae-full-recall .ae-film-screen svg [data-zone] [data-board-note]{fill:#cbdad6!important}
 .ae-full-recall .ae-film-screen svg [data-zone] [data-bay-label]{fill:#102026!important}
 .ae-full-recall .ae-film-screen svg [data-zone] [data-module].ae-cue-current>text{fill:#152630!important}
+
+/* v1.5.9: highlight revealed text only, never its surrounding result panel. */
+.ae-full-recall .ae-cue-context{background:transparent;color:#e3ecec;padding:3px 5px;line-height:1.35}
+.ae-full-recall .ae-result-typed{color:#dce6e6}
+.ae-full-recall .ae-result-token{display:inline-block;max-width:100%;vertical-align:baseline;white-space:nowrap}
+.ae-full-recall .ae-result-ink{background:#dce7e6;color:#142326;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:1.5px}
+.ae-full-recall .ae-result-ink:empty{background:transparent}
+.ae-full-recall .ae-result-unread{visibility:hidden}
+.ae-full-recall .ae-result-next{opacity:var(--ae-next-opacity,1)}
+.ae-full-recall .ae-result-next:focus-visible,.ae-full-recall .ae-result-next:active{opacity:1}
+@media(prefers-reduced-motion:reduce){.ae-full-recall .ae-result-next{opacity:1!important}}
