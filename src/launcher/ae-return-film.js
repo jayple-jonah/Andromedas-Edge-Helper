@@ -1072,8 +1072,9 @@ function buildKeywordChains(scene){
    const rs=rewardRelays.filter(r=>r.label===scene.label&&keys.includes(r.id));
    const moveAt=Math.min(...rs.map(r=>r.moveStart));
    const leadReward=relayStages.find(st=>st.start>=c.transferAt&&st.start<moveAt&&st.edges.some(([f,to])=>f===c.module&&keys.includes(to)));
-   const start=leadReward?.start??Math.max(c.moduleAt,moveAt-350);
-   const end=Math.min(moveAt,start+400);
+   // Land on the reward keyword as the actual reward starts moving, not far in advance.
+   const start=Math.max(leadReward?.start??c.moduleAt,moveAt-400);
+   const end=moveAt;
    const destination=keys[0];if(end>start)keywordRelays.push({from:'key:'+c.module,to:'cue:'+destination,start,end,label:scene.label});
    return {keys,rs,moveAt,start,end};
   });
@@ -1091,8 +1092,9 @@ function chainKeywordLight(scene,c,role,keys,t,reading){
  if(role==='source')return ramp(t,c.sourceAt,c.sourceAt+300)*(1-ramp(t,c.transferAt,c.moduleAt+300))*reading;
  if(role==='module')return chainModuleLight(scene,c,t,reading);
  const q=c.results.find(q=>q.keys.some(id=>keys.includes(id)));if(!q)return 0;
- const intro=.76*ramp(t,q.end,q.end+250);
- const echo=Math.max(0,...q.rs.map(r=>ramp(t,r.end,r.end+240)));
+ const intro=.70*ramp(t,q.end,q.end+250);
+ // Each returned ray adds a brief second peak, including both energy tokens sharing one label.
+ const echo=Math.max(0,...q.rs.map(r=>ramp(t,r.end,r.end+180)*(1-ramp(t,r.end+320,r.end+760))));
  const next=c.results[c.results.indexOf(q)+1],last=Math.max(...q.rs.map(r=>r.end));
  const fadeAt=Math.max(last+600,next?.start??scene.resultAt+scene.typingMs);
  return (intro+(1-intro)*echo)*(1-ramp(t,fadeAt,fadeAt+1450))*reading;
