@@ -6,13 +6,13 @@ const $=id=>document.getElementById(id),el=(tag,cls,txt)=>{const n=document.crea
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x);
 const S=(group,short,title,body,from,to,opts={})=>({group,short,title,body,from,to,...opts});
 const configs={
-launch:{groups:['함선 발사','지역 활성화','공습·전투'],rule:'B05-01',ref:'기본판 p.9–12 · 발사 / 지역 활성화 / 약탈자 공습',board:()=>area(12,12,396,330,'은하 지도')+asset('region-planet-01',40,46,150,112)+asset('region-planet-02',230,46,150,112)+asset('region-base-02',135,177,150,112)+'<path d="M115 103L305 103L210 233L115 103" fill="none" stroke="#839eab" stroke-dasharray="5 4"/>'+area(12,355,396,165,'정거장 · 발사 구역')+asset('station-01',25,380,370,125)+text(115,165,'첫 발사 예시')+text(305,165,'다른 지역')+text(210,306,'동맹 기지'),pieces:[['ship',210,446],['moon',115,105],['raider',305,105]],steps:[
+launch:{groups:['함선 발사','지역 활성화','공습·전투'],rule:'B05-01',ref:'기본판 p.9–12 · 발사 / 지역 활성화 / 약탈자 공습',board:()=>area(12,12,396,330,'은하 지도')+asset('region-planet-01',40,46,150,112)+asset('region-planet-02',230,46,150,112)+asset('region-base-02',135,177,150,112)+'<path d="M115 103L305 103L210 233L115 103" fill="none" stroke="#839eab" stroke-dasharray="5 4"/>'+area(12,355,396,165,'개인 정거장 · 발사 구역')+asset('station-01',25,380,370,125)+text(115,165,'첫 발사 예시')+text(305,165,'다른 지역')+text(210,306,'동맹 기지'),pieces:[['ship',210,446],['moon',115,105],['raider',305,105]],steps:[
 S(0,'조건','첫 발사 조건','지도에 자기 함선이 없다면 일반적으로 비점유 지역을 선택합니다.',[210,446],[115,103],{focus:[115,103],hold:true}),
 S(0,'발사','함선 1기 발사','발사 구역의 함선 1기를 선택한 행성에 배치합니다. 이곳이 활성 지역입니다.',[210,446],[115,103],{move:'ship'}),
 S(1,'활성','행성 활성화','해당 행성의 효과와 위성 획득 조건을 적용합니다. 이 예시에서는 위성 1개를 가져옵니다.',[115,105],[330,455],{move:'moon'}),
 S(2,'공습','약탈자 공습 확인','활성 지역에 공습 가능한 약탈자가 있는지 사거리를 확인합니다. 이 예시는 사거리 내 약탈자가 있는 경우입니다.',[305,105],[142,123],{move:'raider'}),
 S(2,'전투','전투 발생 확인','활성 지역에 적대 세력이 함께 있으면 전투를 진행합니다. 전투 탭에서 6단계를 확인할 수 있습니다.',[115,103],[142,123],{focus:[142,123],hold:true})]},
-free:{groups:['위성·카드','지도자·자원','토큰·능력'],rule:'B09-01',ref:'기본판 p.13–14 · 자유 행동',board:()=>area(12,12,396,205,'은하 지도 · 자기 함선이 있는 지역')+asset('region-planet-01',35,44,170,135)+ship(120,105)+area(12,230,396,290,'정거장')+asset('station-01',20,255,380,245)+text(98,510,'장착·보관')+text(316,510,'버림 / 공급처'),pieces:[['moon',76,440],['card',165,440],['leader',185,109],['resource',160,145],['discover',240,442]],steps:[
+free:{groups:['위성·카드','지도자·자원','토큰·능력'],rule:'B09-01',ref:'기본판 p.13–14 · 자유 행동',board:()=>area(12,12,396,205,'은하 지도 · 자기 함선이 있는 지역')+asset('region-planet-01',35,44,170,135)+ship(120,105)+area(12,230,396,290,'개인 정거장')+asset('station-01',20,255,380,245)+text(98,510,'장착·보관')+text(316,510,'버림 / 공급처'),pieces:[['moon',76,440],['card',165,440],['leader',185,109],['resource',160,145],['discover',240,442]],steps:[
 S(0,'위성','위성 장착','어느 플레이어의 턴이든 적합한 슬롯에 장착하거나 교체합니다. 교체한 위성은 보상 없이 버립니다.',[76,440],[85,310],{move:'moon'}),
 S(0,'카드','전술·개발 카드','전술 카드는 카드별 허용 시점에 사용합니다. 개발 카드는 자기 턴에 1회 효과를 쓰고 뒤집습니다.',[165,440],[315,440],{move:'card'}),
 S(1,'모집','지도자 모집','자기 턴에 자기 함선이 있는 지역의 미모집 자기 지도자를 정거장으로 데려옵니다.',[185,109],[170,365],{move:'leader'}),
@@ -26,7 +26,7 @@ S(1,'준비','3. 전투 준비','무장·해당 및 인접 시설·소비 에너
 S(1,'굴림','4. 주사위 굴림','동시에 굴립니다. 조준보다 낮은 눈은 해당 값 이상이 나올 때까지 다시 굴립니다.',[275,380],[255,325],{move:'enemyDice'}),
 S(2,'결과','5. 결과 비교','최고 눈부터 비교하며 끝까지 동률이면 모두 패배합니다. 승자는 패권 진보와 해당 약탈자 보상을 얻습니다.',[160,460],[85,365],{move:'marker'}),
 S(2,'피해','6. 피해 처리','패자는 피해 전 전술 작전을 선택할 수 있습니다. 방패가 없어진 함선은 피해를 받으면 폐기장으로 이동합니다. 이 예시는 상대 함선에 남은 방패가 없는 경우입니다.',[255,170],[320,450],{move:'enemyShip'})]},
-end:{groups:['턴 종료','게임 종료','최종 점수'],rule:'B17-01',ref:'기본판 p.9, 20, 25–26 · 턴 종료 / 게임 종료 / 점수',board:()=>area(12,12,396,182,'승점 트랙 · 예시')+Array.from({length:7},(_,i)=>'<rect x="'+(28+i*52)+'" y="77" width="45" height="39" rx="4" fill="'+(i===5?'#657c78':'#314958')+'" stroke="#80939c"/>'+text(50+i*52,101,String(55+i),13)).join('')+text(310,139,'종료 기준(예시)')+area(12,207,396,138,'정거장 · 한도 확인')+asset('station-01',20,228,380,110)+area(12,358,396,162,'최종 점수 계산')+asset('city-01',33,393,52,80)+asset('module-01',110,393,64,80)+asset('energy-01',205,403,40,40)+asset('credit-01',253,403,40,40)+asset('vp-marker-01',328,405,40,40),pieces:[['moon',105,274],['card',155,274],['marker',258,96],['score',340,460]],steps:[
+end:{groups:['턴 종료','게임 종료','최종 점수'],rule:'B17-01',ref:'기본판 p.9, 20, 25–26 · 턴 종료 / 게임 종료 / 점수',board:()=>area(12,12,396,182,'승점 트랙 · 예시')+Array.from({length:7},(_,i)=>'<rect x="'+(28+i*52)+'" y="77" width="45" height="39" rx="4" fill="'+(i===5?'#657c78':'#314958')+'" stroke="#80939c"/>'+text(50+i*52,101,String(55+i),13)).join('')+text(310,139,'종료 기준(예시)')+area(12,207,396,138,'개인 정거장 · 한도 확인')+asset('station-01',20,228,380,110)+area(12,358,396,162,'최종 점수 계산')+asset('city-01',33,393,52,80)+asset('module-01',110,393,64,80)+asset('energy-01',205,403,40,40)+asset('credit-01',253,403,40,40)+asset('vp-marker-01',328,405,40,40),pieces:[['moon',105,274],['card',155,274],['marker',258,96],['score',340,460]],steps:[
 S(0,'한도','자원·카드 한도','턴 종료 시 한도를 초과한 자원을 정리합니다. 미장착 위성 한도는 4개, 전술 카드 기본 한도는 5장입니다.',[105,274],[380,310],{move:'moon'}),
 S(0,'이벤트','이벤트 처리','이번 턴에 발동한 이벤트가 있으면 턴 종료에 해당 이벤트를 처리합니다. 없는 경우 생략합니다.',[155,274],[155,274],{hold:true,focus:[155,274]}),
 S(1,'발동','종료 기준 도달','게임 종료 표식에 도달하거나 넘으면 종료가 발동합니다. 즉시 게임이 끝나는 것은 아닙니다.',[258,96],[310,96],{move:'marker'}),
@@ -38,7 +38,7 @@ const pieceMarkup={ship:()=>ship(0,0),enemyShip:()=>ship(0,0,'#d9a09f'),raider:(
 
 const phraseSets={
  launch:[['자기 함선 없음','비점유 지역'],['함선 1기','활성 지역'],['행성 활성화','위성 획득'],['약탈자 사거리','활성 지역으로 공습'],['적대 세력','전투 발생']],
- free:[['위성 장착','슬롯 교체'],['전술 카드','개발 카드 1회'],['지도자 모집','정거장'],['보너스 자원','자기 함선'],['발견·패권 토큰','미장착 위성'],['진영 능력','선택 행동']],
+ free:[['위성 장착','슬롯 교체'],['전술 카드','개발 카드 1회'],['지도자 모집','개인 정거장'],['보너스 자원','자기 함선'],['발견·패권 토큰','미장착 위성'],['진영 능력','선택 행동']],
  battle:[['확전','사거리 내 함선'],['외교 카드 최대 1장','전투 종료 조건'],['주사위 최대 6개','조준 최대 5'],['동시 굴림','조준 미만 다시 굴림'],['최고 눈 비교','패권 진보'],['전술 작전','방패 없음 → 폐기장']],
  end:[['미장착 위성 4개','전술 카드 기본 5장'],['발동한 이벤트','턴 종료 처리'],['종료 기준 도달','게임 종료 발동'],['모든 플레이어','추가 1턴'],['최종 점수','피해 모듈 -2점'],['최고점 승리','모듈 → 자원 → 공동 승리']]
 };
@@ -100,6 +100,6 @@ function installDock(){if($('aeQuickDock')||!$('shell')||!$('rulePane')||typeof 
  handle.addEventListener('pointerup',e=>finishDrag(e));handle.addEventListener('pointercancel',e=>finishDrag(e,true));const obs=new MutationObserver(()=>update());obs.observe($('rulePane'),{attributes:true,attributeFilter:['hidden']});obs.observe($('shell'),{attributes:true,attributeFilter:['hidden']});const title=$('gameTitle');if(title)obs.observe(title,{childList:true,characterData:true,subtree:true});$('ruleFrame')?.addEventListener('load',update);window.addEventListener('popstate',update);const native=$('nativeScreen');if(native)new MutationObserver(()=>{update()}).observe(native,{childList:true});update();
 }
 // Existing home icons route to the same progress workspace; detailed rules keep their original route IDs.
-function install(){if(typeof window.openRule!=='function')return;const original=window.openRule;window.openRule=function(route,searchText=''){if(!searchText&&['launch','recall','free','end'].includes(route))route='progress-'+route;return original.call(this,route,searchText)};installDock();if($('buildVersion'))$('buildVersion').textContent='1.5.2';const direct=location.pathname.match(/\/g\/andromedas-edge\/r\/(play|progress-(?:launch|recall|free|battle|end))$/);if(direct&&!$('nativeScreen')?.querySelector('[data-progress-workspace]'))window.openRule(direct[1])}
+function install(){if(typeof window.openRule!=='function')return;const original=window.openRule;window.openRule=function(route,searchText=''){if(!searchText&&['launch','recall','free','end'].includes(route))route='progress-'+route;return original.call(this,route,searchText)};installDock();if($('buildVersion'))$('buildVersion').textContent='1.5.3';const direct=location.pathname.match(/\/g\/andromedas-edge\/r\/(play|progress-(?:launch|recall|free|battle|end))$/);if(direct&&!$('nativeScreen')?.querySelector('[data-progress-workspace]'))window.openRule(direct[1])}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();
