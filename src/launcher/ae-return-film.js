@@ -953,7 +953,8 @@ function buildOverview(){
    const handoff=(piece,module,a)=>{const b=a+relayTravel([[piece,'m:'+module]],at);moduleHandoffs.push({piece,module,start:a,end:b,until:Infinity});overviewModules[module]=[b,Infinity];return b;};
    const oxygenStart=relay(edges('m:science','e3','ice','score'),motionStart);
    const oxygenEnd=runActions([['e3',1400,351,367,106,530],['ice',1400,351,367,183,530],['score',850]],oxygenStart);
-   const architectReady=handoff('science','architect',finish);
+   const shipEnd=runActions([['science',1500]],oxygenStart);
+   const architectReady=handoff('science','architect',shipEnd);
    const cardStart=relay(edges('m:architect','card'),architectReady+250);
    const cardEnd=runActions([['card',1400,322,181,246,530]],cardStart);
    // Same-row ship is already in place before energy is sent. The two journeys overlap,
@@ -978,7 +979,7 @@ function buildOverview(){
   complete:['treasury','repair']
  });
  overviewPhase2=time;
- scene('② 추가 모듈 · 병렬 효과',1,[...edges('m:reactor','m:science'),...edges('note','science')],[['science',1500]],{
+ scene('② 추가 모듈 · 병렬 효과',1,[...edges('m:reactor','m:science'),...edges('note','science')],[],{
   activate:['science'],moduleFocus:['science','architect','customs'],parallel:true,complete:['reactor','science','architect','customs']
  });
  scene('활성 불가 · 피해 / 빈 입력 위성',1,warningLinks,[],{warning:true});
@@ -1024,7 +1025,7 @@ function effectFamily(scene,id){return scene?.parallel?familyById[id]||'':'';}
 function setEffectFamily(node,name){if((node.dataset.effectFamily||'')===name)return;if(name){node.dataset.effectFamily=name;node.style.setProperty('--ae-family-color',effectFamilies[name].color);node.style.setProperty('--ae-family-rgb',effectFamilies[name].rgb);}else{delete node.dataset.effectFamily;node.style.removeProperty('--ae-family-color');node.style.removeProperty('--ae-family-rgb');}}
 const overviewCopy={
  '① 핵심 모듈 배치 · 보상':['핵심 모듈 · 배치와 보상','함선으로 핵심 모듈을 활성화해 에너지 2개·크레딧 1개를 얻고 과학선을 수리합니다.',[['순양함 → 주 반응로','cruiser,m:reactor,e1,e2'],['전투기 → 재무부','fighter,m:treasury,credit'],['수송선 → 조선공','transport,m:repair,science']]],
- '② 추가 모듈 · 병렬 효과':['추가 모듈 · 세 가지 효과','산소: 에너지 +1, 도시당 얼음·승점 +1. 설계: 카드 +1. 세관: 같은 줄 함선 필요, 자원 -1 → 상업 +1(칸 보너스 확인).',[['산소 분출구 · 보상','m:reactor,m:science,e3,ice,score'],['설계자 · 카드','science,m:architect,card'],['세관 · 진보','e1,m:customs,credit,progress']]],
+ '② 추가 모듈 · 병렬 효과':['추가 모듈 · 세 가지 효과','산소: 에너지 +1, 도시당 얼음·승점 +1. 설계: 카드 +1. 세관: 같은 줄 함선 필요, 에너지 배치·크레딧 -1 → 상업 +1(칸 보너스 확인).',[['산소 분출구 · 보상','m:reactor,m:science,e3,ice,score'],['설계자 · 카드','science,m:architect,card'],['세관 · 진보','e1,m:customs,credit,progress']]],
  '활성 불가 · 피해 / 빈 입력 위성':['활성 불가','피해·점유·빈 입력 위성 모듈은 활성화할 수 없습니다.',[['피해 모듈','w:damaged'],['빈 입력 슬롯','w:empty']]],
  '③ 함선 4기 회수':['함선 회수 · 피해 제거','방패 피해 제거. 개발시설의 수송선은 유지합니다.',[['함선 4기 → 발사 구역','cruiser,fighter,transport,science']]],
  '③ 정리 · 회수 완료':['정리 · 회수 완료','미사용 에너지·새 카드는 유지. 한도 초과 자원만 반환.',[['사용 에너지 반환','e1'],['지속 카드 버림','sustain'],['보관 한도','']]]
