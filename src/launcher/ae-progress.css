@@ -10,24 +10,39 @@
 .ae-progress-page .ae-unified-phasebar{margin-top:1px}
 .ae-progress-page .ae-unified-phase{min-height:91px}
 .ae-progress-page .ae-recall-sources{margin-top:3px}
-/* Dock is outside the inert home shell so it works on native and embedded rule pages. */
+/* Shared motion defaults: docs/BGH_Motion_Design_Standard.md in the platform repository. */
+:root{
+ --bgh-motion-press:100ms;--bgh-motion-short:180ms;
+ --bgh-motion-panel-enter:300ms;--bgh-motion-panel-exit:230ms;
+ --bgh-ease-enter:cubic-bezier(.16,1,.3,1);
+ --bgh-ease-exit:cubic-bezier(.4,0,.65,1);
+ --bgh-ease-standard:cubic-bezier(.2,0,0,1);
+}
+/* Keep the scene stationary; the quick menu is a composited sliding overlay. */
 body.ae-has-quick-dock{--ae-dock-collapsed:calc(16px + env(safe-area-inset-bottom,0px));--ae-dock-open:calc(69px + env(safe-area-inset-bottom,0px))}
 body.ae-has-quick-dock #shell:not(.is-editing) #dock{display:none!important}
 body.ae-has-quick-dock #shell{padding-bottom:calc(var(--ae-dock-open) + 4px)}
 body.ae-has-quick-dock #rulePane{bottom:var(--ae-dock-collapsed)}
-body.ae-has-quick-dock.ae-dock-expanded #rulePane{bottom:var(--ae-dock-open)}
 body.ae-has-quick-dock #rulePane:not([hidden]) #nativeScreen{padding-bottom:8px}
+body.ae-has-quick-dock.ae-dock-expanded #nativeScreen{scroll-padding-bottom:61px}
+body.ae-has-quick-dock.ae-dock-expanded #nativeScreen::after{content:"";display:block;height:53px;pointer-events:none}
 body.ae-has-quick-dock #rulePane:has(.ae-progress-page) #nativeScreen{padding-top:0!important}
 .ae-quick-dock[hidden]{display:none!important}
-.ae-quick-dock{position:fixed;z-index:640;left:50%;bottom:0;transform:translateX(-50%);width:var(--app-width,min(100%,520px));max-width:100%;box-sizing:border-box;background:#192632f7;border-top:1px solid #53636d;padding:0 8px env(safe-area-inset-bottom,0px);color:#d8e1e7;border-radius:10px 10px 0 0}
-.ae-quick-dock[data-expanded="false"]{width:72px;border-radius:9px 9px 0 0;padding-inline:5px;background:#27333d}
-.ae-dock-handle{display:flex;align-items:center;justify-content:center;width:100%;height:15px;padding:0;background:none;border:0;touch-action:none}
+.ae-quick-dock{--ae-dock-offset:0px;position:fixed;z-index:640;left:50%;bottom:0;transform:translate3d(-50%,var(--ae-dock-offset),0);width:var(--app-width,min(100%,520px));max-width:100%;box-sizing:border-box;padding:0 8px env(safe-area-inset-bottom,0px);color:#d8e1e7;pointer-events:none;transition:transform var(--bgh-motion-panel-enter) var(--bgh-ease-enter);background:transparent}
+.ae-quick-dock[data-expanded="false"]{--ae-dock-offset:53px;transition:transform var(--bgh-motion-panel-exit) var(--bgh-ease-exit)}
+.ae-quick-dock[data-home=true]{background:#192632f7;border-radius:10px 10px 0 0;transition:none}
+.ae-quick-dock[data-dragging=true]{transition:none!important}
+.ae-dock-handle{display:flex;align-items:center;justify-content:center;width:72px;margin:0 auto;height:16px;padding:0;background:#27333d;border:1px solid #53636d;border-bottom:0;border-radius:9px 9px 0 0;touch-action:none;pointer-events:auto;transition:background-color var(--bgh-motion-short) var(--bgh-ease-standard)}
 .ae-dock-handle[hidden]{display:none!important}
 .ae-dock-grip{display:block;width:35px;height:3px;border-radius:3px;background:#a2adb5}
-.ae-dock-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center;height:53px;overflow:hidden}
-.ae-quick-dock[data-home=true] .ae-dock-buttons{height:68px}
-.ae-quick-dock[data-expanded=false] .ae-dock-buttons{height:0;visibility:hidden}
+.ae-dock-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center;height:53px;overflow:hidden;opacity:1;background:#192632f7;border-top:1px solid #53636d;border-radius:10px 10px 0 0;pointer-events:auto;transition:opacity var(--bgh-motion-short) var(--bgh-ease-standard)}
+.ae-quick-dock[data-home=true] .ae-dock-buttons{height:69px;border:0;background:transparent;transition:none}
+.ae-quick-dock[data-expanded=false] .ae-dock-buttons{opacity:0;pointer-events:none}
+.ae-quick-dock[data-dragging=true] .ae-dock-buttons{opacity:var(--ae-dock-drag-opacity,1);transition:none}
+.ae-quick-dock[data-expanded=false][data-dragging=true] .ae-dock-buttons{opacity:var(--ae-dock-drag-opacity,1)}
+@media(prefers-reduced-motion:reduce){.ae-quick-dock,.ae-dock-buttons,.ae-dock-handle,.ae-dock-button{transition:none!important;animation:none!important}}
 .ae-dock-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#aebbc6;background:transparent;border:0;border-radius:7px;min-width:0;min-height:44px;padding:2px 1px;font-size:11px;font-weight:650;white-space:nowrap}
+.ae-dock-button{transition:background-color var(--bgh-motion-press) var(--bgh-ease-standard),color var(--bgh-motion-press) var(--bgh-ease-standard)}
 .ae-dock-button.active{color:#eef3f6;background:#3a4b59}
 .ae-dock-button[data-quick=home] svg{width:26px;height:26px}
 .ae-dock-button:focus-visible,.ae-dock-handle:focus-visible,.ae-progress-tab:focus-visible{outline:2px solid #d4d8da;outline-offset:-2px}
