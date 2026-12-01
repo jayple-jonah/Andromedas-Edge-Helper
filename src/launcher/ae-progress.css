@@ -228,3 +228,14 @@ body.ae-has-quick-dock.ae-dock-expanded #nativeScreen:has(.ae-progress-page)::af
 .ae-full-recall .ae-unified-stage .ae-unified-segment.past:not(.current)::before{background:#303b3e;border-color:#425055}
 .ae-full-recall .ae-unified-stage .ae-unified-timeline{background:#131c21;border-color:#303e42}
 @media(prefers-reduced-motion:reduce){.ae-full-recall .ae-film-screen svg [data-module-tile]>rect:first-child,.ae-full-recall .ae-film-screen svg [data-module-tile] [data-module-art]{transition:none!important}}
+
+/* Neutral scenery stays quiet; do not dim the active module through an ancestor. */
+.ae-full-recall .ae-film-screen svg [data-zone] :where(rect,path)[fill]:where(:not([fill="none"]):not([fill^="url("])){fill:#181d20}
+.ae-full-recall .ae-film-screen svg [data-zone] :is(rect,path)[stroke]:not([stroke="none"]){stroke:#343d40;stroke-opacity:.72}
+.ae-full-recall .ae-film-screen svg [data-zone=station]>path{fill:#181e20}
+.ae-full-recall .ae-film-screen svg [data-zone] image{filter:saturate(.55) brightness(.48)}
+.ae-full-recall .ae-film-screen svg [data-module-tile].ae-cue-current>rect:first-child{fill:#dcebe6!important;stroke:#86f4df!important;stroke-opacity:1!important}
+.ae-full-recall .ae-film-screen svg [data-module-tile]>text{transition:fill .25s ease}
+.ae-full-recall .ae-film-screen svg [data-module-example][data-warning-on=true]>rect:first-child{fill:#342328!important;stroke:#ff555e!important;stroke-opacity:1!important}
+.ae-full-recall .ae-film-screen svg [data-module-tile].ae-cue-current [data-module-art],.ae-full-recall .ae-film-screen svg [data-module-example][data-warning-on=true] [data-module-art]{filter:none}
+@media(prefers-reduced-motion:reduce){.ae-full-recall .ae-film-screen svg [data-module-tile]>text{transition:none!important}}
