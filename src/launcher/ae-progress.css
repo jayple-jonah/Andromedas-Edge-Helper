@@ -33,3 +33,10 @@ body.ae-has-quick-dock #rulePane:has(.ae-progress-page) #nativeScreen{padding-to
 .ae-dock-button:focus-visible,.ae-dock-handle:focus-visible,.ae-progress-tab:focus-visible{outline:2px solid #d4d8da;outline-offset:-2px}
 @media(max-width:350px){.ae-progress-tab{font-size:12px}.ae-progress-page .ae-unified-stage .ae-film-screen svg{max-height:calc(100dvh - 230px)}}
 @media(max-height:600px){.ae-progress-page .ae-unified-stage .ae-film-screen svg{max-height:calc(100dvh - 235px);min-height:180px}}
+
+/* The previous rule footer duplicated the new home shortcut and stole 56px. */
+body.ae-has-quick-dock #rulePane .rule-homebar{display:none!important}
+.ae-quick-back[hidden]{display:none!important}
+#bghBar .ae-quick-back,#platformBar .ae-quick-back{display:grid;place-items:center;min-width:30px;width:30px;height:34px;padding:0;flex:none;color:inherit;border-radius:6px}
+.ae-progress-page .ae-unified-stage .ae-film-screen svg{max-height:var(--ae-board-max,calc(100dvh - 245px))!important;min-height:0!important}
+.ae-progress-page .ae-unified-stage .ae-unified-phasebar{min-width:0}
