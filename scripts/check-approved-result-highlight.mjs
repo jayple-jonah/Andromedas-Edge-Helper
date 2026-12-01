@@ -21,6 +21,12 @@ const snapshots=[
     "start": "function prepareResultText(",
     "end": "function createFilm(",
     "expected": "function prepareResultText(node,copy){\n const ink=el('span','ae-result-ink'),reserve=el('span','ae-result-unread',copy);\n node.append(ink,reserve);node.__resultChars=Array.from(copy);node.__resultInk=ink;node.__resultUnread=reserve;node.__resultCount=-1;\n}\nfunction paintResultText(node,count,glow){\n if(node.__resultCount!==count){node.__resultCount=count;const chars=node.__resultChars,shown=chars.slice(0,count).join(''),rest=chars.slice(count).join('');if(node.__resultInk.textContent!==shown)node.__resultInk.textContent=shown;if(node.__resultUnread.textContent!==rest)node.__resultUnread.textContent=rest;node.dataset.revealed=String(count);}\n const value=glow.toFixed(3);if(node.dataset.glow!==value){node.dataset.glow=value;node.style.setProperty('--ae-result-glow',value);}\n}"
+  },
+  {
+    "path": "src/launcher/ae-progress.css",
+    "start": "/* v1.5.21: user-approved white text / black interior / feathered luminous edge.",
+    "end": "@media(prefers-reduced-motion:reduce){\n .ae-full-recall .ae-cue-context[data-result-light]",
+    "expected": "/* v1.5.21: user-approved white text / black interior / feathered luminous edge.\n   Only the border and its glow follow the reading clock. No text color/opacity change.\n   Preserve the existing inline geometry, whitespace, and cloned line fragments. */\n.ae-full-recall .ae-cue-context[data-result-light] .ae-result-ink:not(:empty){\n color:#fff;\n background:#07090a;\n border-radius:4px;\n box-shadow:\n  0 0 0 .65px rgba(195,235,224,calc(.72 * var(--ae-result-light,1))),\n  0 0 2px 1px rgba(181,231,217,calc(.30 * var(--ae-result-light,1))),\n  0 0 calc(3px + 2px * var(--ae-result-glow,0)) 1.2px rgba(166,222,209,calc((.17 + .10 * var(--ae-result-glow,0)) * var(--ae-result-light,1))),\n  inset 0 0 1.5px .25px rgba(189,230,220,calc(.20 * var(--ae-result-light,1)));\n}\n.ae-full-recall .ae-cue-context[data-result-light=\"0.000\"] .ae-result-ink:not(:empty){box-shadow:none}"
   }
 ];
 function extract(s,r){const a=s.indexOf(r.start),b=s.indexOf(r.end,a+1);if(a<0||b<0)throw Error('Protected block missing: '+r.path);return s.slice(a,b).trim()}
