@@ -130,3 +130,12 @@ body.ae-has-quick-dock.ae-dock-expanded #nativeScreen:has(.ae-progress-page)::af
 .ae-full-recall .ae-result-next:focus-visible{outline:2px solid #86f4df;outline-offset:1px}
 .ae-full-recall .ae-result-next:active{background:#42615e;color:white}
 @media(max-width:350px){.ae-full-recall .ae-unified-stage .ae-unified-phase.active{height:156px;min-height:156px;max-height:156px}}
+
+/* v1.5.8: board labels retain readable contrast independently of piece dimming. */
+.ae-full-recall .ae-film-screen svg [data-zone] text{fill:#dce6e8!important;stroke:none;paint-order:normal}
+.ae-full-recall .ae-film-screen svg [data-zone] [data-board-heading]{fill:#f2f8f8!important;font-size:14px;font-weight:800}
+.ae-full-recall .ae-film-screen svg [data-zone=station]>[data-board-heading]{font-size:16px}
+.ae-full-recall .ae-film-screen svg [data-zone] [data-launch-heading]{fill:#b8f28e!important;font-size:14px;font-weight:800}
+.ae-full-recall .ae-film-screen svg [data-zone] [data-board-note]{fill:#cbdad6!important}
+.ae-full-recall .ae-film-screen svg [data-zone] [data-bay-label]{fill:#102026!important}
+.ae-full-recall .ae-film-screen svg [data-zone] [data-module].ae-cue-current>text{fill:#152630!important}
