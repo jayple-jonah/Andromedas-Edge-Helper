@@ -55,3 +55,32 @@ body.ae-has-quick-dock #rulePane .rule-homebar{display:none!important}
 #bghBar .ae-quick-back,#platformBar .ae-quick-back{display:grid;place-items:center;min-width:30px;width:30px;height:34px;padding:0;flex:none;color:inherit;border-radius:6px}
 .ae-progress-page .ae-unified-stage .ae-film-screen svg{max-height:var(--ae-board-max,calc(100dvh - 245px))!important;min-height:0!important}
 .ae-progress-page .ae-unified-stage .ae-unified-phasebar{min-width:0}
+
+/* v1.5.2 — board first, contiguous segment strip + active narration, fixed main tabs below. */
+body.ae-has-quick-dock #rulePane:has(.ae-progress-page) #nativeScreen{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0!important}
+body.ae-has-quick-dock.ae-dock-expanded #nativeScreen:has(.ae-progress-page)::after{display:none}
+.ae-progress-page{height:100%;flex:1;min-height:0;display:flex;flex-direction:column}
+.ae-progress-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.ae-progress-tabs{flex:none;position:relative;top:auto;bottom:auto;margin:0;padding:3px 0 4px;background:var(--app-bg,#122232)}
+.ae-progress-tab{border-radius:3px 3px 6px 6px;min-height:34px}
+.ae-progress-tab.selected{border-top:3px solid #5d9292;border-bottom:1px solid #a8b1b7}
+.ae-full-recall .ae-unified-stage .ae-unified-phasebar{display:block;margin:0;min-width:0}
+.ae-full-recall .ae-unified-stage .ae-unified-phase[hidden]{display:none!important}
+.ae-full-recall .ae-unified-stage .ae-unified-phase.active{width:100%;height:110px;min-height:110px;max-height:110px;overflow:auto;padding:5px 8px;gap:2px;border-radius:0 0 7px 7px;border-top:0;text-align:left;cursor:default}
+.ae-full-recall .ae-unified-stage .ae-phase-heading{font-size:11px;letter-spacing:.1px;padding-bottom:0!important;border:0!important;color:#454a4d}
+.ae-full-recall .ae-unified-stage .ae-phase-subtitle{font-size:15px;font-weight:800;line-height:1.2;opacity:var(--ae-cue-opacity,0)}
+.ae-full-recall .ae-unified-stage .ae-phase-body{display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.27}
+.ae-full-recall .ae-cue-words{display:flex;flex-wrap:wrap;gap:3px 5px}
+.ae-full-recall .ae-cue-word{display:inline-block;font-size:13px;font-weight:800;color:#183f4a;background:#bfc8cc;border-radius:3px;padding:1px 4px;opacity:var(--ae-cue-opacity,0)}
+.ae-full-recall .ae-cue-word.cue-lit{background:#afc2c8;box-shadow:0 0 5px #e3ebed}
+.ae-full-recall .ae-cue-context{display:block;color:#222;font-weight:500;font-size:12px;opacity:var(--ae-cue-opacity,0)}
+.ae-full-recall [data-warning=true] .ae-cue-word{color:#661b24;background:#dba4aa}
+.ae-full-recall .ae-unified-stage .ae-unified-timeline{margin:3px 0 0;padding:2px 4px 1px;background:#273541;border:1px solid #687982;border-bottom:0;border-radius:7px 7px 0 0;min-height:32px}
+.ae-full-recall .ae-unified-stage .ae-unified-track{height:30px}
+.ae-full-recall .ae-unified-stage .ae-unified-segment{align-items:flex-end;padding-top:0;padding-bottom:1px;min-height:30px}
+.ae-full-recall .ae-unified-stage .ae-unified-segment::before{inset:2px 0 17px}
+.ae-full-recall .ae-unified-stage .ae-unified-playhead{top:0;bottom:15px}
+.ae-full-recall .ae-unified-stage .ae-unified-relay{z-index:3}
+.ae-progress-page .ae-unified-stage .ae-film-screen svg{max-height:var(--ae-board-max,calc(100dvh - 260px))!important}
+@media(max-width:350px){.ae-full-recall .ae-unified-stage .ae-unified-phase.active{height:120px;min-height:120px;max-height:120px}.ae-full-recall .ae-cue-word{font-size:12px}.ae-full-recall .ae-cue-context{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.ae-full-recall .ae-cue-word,.ae-full-recall .ae-cue-context,.ae-full-recall .ae-unified-stage .ae-phase-subtitle{opacity:1!important}}
