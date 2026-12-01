@@ -771,7 +771,7 @@ const moduleTiles=[
  {id:'repair',x:48,y:371,w:146,h:39,name:'조선공',sub:'건조 / 수리',color:'#d9ab6e',art:'module-concept-shipwright',core:true},
  {id:'treasury',x:48,y:412,w:146,h:39,name:'재무부',sub:'크레딧 +1',color:'#e1c65b',art:'module-concept-treasury',core:true},
  {id:'architect',x:48,y:453,w:146,h:39,name:'설계자',sub:'카드 / 개발',color:'#82c8dc',art:'module-concept-architect',core:true},
- {id:'science',x:198,y:330,w:104,h:39,name:'산소 분출구',sub:'에너지·도시 보상',color:'#83cd75',art:'appendix-module-31'},
+ {id:'science',x:198,y:330,w:104,h:39,name:'산소 분출구',sub:'에너지·도시',color:'#83cd75',art:'appendix-module-31'},
  {id:'damaged',x:198,y:371,w:104,h:39,name:'모듈 조립기',sub:'손상 · 활성 불가',color:'#d9ab6e',art:'appendix-module-04',example:true,damage:true},
  {id:'empty',x:198,y:412,w:104,h:39,name:'차원문',sub:'빈 입력 · 불가',color:'#e1c65b',art:'appendix-module-02',example:true},
  {id:'customs',x:198,y:453,w:104,h:39,name:'세관',sub:'진보 +1',color:'#82c8dc',art:'appendix-module-11',energy:true},
@@ -1007,7 +1007,7 @@ function togglePlayback(){if(reduced){seekSegment((currentScene+1)%overviewScene
 screen.onclick=togglePlayback;screen.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();togglePlayback()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seekSegment(clamp(currentScene+(e.key==='ArrowLeft'?-1:1),0,overviewScenes.length-1))}};
 const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{threshold:.15});
 const resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(()=>{layoutDirty=true;updateRelayGeometry()}):null;const controller={refresh(){if(root.isConnected&&!observed){observed=true;io.observe(screen);resizeObserver?.observe(stageWrap);resizeObserver?.observe(stepbar);resizeObserver?.observe(svg);layoutDirty=true;updateRelayGeometry()}else if(!root.isConnected&&observed){observed=false;visible=false;io.unobserve(screen);resizeObserver?.disconnect()}sync()}};root.__filmController=controller;
-const sources=el('details','ae-recall-sources'),sourceTitle=el('summary','','규칙 근거');sources.append(sourceTitle,el('p','native-source','기본판 p.12–13, 16, 19, 23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));if(openDetail){const more=button('현재 단계 상세 규칙 ›',()=>openDetail('B08-0'+activePhase));more.className='ae-unified-rule-button';sources.append(more)}root.append(stageWrap,sources);buildOverview();setupSegments();root.dataset.motionVersion='76';root.dataset.overviewDuration=String(overviewDuration);root.dataset.overviewGap='0';drawOverview(0);watchScene(controller);if(reduced){paused=true;setStatus()}else preparePlaybackAssets();return root}
+const sources=el('details','ae-recall-sources'),sourceTitle=el('summary','','규칙 근거');sources.append(sourceTitle,el('p','native-source','기본판 p.12–13, 16, 19, 23 · 공식 부록 p.19 세관 · p.20 산소 분출구'));if(openDetail){const more=button('현재 단계 상세 규칙 ›',()=>openDetail('B08-0'+activePhase));more.className='ae-unified-rule-button';sources.append(more)}root.append(stageWrap,sources);buildOverview();setupSegments();root.dataset.motionVersion='77';root.dataset.overviewDuration=String(overviewDuration);root.dataset.overviewGap='0';drawOverview(0);watchScene(controller);if(reduced){paused=true;setStatus()}else preparePlaybackAssets();return root}
 
 globalThis.AE_RETURN_FILM=Object.freeze({render,renderFull});
 })();
