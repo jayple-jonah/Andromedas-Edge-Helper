@@ -987,7 +987,7 @@ function overviewRelay(t){
  const stage=scene&&relayStages.find(e=>e.start===scene.start),pending=stage?.edges.some(x=>x[0]==='note');
  if(stage)recordRelayPlan(stage.plan);
  setNoteLight(scene?.warning?'warning':pending?'pending':'',pending&&t<scene.arrival?ease(clamp((t-scene.begin)/noteIgnition))*(1-ease(clamp((t-scene.start)/Math.max(1,scene.arrival-scene.start)))):0);
- const warning=relayStages.find(e=>e.warning);setWarning(scene?.warning&&t>=warning.end? .65+.35*Math.sin(Math.PI*clamp((t-warning.end)/Math.max(1,warning.holdUntil-warning.end))):0);
+ // Warning illumination is driven by the same scene envelope in drawOverview.
  for(const stage of relayStages){if(t<stage.start||t>stage.holdUntil)continue;for(const edge of stage.plan){const p=clamp((t-stage.start)/edge.ms),n=focusNodeMap[edge.to];if(n)setGlow(n,p<1?ease(clamp((p-.75)/.25)):1);}}
  for(const h of moduleHandoffs)if(t>=h.start&&t<h.until)setGlow(focusNodeMap[h.piece],.85*(1-ease(clamp((t-h.start)/(h.end-h.start)))));
  root.dataset.relayArrival=String(scene?.arrival||0);root.dataset.motionStart=String(scene?.holdUntil||0);root.dataset.overviewScene=scene?.label||'';
@@ -1024,7 +1024,7 @@ function drawCueCopy(body,copy){body.replaceChildren();const words=el('span','ae
 // Automatic reading dwell uses one shared linear envelope for all linked highlights.
 function sceneReadingLight(scene,t){const final=scene===overviewScenes.at(-1);if(reduced)return 1;if(!final&&(selectedEnd!==null||(paused&&t>=scene.end-1)))return 1;return clamp(1-(t-scene.resultAt-scene.typingMs)/scene.readingHold);}
 function sceneTargetLight(scene,t,id,reading){const at=scene.focusTimes.get(id);if(at===undefined)return 0;return (reduced?1:ease(clamp((t-at)/280)))*reading;}
-function setSceneLight(node,v){const val=clamp(v).toFixed(3);if(node.dataset.sceneLight===val)return;node.dataset.sceneLight=val;node.style.setProperty('--ae-scene-light',val);node.style.setProperty('--ae-scene-light-pct',(100*Number(val)).toFixed(1)+'%');}
+function setSceneLight(node,v){const val=clamp(v).toFixed(3);if(node.dataset.sceneLight===val)return;node.dataset.sceneLight=val;node.style.setProperty('--ae-scene-light',val);node.style.setProperty('--ae-scene-light-pct',(100*Number(val)).toFixed(1)+'%');node.style.setProperty('--ae-scene-text',v>.48?'#152630':'#748185');}
 function revealCue(scene,t,reading){
  const card=activeCard.card,dt=t-scene.begin,title=activeCard.sub,words=activeCard.body.querySelectorAll('.ae-cue-word'),alpha=(start,duration)=>reduced?1:ease(clamp((dt-start)/duration));
  title.style.setProperty('--ae-cue-opacity',String(.55+.45*reading));
