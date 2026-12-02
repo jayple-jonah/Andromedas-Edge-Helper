@@ -86,7 +86,7 @@ function createFilm(config,ctx){
 }
 
 
-// Free v7: a single fixed teaching board, independent examples, shared coordinates.
+// Free v8: a single fixed teaching board, independent examples, shared coordinates.
 // B1 pp.3,7,13; B2 pp.14,16–17. CITY, Targeting Computers and Zodian
 // No Quarter are concrete original card examples. Do not imply an action order.
 const FREE_ACTIONS=[
@@ -150,8 +150,30 @@ function freeSceneLights(a,t,plan,reduced=false,reset=0){
  if(c){const preview=reduced?0:freeR(t,c.begin,c.open)*(1-freeR(t,c.returnStart??c.close,c.returnEnd));set(pieces,c.piece,preview);}
  return {regions,pieces};
 }
+// Overview is its own 2-second teaching clock, not a shortened reading wait.
+// The samples are independent; each cycle restores the initial board during the 1s gap.
+// Map the short clock to the existing full-resolution poses without changing detail timing.
+const FREE_OVERVIEW_DURATION=2000,FREE_OVERVIEW_GAP=1000,FREE_DETAIL_GAP=420;
+const FREE_OVERVIEW_COPY='자유행동은 발사·회수와 별도로 조건에 맞춰 수행하는 추가 행동입니다.\n위성 장착과 전술 카드는 다른 플레이어의 턴에도 가능하지만, 카드별 사용 시점을 지켜야 합니다.\n나머지 6가지는 자기 턴에 조건·비용을 충족하여 처리합니다. 정해진 순서는 없습니다.';
+const FREE_SHORT_CLOCK={
+ slot:[[0,0],[400,1400],[520,1750],[1550,2850],[1740,3030]],
+ tactics:[[0,0],[400,1400],[700,1950],[960,3450],[1030,3750],[1700,4850],[1850,5030]],
+ development:[[0,0],[400,1400],[650,1950],[870,3450],[940,3750],[1100,4350],[1150,4450],[1600,5650],[1780,6200],[1900,6380]],
+ token:[[0,0],[400,1400],[500,1750],[740,2250],[1150,3250],[1230,3470],[1750,4470],[1900,4650]],
+ leader:[[0,0],[400,1400],[520,1750],[1550,2850],[1740,3030]],
+ abandon:[[0,0],[400,1400],[520,1750],[1110,2850],[1180,3070],[1740,4070],[1900,4250]],
+ bonus:[[0,0],[400,1400],[520,1750],[1550,2850],[1740,3030]],
+ faction:[[0,0],[400,1400],[520,1750],[1100,2850],[1180,3070],[1250,3220],[1750,4320],[1900,4500]]
+};
+function freeOverviewTime(a,elapsed){
+ const knots=FREE_SHORT_CLOCK[a.id],t=Math.max(0,Math.min(FREE_OVERVIEW_DURATION,elapsed));
+ for(let i=1;i<knots.length;i++){const [x,y]=knots[i],[x0,y0]=knots[i-1];if(t<=x)return y0+(y-y0)*(t-x0)/(x-x0)}
+ return knots[knots.length-1][1];
+}
+function freePlaybackSpan(plan,overview){return overview?FREE_OVERVIEW_DURATION+FREE_OVERVIEW_GAP:plan.end+FREE_DETAIL_GAP}
+function freePlaybackAdvance(index,elapsed,plan,overview){const span=freePlaybackSpan(plan,overview);return elapsed>=span?{index:overview?(index+1)%FREE_ACTIONS.length:index,elapsed:elapsed-span,repeat:true}:{index,elapsed,repeat:false}}
 function createFreeFilm(ctx){
- const root=el('section','ae-film ae-full-recall ae-progress-film ae-free-film');root.dataset.film='free-actions-v7';root.dataset.freeAction='overview';
+ const root=el('section','ae-film ae-full-recall ae-progress-film ae-free-film');root.dataset.film='free-actions-v8';root.dataset.freeAction='overview';
  const wrap=el('div','ae-unified-stage'),screen=el('div','ae-film-screen ae-free-board'),svg=svgEl('svg',{viewBox:'0 0 420 580',role:'img',preserveAspectRatio:'xMidYMid meet','aria-label':'은하 지도와 개인 정거장에서 자유행동을 순서대로 시연'});screen.append(svg);
  const style=el('style');style.textContent=
  '.ae-free-film>.ae-unified-stage{position:relative;min-width:0;isolation:isolate}'+
@@ -170,6 +192,7 @@ function createFreeFilm(ctx){
  '.ae-free-film .ae-free-keywords{display:flex;align-items:center;gap:3px;flex-wrap:wrap;font-size:11px;color:#92a5a8}'+
  '.ae-free-film .ae-free-key{padding:2px 4px;border:1px solid #3f5559;background:#11191d;border-radius:4px;font-weight:750;font-size:11px;line-height:1.1;white-space:nowrap}'+
  '.ae-free-film .ae-free-result{position:relative;min-height:36px;line-height:1.35;font-size:12px;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere;padding:3px 5px;border-radius:5px;background:#07090a;box-shadow:0 0 0 1px rgba(134,244,223,var(--free-result-light,0)),0 0 5px rgba(134,244,223,calc(.4 * var(--free-result-light,0)))}'+
+ '.ae-free-film[data-free-mode=auto] .ae-free-keywords{display:none}.ae-free-film[data-free-mode=auto] .ae-free-result{line-height:1.42;padding:5px 7px}.ae-free-film[data-free-mode=auto] .ae-free-result .free-typed{inset:5px 7px}'+
  '.ae-free-film .ae-free-result .free-reserve{visibility:hidden}.ae-free-film .ae-free-result .free-typed{position:absolute;inset:3px 5px;color:#fff;line-height:inherit;white-space:pre-wrap}'+
  '.ae-free-film .ae-free-ray{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}'+
  '@media(max-width:350px){.ae-free-film .ae-free-choice{font-size:10px}.ae-free-film .ae-unified-stage .ae-free-panel{height:156px;min-height:156px;max-height:156px}}';
@@ -178,7 +201,7 @@ function createFreeFilm(ctx){
  const buttons=[button('ae-free-choice','개요',()=>choose(-1)),...FREE_ACTIONS.map((a,i)=>button('ae-free-choice',a.label,()=>choose(i)))];buttons.forEach((b,i)=>{b.dataset.freeChoice=i===0?'overview':FREE_ACTIONS[i-1].id;b.setAttribute('aria-pressed',String(i===0));choices.append(b)});wrap.append(choices);
  const phase=el('div','ae-unified-phasebar'),panel=el('div','ae-free-panel'),heading=el('strong','ae-free-heading'),keywords=el('div','ae-free-keywords'),result=el('div','ae-free-result'),reserve=el('span','free-reserve'),typed=el('span','free-typed');reserve.setAttribute('aria-hidden','true');typed.setAttribute('aria-hidden','true');result.append(reserve,typed);panel.append(heading,keywords,result);phase.append(panel);wrap.append(phase);
  const overlay=svgEl('svg',{class:'ae-free-ray','aria-hidden':'true',preserveAspectRatio:'none'});wrap.append(overlay);
- const detail=el('details','ae-recall-sources');detail.append(el('summary','','규칙 근거 · 전체 상세'),el('p','native-source','기본판 p.7, 13–14, 16–17 · 각 자유행동은 독립 예시이며 필수 순서가 아닙니다. 개요는 순환 재생, 행동 선택은 단독 재생입니다.'),button('ae-unified-rule-button','전체 자유행동 규칙 ›',()=>ctx.go('B09-01')));root.append(wrap,detail);
+ const detail=el('details','ae-recall-sources');detail.append(el('summary','','규칙 근거 · 전체 상세'),el('p','native-source','기본판 p.7, 13–14, 16–17 · 각 자유행동은 독립 예시이며 필수 순서가 아닙니다. 개요는 각 2초 시연·1초 휴식으로 8가지를 순환하고, 행동 선택은 해당 상세 시연을 반복합니다.'),button('ae-unified-rule-button','전체 자유행동 규칙 ›',()=>ctx.go('B09-01')));root.append(wrap,detail);
  const rays=Array.from({length:2},()=>{const g=svgEl('g',{opacity:0}),tail=svgEl('path',{fill:'none',stroke:'#86f4df','stroke-width':1.9,'stroke-linecap':'round'}),halo=svgEl('circle',{r:6,fill:'#86f4df',opacity:.17}),core=svgEl('circle',{r:2.5,fill:'#e3fff8',stroke:'#86f4df','stroke-width':.7});g.append(tail,halo,core);overlay.append(g);return{g,tail,halo,core}});
 
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -234,21 +257,24 @@ function createFreeFilm(ctx){
  const targeting=svg.querySelector('[data-free-targeting]'),pieceLayer=svg.querySelector('[data-free-pieces]'),cardCaption=svg.querySelector('[data-free-card-caption]'),cardTitle=svg.querySelector('[data-card-title]'),cardLine1=svg.querySelector('[data-card-line1]'),cardLine2=svg.querySelector('[data-card-line2]');if(!targeting||!pieceLayer||Object.values(nodes).some(n=>!n.g||!n.a)||Object.values(highlights).some(n=>!n))throw Error('자유행동 구성물 연결 오류');
  const attr=(n,k,v)=>{if(!n)return;v=String(v);if(n.getAttribute(k)!==v)n.setAttribute(k,v)};
  const css=(n,k,v)=>{if(n.style[k]!==v)n.style[k]=v};
- function rebuild(){const a=FREE_ACTIONS[index];plan=freePlan(a);heading.textContent=(index+1)+'/8 · '+a.label+' · '+(a.any?'어느 턴이든':'자기 턴');keywords.replaceChildren();keyNodes=[];
-  for(const [i,k] of a.keys.entries()){if(i)keywords.append(el('span','','›'));const n=el('strong','ae-free-key',k);keyNodes.push(n);keywords.append(n)}
+ function rebuild(){const a=FREE_ACTIONS[index],overview=selected<0,mode=overview?'auto':'single';plan=freePlan(a);
+  const title=overview?'자유행동 개요':(index+1)+'/8 · '+a.label+' · '+(a.any?'어느 턴이든':'자기 턴');if(heading.textContent!==title)heading.textContent=title;
+  if(!overview||root.dataset.freeMode!==mode){keywords.replaceChildren();keyNodes=[];if(!overview)for(const [i,k] of a.keys.entries()){if(i)keywords.append(el('span','','›'));const n=el('strong','ae-free-key',k);keyNodes.push(n);keywords.append(n)}}
   const card=FREE_CARD_FOCUS[a.id];if(card){pieceLayer.append(nodes[card.piece].g);cardTitle.textContent=card.title;cardLine1.textContent=card.lines[0];cardLine2.textContent=card.lines[1]}attr(cardCaption,'opacity','0');
-  currentCopy=a.copy;reserve.textContent=currentCopy;typed.textContent='';result.setAttribute('aria-label',currentCopy);root.dataset.freeAction=a.id;root.dataset.freeMode=selected<0?'auto':'single';
+  currentCopy=overview?FREE_OVERVIEW_COPY:a.copy;if(reserve.textContent!==currentCopy)reserve.textContent=currentCopy;const initial=overview?currentCopy:'';if(typed.textContent!==initial)typed.textContent=initial;result.setAttribute('aria-label',currentCopy);root.dataset.freeAction=a.id;root.dataset.freeMode=mode;
   for(const [j,b] of buttons.entries()){b.setAttribute('aria-pressed',String(j===(selected<0?0:index+1)));b.dataset.pulse=String(j===index+1);b.style.setProperty('--free-light','0');b.style.setProperty('--free-light-pct','0%')}
   dirty=true;
  }
- function measure(){if(!dirty&&geometry)return geometry;const w=wrap.getBoundingClientRect(),bounds=svg.getBoundingClientRect();if(!root.isConnected||!w.width||!w.height||!bounds.width||!bounds.height)return null;const scale=Math.min(bounds.width/420,bounds.height/580);if(!Number.isFinite(scale)||scale<=0)return null;let map=(x,y)=>[(x-bounds.left-(bounds.width-420*scale)/2)/scale,(y-bounds.top-(bounds.height-580*scale)/2)/scale];try{const matrix=svg.getScreenCTM();if(matrix&&typeof DOMPoint==='function'){const inv=matrix.inverse();if([inv.a,inv.b,inv.c,inv.d,inv.e,inv.f].every(Number.isFinite))map=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(inv);return[p.x,p.y]}}}catch(_){/* detached/zero-size SVG: preserve the measured letterbox mapping */}const aPoint=map(w.left,w.top);if(!aPoint.every(Number.isFinite))return null;const a=map(w.left,w.top),b=map(w.right,w.bottom),center=n=>{const r=n.getBoundingClientRect();return map(r.left+r.width/2,r.top+r.height/2)};overlay.setAttribute('viewBox',[a[0],a[1],b[0]-a[0],b[1]-a[1]].join(' '));geometry={keys:keyNodes.map(center)};dirty=false;return geometry}
+ function measure(){if(!dirty&&geometry)return geometry;const w=wrap.getBoundingClientRect(),bounds=svg.getBoundingClientRect();if(!root.isConnected||!w.width||!w.height||!bounds.width||!bounds.height)return null;const scale=Math.min(bounds.width/420,bounds.height/580);if(!Number.isFinite(scale)||scale<=0)return null;let map=(x,y)=>[(x-bounds.left-(bounds.width-420*scale)/2)/scale,(y-bounds.top-(bounds.height-580*scale)/2)/scale];try{const matrix=svg.getScreenCTM();if(matrix&&typeof DOMPoint==='function'){const inv=matrix.inverse();if([inv.a,inv.b,inv.c,inv.d,inv.e,inv.f].every(Number.isFinite))map=(x,y)=>{const p=new DOMPoint(x,y).matrixTransform(inv);return[p.x,p.y]}}}catch(_){/* detached/zero-size SVG: preserve the measured letterbox mapping */}const aPoint=map(w.left,w.top);if(!aPoint.every(Number.isFinite))return null;const a=map(w.left,w.top),b=map(w.right,w.bottom),center=n=>{const r=n.getBoundingClientRect();return map(r.left+r.width/2,r.top+r.height/2)};overlay.setAttribute('viewBox',[a[0],a[1],b[0]-a[0],b[1]-a[1]].join(' '));geometry={keys:keyNodes.map(center),buttons:buttons.map(center)};dirty=false;return geometry}
  function lightKey(n,v){if(!n)return;n.style.color='color-mix(in srgb,#a4b6b9,#d6fff4 '+(v*100).toFixed(1)+'%)';n.style.borderColor='color-mix(in srgb,#3f5559,#86f4df '+(v*100).toFixed(1)+'%)';n.style.boxShadow='0 0 '+(5*v).toFixed(1)+'px rgba(134,244,223,'+(.55*v).toFixed(2)+')'}
  function paintRay(ray,a,b,q){if(reduced||!a||!b||q<=0||q>=1){ray.g.setAttribute('opacity','0');return}const point=p=>[a[0]+(b[0]-a[0])*ease(p),a[1]+(b[1]-a[1])*ease(p)],v=point(q),u=point(Math.max(0,q-.18));ray.tail.setAttribute('d','M'+u.join(' ')+'L'+v.join(' '));for(const n of [ray.halo,ray.core]){n.setAttribute('cx',v[0]);n.setAttribute('cy',v[1])}ray.g.setAttribute('opacity',String(Math.min(1,q*7,(1-q)*6)))}
  function draw(){
-  if(disposed||!plan)return;const a=FREE_ACTIONS[index],t=reduced?plan.end:Math.min(elapsed,plan.end),reset=selected<0&&!reduced?freeR(elapsed,plan.end,plan.end+420):0,g=measure();
+  if(disposed||!plan)return;const a=FREE_ACTIONS[index],overview=selected<0,t=reduced?plan.end:overview?freeOverviewTime(a,elapsed):Math.min(elapsed,plan.end),reset=reduced?0:overview?freeR(elapsed,2400,2900):freeR(elapsed,plan.end,plan.end+FREE_DETAIL_GAP),g=measure(),overviewDim=overview&&!reduced?1-freeR(elapsed,2000,2280):1;
+  root.dataset.freeOverviewPhase=overview?(reduced?'static':elapsed<FREE_OVERVIEW_DURATION?'action':'rest'):'detail';
   const card=FREE_CARD_FOCUS[a.id],targetStart=card?card.close-350:1400,targetEnd=card?card.close:1750,lead=reduced?1:freeR(t,420,720),target=reduced?1:freeR(t,targetStart,targetEnd),effect=reduced?1:freeR(t,plan.land-260,plan.land+180),echo=reduced?1:freeR(t,plan.returnEnd,plan.returnEnd+180)*(1-freeR(t,plan.returnEnd+420,plan.returnEnd+1450)),reading=1-.65*freeR(t,plan.result+plan.typing,plan.end);
   const lights=freeSceneLights(a,t,plan,reduced,reset),cardPose=freeCardPose(a,t,reduced);
-  attr(cardCaption,'opacity',((cardPose?.caption||0)*(1-reset)).toFixed(3));
+  if(overview){for(const values of [lights.regions,lights.pieces])for(const id of Object.keys(values))values[id]*=overviewDim;}
+  attr(cardCaption,'opacity',(overview?0:(cardPose?.caption||0)*(1-reset)).toFixed(3));
   const filter=(v,glow=false)=>'brightness('+(.42+.58*v).toFixed(3)+') saturate('+(.60+.40*v).toFixed(3)+')'+(glow&&v>.005?' drop-shadow(0 0 '+(v*3).toFixed(1)+'px rgba(134,244,223,'+(.65*v).toFixed(2)+'))':'');
   for(const [id,n] of Object.entries(regionNodes))css(n,'filter',filter(lights.regions[id]||0));
   for(const [id,n] of Object.entries(nodes)){const touched=a.moves.some(m=>m[0]===id)||a.flip?.[0]===id,returning=touched&&reset>=.5,fade=touched?Math.abs(1-reset*2):1,v=freePieceState(id,a,returning?0:t,reduced,plan),light=lights.pieces[id]||0;
@@ -257,22 +283,23 @@ function createFreeFilm(ctx){
    if(n.b){attr(n.a,'opacity',v.face?'0':'1');attr(n.b,'opacity',v.face?'1':'0')}if(n.used)attr(n.used,'opacity',v.used?'1':'0');
   }
   for(const [id,n] of Object.entries(highlights)){const v=Math.max(lights.regions[id]||0,lights.pieces[id]||0);attr(n,'opacity',(v*.75).toFixed(3))}
-  attr(targeting,'opacity',(a.id==='tactics'?effect*(1-reset):0).toFixed(3));
+  attr(targeting,'opacity',(a.id==='tactics'?effect*(1-reset)*overviewDim:0).toFixed(3));
   const keyL=[lead*(1-.8*freeR(t,targetEnd,plan.land)),target*(1-.5*effect),Math.max(effect*.75,echo)];
-  keyL.forEach((v,i)=>lightKey(keyNodes[i],v*reading*(1-reset)));const buttonLight=Math.max(lead,effect)*reading*(1-reset);buttons[index+1].style.setProperty('--free-light',buttonLight.toFixed(3));buttons[index+1].style.setProperty('--free-light-pct',(buttonLight*100).toFixed(1)+'%');
+  keyL.forEach((v,i)=>lightKey(keyNodes[i],v*reading*(1-reset)));const buttonLight=overview&&!reduced?freeR(elapsed,0,180)*(1-freeR(elapsed,1740,2000)):Math.max(lead,effect)*reading*(1-reset);buttons[index+1].style.setProperty('--free-light',buttonLight.toFixed(3));buttons[index+1].style.setProperty('--free-light-pct',(buttonLight*100).toFixed(1)+'%');
   for(const ray of rays)ray.g.setAttribute('opacity','0');
-  if(g&&!reset){const rewardStart=a.id==='development'?a.moves[0][2]:a.moves.length>1?a.moves[1][2]:a.moves[0][2];const links=[[g.keys[0],pos(a.source),720,1400],[g.keys[0],g.keys[1],targetStart,targetEnd],[g.keys[1],g.keys[2],rewardStart,rewardStart+680],[pos(a.result),g.keys[2],plan.echo,plan.returnEnd]];
+  if(g&&overview&&!reduced&&elapsed<FREE_OVERVIEW_DURATION){if(elapsed>=100&&elapsed<400)paintRay(rays[0],g.buttons[index+1],pos(a.source),(elapsed-100)/300);}
+  else if(g&&!overview&&!reset){const rewardStart=a.id==='development'?a.moves[0][2]:a.moves.length>1?a.moves[1][2]:a.moves[0][2];const links=[[g.keys[0],pos(a.source),720,1400],[g.keys[0],g.keys[1],targetStart,targetEnd],[g.keys[1],g.keys[2],rewardStart,rewardStart+680],[pos(a.result),g.keys[2],plan.echo,plan.returnEnd]];
    for(const [from,to,start,end] of links)if(t>start&&t<end)paintRay(rays[0],from,to,(t-start)/(end-start));
    // For sequential rewards, illuminate the actual receiving compartment after landing.
    if(a.moves.length>1&&t>=a.moves[1][2]&&t<a.moves[1][2]+680)paintRay(rays[1],pos(a.moves[1][0]),pos(a.moves[1][1]),(t-a.moves[1][2])/680);else if(a.id==='development'&&t>=rewardStart&&t<rewardStart+680)paintRay(rays[1],pos('marketModule'),pos('newModule'),(t-rewardStart)/680);
   }
-  const count=reduced?Array.from(currentCopy).length:Math.floor(clamp((t-plan.result)/plan.typing)*Array.from(currentCopy).length),value=Array.from(currentCopy).slice(0,count).join('');if(typed.textContent!==value)typed.textContent=value;result.style.setProperty('--free-result-light',String(reduced?1:freeR(t,plan.result,plan.result+160)*reading));
+  const count=overview||reduced?Array.from(currentCopy).length:Math.floor(clamp((t-plan.result)/plan.typing)*Array.from(currentCopy).length),value=Array.from(currentCopy).slice(0,count).join('');if(typed.textContent!==value)typed.textContent=value;result.style.setProperty('--free-result-light',String(overview?.72:reduced?1:freeR(t,plan.result,plan.result+160)*reading));
   root.dataset.freeClock=String(Math.round(elapsed));root.dataset.freeOverviewWave=String(index);
  }
  function safeDraw(){try{draw();return true}catch(error){paused=true;ended=true;root.dataset.freeError=String(error?.message||error);console.error('AE free render:',error);typed.textContent='시연 표시 오류가 발생했습니다. 화면을 다시 누르거나 다른 행동을 선택해 주세요.';reserve.textContent=typed.textContent;result.style.setProperty('--free-result-light','1');return false}}
  function eligible(){const modal=document.querySelector('dialog[open]');return !disposed&&ready&&!paused&&!reduced&&visible&&root.isConnected&&!document.hidden&&!root.closest('[hidden]')&&(!modal||modal.contains(root))}
  function sync(){const ok=eligible();root.dataset.playing=String(ok);const label=reduced?'자유행동 정지 시연 화면':ended?'시연 완료: 누르면 다시 재생':paused?'시연 일시정지: 누르면 재개':'시연 화면: 누르면 일시정지';if(screen.getAttribute('aria-label')!==label)screen.setAttribute('aria-label',label);screen.setAttribute('aria-pressed',String(!reduced&&paused));if(ok&&!frame){last=0;frame=requestAnimationFrame(tick)}else if(!ok&&frame){cancelAnimationFrame(frame);frame=0;last=0}}
- function tick(now){frame=0;if(!eligible()){sync();return}if(last)elapsed+=Math.min(80,Math.max(0,now-last));last=now;if(selected<0&&elapsed>=plan.end+420){elapsed=0;index=(index+1)%FREE_ACTIONS.length;rebuild()}else if(selected>=0&&elapsed>=plan.end){elapsed=plan.end;ended=true;paused=true;safeDraw();sync();return}if(safeDraw())frame=requestAnimationFrame(tick);else sync()}
+ function tick(now){frame=0;if(!eligible()){sync();return}if(last)elapsed+=Math.min(80,Math.max(0,now-last));last=now;const next=freePlaybackAdvance(index,elapsed,plan,selected<0);if(next.repeat){elapsed=next.elapsed;index=next.index;rebuild()}if(safeDraw())frame=requestAnimationFrame(tick);else sync()}
  function choose(i){if(i<-1||i>=FREE_ACTIONS.length)return;selected=i;index=i<0?0:i;elapsed=0;last=0;ended=false;paused=reduced;delete root.dataset.freeError;rebuild();if(reduced)elapsed=plan.end;safeDraw();sync()}
  function toggle(){if(reduced)return;if(ended){choose(selected);return}paused=!paused;sync()}
  screen.tabIndex=reduced?-1:0;screen.setAttribute('role','button');screen.setAttribute('aria-disabled',String(reduced));screen.onclick=toggle;screen.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)toggle()}};
