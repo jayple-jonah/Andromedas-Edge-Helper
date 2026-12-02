@@ -491,6 +491,27 @@ const L_REASON={own:'자기 함선',voyage:'항해 필요',cost:'행동 불가',
 const launchProgress=(t,a,b)=>ease(clamp((t-a)/Math.max(1,b-a)));
 function launchPlan(a){const land=Math.max(2850,...a.moves.map(m=>m[3])),echo=land+220,result=echo+960,typing=Math.max(360,Math.min(1150,Array.from(a.copy).length*28)),read=Math.max(3000,Math.min(10000,600+Array.from(a.copy.replace(/\s/g,'')).length*150));return{land,echo,result,typing,end:result+typing+read}}
 function launchState(a,id,t){const p=L_PIECES[id];let at=L_POS[a.start?.[id]||p[3]];for(const [piece,dest,start,end] of a.moves){if(piece!==id)continue;if(t<start)break;const to=L_POS[dest],q=launchProgress(t,start,end);at=[at[0]+(to[0]-at[0])*q,at[1]+(to[1]-at[1])*q];if(t<end)break}return{pos:at,visible:a.show.includes(id)}}
+// Launch-bay vector artwork, based on actual station mat B1 p.7 and ship specs B2 p.15.
+// Same base data and visual grammar in Launch and Return; keep existing ship positions.
+const BAY_SPECS=[
+ {name:'수송선',range:1,dice:1,ability:'개발시설 건설',kind:'populate',cost:['any','any'],color:'#a4d576',shield:0},
+ {name:'전투기',range:2,dice:2,ability:'공격',kind:'attack',cost:['titanium','energy'],color:'#e4a674',shield:0},
+ {name:'과학선',range:2,dice:2,ability:'항해',kind:'voyage',cost:['titanium','nanocarbon','nanocarbon'],color:'#a0dbe1',shield:0},
+ {name:'중순양함',range:1,dice:3,ability:'점프',kind:'jump',cost:['titanium','ice','ice'],color:'#c9bfdc',shield:1}
+];
+function bayVector(x,top,bottom,w,i,ghost){
+ const s=BAY_SPECS[i],l=x-w/2,r=x+w/2,compact=bottom-top<65,statsY=top+(compact?17:22),nameY=bottom-14,abilityY=bottom-11;
+ const text=(tx,ty,v,sz=9,color='#e8f1ef',weight=750)=>'<text x="'+tx+'" y="'+ty+'" text-anchor="middle" style="font-family:system-ui,sans-serif;font-size:'+sz+'px;font-weight:'+weight+';fill:'+color+'!important;stroke:none">'+v+'</text>';
+ const plate=(a,b,c,d,cut=3,fill='#10171b',stroke='#667a7f')=>'<path d="M'+(a+cut)+' '+b+'H'+(c-cut)+'L'+c+' '+(b+cut)+'V'+(d-cut)+'L'+(c-cut)+' '+d+'H'+(a+cut)+'L'+a+' '+(d-cut)+'V'+(b+cut)+'Z" style="fill:'+fill+';stroke:'+stroke+'" stroke-width=".8"/>';
+ const resource=(id,px,py)=>id==='any'?'<g transform="translate('+px+' '+py+')"><path d="M0 -5L2 -4 4 -4 4 -2 5 0 4 2 4 4 2 4 0 5 -2 4 -4 4 -4 2 -5 0 -4 -2 -4 -4 -2 -4Z" fill="#dce3dd" stroke="#89999b" stroke-width=".5"/>'+text(0,3,'?',7.5,'#24343a',900)+'</g>':'<image href="/components/'+id+'-01.webp" x="'+(px-5.5)+'" y="'+(py-5.5)+'" width="11" height="11" preserveAspectRatio="xMidYMid meet"/>';
+ const die=(px,py)=>'<g transform="translate('+px+' '+py+')"><rect x="-3.6" y="-3.6" width="7.2" height="7.2" rx="1.1" style="fill:#dce9e7;stroke:#80969b" stroke-width=".5"/><circle cx="-1.7" cy="-1.7" r=".75" fill="#17272c"/><circle r=".75" fill="#17272c"/><circle cx="1.7" cy="1.7" r=".75" fill="#17272c"/></g>';
+ const shield='<g transform="translate('+(r-8)+' '+(top+7)+')" data-bay-shield="1"><circle r="4.5" fill="#10272b" stroke="#79d9d0" stroke-width="1.25"/><path d="M-3 -1.5A3.4 3.4 0 0 1 3 -1.5M-3 1.5A3.4 3.4 0 0 0 3 1.5" fill="none" stroke="#cdf9ed" stroke-width=".7"/></g>';
+ const iconPaths={populate:'<path d="M-5 -3L0 -6 5 -3V3L0 6 -5 3ZM-3 2V-1L-1 -3 1 -1 3 -2V2Z" fill="none" stroke="#172327" stroke-width="1.2"/>',attack:'<path d="M-5 4L-1 -5 1 -1 5 -1 1 4 0 1Z" fill="#172327"/><path d="M1 -5Q5 -4 5 0" fill="none" stroke="#172327" stroke-width="1.3"/>',voyage:'<path d="M0 -4L5 5 0 2 -5 5Z" fill="#172327"/><path d="M-5 -4L-3 -2M5 -4L3 -2M0 -7V-5" stroke="#172327" stroke-width="1"/>',jump:'<path d="M-6 -3L-3 -3 -4 0 -1 0 -6 5 -5 1 -8 1Z" fill="#245c32"/><path d="M1 -3L7 0 1 4 3 0Z" fill="#172327"/><path d="M-1 -1H3M-2 2H2" stroke="#172327" stroke-width=".9"/>'};
+ const cost=s.cost.map((id,j)=>resource(id,x+(j-(s.cost.length-1)/2)*12,top+7)).join('');
+ const accessible=s.name+' · 사거리 '+s.range+' · 전투 주사위 '+s.dice+'개 · '+s.ability+(s.shield?' · 방패 1개':'')+' · 건조 비용 '+s.cost.map(k=>({any:'아무 자원',titanium:'티타늄',energy:'에너지',ice:'얼음',nanocarbon:'나노카본'})[k]).join(' + ');
+ return '<g data-bay-spec="'+s.kind+'" data-bay-range="'+s.range+'" data-bay-dice="'+s.dice+'" role="img" aria-label="'+accessible+'"><title>'+accessible+'</title>'+plate(l,top,r,bottom,5,'#26323a','#71817c')+plate(l+3,top+2,r-3,bottom-2,4,'#10191e','#41565c')+'<path d="M'+(l+4)+' '+(top+3)+'h7l-3 4h-4ZM'+(r-4)+' '+(top+3)+'h-7l3 4h4Z" style="fill:'+s.color+';opacity:.88"/>'+plate(x-20,top+1,x+20,top+13,3,'#253139','#495d64')+cost+(s.shield?shield:'')+plate(l+3,statsY-6,l+22,statsY+5,2,'#091319','#667d82')+'<path d="M'+(l+7)+' '+statsY+'l4 -3v6Z" fill="#e0e8e6"/>'+text(l+16,statsY+3,s.range,9.5)+plate(r-22,statsY-6,r-3,statsY+5,2,'#091319','#667d82')+die(r-16,statsY)+text(r-8,statsY+3,s.dice,9.5)+ghost+text(x,nameY,s.name,10.1,s.color,800)+plate(l+5,abilityY,r-5,bottom-1,2,s.color,'#4c5c60')+'<g transform="translate('+(x-(s.kind==='populate'?29:18))+' '+(bottom-6)+') scale(.78)">'+iconPaths[s.kind]+'</g>'+text(x+(s.kind==='populate'?7:5),bottom-3,s.ability,compact?8.1:9,'#102026',850)+'</g>';
+}
+
 function createLaunchFilm(ctx){
  const root=el('section','ae-film ae-full-recall ae-progress-film ae-launch-film');root.dataset.film='launch-v4';
  const wrap=el('div','ae-unified-stage'),screen=el('div','ae-film-screen ae-launch-board'),svg=svgEl('svg',{viewBox:'0 0 420 580',role:'img',preserveAspectRatio:'xMidYMid meet','aria-label':'발사 규칙 시연: 지도 및 개인 정거장'});screen.append(svg);
@@ -515,7 +536,7 @@ function createLaunchFilm(ctx){
  for(const [id,d] of Object.entries(L_MOONS)){const [x,y]=L_POS['moon'+id];art+='<g data-launch-moonstack="'+id+'" transform="translate('+x+' '+y+')"></g>';}
  art+='<g data-launch-empty="" opacity="0"><circle cx="'+L_POS.moonG[0]+'" cy="'+(L_POS.moonG[1]+2)+'" r="11" fill="none" stroke="#86f4df" stroke-width="1.8"/></g>';
  art+=rect(5,387,410,179,'#0e1820','#738a8b',8)+lab(210,400,'개인 정거장',12);
- for(const [id,name,stat] of [['bayT','수송선','사거리 1'],['bayF','전투기','2 · 공격'],['bayS','과학선','2 · 항해'],['bayC','중순양함','1 · 점프']]){const [x,y]=L_POS[id];art+=reg(id,rect(x-47,407,94,72)+lab(x,419,name,11)+lab(x,472,stat,10));}
+ for(const [i,id] of ['bayT','bayF','bayS','bayC'].entries()){const [x,y]=L_POS[id],ship=['transport-03','fighter-03','science-03','cruiser-03'][i];art+=reg(id,bayVector(x,407,479,94,i,'<g opacity=".23">'+pic(ship,x,y,24,24)+'</g>'));}
  for(const [id,name,w] of [['moonStore','확보 위성 (최대 4)',93],['energy','에너지',48],['ice','얼음',48],['nano','나노카본',48],['credit','크레딧',85]]){const [x,y]=L_POS[id];art+=reg(id,rect(x-w/2,495,w,65)+lab(x,510,name,9));}
  art+='<g data-launch-hand="" opacity="0">'+rect(312,482,99,38,'#13232a','#69848a')+lab(361,518,'손의 전술 카드',8)+'</g>';
  art+=rect(5,295,410,74,'#0d1920','#738a8b',8)+lab(210,306,'공용 덱 · 자원 공급처',11)+reg('eventTop',rect(14,312,245,51)+lab(43,326,'이벤트',10)+lab(43,347,'덱',10)+rect(69,318,26,36,'#142a35','#69848a',3)+rect(111,318,26,36,'#142a35','#69848a',3)+lab(82,361,'맨 위',8)+lab(124,361,'맨 아래',8)+lab(201,361,'비공개 확인',8))+reg('supply',rect(265,312,145,51)+lab(296,361,'지불',9)+lab(370,361,'공급처',9));
