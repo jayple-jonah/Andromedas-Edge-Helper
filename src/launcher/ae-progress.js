@@ -86,7 +86,7 @@ function createFilm(config,ctx){
 }
 
 
-// Free v8: a single fixed teaching board, independent examples, shared coordinates.
+// Free v9: a single fixed teaching board, independent examples, shared coordinates.
 // B1 pp.3,7,13; B2 pp.14,16–17. CITY, Targeting Computers and Zodian
 // No Quarter are concrete original card examples. Do not imply an action order.
 const FREE_ACTIONS=[
@@ -157,8 +157,10 @@ const FREE_OVERVIEW_DURATION=2000,FREE_OVERVIEW_GAP=1000,FREE_DETAIL_GAP=420;
 const FREE_OVERVIEW_COPY='자유행동은 발사·회수와 별도로 조건에 맞춰 수행하는 추가 행동입니다.\n위성 장착과 전술 카드는 다른 플레이어의 턴에도 가능하지만, 카드별 사용 시점을 지켜야 합니다.\n나머지 6가지는 자기 턴에 조건·비용을 충족하여 처리합니다. 정해진 순서는 없습니다.';
 const FREE_SHORT_CLOCK={
  slot:[[0,0],[400,1400],[520,1750],[1550,2850],[1740,3030]],
- tactics:[[0,0],[400,1400],[700,1950],[960,3450],[1030,3750],[1700,4850],[1850,5030]],
- development:[[0,0],[400,1400],[650,1950],[870,3450],[940,3750],[1100,4350],[1150,4450],[1600,5650],[1780,6200],[1900,6380]],
+ // Overview skips the inspection pose/hold; the card moves directly from hand to sustain.
+ tactics:[[0,0],[400,1400],[500,3750],[1550,4850],[1740,5030]],
+ // City card flips in its original location before the module moves; no zoom or return trip.
+ development:[[0,0],[400,1400],[500,3750],[780,4350],[850,4450],[1700,5650],[1740,6200],[1900,6380]],
  token:[[0,0],[400,1400],[500,1750],[740,2250],[1150,3250],[1230,3470],[1750,4470],[1900,4650]],
  leader:[[0,0],[400,1400],[520,1750],[1550,2850],[1740,3030]],
  abandon:[[0,0],[400,1400],[520,1750],[1110,2850],[1180,3070],[1740,4070],[1900,4250]],
@@ -173,7 +175,7 @@ function freeOverviewTime(a,elapsed){
 function freePlaybackSpan(plan,overview){return overview?FREE_OVERVIEW_DURATION+FREE_OVERVIEW_GAP:plan.end+FREE_DETAIL_GAP}
 function freePlaybackAdvance(index,elapsed,plan,overview){const span=freePlaybackSpan(plan,overview);return elapsed>=span?{index:overview?(index+1)%FREE_ACTIONS.length:index,elapsed:elapsed-span,repeat:true}:{index,elapsed,repeat:false}}
 function createFreeFilm(ctx){
- const root=el('section','ae-film ae-full-recall ae-progress-film ae-free-film');root.dataset.film='free-actions-v8';root.dataset.freeAction='overview';
+ const root=el('section','ae-film ae-full-recall ae-progress-film ae-free-film');root.dataset.film='free-actions-v9';root.dataset.freeAction='overview';
  const wrap=el('div','ae-unified-stage'),screen=el('div','ae-film-screen ae-free-board'),svg=svgEl('svg',{viewBox:'0 0 420 580',role:'img',preserveAspectRatio:'xMidYMid meet','aria-label':'은하 지도와 개인 정거장에서 자유행동을 순서대로 시연'});screen.append(svg);
  const style=el('style');style.textContent=
  '.ae-free-film>.ae-unified-stage{position:relative;min-width:0;isolation:isolate}'+
@@ -272,7 +274,7 @@ function createFreeFilm(ctx){
   if(disposed||!plan)return;const a=FREE_ACTIONS[index],overview=selected<0,t=reduced?plan.end:overview?freeOverviewTime(a,elapsed):Math.min(elapsed,plan.end),reset=reduced?0:overview?freeR(elapsed,2400,2900):freeR(elapsed,plan.end,plan.end+FREE_DETAIL_GAP),g=measure(),overviewDim=overview&&!reduced?1-freeR(elapsed,2000,2280):1;
   root.dataset.freeOverviewPhase=overview?(reduced?'static':elapsed<FREE_OVERVIEW_DURATION?'action':'rest'):'detail';
   const card=FREE_CARD_FOCUS[a.id],targetStart=card?card.close-350:1400,targetEnd=card?card.close:1750,lead=reduced?1:freeR(t,420,720),target=reduced?1:freeR(t,targetStart,targetEnd),effect=reduced?1:freeR(t,plan.land-260,plan.land+180),echo=reduced?1:freeR(t,plan.returnEnd,plan.returnEnd+180)*(1-freeR(t,plan.returnEnd+420,plan.returnEnd+1450)),reading=1-.65*freeR(t,plan.result+plan.typing,plan.end);
-  const lights=freeSceneLights(a,t,plan,reduced,reset),cardPose=freeCardPose(a,t,reduced);
+  const lights=freeSceneLights(a,t,plan,reduced,reset),cardPose=overview?null:freeCardPose(a,t,reduced);
   if(overview){for(const values of [lights.regions,lights.pieces])for(const id of Object.keys(values))values[id]*=overviewDim;}
   attr(cardCaption,'opacity',(overview?0:(cardPose?.caption||0)*(1-reset)).toFixed(3));
   const filter=(v,glow=false)=>'brightness('+(.42+.58*v).toFixed(3)+') saturate('+(.60+.40*v).toFixed(3)+')'+(glow&&v>.005?' drop-shadow(0 0 '+(v*3).toFixed(1)+'px rgba(134,244,223,'+(.65*v).toFixed(2)+'))':'');
