@@ -1,5 +1,8 @@
 # 개발 작업 최우선 지침
 
+## 실물 공급처 및 주사위 트레이 (2026-12-04)
+- 중앙 [공급처·주사위 트레이 실시설계](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Physical_Tray_Implementation_Spec.md) 및 AE 실시설계 3.2절 적용. 자원 종류별 실제 수납/네 벽 동일 심볼/총량·잔량/300ms 꺼내기·반환. 개인 및 공용 주사위 트레이의 작은 대기 칸과 큰 굴림 칸, 벽쪽 전체 굴리기 및 국소 실제 3D. 전체판 2.5D/승인 자산 보호. 기존 B01-02/B03-01/B15-05~07 등 원자 판정·확장 예외 연결. 실제 코드·아트·3D 실측/배포 미실시, 중앙 명세가 단일 기준.
+
 ## 실물 게임판 데이터 통합 실시설계 — 2026-12-04
 - [중앙 AE 실시설계](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/AE_Tabletop_Implementation_Master.md), [소스 인벤토리](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/AE_Tabletop_Source_Inventory.json)를 신규 실물 게임판의 데이터 이관 기준으로 적용한다. 현재 main의 최종 적용 ALL_RULES/보완/FAQ/아이콘/도감·구성물·시연 및 glossary-setup-v0946의 140개 용어를 원본 ID·판본·조건·예외·전문·공식 근거 단위로 대조한다. 정적 인벤토리는 실제 최종 규칙 수/이관 완료 증거 아님. 기존 시연/운영/저장값/브랜치 보존, 같은 기능 레지스트리와 실물 대상 연결. 실제 구현 단계는 중앙 P1a~P1e/I0~I6만 적용, 과거 화면 중심 순서와 충돌 금지. 이번은 실시설계/정적 원장만 반영.
 - 규칙서의 모서리만 화면 좌하단에 보이게 수납하고 탭 시 준비/흐름/학습/규칙 검색 선택지. 내 손패는 하단에 실물 카드 뒷면 윗부분만 노출, 탭하면 위로 슬라이딩하여 본인 열람 가능한 앞면 표시. 공통 [상세 명세 2.2절](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Tabletop_Interaction_Spec.md) 및 [AE 실시설계 3.1절](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/AE_Tabletop_Implementation_Master.md) 적용. 접힘/펼침과 실제 카드 소유·공개·사용 상태 분리, 기존 300ms 기물 배치 조작 보존. 실제 카드 규칙/예외 공식 근거 재대조. 기존 운영 변경 없음.
