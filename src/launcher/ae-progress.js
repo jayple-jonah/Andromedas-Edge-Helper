@@ -522,10 +522,25 @@ function bayVector(x,top,bottom,w,i,ghost){
 const LAUNCH_SHIP_TYPES={T:'transport',F:'fighter',S:'science',C:'cruiser',own:'transport',foe:'fighter',damaged:'science'};
 const LAUNCH_HULL_SCALE=.76;
 const LAUNCH_PHYSICAL_HULLS={transport:['transport-03',54,40],fighter:['fighter-03',32,43],science:['science-03',40,46],cruiser:['cruiser-03',32,45]};
+// Explicit interior geometry, clipped to the unchanged physical miniature's alpha silhouette.
+// No modification to the existing hull image, rim filter, piece dimensions, or scene coordinates.
+const LAUNCH_INTERIOR_PANELS={
+ transport:{armor:'M-5 -13H5L9 -5 6 4 0 12 -6 4 -9 -5Z',recess:'M-23 -10 -12 -8 -10 -3 -15 1 -22 -2Z M23 -10 12 -8 10 -3 15 1 22 -2Z M-4 5 0 10 4 5Z',raised:'M-4 -11H4L6 -6 0 -2 -6 -6Z M-5 0H5L3 4H-3Z',seams:'M-21 -8 -13 -5 M21 -8 13 -5 M-16 -1 -11 1 M16 -1 11 1 M-4 0H4 M-3 4H3',light:'M-4 -11H4 M-6 -6 -4 -10 M-20 -8 -14 -6 M-3 1H3'},
+ fighter:{armor:'M0 -18 4 -9 4 12 0 17 -4 12 -4 -9Z',recess:'M-10 -9 -6 -5 -6 12 -9 15 -10 5Z M10 -9 6 -5 6 12 9 15 10 5Z M-3 7H3V13L0 15 -3 13Z',raised:'M0 -14 3 -8 2 -4H-2L-3 -8Z M-2 0H2V6H-2Z',seams:'M-8 -5V7 M8 -5V7 M-3 7H3 M-2 11H2',light:'M0 -14 -2 -8 M-1 1V5 M-8 -5V2 M8 -5V2'},
+ science:{armor:'M0 -19C-7 -19 -9 -12 -7 -6L-4 0 -5 9 0 14 5 9 4 0 7 -6C9 -12 7 -19 0 -19Z',recess:'M-10 -12 -7 -4 -6 3 -9 8 -12 4 -12 -7Z M10 -12 7 -4 6 3 9 8 12 4 12 -7Z M-4 8H4L2 13H-2Z',raised:'M0 -16C-5 -16 -6 -11 -4 -7L0 -4 4 -7C6 -11 5 -16 0 -16Z M-3 0H3V5H-3Z',seams:'M-9 -8 -7 -3 M9 -8 7 -3 M-4 6H4 M-3 10H3',light:'M-3 -14Q0 -17 3 -14 M-3 -12V-9 M-2 1H2'},
+ cruiser:{armor:'M0 -19C-5 -19 -6 -13 -5 -6L-3 0 -4 9 -7 13 -6 17 0 15 6 17 7 13 4 9 3 0 5 -6C6 -13 5 -19 0 -19Z',recess:'M-8 4 -5 7 -6 14 -9 17 -10 12Z M8 4 5 7 6 14 9 17 10 12Z M-3 8H3L4 12 0 14 -4 12Z',raised:'M-3 -15H3L4 -9 0 -5 -4 -9Z M-2 -3H2L3 3 0 6 -3 3Z',seams:'M-3 -4H3 M-4 8H4 M-8 9V14 M8 9V14 M-2 12H2',light:'M-3 -15H3 M-4 -9 -2 -14 M-2 -2H2 M-8 9V11'}
+};
+function launchShipInterior(type,name,w,h,enemy){
+ const p=LAUNCH_INTERIOR_PANELS[type],key='ae-detail-'+name,grad=enemy?'ae-launch-foe-hull':'ae-launch-hull',edge=enemy?'#82392f':'#105e63',deep=enemy?'#71382f':'#146e73',light=enemy?'#ffe2c9':'#dbfff2';
+ // Nested defs are scoped by asset key; duplicated instances reference identical definitions.
+ const mask='<mask id="'+key+'" maskUnits="userSpaceOnUse" x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" style="mask-type:alpha">'+asset(name,-w/2,-h/2,w,h)+'</mask>';
+ const face=(d,fill,stroke,sw,opacity)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" opacity="'+opacity+'" stroke-linejoin="round" stroke-linecap="round"/>';
+ return '<defs>'+mask+'</defs><g data-launch-interior="'+type+'" mask="url(#'+key+')">'+face(p.recess,deep,edge,.85,.94)+face(p.armor,'url(#'+grad+')',edge,1.25,.94)+face(p.raised,'url(#'+grad+')',edge,1.05,1)+face(p.seams,'none',edge,1.15,.95)+face(p.light,'none',light,1.15,.95)+'</g>';
+}
 function launchShipVector(type,x,y,scale=LAUNCH_HULL_SCALE,enemy=false,ghost=false){
- const [name,w,h]=LAUNCH_PHYSICAL_HULLS[type];
- const art=asset(enemy&&type==='fighter'?'fighter-01':name,-w/2,-h/2,w,h);
- return '<g data-ship-vector="'+type+'" data-ship-finish="physical" transform="translate('+x+' '+y+')"'+(ghost?' opacity=".28"':'')+'>'+(ghost?'':'<ellipse cy="13" rx="'+(type==='transport'?19:12)+'" ry="4.5" fill="#000" opacity=".47"/>')+'<g transform="scale('+scale+')" filter="url(#ae-launch-ship-finish'+(enemy?'-foe':'')+')">'+art+'</g></g>';
+ const [name,w,h]=LAUNCH_PHYSICAL_HULLS[type],assetName=enemy&&type==='fighter'?'fighter-01':name;
+ const art=asset(assetName,-w/2,-h/2,w,h);
+ return '<g data-ship-vector="'+type+'" data-ship-finish="physical" transform="translate('+x+' '+y+')"'+(ghost?' opacity=".28"':'')+'>'+(ghost?'':'<ellipse cy="13" rx="'+(type==='transport'?19:12)+'" ry="4.5" fill="#000" opacity=".47"/>')+'<g transform="scale('+scale+')"><g filter="url(#ae-launch-ship-finish'+(enemy?'-foe':'')+')">'+art+'</g>'+launchShipInterior(type,assetName,w,h,enemy)+'</g></g>';
 }
 
 function createLaunchFilm(ctx){
