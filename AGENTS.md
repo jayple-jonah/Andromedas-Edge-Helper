@@ -1,10 +1,9 @@
 # 개발 작업 최우선 지침
 
-## 최우선 사용자 확정 — 실물 행동·공간 안내 중심 v1.2 (2026-12-03)
-- 중앙 [통합 기능 종합 설계 v1.2, 4.2절](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Practical_Helper_Function_Master_20261203.md)을 신규 UI 및 시연에 적용한다. 실제 게임판/구성물/행동/효과가 주체이며 설명은 해당 기물·구역·효과에 연결된 동적 말풍선/수치/표식으로 보조. 하단 고정 설명창·다수 고정 설명박스는 기본값으로 사용하지 않고 상세 전문은 선택 호출. 기존 승인 회수 v99·발사 코드·효과·규칙·운영 및 데이터 보존. 기존 ALL_RULES/도감/아이콘/구성물/FAQ/용어/준비/진행/공식 근거와 예외를 판정 ID별로 새 실물 공간·행동·안내에 매핑, 내용 생략이나 중복 규칙 작성 금지. 대상 가림·카메라/앵커/시간축·조작·읽기·복귀를 실제 모바일/PC 대표 장면에서 검증. 이전 고정 설명창/스마트폰형 홈 지시는 신규 UI에서 최신 기준으로 대체한다. 실제 UI 변경 및 배포는 별도 기능 개발 단계에서 수행.
-
-## 최우선 사용자 확정 — 실물 게임판 중심·MMORPG형 학습 (2026-12-03)
-- 중앙 원본 [실물 게임판 중심 통합 기능 설계 v1.1](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Practical_Helper_Function_Master_20261203.md)을 모든 신규 기능 설계에 우선 적용. 주화면은 항상 실물 게임판. 스마트폰형 홈/격자/스와이프/고정 520px 제한은 기본 UI에서 폐기하고 기존 런처 코드·사용자 저장값·운영은 보존. 필요한 검색·팝업·라우팅 기능만 재사용. 게임판 위 최소 HUD, 카메라 집중 확대, 맥락 설명, 직접 기물 조작, 단계별 학습 미션과 결과·재시도·건너뛰기 지원. 기존 준비/진행/아이콘/도감/규칙/FAQ 및 승인 시연·실물 디자인·공식 근거는 보존하고 같은 공간에서 연결. 이전 설계와 충돌 시 본 기준 우선. 첫 기능은 BGH table.html의 실제 게임판 HUD와 조작/공식 규칙 미션; 기존 AE 운영 임의 전환 금지.
+## 현행 기능 개발 기준
+> **현행 신규 기능의 단일 기준:** [종합 기능 설계 v1.3](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Practical_Helper_Function_Master_20261203.md), [상세 구현 명세](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Tabletop_Interaction_Spec.md). 실물 게임판 상시, 행동·효과 중심, 대상 연결 안내. 기존 자료·규칙·승인 시연·소스·운영 보호. 과거 스마트폰형 런처와 고정 설명창/자동 반복의 배치·동작 지시는 신규 UI에 적용하지 않는다.
+- 신규 기능은 상세 명세 P1a~P1e 순서. 기존 AE ALL_RULES/부록/FAQ/용어/아이콘/구성물/준비·진행의 원자 규칙 ID, 조건·비용·수치·예외·출처·전문을 실제 기물/구역/행동/효과에 매핑. 내용 생략 및 추정 판정 금지. 현재 운영은 별도 검수 없이 전환하지 않는다.
+- [중앙 정리 기록](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Design_Change_Log.md). 역사 문서의 '다음 작업'은 현행 지시 아님.
 
 ## 필수 자동 호출 — 실물 구성물 제작·개선 스킬 (2026-12-03)
 - 구성물 제작·그리기·개선·검수·등재 및 해당 작업의 '진행/계속' 요청은 [.agents/skills/physical-component-design/SKILL.md](.agents/skills/physical-component-design/SKILL.md)를 먼저 직접 읽고 실행한다. Codex 자동 탐색이 안 되는 새 대화/Work에서도 동일하다. [중앙 스킬](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/.agents/skills/physical-component-design/SKILL.md) 및 제작 가이드의 최신 내용을 읽고, 공통 기술 60개 연구 ID·승인 함선·실물 대조·실제 렌더 검수·재작업 및 완료 게이트를 적용한다.
