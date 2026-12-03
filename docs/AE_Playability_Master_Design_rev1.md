@@ -1,5 +1,8 @@
 # 안드로메다 엣지 헬퍼 — 실전 판정·가독성·원본 도판 종합 개선 설계서 rev1
 
+## 실물 게임판 데이터 통합 실시설계 — 2026-12-04
+- [중앙 AE 실시설계](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/AE_Tabletop_Implementation_Master.md), [소스 인벤토리](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/AE_Tabletop_Source_Inventory.json)를 신규 실물 게임판의 데이터 이관 기준으로 적용한다. 현재 main의 최종 적용 ALL_RULES/보완/FAQ/아이콘/도감·구성물·시연 및 glossary-setup-v0946의 140개 용어를 원본 ID·판본·조건·예외·전문·공식 근거 단위로 대조한다. 정적 인벤토리는 실제 최종 규칙 수/이관 완료 증거 아님. 기존 시연/운영/저장값/브랜치 보존, 같은 기능 레지스트리와 실물 대상 연결. 실제 구현 단계는 중앙 P1a~P1e/I0~I6만 적용, 과거 화면 중심 순서와 충돌 금지. 이번은 실시설계/정적 원장만 반영.
+
 > **현행 신규 기능의 단일 기준:** [종합 기능 설계 v1.4](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Practical_Helper_Function_Master_20261203.md), [상세 구현 명세](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Tabletop_Interaction_Spec.md). 실물 게임판 상시, 행동·효과 중심, 대상 연결 안내. 기존 자료·규칙·승인 시연·소스·운영 보호. 과거 스마트폰형 런처와 고정 설명창/자동 반복의 배치·동작 지시는 신규 UI에 적용하지 않는다.
 
 작성 2026-11-29. 기존 종합 설계 rev34의 자료·저작권·앱 구조·배포 보존 지침 유지. 이번 설계는 화면 표현·정보 접근·검수 완료 기준에 우선 적용.
