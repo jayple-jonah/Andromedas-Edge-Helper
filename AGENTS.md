@@ -1,5 +1,10 @@
 # 개발 작업 최우선 지침
 
+## 필수 자동 호출 — 실물 구성물 제작·개선 스킬 (2026-12-03)
+- 구성물 제작·그리기·개선·검수·등재 및 해당 작업의 '진행/계속' 요청은 [.agents/skills/physical-component-design/SKILL.md](.agents/skills/physical-component-design/SKILL.md)를 먼저 직접 읽고 실행한다. Codex 자동 탐색이 안 되는 새 대화/Work에서도 동일하다. [중앙 스킬](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/.agents/skills/physical-component-design/SKILL.md) 및 제작 가이드의 최신 내용을 읽고, 공통 기술 60개 연구 ID·승인 함선·실물 대조·실제 렌더 검수·재작업 및 완료 게이트를 적용한다.
+- 실제 게임판은 중앙 Board-Game-Helper의 현행 구현 경로를 사용하고, 규칙 헬퍼/시연 작업은 현재 저장소의 기존 구현을 보호한다. 신규 대화에서도 별도 인수인계 전문이나 긴 지시를 요구하지 않는다. 기존 승인 자산 및 운영 보호, 미검수 합격 금지.
+
+
 사용자 요청에 따른 개발 실행 원칙 (2026-11-30)
 
 - 사용자가 개발, 개선, 수정, 구현, 적용, 진행, 계속 진행, 배포 또는 검수를 요청하면 실제 작업을 수행한다. 설계서, 개선안, 예시 코드, 구현 계획만 제시하고 작업을 끝내는 것을 금지한다.
