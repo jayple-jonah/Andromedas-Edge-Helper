@@ -1,5 +1,8 @@
 # 개발 작업 최우선 지침
 
+## 실사용 상호작용 사례 연구 통합 — 2026-12-04
+- 중앙 [사례 연구·통합 실시설계](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Interaction_Research_and_Integration_20261204.md), [후보 원장](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/research/BGH_interaction_case_candidates_20261204.json), AE 실시설계 3.4절 적용. TTS/BGA/MMORPG/모바일 보드게임 및 입력 가이드의 실제 근거를 활용한 UX01~UX10은 기존 I1~I6/P1~P5의 세부 후보. 정밀 선택, 묶음 이동·고정, 공간 즐겨찾기, 행동 미리보기, 비교, 공간 행동 기록, 확정/undo 경계, HUD 개인화, 부분 상태 질문, 복구. 기존 사용자 확정 UI/규칙 데이터/승인 디자인·운영 보호. 연구를 독립 선행 작업으로 확대하지 말고 실제 필요 기능의 구현/검수와 연결. 직접 게임 실행/실기기 검증·새 코드/배포 미실시.
+
 ## 격자 자동 맞춤·실물 더미 — 2026-12-04
 - 중앙 [격자·카드/타일 더미 실시설계](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Grid_Stack_Implementation_Spec.md) 및 AE 실시설계 3.3절 적용. 실제 인쇄 격자 정렬·맵 밖 자유 배치·점유/슬롯 유형·원본 검수, 더미 뒷면 수납/뽑기·반환/섞기/펼침/정리와 실제 순서·수량·공개 정책. B02-04/05/08/09/10/B14-01/B09-02 등 기존 규칙과 연결. 중앙 시험판 일반 격자 18개 초기 구현(원본 전수/더미 기능/배포 미완료). 기존 운영 및 데이터 보존.
 
