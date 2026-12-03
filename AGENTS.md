@@ -1,5 +1,8 @@
 # 개발 작업 최우선 지침
 
+## 최신 기능 구현 기준 — 실사용 통합 설계 (2026-12-03)
+- 중앙 원본 [보드게임 헬퍼 실사용 통합 기능 종합 설계 v1.0](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Practical_Helper_Function_Master_20261203.md)을 기능 작업 전에 읽는다. 기존 연구 기술과 승인 시연·디자인·규칙 및 사용자 홈 배치를 보존. P1 게임판-홈-규칙/도감 연결, P2 누락 구성물/준비부터 진행. 실제 상태와 시연/검토 분리, 선택적 입력, 기본+확장 공식 근거 및 모든 노출 글자 한글. 중앙 원본만 갱신하고 서로 다른 복제 설계서로 관리하지 않는다.
+
 ## 필수 자동 호출 — 실물 구성물 제작·개선 스킬 (2026-12-03)
 - 구성물 제작·그리기·개선·검수·등재 및 해당 작업의 '진행/계속' 요청은 [.agents/skills/physical-component-design/SKILL.md](.agents/skills/physical-component-design/SKILL.md)를 먼저 직접 읽고 실행한다. Codex 자동 탐색이 안 되는 새 대화/Work에서도 동일하다. [중앙 스킬](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/.agents/skills/physical-component-design/SKILL.md) 및 제작 가이드의 최신 내용을 읽고, 공통 기술 60개 연구 ID·승인 함선·실물 대조·실제 렌더 검수·재작업 및 완료 게이트를 적용한다.
 - 실제 게임판은 중앙 Board-Game-Helper의 현행 구현 경로를 사용하고, 규칙 헬퍼/시연 작업은 현재 저장소의 기존 구현을 보호한다. 신규 대화에서도 별도 인수인계 전문이나 긴 지시를 요구하지 않는다. 기존 승인 자산 및 운영 보호, 미검수 합격 금지.
