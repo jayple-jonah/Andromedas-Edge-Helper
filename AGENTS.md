@@ -1,8 +1,8 @@
 # 개발 작업 최우선 지침
 
 ## 현행 기능 개발 기준
-> **현행 신규 기능의 단일 기준:** [종합 기능 설계 v1.3](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Practical_Helper_Function_Master_20261203.md), [상세 구현 명세](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Tabletop_Interaction_Spec.md). 실물 게임판 상시, 행동·효과 중심, 대상 연결 안내. 기존 자료·규칙·승인 시연·소스·운영 보호. 과거 스마트폰형 런처와 고정 설명창/자동 반복의 배치·동작 지시는 신규 UI에 적용하지 않는다.
-- 신규 기능은 상세 명세 P1a~P1e 순서. 기존 AE ALL_RULES/부록/FAQ/용어/아이콘/구성물/준비·진행의 원자 규칙 ID, 조건·비용·수치·예외·출처·전문을 실제 기물/구역/행동/효과에 매핑. 내용 생략 및 추정 판정 금지. 현재 운영은 별도 검수 없이 전환하지 않는다.
+> **현행 신규 기능의 단일 기준:** [종합 기능 설계 v1.4](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Practical_Helper_Function_Master_20261203.md), [상세 구현 명세](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Tabletop_Interaction_Spec.md). 실물 게임판 상시, 행동·효과 중심, 대상 연결 안내. 기존 자료·규칙·승인 시연·소스·운영 보호. 과거 스마트폰형 런처와 고정 설명창/자동 반복의 배치·동작 지시는 신규 UI에 적용하지 않는다.
+- 신규 기능은 상세 명세 P1a~P1e 순서. 사용자 전역 모드 선택 폐기. 실제 기물·규칙서 짧은 탭=맥락 상호작용, 0.3초 누름 후 드래그=배치 조작, 누름 전 드래그=카메라. 규칙서/기물·가장자리 바로가기·우상단 전체 기능·검색은 같은 기능 ID 사용. 학습/검토의 실제 상태 격리는 내부에서만 처리. 기존 AE ALL_RULES/부록/FAQ/용어/아이콘/구성물/준비·진행의 원자 규칙 ID, 조건·비용·수치·예외·출처·전문을 실제 기물/구역/행동/효과에 매핑. 내용 생략 및 추정 판정 금지. 현재 운영은 별도 검수 없이 전환하지 않는다.
 - [중앙 정리 기록](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Design_Change_Log.md). 역사 문서의 '다음 작업'은 현행 지시 아님.
 
 ## 필수 자동 호출 — 실물 구성물 제작·개선 스킬 (2026-12-03)

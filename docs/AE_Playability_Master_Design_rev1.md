@@ -1,6 +1,6 @@
 # 안드로메다 엣지 헬퍼 — 실전 판정·가독성·원본 도판 종합 개선 설계서 rev1
 
-> **현행 신규 기능의 단일 기준:** [종합 기능 설계 v1.3](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Practical_Helper_Function_Master_20261203.md), [상세 구현 명세](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Tabletop_Interaction_Spec.md). 실물 게임판 상시, 행동·효과 중심, 대상 연결 안내. 기존 자료·규칙·승인 시연·소스·운영 보호. 과거 스마트폰형 런처와 고정 설명창/자동 반복의 배치·동작 지시는 신규 UI에 적용하지 않는다.
+> **현행 신규 기능의 단일 기준:** [종합 기능 설계 v1.4](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Practical_Helper_Function_Master_20261203.md), [상세 구현 명세](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Tabletop_Interaction_Spec.md). 실물 게임판 상시, 행동·효과 중심, 대상 연결 안내. 기존 자료·규칙·승인 시연·소스·운영 보호. 과거 스마트폰형 런처와 고정 설명창/자동 반복의 배치·동작 지시는 신규 UI에 적용하지 않는다.
 
 작성 2026-11-29. 기존 종합 설계 rev34의 자료·저작권·앱 구조·배포 보존 지침 유지. 이번 설계는 화면 표현·정보 접근·검수 완료 기준에 우선 적용.
 ## 1. 목표
