@@ -2,6 +2,7 @@
 
 ## 실물 게임판 데이터 통합 실시설계 — 2026-12-04
 - [중앙 AE 실시설계](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/AE_Tabletop_Implementation_Master.md), [소스 인벤토리](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/AE_Tabletop_Source_Inventory.json)를 신규 실물 게임판의 데이터 이관 기준으로 적용한다. 현재 main의 최종 적용 ALL_RULES/보완/FAQ/아이콘/도감·구성물·시연 및 glossary-setup-v0946의 140개 용어를 원본 ID·판본·조건·예외·전문·공식 근거 단위로 대조한다. 정적 인벤토리는 실제 최종 규칙 수/이관 완료 증거 아님. 기존 시연/운영/저장값/브랜치 보존, 같은 기능 레지스트리와 실물 대상 연결. 실제 구현 단계는 중앙 P1a~P1e/I0~I6만 적용, 과거 화면 중심 순서와 충돌 금지. 이번은 실시설계/정적 원장만 반영.
+- 규칙서의 모서리만 화면 좌하단에 보이게 수납하고 탭 시 준비/흐름/학습/규칙 검색 선택지. 내 손패는 하단에 실물 카드 뒷면 윗부분만 노출, 탭하면 위로 슬라이딩하여 본인 열람 가능한 앞면 표시. 공통 [상세 명세 2.2절](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Tabletop_Interaction_Spec.md) 및 [AE 실시설계 3.1절](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/AE_Tabletop_Implementation_Master.md) 적용. 접힘/펼침과 실제 카드 소유·공개·사용 상태 분리, 기존 300ms 기물 배치 조작 보존. 실제 카드 규칙/예외 공식 근거 재대조. 기존 운영 변경 없음.
 
 > **현행 신규 기능의 단일 기준:** [종합 기능 설계 v1.4](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Practical_Helper_Function_Master_20261203.md), [상세 구현 명세](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Tabletop_Interaction_Spec.md). 실물 게임판 상시, 행동·효과 중심, 대상 연결 안내. 기존 자료·규칙·승인 시연·소스·운영 보호. 과거 스마트폰형 런처와 고정 설명창/자동 반복의 배치·동작 지시는 신규 UI에 적용하지 않는다.
 
