@@ -20,6 +20,7 @@
 - [중앙 정리 기록](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Design_Change_Log.md). 역사 문서의 '다음 작업'은 현행 지시 아님.
 
 ## 필수 자동 호출 — 실물 구성물 제작·개선 스킬 (2026-12-03)
+- Codex에서는 `$physical-component-design`을 사용하거나 로컬 연결 스킬을 직접 읽는다. 중앙 main SHA와 대상 저장소 HEAD를 별도 확인하고, 중앙 체크아웃에서 `check-skill-entry.mjs --expected-head <독립 확인한 main SHA>`를 실행한다. 중앙 스킬·가이드·프로필·검사기는 동일 SHA 기준. 커넥터 전용 환경은 실제 파일 내용 및 blob을 대조하고 CLI 미실행을 기록한다. 최신 원장 관련 기록만 확인하며 기존 작업 변경을 리셋하지 않는다. 신규 대화에서도 이전 대화 전문을 요구하지 않는다. 단순 규칙 질문과 무관한 기능 작업에 제작 스킬 강제 금지.
 - 구성물 제작·그리기·개선·검수·등재 및 해당 작업의 '진행/계속' 요청은 [.agents/skills/physical-component-design/SKILL.md](.agents/skills/physical-component-design/SKILL.md)를 먼저 직접 읽고 실행한다. Codex 자동 탐색이 안 되는 새 대화/Work에서도 동일하다. [중앙 스킬](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/.agents/skills/physical-component-design/SKILL.md) 및 제작 가이드의 최신 내용을 읽고, 공통 기술 60개 연구 ID·승인 함선·실물 대조·실제 렌더 검수·재작업 및 완료 게이트를 적용한다.
 - 실제 게임판은 중앙 Board-Game-Helper의 현행 구현 경로를 사용하고, 규칙 헬퍼/시연 작업은 현재 저장소의 기존 구현을 보호한다. 신규 대화에서도 별도 인수인계 전문이나 긴 지시를 요구하지 않는다. 기존 승인 자산 및 운영 보호, 미검수 합격 금지.
 
