@@ -1,0 +1,82 @@
+{
+  "base": {
+    "size": [
+      540,
+      420
+    ],
+    "png": 246725,
+    "webp": 178650,
+    "visibleRGBAEqual": true,
+    "alphaEqual": true,
+    "decodedBytes": 907200,
+    "fileReductionPercent": 27.59,
+    "benchmarkLocalChromium": {
+      "svg": {
+        "medianMs": 69.5,
+        "samplesMs": [
+          97.8,
+          100.3,
+          68.3,
+          67.4,
+          69.3,
+          69.7
+        ]
+      },
+      "webp": {
+        "medianMs": 16.0,
+        "samplesMs": [
+          16.5,
+          28.6,
+          15.5,
+          20.7,
+          12.2,
+          15.2
+        ]
+      }
+    }
+  },
+  "detail": {
+    "size": [
+      1080,
+      840
+    ],
+    "png": 825670,
+    "webp": 601548,
+    "visibleRGBAEqual": true,
+    "alphaEqual": true,
+    "decodedBytes": 3628800,
+    "fileReductionPercent": 27.14,
+    "benchmarkLocalChromium": {
+      "svg": {
+        "medianMs": 160.65,
+        "samplesMs": [
+          163.2,
+          197.6,
+          152.9,
+          156.1,
+          160.8,
+          160.5
+        ]
+      },
+      "webp": {
+        "medianMs": 47.1,
+        "samplesMs": [
+          46.7,
+          52.8,
+          46.5,
+          48.1,
+          47.3,
+          46.9
+        ]
+      }
+    }
+  },
+  "checks": {
+    "xmlParse": true,
+    "protectedPrintExact": true,
+    "localReferences": true,
+    "noExternalImageOrScript": true,
+    "viewBox": "0 0 360 280",
+    "scope": "isolated local Chromium decode + canvas draw/readback; not full app FPS or device"
+  }
+}

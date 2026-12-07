@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-08",
+  "scope": "상업 행성 SVG/HTML 자체 제작 및 베이크",
+  "basis": {
+    "ae": "cba67129fb5363829710cb74d15f4419ad395dbd",
+    "central": "bba2b9452c9605ee7fd60f85c7987ad000abb317",
+    "originalMaster": "dbd68380ef106689a4b6ea99c7abfc478b9b5455"
+  },
+  "status": "candidate; local SVG render and bake complete; final original fidelity and full table tests pending",
+  "reference": {
+    "photo": "https://www.analogagames.com/images/thumbs/001/0012120_andromedas-edge.jpeg",
+    "observation": "yellow/gold planet with segmented ochre/gold landforms, pale horizon, blue streaks; partially occluded by raider; exact structure not certified",
+    "rules": "https://cardboardalchemy.com/downloads/AndromedasEdge_Rulebook_sm.pdf#page=24",
+    "catalog": "src/games/andromedas-edge/art/region-layout.mjs"
+  },
+  "assets": [
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v1.svg",
+      "sha": "ddbbaa04600d96d351b8ea56e757d006f9b3e00e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v1-base.webp",
+      "sha": "7b597f09b16898fdf2ae90a571bb1efb505022d0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v1-detail.webp",
+      "sha": "a7dde34c3022d472a5bec3f738243d23b5b98a5f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v1.html",
+      "sha": "fc26adae930d50e34d6378a8494e6de217fa39d8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v1-print-source.txt",
+      "sha": "b049404b19b0916291f1f36811240725ef2b4298",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "scripts/build-ae-commerce-v1.py",
+      "sha": "a84e86227a8c78485c5934bf5fb01ec71dbb83a9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "scripts/bake-ae-commerce-v1.py",
+      "sha": "bf25122f1cdb25f129f0863b3184ef386010b8b4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "scripts/check-ae-commerce-v1-bake.py",
+      "sha": "4d08c032446fcc449a323b3793a49eeaed2ec971",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/research/AE_Commerce_Planet_V1_Bake_Checks_20261208.json",
+      "sha": "7ba16d9a5259a7b5032114752942b74510c99161",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "print": {
+    "template": "b049404b19b0916291f1f36811240725ef2b4298",
+    "byteMatch": true,
+    "cost": [
+      "credit",
+      "credit",
+      "credit"
+    ],
+    "leaders": 2,
+    "facility": "spaceport",
+    "resource": "credit",
+    "note": "existing source preserved; original photo partial, not independently complete rule audit"
+  },
+  "visual": {
+    "localRender": "observed 540x420 and adjusted terrace cliffs and grain",
+    "trace": "source-informed approximations of visible yellow surface and bands; exact full print trace pending",
+    "generatedImage": "not used in any asset"
+  },
+  "bake": {
+    "base": [
+      540,
+      420
+    ],
+    "detail": [
+      1080,
+      840
+    ],
+    "lossless": true,
+    "localBaseMs": [
+      69.5,
+      16
+    ],
+    "localDetailMs": [
+      160.65,
+      47.1
+    ],
+    "baseReduction": 27.59,
+    "detailReduction": 27.14,
+    "benchmark": "isolated Chromium decode/draw/readback, six trials; not full board performance"
+  },
+  "integration": "standalone HTML proof and SVG registered; no change to live physical-art mapping",
+  "deployment": "unchanged",
+  "remaining": "final full-face original comparison, fixed view/gameboard/cache regression, source trace complete and integration before deployment"
+}
