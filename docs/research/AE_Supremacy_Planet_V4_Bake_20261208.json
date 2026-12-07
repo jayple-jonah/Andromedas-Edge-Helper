@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-08",
+  "scope": "AE 패권 행성 v4 자체 제작 및 베이크",
+  "basis": {
+    "ae": "e53d4a4570e37f204245d509adcbb1b8aaa375c9",
+    "central": "bba2b9452c9605ee7fd60f85c7987ad000abb317",
+    "skill": "4a200e0e9052e8675cc78ff38e2908116e12bf25",
+    "guide": "v1.8",
+    "profile": "tile"
+  },
+  "status": "candidate; locally rendered and baked; source-fidelity and full-board integration not approved",
+  "sources": [
+    {
+      "url": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/28",
+      "image": "https://imgcdn.gamefound.com/richtextimage/richtext/a9744a49-6bdb-4fb6-a345-861a80df9e12.jpg",
+      "observation": "official cropped publisher artwork viewed via image search: blue-black starfield, pale luminous horizon, red layered landscape, fine gold circuits, green-lit upright structures"
+    },
+    {
+      "url": "https://www.sirengames.at/media/images/org/andromedas_edge_-_de-4_2024-08-07_12-31-52.jpg",
+      "observation": "prior record only; exact photo reopening failed in current session"
+    }
+  ],
+  "assets": [
+    {
+      "path": "src/games/andromedas-edge/art/planet-supremacy-v4.svg",
+      "sha": "9f6586e0bf2b2c726b0d503fc448d256013416a6",
+      "bytes": 327113
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-supremacy-v4-base.webp",
+      "sha": "8ff0f3efc4e51f925ae45295e42a7d4ba650c5fb",
+      "bytes": 193678
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-supremacy-v4-detail.webp",
+      "sha": "73e6be4bde200d3975ad8b3d60c36b44763693fa",
+      "bytes": 660688
+    },
+    {
+      "path": "scripts/build-ae-supremacy-v4.mjs",
+      "sha": "06a7f3788370cc44379e8ee26f645222855a2c68",
+      "bytes": 8582
+    },
+    {
+      "path": "scripts/bake-ae-supremacy-v4.py",
+      "sha": "585271aa4fa16e5e5648f7b411e1da8e91cefee1"
+    }
+  ],
+  "previous": {
+    "path": "src/games/andromedas-edge/art/planet-supremacy-v3-candidate.svg",
+    "blob": "f9900f41322a21cd382d0970d762682b6516d1fa"
+  },
+  "trace": [
+    {
+      "feature": "sky/stars/horizon",
+      "code": "data-trace=nebula,starfield,atmosphere",
+      "status": "source-informed approximate"
+    },
+    {
+      "feature": "red rugged ground, gold circuits",
+      "code": "data-trace=terrain,gold-circuit-grid,ridge-network,rock-strata",
+      "status": "source-informed approximate; procedural routes not independently traced"
+    },
+    {
+      "feature": "green pillars",
+      "code": "data-trace=green-structures,pylon-1..8",
+      "status": "source-informed approximate; exact number, shape and coordinates not certified"
+    },
+    {
+      "feature": "rules and title print",
+      "status": "prior code layer copied byte-for-byte; independent final product print audit not done"
+    }
+  ],
+  "bake": {
+    "masterRender": [
+      1440,
+      1120
+    ],
+    "base": {
+      "size": [
+        540,
+        420
+      ],
+      "pngBytes": 273527,
+      "webpBytes": 193678,
+      "reductionPercent": 29.19,
+      "decodedBytes": 907200,
+      "svgMedianMs": 94.45,
+      "webpMedianMs": 15.1
+    },
+    "detail": {
+      "size": [
+        1080,
+        840
+      ],
+      "pngBytes": 915537,
+      "webpBytes": 660688,
+      "reductionPercent": 27.84,
+      "decodedBytes": 3628800,
+      "svgMedianMs": 238.15,
+      "webpMedianMs": 51.95
+    },
+    "encoding": "lossless WebP; alpha and visible RGBA match corresponding PNG; no source artwork pixels included",
+    "projection": "flat tile texture; apply existing 65-degree world projection once at runtime; do not bake twice",
+    "benchmark": "local Chromium, six measured trials per asset and size, Blob image decode + canvas draw + readback, not full board FPS",
+    "baseSamples": {
+      "svg": [
+        92.6,
+        93.1,
+        92.6,
+        96.4,
+        95.8,
+        99.2
+      ],
+      "webp": [
+        13.3,
+        16.2,
+        12.6,
+        17.8,
+        14.1,
+        16.1
+      ]
+    },
+    "detailSamples": {
+      "svg": [
+        231.2,
+        256.4,
+        225.2,
+        253.4,
+        242,
+        234.3
+      ],
+      "webp": [
+        51.3,
+        58.8,
+        49.5,
+        70.3,
+        50.9,
+        52.6
+      ]
+    }
+  },
+  "checks": {
+    "xmlParse": "pass",
+    "uniqueIdsAndRefs": "pass",
+    "printLayer": "pass prior code equality",
+    "externalImageOrScript": "none",
+    "localVisual": "inspected 540x420 render; relief excessive in intermediate design, reduced strength and blended strata; final render viewed. Remaining artistic resemblance gap: exact ridges, circuit density/paths and pylons",
+    "officialPrint": "not-run",
+    "actualGameboard": "not-run",
+    "fixedView65": "not-run",
+    "qualityGate": "not-complete",
+    "device": "not-run",
+    "runtimeIntegration": "not applied",
+    "deployment": "unchanged"
+  },
+  "limitations": [
+    "Local Git DNS unavailable; used GitHub connector and exact byte transfer; central CLI entry checks not executed.",
+    "Cloudflare browser quota blocked previously; local Chromium isolated render succeeded. Full gameboard and original final printed tile comparison not completed.",
+    "1080x840 detail texture decodes to 3,628,800 bytes; existing 4 MiB shared detail budget needs integration test; keep base texture shared and detail on demand, no simultaneous full detail loads."
+  ],
+  "reproduction": "Use scripts/build-ae-supremacy-v4.mjs makeMaster(previous SVG); python scripts/bake-ae-supremacy-v4.py --asset-dir src/games/andromedas-edge/art (Python Playwright + Pillow + Chromium).",
+  "next": "Correct reference fidelity from final printed face, test existing fixed-view plane and cache budget; then use verified baked asset in runtime and deploy; no bulk manufacturing before representative passes."
+}
