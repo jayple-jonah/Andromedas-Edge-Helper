@@ -1,0 +1,300 @@
+{
+  "methodology": "Headless Chromium: software WebGL; navigation to first board draw submission, then 12 wheel events via requestAnimationFrame. Cold is first zoom after base assets load, repeat uses the same in-page cache. Milliseconds and backing pixels; no device or visual acceptance claims.",
+  "browserVersion": "158.0.8127.0",
+  "rows": [
+    {
+      "target": "cruiser",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "firstBoardMs": 809,
+      "assetProgress": {
+        "ready": 58,
+        "failed": 0,
+        "total": 58,
+        "done": true,
+        "errors": []
+      },
+      "runs": [
+        {
+          "pass": "cold",
+          "totalInputMs": 965.4,
+          "finalToFirstDraw": 16.5,
+          "finalToDetail": null,
+          "finalToPixelCoverage": null,
+          "frameP95": 583.3,
+          "drawCpuP95": 576.4,
+          "planeMode": "gpu-continuous",
+          "drawCount": 14,
+          "final": {
+            "tier": "base",
+            "textureLongEdgePx": 253,
+            "wholeItemProjectedLongEdgePx": 330
+          }
+        },
+        {
+          "pass": "repeat",
+          "totalInputMs": 182.4,
+          "finalToFirstDraw": 0,
+          "finalToDetail": null,
+          "finalToPixelCoverage": null,
+          "frameP95": 16.7,
+          "drawCpuP95": 9.7,
+          "planeMode": "gpu-continuous",
+          "drawCount": 13,
+          "final": {
+            "tier": "base",
+            "textureLongEdgePx": 253,
+            "wholeItemProjectedLongEdgePx": 330
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "target": "raider-mortality-sphere-1",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "firstBoardMs": 278.4,
+      "assetProgress": {
+        "ready": 58,
+        "failed": 0,
+        "total": 58,
+        "done": true,
+        "errors": []
+      },
+      "runs": [
+        {
+          "pass": "cold",
+          "totalInputMs": 177.7,
+          "finalToFirstDraw": 13.7,
+          "finalToDetail": 13.7,
+          "finalToPixelCoverage": null,
+          "frameP95": 16.7,
+          "drawCpuP95": 2.4,
+          "planeMode": "gpu-continuous",
+          "drawCount": 13,
+          "final": {
+            "tier": "sprite",
+            "textureLongEdgePx": 640,
+            "wholeItemProjectedLongEdgePx": 805
+          }
+        },
+        {
+          "pass": "repeat",
+          "totalInputMs": 179.9,
+          "finalToFirstDraw": 0,
+          "finalToDetail": 0,
+          "finalToPixelCoverage": null,
+          "frameP95": 16.8,
+          "drawCpuP95": 7.4,
+          "planeMode": "gpu-continuous",
+          "drawCount": 13,
+          "final": {
+            "tier": "sprite",
+            "textureLongEdgePx": 640,
+            "wholeItemProjectedLongEdgePx": 805
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "target": "board-surface",
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "firstBoardMs": 192.7,
+      "assetProgress": {
+        "ready": 58,
+        "failed": 0,
+        "total": 58,
+        "done": true,
+        "errors": []
+      },
+      "runs": [
+        {
+          "pass": "cold",
+          "totalInputMs": 177.8,
+          "finalToFirstDraw": 16,
+          "finalToDetail": 220.9,
+          "finalToPixelCoverage": null,
+          "frameP95": 16.8,
+          "drawCpuP95": 19.4,
+          "planeMode": "gpu-continuous",
+          "drawCount": 14,
+          "final": {
+            "tier": "patch",
+            "textureLongEdgePx": 1380,
+            "wholeItemProjectedLongEdgePx": 4780
+          }
+        },
+        {
+          "pass": "repeat",
+          "totalInputMs": 182.1,
+          "finalToFirstDraw": 17.4,
+          "finalToDetail": 17.4,
+          "finalToPixelCoverage": null,
+          "frameP95": 16.7,
+          "drawCpuP95": 23,
+          "planeMode": "gpu-continuous",
+          "drawCount": 13,
+          "final": {
+            "tier": "patch",
+            "textureLongEdgePx": 1380,
+            "wholeItemProjectedLongEdgePx": 4780
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "target": "cruiser",
+      "width": 1280,
+      "height": 900,
+      "dpr": 1,
+      "firstBoardMs": 177.9,
+      "assetProgress": {
+        "ready": 58,
+        "failed": 0,
+        "total": 58,
+        "done": true,
+        "errors": []
+      },
+      "runs": [
+        {
+          "pass": "cold",
+          "totalInputMs": 178.8,
+          "finalToFirstDraw": 0,
+          "finalToDetail": null,
+          "finalToPixelCoverage": null,
+          "frameP95": 16.8,
+          "drawCpuP95": 1.4,
+          "planeMode": "gpu-continuous",
+          "drawCount": 13,
+          "final": {
+            "tier": "base",
+            "textureLongEdgePx": 253,
+            "wholeItemProjectedLongEdgePx": 332
+          }
+        },
+        {
+          "pass": "repeat",
+          "totalInputMs": 182.5,
+          "finalToFirstDraw": 0,
+          "finalToDetail": null,
+          "finalToPixelCoverage": null,
+          "frameP95": 16.7,
+          "drawCpuP95": 1.1,
+          "planeMode": "gpu-continuous",
+          "drawCount": 13,
+          "final": {
+            "tier": "base",
+            "textureLongEdgePx": 253,
+            "wholeItemProjectedLongEdgePx": 332
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "target": "raider-mortality-sphere-1",
+      "width": 1280,
+      "height": 900,
+      "dpr": 1,
+      "firstBoardMs": 166.9,
+      "assetProgress": {
+        "ready": 58,
+        "failed": 0,
+        "total": 58,
+        "done": true,
+        "errors": []
+      },
+      "runs": [
+        {
+          "pass": "cold",
+          "totalInputMs": 179.1,
+          "finalToFirstDraw": 16.4,
+          "finalToDetail": 16.4,
+          "finalToPixelCoverage": null,
+          "frameP95": 16.7,
+          "drawCpuP95": 5.1,
+          "planeMode": "gpu-continuous",
+          "drawCount": 13,
+          "final": {
+            "tier": "sprite",
+            "textureLongEdgePx": 640,
+            "wholeItemProjectedLongEdgePx": 848
+          }
+        },
+        {
+          "pass": "repeat",
+          "totalInputMs": 181.5,
+          "finalToFirstDraw": 0,
+          "finalToDetail": 0,
+          "finalToPixelCoverage": null,
+          "frameP95": 16.8,
+          "drawCpuP95": 3.1,
+          "planeMode": "gpu-continuous",
+          "drawCount": 13,
+          "final": {
+            "tier": "sprite",
+            "textureLongEdgePx": 640,
+            "wholeItemProjectedLongEdgePx": 848
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "target": "board-surface",
+      "width": 1280,
+      "height": 900,
+      "dpr": 1,
+      "firstBoardMs": 298.8,
+      "assetProgress": {
+        "ready": 58,
+        "failed": 0,
+        "total": 58,
+        "done": true,
+        "errors": []
+      },
+      "runs": [
+        {
+          "pass": "cold",
+          "totalInputMs": 321.6,
+          "finalToFirstDraw": 16.3,
+          "finalToDetail": 243.6,
+          "finalToPixelCoverage": null,
+          "frameP95": 116.7,
+          "drawCpuP95": 104.8,
+          "planeMode": "gpu-continuous",
+          "drawCount": 14,
+          "final": {
+            "tier": "patch",
+            "textureLongEdgePx": 1295,
+            "wholeItemProjectedLongEdgePx": 4780
+          }
+        },
+        {
+          "pass": "repeat",
+          "totalInputMs": 248.1,
+          "finalToFirstDraw": 17.3,
+          "finalToDetail": 17.3,
+          "finalToPixelCoverage": null,
+          "frameP95": 83.3,
+          "drawCpuP95": 83,
+          "planeMode": "gpu-continuous",
+          "drawCount": 13,
+          "final": {
+            "tier": "patch",
+            "textureLongEdgePx": 1295,
+            "wholeItemProjectedLongEdgePx": 4780
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

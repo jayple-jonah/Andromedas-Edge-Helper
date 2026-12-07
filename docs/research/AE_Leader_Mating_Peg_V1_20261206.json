@@ -1,0 +1,191 @@
+{
+  "head": "2b1385c5bf872582e880273cdeef35b28ba5c544",
+  "status": "candidate",
+  "trace": {
+    "schema": "source-trace-v2",
+    "status": "candidate",
+    "sources": [
+      {
+        "id": "production",
+        "role": "photo",
+        "reference": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/33 ; https://imgcdn.gamefound.com/richtextimage/richtext/32ae7b11-6d08-4c2a-97ef-586f50aac581.jpg",
+        "view": "공식 생산 사진의 파란 지도자 블록이 도시 시설에 삽입된 모습. 웹 이미지 표시본 관찰.",
+        "access": "direct"
+      },
+      {
+        "id": "play-photo",
+        "role": "photo",
+        "reference": "https://www.meeplemountain.com/reviews/andromedas-edge/ ; https://b1803394.smushcdn.com/1803394/wp-content/uploads/2024/10/Andromedas-Edge-7-1024x768.jpg?lossy=1&strip=1&webp=1",
+        "view": "실제 플레이 사진: 보라/노랑/초록 지도자 상부 사각 블록과 좁은 하부.",
+        "access": "direct"
+      },
+      {
+        "id": "size-registry",
+        "role": "existing-code",
+        "reference": "2b1385c5bf872582e880273cdeef35b28ba5c544:src/games/andromedas-edge/art/miniature-scale.mjs ; campaign https://imgcdn.gamefound.com/richtextimage/richtext/c038e60e-487a-4f98-9a82-beb386b97b50.png",
+        "view": "기존 공식 캠페인 치수 등록 8×15.5×8mm. 캠페인 원본 URL 재열기 실패, 직접 실측 아님.",
+        "access": "direct"
+      },
+      {
+        "id": "rules",
+        "role": "rule-print",
+        "reference": "https://bghub.org/r/andromedasedge.pdf pp.2,6,7,14,17",
+        "view": "규칙서 미러 본문 확인, 스크린샷 실패; 색별 9개, 배치 및 모집/개발 역할.",
+        "access": "direct"
+      }
+    ],
+    "assets": [
+      {
+        "path": "scripts/build-leader-art.mjs",
+        "blob": "2c0d39934deb2ae492b02ab02e8003a123244715"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/leader-masters.svg",
+        "blob": "fe0a0dc6760c69f896cb939613481b142cacaf4a"
+      },
+      {
+        "path": "src/games/andromedas-edge/physical-table.mjs",
+        "blob": "33f2a6d78370b700c585d911d062996ab29cb1f7"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/miniature-scale.mjs",
+        "blob": "9dfec8c7ec24fad20bf926e1986fbfad723bce16"
+      }
+    ],
+    "features": [
+      {
+        "id": "leader-head",
+        "label": "사각 상부",
+        "kind": "silhouette",
+        "sourceId": "production",
+        "certainty": "observed",
+        "observation": "넓은 사각 블록, 모서리 약간 둥근 형태",
+        "mapping": "8mm 머리 폭, 65도 투영, 미세 베벨; 정확 베벨 폭 미실측",
+        "targets": [
+          {
+            "path": "scripts/build-leader-art.mjs",
+            "marker": "bevelRing(4,.24,15.15)"
+          },
+          {
+            "path": "src/games/andromedas-edge/art/leader-masters.svg",
+            "marker": "id=\"leader-blue\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "mating-peg",
+        "label": "좁은 하부 결합부",
+        "kind": "contact",
+        "sourceId": "play-photo",
+        "certainty": "observed",
+        "observation": "상부보다 좁은 하부 축",
+        "mapping": "하부 5.5mm 폭과 높이 7.1mm는 사진 기반 후보",
+        "targets": [
+          {
+            "path": "scripts/build-leader-art.mjs",
+            "marker": "bevelRing(2.75,.20,7.1)"
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "leader-size",
+        "label": "기존 캠페인 등록 치수",
+        "kind": "structure",
+        "sourceId": "size-registry",
+        "certainty": "approximate",
+        "observation": "등록된 8×15.5×8mm 사용",
+        "mapping": "공유 mmToWorld와 65도 frame, 실제 지면 접점",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/miniature-scale.mjs",
+            "marker": "leader:[8,15.5,8]"
+          },
+          {
+            "path": "src/games/andromedas-edge/physical-table.mjs",
+            "marker": "miniatureWorldGeometry('leader')"
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "leader-palette",
+        "label": "플레이어 색상",
+        "kind": "material",
+        "sourceId": "play-photo",
+        "certainty": "observed",
+        "observation": "색상별 동일 형태, 광택과 음영",
+        "mapping": "5개 공유 심볼, RGB 근사; 흰색 확장 색/재질 최종 실물 미대조",
+        "targets": [
+          {
+            "path": "scripts/build-leader-art.mjs",
+            "marker": "export const leaderColors"
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "leader-inventory",
+        "label": "색별 9개 및 독립 이동",
+        "kind": "structure",
+        "sourceId": "rules",
+        "certainty": "observed",
+        "observation": "기본판 색별 9개",
+        "mapping": "기본4색 + 확장 참고 흰색, 총45 미배분 공급처; 합법 준비/실제 모집 자동화 아님",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/physical-table.mjs",
+            "marker": "for(let i=0;i<9;i++)"
+          }
+        ],
+        "review": "not-run"
+      }
+    ],
+    "limits": [
+      "공식 캠페인 원본 치수 도판과 규칙서 스크린샷 직접 조회 실패. 기존 등록 치수 이용.",
+      "하부 결합부/곡률/색/접합부 실제 치수 미실측, 시각 비교 및 실기기 검수 미완료.",
+      "실물 지도자 자유 이동만 연결, 모집/건설/시설 체결의 규칙 연동은 별도."
+    ]
+  },
+  "quality": {
+    "head": "2b1385c5bf872582e880273cdeef35b28ba5c544",
+    "game": "andromedas-edge",
+    "items": [
+      {
+        "id": "leader-mating-peg-v1",
+        "status": "candidate",
+        "asset": {
+          "path": "src/games/andromedas-edge/art/leader-masters.svg",
+          "blob": "fe0a0dc6760c69f896cb939613481b142cacaf4a"
+        },
+        "source": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/33 ; https://imgcdn.gamefound.com/richtextimage/richtext/32ae7b11-6d08-4c2a-97ef-586f50aac581.jpg; https://www.meeplemountain.com/reviews/andromedas-edge/ ; https://b1803394.smushcdn.com/1803394/wp-content/uploads/2024/10/Andromedas-Edge-7-1024x768.jpg?lossy=1&strip=1&webp=1; 2b1385c5bf872582e880273cdeef35b28ba5c544:src/games/andromedas-edge/art/miniature-scale.mjs ; campaign https://imgcdn.gamefound.com/richtextimage/richtext/c038e60e-487a-4f98-9a82-beb386b97b50.png; https://bghub.org/r/andromedasedge.pdf pp.2,6,7,14,17",
+        "changedFeatures": "65도 고정 사각 상부와 좁은 하부, 공유 5색·45개 독립 인스턴스·공급처",
+        "technologies": "fixed SVG bake, shared symbol cache, bounded detailSprite 256px",
+        "checks": {
+          "silhouette": "not-run",
+          "structure": "not-run",
+          "material": "not-run",
+          "printing": "not-run",
+          "readability": "not-run",
+          "placement": "not-run"
+        },
+        "rules": "not-run",
+        "regression": "not-run",
+        "deviceReview": "pending",
+        "defects": [
+          "공식 캠페인 원본 치수 도판과 규칙서 스크린샷 직접 조회 실패. 기존 등록 치수 이용.",
+          "하부 결합부/곡률/색/접합부 실제 치수 미실측, 시각 비교 및 실기기 검수 미완료.",
+          "실물 지도자 자유 이동만 연결, 모집/건설/시설 체결의 규칙 연동은 별도."
+        ]
+      }
+    ]
+  },
+  "budget": {
+    "baseBytes": 33534556,
+    "fixedDetailBytes": 521088,
+    "dynamicDetailBudget": 7867520,
+    "totalBaseAndDetailBudget": 41943040
+  },
+  "ci": 47600001915
+}

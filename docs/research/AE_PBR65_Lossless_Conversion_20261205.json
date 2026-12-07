@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-05",
+  "basis": "bccc8140a9571744db6deda099bb6ea85385e23c",
+  "conversion": {
+    "run": 47500684695,
+    "job": 145613795043,
+    "artifact": 15924895729,
+    "conclusion": "success",
+    "report": {
+      "sourceBytes": 8383132,
+      "selectedBytes": 4261490,
+      "savedBytes": 4121642,
+      "runtimeConnected": false,
+      "items": [
+        {
+          "asset": "raider-vorticon-striker",
+          "sourceFile": "vorticon-striker-source-pbr65-v1.png",
+          "sourceBlob": "8848dbdf7964eafff08da00dfe1df7722a7f39e4",
+          "candidateFile": "vorticon-striker-source-pbr65-v1.webp",
+          "candidateBlob": "98afa8b49f016a6fe1738601103cf416d3abf446",
+          "sourceBytes": 261899,
+          "candidateBytes": 140842,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-slasher",
+          "sourceFile": "slasher-source-pbr65-v1.png",
+          "sourceBlob": "e11d2cdca3edf3bf6b6575b6023140e51c0cd28f",
+          "candidateFile": "slasher-source-pbr65-v1.webp",
+          "candidateBlob": "03813ab9fe5d56289b42abdb8dd1c9d78abebf19",
+          "sourceBytes": 265355,
+          "candidateBytes": 137492,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-hornet",
+          "sourceFile": "hornet-source-pbr65-v1.png",
+          "sourceBlob": "763cd8852c3865fabceb7c8ffd14b0312765e340",
+          "candidateFile": "hornet-source-pbr65-v1.webp",
+          "candidateBlob": "78512b64ba7b345892b06ec5e6882e1d41d6a13f",
+          "sourceBytes": 234401,
+          "candidateBytes": 122664,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-ancient-brain",
+          "sourceFile": "ancient-brain-source-pbr65-v1.png",
+          "sourceBlob": "5f1104cc3b6d05733eda63479925bfe02de1d1cd",
+          "candidateFile": "ancient-brain-source-pbr65-v1.webp",
+          "candidateBlob": "2e98fd9e70ab8e541e0cb0b48366571fe3ed5ad4",
+          "sourceBytes": 365459,
+          "candidateBytes": 197220,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-chupa-vampra",
+          "sourceFile": "chupa-vampra-source-pbr65-v1.png",
+          "sourceBlob": "0ac48cb350fb44b6dde16d740876a4012039ae6d",
+          "candidateFile": "chupa-vampra-source-pbr65-v1.webp",
+          "candidateBlob": "e42bdedcad0c8a467b8acbf91dfa91e6a5fe0574",
+          "sourceBytes": 424820,
+          "candidateBytes": 218196,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-korrugan-smugglers",
+          "sourceFile": "korrugan-smugglers-source-pbr65-v1.png",
+          "sourceBlob": "15beae8b8eb4cde7c704ab82c622940b18861759",
+          "candidateFile": "korrugan-smugglers-source-pbr65-v1.webp",
+          "candidateBlob": "5ed24abf02dc026031dc2781679ed25ca07bdb66",
+          "sourceBytes": 305593,
+          "candidateBytes": 156474,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-perilon-rifler",
+          "sourceFile": "perilon-rifler-source-pbr65-v1.png",
+          "sourceBlob": "d458d13c66181197f5c112d79c490b384796f04d",
+          "candidateFile": "perilon-rifler-source-pbr65-v1.webp",
+          "candidateBlob": "64778c7e05a9b91d37e6b327e322e73fecedf479",
+          "sourceBytes": 297562,
+          "candidateBytes": 165552,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-saucerian",
+          "sourceFile": "saucerian-source-pbr65-v1.png",
+          "sourceBlob": "de12231be44c787e0f24a19106e7506e7a7bdf36",
+          "candidateFile": "saucerian-source-pbr65-v1.webp",
+          "candidateBlob": "36f3710b894580fecbc2b014ba58aa8dc3f52901",
+          "sourceBytes": 599526,
+          "candidateBytes": 313916,
+          "width": 640,
+          "height": 574,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-ice-pirates",
+          "sourceFile": "ice-pirates-source-pbr65-v1.png",
+          "sourceBlob": "6829ccaa4eff9739567befa583e640baf9efaf9c",
+          "candidateFile": "ice-pirates-source-pbr65-v1.webp",
+          "candidateBlob": "58e4850cb01e564c146328c37e04ca37508c115a",
+          "sourceBytes": 290918,
+          "candidateBytes": 167662,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-galactic-kraken",
+          "sourceFile": "galactic-kraken-source-pbr65-v1.png",
+          "sourceBlob": "d46bada98636e638b41be3ef0210d95f4b9c1542",
+          "candidateFile": "galactic-kraken-source-pbr65-v1.webp",
+          "candidateBlob": "6149b0cbfdd1b4d139d3535b86368ea29edfaafb",
+          "sourceBytes": 324311,
+          "candidateBytes": 175466,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-void-drake",
+          "sourceFile": "void-drake-source-pbr65-v1.png",
+          "sourceBlob": "a58a5a156bd8b036caeb83076228a5b5892316e4",
+          "candidateFile": "void-drake-source-pbr65-v1.webp",
+          "candidateBlob": "5f0f815a8b1ca42e624a6c755f28505bd60f199a",
+          "sourceBytes": 220311,
+          "candidateBytes": 122988,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-hive",
+          "sourceFile": "hive-source-pbr65-v1.png",
+          "sourceBlob": "8d4ffb5fe8a6a9f4a718af8ea7a97ebed2a6987e",
+          "candidateFile": "hive-source-pbr65-v1.webp",
+          "candidateBlob": "c8da097db421b71f831d52eaf20de2308b8e5d86",
+          "sourceBytes": 509671,
+          "candidateBytes": 265300,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-ion-storm",
+          "sourceFile": "ion-storm-source-pbr65-v1.png",
+          "sourceBlob": "eee19ea8c99f3c6912b56e23052f44dc447baef1",
+          "candidateFile": "ion-storm-source-pbr65-v1.webp",
+          "candidateBlob": "4204b0c411b11808801ec313ae4ed6d3d8d44c83",
+          "sourceBytes": 275707,
+          "candidateBytes": 159708,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "raider-mortality-sphere",
+          "sourceFile": "mortality-sphere-source-pbr65-v1.png",
+          "sourceBlob": "6d9546241522c14fdf285cdbb9a569022f372544",
+          "candidateFile": "mortality-sphere-source-pbr65-v1.webp",
+          "candidateBlob": "48af8b60df75af321eb805af3bce35fdbd053381",
+          "sourceBytes": 396327,
+          "candidateBytes": 208368,
+          "width": 640,
+          "height": 640,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "development-observatory",
+          "sourceFile": "observatory-source-pbr65-v1.png",
+          "sourceBlob": "40ff3be6c9b190a8aa34ede926b46e207a224e1f",
+          "candidateFile": "observatory-source-pbr65-v1.webp",
+          "candidateBlob": "de9442670ae2e30225fa9ee803022a9297f38bd5",
+          "sourceBytes": 799357,
+          "candidateBytes": 369770,
+          "width": 640,
+          "height": 851,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "development-factory",
+          "sourceFile": "factory-source-pbr65-v1.png",
+          "sourceBlob": "310cd3b47c37c461775ab4a1828a4983f5977c63",
+          "candidateFile": "factory-source-pbr65-v1.webp",
+          "candidateBlob": "675876bcb8ac7a73925243a699c6b34e79db2db8",
+          "sourceBytes": 694921,
+          "candidateBytes": 328182,
+          "width": 640,
+          "height": 788,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "development-spaceport",
+          "sourceFile": "spaceport-source-pbr65-v1.png",
+          "sourceBlob": "adef971fe8cafc78c6124556416f703c3fe52ddc",
+          "candidateFile": "spaceport-source-pbr65-v1.webp",
+          "candidateBlob": "8176b6630664eec81256aa6a06034b2eeb84e65f",
+          "sourceBytes": 768024,
+          "candidateBytes": 354336,
+          "width": 640,
+          "height": 953,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "development-city",
+          "sourceFile": "city-source-pbr65-v1.png",
+          "sourceBlob": "e6895243dc4eacfd6229959b8a230a288aabaa43",
+          "candidateFile": "city-source-pbr65-v1.webp",
+          "candidateBlob": "8014e03888cfa604e1fc5e3670522095e0e95ca0",
+          "sourceBytes": 728647,
+          "candidateBytes": 346652,
+          "width": 640,
+          "height": 912,
+          "rgbaExact": true,
+          "accepted": true
+        },
+        {
+          "asset": "development-obelisk",
+          "sourceFile": "obelisk-source-pbr65-v1.png",
+          "sourceBlob": "335d43a2d26a048a3d0fac217f12b1f1db1c42ad",
+          "candidateFile": "obelisk-source-pbr65-v1.webp",
+          "candidateBlob": "d67fa6a7d589cf290fd438acb4ca4505fd45c6b7",
+          "sourceBytes": 620323,
+          "candidateBytes": 310702,
+          "width": 640,
+          "height": 1049,
+          "rgbaExact": true,
+          "accepted": true
+        }
+      ]
+    }
+  },
+  "browserFail": {
+    "run": 47500955505,
+    "job": 145614629125,
+    "asset": "raider-vorticon-striker",
+    "pixels": [
+      {
+        "w": 640,
+        "h": 640,
+        "max": 63,
+        "changed": 16993,
+        "ratio": 0.04148681640625
+      },
+      {
+        "w": 320,
+        "h": 320,
+        "max": 85,
+        "changed": 4636,
+        "ratio": 0.0452734375
+      },
+      {
+        "w": 160,
+        "h": 160,
+        "max": 85,
+        "changed": 1206,
+        "ratio": 0.047109375
+      }
+    ]
+  },
+  "acceptedForRuntime": false,
+  "diagnosticCommit": "77d95f5c217bfdc6a17c2ee5fcd8c2b735baf7e4",
+  "browserDiagnostic": {
+    "run": 47501089479,
+    "job": 145615053489,
+    "conclusion": "failure",
+    "assetCount": 19,
+    "pixelComparisons": 57,
+    "strictExact": 0,
+    "rejected": 19,
+    "optionPassCounts": {
+      "unassociated": 0,
+      "premultiplied": 0,
+      "noColorConversion": 0,
+      "unassociatedNoColor": 0
+    },
+    "runtimeConnected": false
+  },
+  "pngAlternative": {
+    "branch": "perf-pbr65-lossless-20261205",
+    "commit": "bee5bf9ef4e389d31faea8a6ec02999ad52d1623",
+    "run": 47501248350,
+    "job": 145615539531,
+    "method": "Same PNG IDAT stream recompression or Pillow optimized filters, byte-identical non-IDAT chunks, source SHA, decoded RGBA and Chromium gate",
+    "status": "in_progress_at_check"
+  }
+}

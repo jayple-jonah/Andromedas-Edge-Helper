@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-05",
+  "status": "superseded / rejected for redesign; never runtime integrated",
+  "head": "4c1cad9702a5775e8b8f0ae0ac61302fa1d9e1ef",
+  "method": "True 3D triangle mesh; fixed 65 degree orthographic projection with depth buffer and normal lighting, authoring-only software raster. Same projection contract as ship-bake.mjs; not WebGL performance equivalence.",
+  "sources": [
+    "src/games/andromedas-edge/art/raider-batch-20261205/perilon-rifler.svg",
+    "src/games/andromedas-edge/art/observatory-mini-v6.svg",
+    "src/games/andromedas-edge/art/miniature-scale.mjs",
+    "src/games/andromedas-edge/raider-catalog.mjs"
+  ],
+  "items": [
+    {
+      "id": "perilon",
+      "dimensions": [
+        29,
+        34,
+        24
+      ],
+      "width": 320,
+      "height": 393,
+      "triangles": 658,
+      "coverage": 0.3528069338422392,
+      "asset": {
+        "path": "src/games/andromedas-edge/art/perilon-mesh65-candidate-v1.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b3e35adbaacdaaf5e9b2522ff2b62f8acdde92a0"
+      }
+    },
+    {
+      "id": "observatory",
+      "dimensions": [
+        36,
+        38,
+        36
+      ],
+      "width": 320,
+      "height": 426,
+      "triangles": 5227,
+      "coverage": 0.5198870305164319,
+      "asset": {
+        "path": "src/games/andromedas-edge/art/observatory-mesh65-candidate-v1.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ef8168d26e5c19038cfd2792c503fd4c0febe4b0"
+      }
+    }
+  ],
+  "limits": [
+    "Original physical photos and actual board placement not verified in this run.",
+    "Geometry interpreted, not manufacturer CAD; stand and socket measurements provisional.",
+    "Approved SVG and existing production mounts unchanged.",
+    "Remaining 13 raiders and 4 development facilities need individual model refinement and validation."
+  ],
+  "revision2": {
+    "base": "1987f60e5acec4413613dc207492556d222339d7",
+    "changes": [
+      "Observatory optical rim moved onto curved surface; housing extends into crown.",
+      "2x supersampling, premultiplied-alpha downsample for both assets."
+    ],
+    "items": [
+      {
+        "id": "perilon",
+        "width": 320,
+        "height": 393,
+        "coverage": 0.35716444020356236,
+        "triangles": 658,
+        "dimensions": [
+          29,
+          34,
+          24
+        ],
+        "asset": {
+          "path": "src/games/andromedas-edge/art/perilon-mesh65-candidate-v2.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ee97ac9eb5fd987fe54e99f9f594471c6831c723"
+        }
+      },
+      {
+        "id": "observatory",
+        "width": 320,
+        "height": 426,
+        "coverage": 0.5217649647887324,
+        "triangles": 5227,
+        "dimensions": [
+          36,
+          38,
+          36
+        ],
+        "asset": {
+          "path": "src/games/andromedas-edge/art/observatory-mesh65-candidate-v2.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "081add380b54bb9a1e8cac49fb731dc8d34f8623"
+        }
+      }
+    ],
+    "status": "rejected for redesign; preserve history only"
+  },
+  "userCorrection": {
+    "date": "2026-12-05",
+    "basis": "484fbe6673d003799298afb284caafacee7c1240",
+    "request": "기존에 어렵게 다듬고 제작한 모델을 그대로 사용",
+    "approvedMethod": "Use existing authored SVG masters directly as surface/geometry references; no independent redraw. Add only required 3D depth and fixed-view bake. Existing oblique art must not be projected twice. No verified full 3D CAD master identified in this tree.",
+    "raiders": [
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/ancient-brain.svg",
+        "blob": "6cbe90df4ca220b47a9d7db8938672e2dae63e1e"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/chupa-vampra.svg",
+        "blob": "d6caa4a613b4e03c801eb4238a108eb4ca515998"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/galactic-kraken.svg",
+        "blob": "d536676df9d7787b94d55de0225d19e2945f0198"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/hive.svg",
+        "blob": "c56d9c49512dead276766371304ec3ad0fc48bb1"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/hornet.svg",
+        "blob": "552ef256344d8c75dcd3d9fbd3e699eda6acdc48"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/ice-pirates.svg",
+        "blob": "9c577a432bb82019d5feaf03e5054df24408f5b8"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/ion-storm.svg",
+        "blob": "ca5626f3e5dbbde1b4e1bb8f3d2868155f61fb0b"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/korrugan-smugglers.svg",
+        "blob": "8afcc6344c1d5951ff05b8db102ca7fac3ebcea0"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/mortality-sphere.svg",
+        "blob": "4756aea8f62517ee35763a000ae518ef12258e2f"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/perilon-rifler.svg",
+        "blob": "8b7badc817a338cbe94a8da70a6430021a34fd22"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/saucerian-abductor-v16-approved.svg",
+        "blob": "ef9c71ab1117bcb9c1a2e8c086e80327690a6ddd"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/slasher.svg",
+        "blob": "df1f4ea429400c791b98b3f75c54de7357bb539d"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/void-drake.svg",
+        "blob": "8904c8450ee7ee9fd0aaa3f3798019ac3a83df74"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/vorticon-striker.svg",
+        "blob": "429c2a0b3d91dc6cd18882d2abe5e33739a4860f"
+      }
+    ],
+    "facilities": [
+      {
+        "id": "observatory",
+        "master": {
+          "path": "src/games/andromedas-edge/art/observatory-mini-v6.svg",
+          "blob": "373fd89dc46cb3dcde334f6676a324e0517c4b5b"
+        },
+        "currentRelief": {
+          "path": "src/games/andromedas-edge/art/observatory-relief-v1.svg",
+          "blob": "0f3e54f443f7d82c5aefc6b05c4705eb027b6aae"
+        }
+      },
+      {
+        "id": "factory",
+        "master": {
+          "path": "src/games/andromedas-edge/art/factory-mini-v2.svg",
+          "blob": "17999370aa9f247e534196c8aa6430b2720523a6"
+        },
+        "currentRelief": {
+          "path": "src/games/andromedas-edge/art/factory-relief-v1.svg",
+          "blob": "11c2c0cffead46732bba2f558b6d00c04a8d5a8c"
+        }
+      },
+      {
+        "id": "spaceport",
+        "master": {
+          "path": "src/games/andromedas-edge/art/spaceport-mini-v2.svg",
+          "blob": "880e4559b0f4c431552b8dd6094f2ecb134eda84"
+        },
+        "currentRelief": {
+          "path": "src/games/andromedas-edge/art/spaceport-relief-v1.svg",
+          "blob": "9afda845907d860293ba61c542a3405e0bf4804d"
+        }
+      },
+      {
+        "id": "city",
+        "master": {
+          "path": "src/games/andromedas-edge/art/city-mini-v2.svg",
+          "blob": "abc72d944f212e870e5dce67089fb3ebbd5e3315"
+        },
+        "currentRelief": {
+          "path": "src/games/andromedas-edge/art/city-relief-v1.svg",
+          "blob": "77ea72f72e1ba9ae0ec3474d0dc0800ec4a46820"
+        }
+      },
+      {
+        "id": "obelisk",
+        "master": {
+          "path": "src/games/andromedas-edge/art/obelisk-mini-v2.svg",
+          "blob": "6effc94010b6bdb42c12941af268dea12705ee21"
+        },
+        "currentRelief": {
+          "path": "src/games/andromedas-edge/art/obelisk-relief-v1.svg",
+          "blob": "bca15152d5e91e7368a3792757668bda5e637679"
+        }
+      }
+    ],
+    "runtime": "unchanged",
+    "implementation": "source baseline recorded; source-preserving 3D conversion not yet performed"
+  }
+}

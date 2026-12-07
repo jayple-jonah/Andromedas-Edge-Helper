@@ -1,0 +1,256 @@
+{
+  "browser": "158.0.8127.88",
+  "method": "Existing approved SVG and PBR65 baker at native target width; 640px reproduction, downsample comparison; candidate only",
+  "targets": {
+    "mortality-sphere": 1024,
+    "galactic-kraken": 896,
+    "void-drake": 768
+  },
+  "results": [
+    {
+      "reproduction": {
+        "changed": 230,
+        "max": 1,
+        "alphaMae": 0,
+        "alphaMax": 0,
+        "maskIoU": 1,
+        "rgbMae": 2.6762154032253747e-06,
+        "largeRgbFraction": 0,
+        "opaqueOverlap": 124554
+      },
+      "downsample": {
+        "changed": 139978,
+        "max": 255,
+        "alphaMae": 0.2490380859375,
+        "alphaMax": 91,
+        "maskIoU": 0.9983230361871138,
+        "rgbMae": 2.6486537410736157,
+        "largeRgbFraction": 0.0008317384949570807,
+        "opaqueOverlap": 123837
+      },
+      "baselineInfo": {
+        "id": "mortality-sphere",
+        "width": 640,
+        "height": 640,
+        "sourcePaths": 39,
+        "triangles": 32768,
+        "projectionError": 1.1102230246251565e-16,
+        "alphaDiff": 0,
+        "protectedDiff": 0,
+        "changed": 111762,
+        "meanDelta": 15.711333011220272,
+        "protectedCount": 10349,
+        "protectedChanged": 0,
+        "alphaChanged": 0,
+        "shadeRange": [
+          0.52,
+          1.1667884141853693
+        ]
+      },
+      "info": {
+        "id": "mortality-sphere",
+        "width": 1024,
+        "height": 1024,
+        "sourcePaths": 39,
+        "triangles": 32768,
+        "projectionError": 1.1102230246251565e-16,
+        "alphaDiff": 0,
+        "protectedDiff": 0,
+        "changed": 286406,
+        "meanDelta": 15.603231077561224,
+        "protectedCount": 26598,
+        "protectedChanged": 0,
+        "alphaChanged": 0,
+        "shadeRange": [
+          0.52,
+          1.1663898039051126
+        ]
+      },
+      "elapsed": 1885.6999999999534,
+      "id": "mortality-sphere",
+      "asset": "raider-mortality-sphere",
+      "sourceBlob": "4756aea8f62517ee35763a000ae518ef12258e2f",
+      "approvedBlob": "6d9546241522c14fdf285cdbb9a569022f372544",
+      "candidateBlob": "99aa7de5bd482f7ff576e72c2a2dd2ae1b2c9caf",
+      "candidateFile": "mortality-sphere-source-pbr65-hi-candidate.png",
+      "candidateBytes": 912869,
+      "spec": {
+        "id": "mortality-sphere",
+        "kind": "raider",
+        "W": 75,
+        "H": 75,
+        "D": 60,
+        "w": 108.10810810810811,
+        "h": 108.10810810810811
+      },
+      "baselinePass": true,
+      "similarityPass": true,
+      "preservationPass": true,
+      "numericalCandidatePass": true
+    },
+    {
+      "reproduction": {
+        "changed": 733,
+        "max": 1,
+        "alphaMae": 0,
+        "alphaMax": 0,
+        "maskIoU": 1,
+        "rgbMae": 0,
+        "largeRgbFraction": 0,
+        "opaqueOverlap": 97814
+      },
+      "downsample": {
+        "changed": 109118,
+        "max": 255,
+        "alphaMae": 0.2210400390625,
+        "alphaMax": 82,
+        "maskIoU": 0.9970512681356055,
+        "rgbMae": 2.097533106862212,
+        "largeRgbFraction": 0.0004515738374539446,
+        "opaqueOverlap": 97437
+      },
+      "baselineInfo": {
+        "id": "galactic-kraken",
+        "width": 640,
+        "height": 640,
+        "sourcePaths": 26,
+        "triangles": 32768,
+        "projectionError": 1.1102230246251565e-16,
+        "alphaDiff": 0,
+        "protectedDiff": 0,
+        "changed": 49602,
+        "meanDelta": 14.898633119632272,
+        "protectedCount": 4584,
+        "protectedChanged": 0,
+        "alphaChanged": 0,
+        "shadeRange": [
+          0.52,
+          1.1614934331241658
+        ]
+      },
+      "info": {
+        "id": "galactic-kraken",
+        "width": 896,
+        "height": 896,
+        "sourcePaths": 26,
+        "triangles": 32768,
+        "projectionError": 1.1102230246251565e-16,
+        "alphaDiff": 0,
+        "protectedDiff": 0,
+        "changed": 97260,
+        "meanDelta": 14.732973473164714,
+        "protectedCount": 8983,
+        "protectedChanged": 0,
+        "alphaChanged": 0,
+        "shadeRange": [
+          0.52,
+          1.1629346561957925
+        ]
+      },
+      "elapsed": 1235.5999999999767,
+      "id": "galactic-kraken",
+      "asset": "raider-galactic-kraken",
+      "sourceBlob": "d536676df9d7787b94d55de0225d19e2945f0198",
+      "approvedBlob": "d46bada98636e638b41be3ef0210d95f4b9c1542",
+      "candidateBlob": "1169e550dfd405ecec4fc33803c420ad365950f9",
+      "candidateFile": "galactic-kraken-source-pbr65-hi-candidate.png",
+      "candidateBytes": 573701,
+      "spec": {
+        "id": "galactic-kraken",
+        "kind": "raider",
+        "W": 49,
+        "H": 64,
+        "D": 53,
+        "w": 88.95612708018155,
+        "h": 88.95612708018155
+      },
+      "baselinePass": true,
+      "similarityPass": true,
+      "preservationPass": true,
+      "numericalCandidatePass": true
+    },
+    {
+      "reproduction": {
+        "changed": 216,
+        "max": 1,
+        "alphaMae": 0,
+        "alphaMax": 0,
+        "maskIoU": 1,
+        "rgbMae": 0,
+        "largeRgbFraction": 0,
+        "opaqueOverlap": 54684
+      },
+      "downsample": {
+        "changed": 74096,
+        "max": 255,
+        "alphaMae": 0.21850341796875,
+        "alphaMax": 58,
+        "maskIoU": 0.9971977401129943,
+        "rgbMae": 4.191502493457759,
+        "largeRgbFraction": 0.003573544660050363,
+        "opaqueOverlap": 54008
+      },
+      "baselineInfo": {
+        "id": "void-drake",
+        "width": 640,
+        "height": 640,
+        "sourcePaths": 43,
+        "triangles": 32768,
+        "projectionError": 1.1102230246251565e-16,
+        "alphaDiff": 0,
+        "protectedDiff": 0,
+        "changed": 50778,
+        "meanDelta": 14.344164795777699,
+        "protectedCount": 3035,
+        "protectedChanged": 0,
+        "alphaChanged": 0,
+        "shadeRange": [
+          0.52,
+          1.161966019089434
+        ]
+      },
+      "info": {
+        "id": "void-drake",
+        "width": 768,
+        "height": 768,
+        "sourcePaths": 43,
+        "triangles": 32768,
+        "projectionError": 1.1102230246251565e-16,
+        "alphaDiff": 0,
+        "protectedDiff": 0,
+        "changed": 73274,
+        "meanDelta": 14.765250975789503,
+        "protectedCount": 4381,
+        "protectedChanged": 0,
+        "alphaChanged": 0,
+        "shadeRange": [
+          0.52,
+          1.1647854396295936
+        ]
+      },
+      "elapsed": 1105.2999999999884,
+      "id": "void-drake",
+      "asset": "raider-void-drake",
+      "sourceBlob": "8904c8450ee7ee9fd0aaa3f3798019ac3a83df74",
+      "approvedBlob": "a58a5a156bd8b036caeb83076228a5b5892316e4",
+      "candidateBlob": "18ef45ff5a0b4c6809c8d5b69447b361aac244a6",
+      "candidateFile": "void-drake-source-pbr65-hi-candidate.png",
+      "candidateBytes": 302241,
+      "spec": {
+        "id": "void-drake",
+        "kind": "raider",
+        "W": 60,
+        "H": 52,
+        "D": 56,
+        "w": 83.23699421965318,
+        "h": 83.23699421965318
+      },
+      "baselinePass": true,
+      "similarityPass": true,
+      "preservationPass": true,
+      "numericalCandidatePass": true
+    }
+  ],
+  "runtimeConnected": false,
+  "visualAcceptance": false
+}

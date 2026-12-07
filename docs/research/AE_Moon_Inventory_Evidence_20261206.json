@@ -1,0 +1,29 @@
+{
+  "schema": "ae-moon-inventory-v1",
+  "edition": "base",
+  "medium": "wood",
+  "tokens": [],
+  "status": "blocked-incomplete-physical-inventory",
+  "sourceNotes": [
+    {
+      "source": "https://www.rulespal.com/andromedas-edge/rulebook",
+      "claim": "45 planetary and 6 orphaned nebula moons; three matching moons per planet; six nebula moons placed individually"
+    },
+    {
+      "source": "https://boardgamegeek.com/thread/3383081/andromedas-edge-all-in-component-list",
+      "claim": "secondary source: 9 per planetary color; cardboard and wood alternative sets; all-in Ancient Nebula moons separate",
+      "access": "search excerpt; page body unavailable"
+    },
+    {
+      "source": "https://images.crowdgames.ru/images/products/1/3185/2899717233/10.webp",
+      "claim": "product photograph inspected via image result; multiple overlapping tokens and additional visible printed combinations; cannot establish individual counts or final edition",
+      "access": "visual partial"
+    }
+  ],
+  "referenceCatalog": "src/games/andromedas-edge/art/moon-reference-catalog.mjs",
+  "limitations": [
+    "No physically enumerated complete set; no individual IDs or reward counts asserted.",
+    "9 observed front examples plus 6 backs are candidates, not 15 verified physical instances.",
+    "Expansion moons not included; cardboard and wood never counted together."
+  ]
+}

@@ -1,0 +1,1083 @@
+{
+  "browser": "158.0.8127.88",
+  "assetCount": 19,
+  "sourceBytes": 8383132,
+  "selectedBytes": 6631116,
+  "results": [
+    {
+      "asset": "raider-vorticon-striker",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          3.8000000000029104,
+          3,
+          4.2000000000116415,
+          4.400000000008731
+        ],
+        "webp": [
+          2.3999999999941792,
+          2.400000000008731,
+          2.5,
+          2.3999999999941792
+        ]
+      }
+    },
+    {
+      "asset": "raider-slasher",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          3.1999999999970896,
+          2.8000000000029104,
+          3.099999999991269,
+          3.2999999999883585
+        ],
+        "webp": [
+          2.3999999999941792,
+          2.400000000008731,
+          2.3000000000029104,
+          2.6000000000058208
+        ]
+      }
+    },
+    {
+      "asset": "raider-hornet",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          3.099999999991269,
+          2.6000000000058208,
+          2.6999999999970896,
+          2.6999999999970896
+        ],
+        "webp": [
+          2.3000000000029104,
+          2.1999999999970896,
+          2.3000000000029104,
+          2.1999999999970896
+        ]
+      }
+    },
+    {
+      "asset": "raider-ancient-brain",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          3.6999999999970896,
+          3.3999999999941792,
+          3.5,
+          3.3000000000029104
+        ],
+        "webp": [
+          3.1000000000058208,
+          3,
+          3,
+          2.8999999999941792
+        ]
+      }
+    },
+    {
+      "asset": "raider-chupa-vampra",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          4.100000000005821,
+          3.7999999999883585,
+          3.8000000000029104,
+          3.6000000000058208
+        ],
+        "webp": [
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "asset": "raider-korrugan-smugglers",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          3.2999999999883585,
+          3,
+          3,
+          3
+        ],
+        "webp": [
+          2.6999999999970896,
+          2.5,
+          2.599999999991269,
+          2.6000000000058208
+        ]
+      }
+    },
+    {
+      "asset": "raider-perilon-rifler",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          4.80000000000291,
+          3.3000000000029104,
+          3.3000000000029104,
+          3.1999999999970896
+        ],
+        "webp": [
+          2.8000000000029104,
+          2.6999999999970896,
+          2.7999999999883585,
+          2.7000000000116415
+        ]
+      }
+    },
+    {
+      "asset": "raider-saucerian",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 574,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 287,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 144,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          6.600000000005821,
+          4.5,
+          4.5,
+          4.5
+        ],
+        "webp": [
+          4,
+          3.6999999999970896,
+          3.8000000000029104,
+          3.7000000000116415
+        ]
+      }
+    },
+    {
+      "asset": "raider-ice-pirates",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          3.5,
+          3.099999999991269,
+          3.099999999991269,
+          3
+        ],
+        "webp": [
+          2.900000000008731,
+          2.900000000008731,
+          2.8000000000029104,
+          2.6999999999970896
+        ]
+      }
+    },
+    {
+      "asset": "raider-galactic-kraken",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          3.6999999999970896,
+          3.1999999999970896,
+          3.3000000000029104,
+          3.3000000000029104
+        ],
+        "webp": [
+          3.400000000008731,
+          3.2000000000116415,
+          3.099999999991269,
+          3
+        ]
+      }
+    },
+    {
+      "asset": "raider-void-drake",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          2.8999999999941792,
+          2.6999999999970896,
+          2.6999999999970896,
+          2.5
+        ],
+        "webp": [
+          2.3000000000029104,
+          2.1999999999970896,
+          2.3000000000029104,
+          2.1999999999970896
+        ]
+      }
+    },
+    {
+      "asset": "raider-hive",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          6,
+          4.30000000000291,
+          4.19999999999709,
+          4.30000000000291
+        ],
+        "webp": [
+          3.6000000000058208,
+          3.3000000000029104,
+          3.2000000000116415,
+          3.3000000000029104
+        ]
+      }
+    },
+    {
+      "asset": "raider-ion-storm",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          3.3000000000029104,
+          2.8999999999941792,
+          2.8999999999941792,
+          3
+        ],
+        "webp": [
+          2.3999999999941792,
+          2.3999999999941792,
+          2.3999999999941792,
+          2.3999999999941792
+        ]
+      }
+    },
+    {
+      "asset": "raider-mortality-sphere",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 640,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 320,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 160,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          3.8999999999941792,
+          3.6000000000058208,
+          3.5,
+          3.5
+        ],
+        "webp": [
+          2.8000000000029104,
+          2.8000000000029104,
+          2.6999999999970896,
+          2.6999999999970896
+        ]
+      }
+    },
+    {
+      "asset": "development-observatory",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 851,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 426,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 213,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          9.5,
+          7.19999999999709,
+          7.19999999999709,
+          7.19999999999709
+        ],
+        "webp": [
+          5.400000000008731,
+          5.2999999999883585,
+          5.2999999999883585,
+          5.400000000008731
+        ]
+      }
+    },
+    {
+      "asset": "development-factory",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 788,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 394,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 197,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          6.80000000000291,
+          6.30000000000291,
+          6.30000000000291,
+          6.30000000000291
+        ],
+        "webp": [
+          5.2000000000116415,
+          5.2000000000116415,
+          5.30000000000291,
+          5.2000000000116415
+        ]
+      }
+    },
+    {
+      "asset": "development-spaceport",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 953,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 477,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 238,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          10,
+          7.19999999999709,
+          7,
+          7.2000000000116415
+        ],
+        "webp": [
+          5.30000000000291,
+          14.69999999999709,
+          5.400000000008731,
+          5.30000000000291
+        ]
+      }
+    },
+    {
+      "asset": "development-city",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 912,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 456,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 228,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          7.19999999999709,
+          7.5,
+          6.69999999999709,
+          6.69999999999709
+        ],
+        "webp": [
+          5.80000000000291,
+          5.600000000005821,
+          5.69999999999709,
+          5.5
+        ]
+      }
+    },
+    {
+      "asset": "development-obelisk",
+      "pixels": [
+        {
+          "w": 640,
+          "h": 1049,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 320,
+          "h": 525,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        },
+        {
+          "w": 160,
+          "h": 262,
+          "max": 0,
+          "changed": 0,
+          "ratio": 0
+        }
+      ],
+      "probes": {},
+      "decodeMs": {
+        "png": [
+          6.600000000005821,
+          6.2999999999883585,
+          6.399999999994179,
+          6.30000000000291
+        ],
+        "webp": [
+          4.80000000000291,
+          4.69999999999709,
+          4.899999999994179,
+          4.69999999999709
+        ]
+      }
+    }
+  ],
+  "rejected": [],
+  "method": "Chromium ImageBitmap + Canvas, native/half/quarter; four encoded-Blob decode timings per format, not network or phone.",
+  "candidateReport": {
+    "sourceBytes": 8383132,
+    "selectedBytes": 6631116,
+    "items": [
+      {
+        "asset": "raider-vorticon-striker",
+        "sourceFile": "vorticon-striker-source-pbr65-v1.png",
+        "sourceBlob": "8848dbdf7964eafff08da00dfe1df7722a7f39e4",
+        "sourceBytes": 261899,
+        "candidateBytes": 211921,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "vorticon-striker-source-pbr65-v1-opt.png",
+        "candidateBlob": "72590fccb9c0eaf959872fd1b575ffb5d6f85ab5"
+      },
+      {
+        "asset": "raider-slasher",
+        "sourceFile": "slasher-source-pbr65-v1.png",
+        "sourceBlob": "e11d2cdca3edf3bf6b6575b6023140e51c0cd28f",
+        "sourceBytes": 265355,
+        "candidateBytes": 207372,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "slasher-source-pbr65-v1-opt.png",
+        "candidateBlob": "890951547f253e1f12c74be0fdf46bfe735c9644"
+      },
+      {
+        "asset": "raider-hornet",
+        "sourceFile": "hornet-source-pbr65-v1.png",
+        "sourceBlob": "763cd8852c3865fabceb7c8ffd14b0312765e340",
+        "sourceBytes": 234401,
+        "candidateBytes": 197754,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "hornet-source-pbr65-v1-opt.png",
+        "candidateBlob": "2c636dec9a48bda676926666bb771a1225bf1a71"
+      },
+      {
+        "asset": "raider-ancient-brain",
+        "sourceFile": "ancient-brain-source-pbr65-v1.png",
+        "sourceBlob": "5f1104cc3b6d05733eda63479925bfe02de1d1cd",
+        "sourceBytes": 365459,
+        "candidateBytes": 308739,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "ancient-brain-source-pbr65-v1-opt.png",
+        "candidateBlob": "063473c97bf8de791f29e836437187a0d61be4ba"
+      },
+      {
+        "asset": "raider-chupa-vampra",
+        "sourceFile": "chupa-vampra-source-pbr65-v1.png",
+        "sourceBlob": "0ac48cb350fb44b6dde16d740876a4012039ae6d",
+        "sourceBytes": 424820,
+        "candidateBytes": 333755,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "chupa-vampra-source-pbr65-v1-opt.png",
+        "candidateBlob": "b40573cd01a10210fe79a6923856de4a49c73202"
+      },
+      {
+        "asset": "raider-korrugan-smugglers",
+        "sourceFile": "korrugan-smugglers-source-pbr65-v1.png",
+        "sourceBlob": "15beae8b8eb4cde7c704ab82c622940b18861759",
+        "sourceBytes": 305593,
+        "candidateBytes": 244011,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "korrugan-smugglers-source-pbr65-v1-opt.png",
+        "candidateBlob": "225bac79e22c2a61b0bb3a47d8e9f1404e649576"
+      },
+      {
+        "asset": "raider-perilon-rifler",
+        "sourceFile": "perilon-rifler-source-pbr65-v1.png",
+        "sourceBlob": "d458d13c66181197f5c112d79c490b384796f04d",
+        "sourceBytes": 297562,
+        "candidateBytes": 245743,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "perilon-rifler-source-pbr65-v1-opt.png",
+        "candidateBlob": "75b2d579d66ebf2ebaa75fa163398880f2ef9a0a"
+      },
+      {
+        "asset": "raider-saucerian",
+        "sourceFile": "saucerian-source-pbr65-v1.png",
+        "sourceBlob": "de12231be44c787e0f24a19106e7506e7a7bdf36",
+        "sourceBytes": 599526,
+        "candidateBytes": 481979,
+        "width": 640,
+        "height": 574,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "saucerian-source-pbr65-v1-opt.png",
+        "candidateBlob": "57cbf8f26b56a5958eaf8f671c6ac3ded7c801e6"
+      },
+      {
+        "asset": "raider-ice-pirates",
+        "sourceFile": "ice-pirates-source-pbr65-v1.png",
+        "sourceBlob": "6829ccaa4eff9739567befa583e640baf9efaf9c",
+        "sourceBytes": 290918,
+        "candidateBytes": 234269,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "ice-pirates-source-pbr65-v1-opt.png",
+        "candidateBlob": "2eb59ebbc6f1d00ad15e0467baace85fc8c909fa"
+      },
+      {
+        "asset": "raider-galactic-kraken",
+        "sourceFile": "galactic-kraken-source-pbr65-v1.png",
+        "sourceBlob": "d46bada98636e638b41be3ef0210d95f4b9c1542",
+        "sourceBytes": 324311,
+        "candidateBytes": 258218,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "galactic-kraken-source-pbr65-v1-opt.png",
+        "candidateBlob": "320cac4bcb0ea384ce6f043972a0f1a72fca4759"
+      },
+      {
+        "asset": "raider-void-drake",
+        "sourceFile": "void-drake-source-pbr65-v1.png",
+        "sourceBlob": "a58a5a156bd8b036caeb83076228a5b5892316e4",
+        "sourceBytes": 220311,
+        "candidateBytes": 180154,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "void-drake-source-pbr65-v1-opt.png",
+        "candidateBlob": "022d44546d3d0b2b903e4afed125cb4bc38051d1"
+      },
+      {
+        "asset": "raider-hive",
+        "sourceFile": "hive-source-pbr65-v1.png",
+        "sourceBlob": "8d4ffb5fe8a6a9f4a718af8ea7a97ebed2a6987e",
+        "sourceBytes": 509671,
+        "candidateBytes": 419017,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "hive-source-pbr65-v1-opt.png",
+        "candidateBlob": "60010395e4c336447ccbc652508ffc23b8ec82fb"
+      },
+      {
+        "asset": "raider-ion-storm",
+        "sourceFile": "ion-storm-source-pbr65-v1.png",
+        "sourceBlob": "eee19ea8c99f3c6912b56e23052f44dc447baef1",
+        "sourceBytes": 275707,
+        "candidateBytes": 218927,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "ion-storm-source-pbr65-v1-opt.png",
+        "candidateBlob": "aeaba99a857e280b20bcd5a884040450eeac25f7"
+      },
+      {
+        "asset": "raider-mortality-sphere",
+        "sourceFile": "mortality-sphere-source-pbr65-v1.png",
+        "sourceBlob": "6d9546241522c14fdf285cdbb9a569022f372544",
+        "sourceBytes": 396327,
+        "candidateBytes": 313171,
+        "width": 640,
+        "height": 640,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "mortality-sphere-source-pbr65-v1-opt.png",
+        "candidateBlob": "7d28ab1ddea60786194defc6a61c8f5b9135a6b9"
+      },
+      {
+        "asset": "development-observatory",
+        "sourceFile": "observatory-source-pbr65-v1.png",
+        "sourceBlob": "40ff3be6c9b190a8aa34ede926b46e207a224e1f",
+        "sourceBytes": 799357,
+        "candidateBytes": 595971,
+        "width": 640,
+        "height": 851,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "observatory-source-pbr65-v1-opt.png",
+        "candidateBlob": "0eb653555c71c0bf37936efa1d15f9ac1e7effbc"
+      },
+      {
+        "asset": "development-factory",
+        "sourceFile": "factory-source-pbr65-v1.png",
+        "sourceBlob": "310cd3b47c37c461775ab4a1828a4983f5977c63",
+        "sourceBytes": 694921,
+        "candidateBytes": 535415,
+        "width": 640,
+        "height": 788,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "factory-source-pbr65-v1-opt.png",
+        "candidateBlob": "c7345a37a532b53a3f20e821eb7d5eb18f91da5f"
+      },
+      {
+        "asset": "development-spaceport",
+        "sourceFile": "spaceport-source-pbr65-v1.png",
+        "sourceBlob": "adef971fe8cafc78c6124556416f703c3fe52ddc",
+        "sourceBytes": 768024,
+        "candidateBytes": 582459,
+        "width": 640,
+        "height": 953,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "spaceport-source-pbr65-v1-opt.png",
+        "candidateBlob": "11279e16f2ee9a514a91abebe3994b01adbc0f95"
+      },
+      {
+        "asset": "development-city",
+        "sourceFile": "city-source-pbr65-v1.png",
+        "sourceBlob": "e6895243dc4eacfd6229959b8a230a288aabaa43",
+        "sourceBytes": 728647,
+        "candidateBytes": 567643,
+        "width": 640,
+        "height": 912,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "city-source-pbr65-v1-opt.png",
+        "candidateBlob": "4b72b8987ced81a62fd656c62597bd6d2746152a"
+      },
+      {
+        "asset": "development-obelisk",
+        "sourceFile": "obelisk-source-pbr65-v1.png",
+        "sourceBlob": "335d43a2d26a048a3d0fac217f12b1f1db1c42ad",
+        "sourceBytes": 620323,
+        "candidateBytes": 494598,
+        "width": 640,
+        "height": 1049,
+        "rgbaExact": true,
+        "nonIdatExact": true,
+        "mode": "pillow-filter-zlib9",
+        "accepted": true,
+        "candidateFile": "obelisk-source-pbr65-v1-opt.png",
+        "candidateBlob": "d4db295d4d80cbf519447a99babd4ccaa2f89c30"
+      }
+    ],
+    "runtimeConnected": false,
+    "savedBytes": 1752016
+  },
+  "runtimeConnected": false
+}

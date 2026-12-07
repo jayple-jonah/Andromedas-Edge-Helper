@@ -1,0 +1,31 @@
+{
+  "head": "7263a6a1c601fd3249207717107092b1a028d1c1",
+  "game": "andromedas-edge",
+  "items": [
+    {
+      "id": "player-purple-dice-v2",
+      "status": "candidate",
+      "asset": {
+        "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+        "blob": "61ce2bc8d42df2ba85241f5e226ec444c9fbd5ac"
+      },
+      "source": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29 ; https://imgcdn.gamefound.com/richtextimage/richtext/3b8d61a6-1e47-48a1-922a-996c0c6c9b22.jpg",
+      "changedFeatures": "기존 주사위의 각진 큐브에서 둥근 54면 패치, 보라색 진주광택 면별 재질, 흰 점과 음영 테두리 구현. 회전/결과/트레이 좌표/약탈자 경로 유지.",
+      "technologies": "dice 프로필, 기존 국소 3D 투영 및 2D Canvas 다면 패치; G01/G11 계열, 65도 기존 좌표 유지.",
+      "checks": {
+        "silhouette": "not-run",
+        "structure": "not-run",
+        "material": "not-run",
+        "printing": "not-run",
+        "readability": "not-run",
+        "placement": "not-run"
+      },
+      "rules": "not-run",
+      "regression": "not-run",
+      "deviceReview": "pending",
+      "defects": [
+        "실물 직접 실측·전체 면 방향 및 색상 대조 미완료; 현재 렌더 실제 육안 확인과 전체 앱/실기기 검수 미완료."
+      ]
+    }
+  ]
+}

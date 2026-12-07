@@ -1,0 +1,449 @@
+{
+  "head": "7f8df78fbba98004be9d19323482c39add5a2b36",
+  "status": "candidate",
+  "trace": {
+    "schema": "source-trace-v2",
+    "status": "candidate",
+    "sources": [
+      {
+        "id": "xref-27",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref27",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 파란 표면의 큰 중앙 분화구와 아래 짙은 남색, 주변 밝은 능선",
+        "access": "direct"
+      },
+      {
+        "id": "xref-28",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref28",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 황갈색 상부와 짙은 갈색 하부, 중앙 함몰부",
+        "access": "direct"
+      },
+      {
+        "id": "xref-29",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref29",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 밝은 녹색 상부와 짙은 청록 하부, 중앙 분화구",
+        "access": "direct"
+      },
+      {
+        "id": "xref-30",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref30",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 붉은 표면과 상단 황색/주황 능선, 검붉은 함몰",
+        "access": "direct"
+      },
+      {
+        "id": "xref-31",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref31",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 밝은 노란 상부와 황갈색 하부, 큰 중앙 분화구 및 작은 함몰",
+        "access": "direct"
+      },
+      {
+        "id": "xref-162",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref162",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 청회색과 녹색의 섞인 표면, 중앙 원형 함몰",
+        "access": "direct"
+      },
+      {
+        "id": "xref-32",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref32",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 파란 바탕 중앙의 적색 직사각 카드·밝은 중앙 심볼",
+        "access": "direct"
+      },
+      {
+        "id": "xref-33",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref33",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 파란 바탕 위 왼쪽 위 분홍 1별점과 오른쪽 아래 얼음",
+        "access": "direct"
+      },
+      {
+        "id": "xref-34",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref34",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 갈색 위 좌상 녹색 번개, 우하 금속 자원, 흰색 대각선",
+        "access": "direct"
+      },
+      {
+        "id": "xref-35",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref35",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 초록 위 흰색 교차 공구 2개",
+        "access": "direct"
+      },
+      {
+        "id": "xref-36",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref36",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 빨강 위 좌상 회색 돌, 우하 녹색 번개, 흰색 대각선",
+        "access": "direct"
+      },
+      {
+        "id": "xref-37",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref37",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 노란 바탕에 겹친 얼음과 금속 자원",
+        "access": "direct"
+      },
+      {
+        "id": "xref-38",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref38",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 노랑 중앙에 어두운 다각형 돌과 밝은 테두리",
+        "access": "direct"
+      },
+      {
+        "id": "xref-163",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref163",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 성운 바탕 위 서로 겹친 녹색 번개 두 개",
+        "access": "direct"
+      },
+      {
+        "id": "xref-164",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref164",
+        "view": "직접 추출/CMYK→RGB 변환된 원본 그림: 성운 위 분홍 1별점과 적색 카드 겹침",
+        "access": "direct"
+      },
+      {
+        "id": "wood",
+        "role": "photo",
+        "reference": "https://shopus.cardboardalchemy.com/cdn/shop/files/AE_shop_moons_mainU.jpg?v=1742787863 ; https://imgcdn.gamefound.com/richtextimage/richtext/d5e7793d-a353-4d1e-947e-b02efb136c16.png",
+        "view": "공식 제품 사진/캠페인 이미지의 양면 인쇄 원형 목재 원판, 옆면 색.",
+        "access": "direct"
+      },
+      {
+        "id": "setup",
+        "role": "rule-print",
+        "reference": "AE_rulebook_main_final_part1.pdf p5 xrefs477–492,373; p4/5 module 34.7142334pt =45mm; setup xref489 image width17.7486267pt, mask width54/74 at alpha>=128",
+        "view": "직접 PDF 원본 배치/mask: 16.79mm 인쇄 예시 지름. 목재 실물 치수 아님.",
+        "access": "direct"
+      },
+      {
+        "id": "size-community",
+        "role": "measurement",
+        "reference": "https://boardgamegeek.com/thread/3492542/moon-tokens-size",
+        "view": "검색 발췌 지름 18±1mm, 본문 재열기 실패; 목재 두께 확인되지 않음.",
+        "access": "approximate"
+      }
+    ],
+    "assets": [
+      {
+        "path": "scripts/build-moon-art.mjs",
+        "blob": "593b94f97790ac165c4a6a4cb0e11ecfe3f4e718"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+        "blob": "bedaaea703d1a66a476c1fec47eb38a3937a982c"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/moon-reference-catalog.mjs",
+        "blob": "c2bcca8e32be4d356ea126e44aab429ce15f8dc7"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/moon-scale.mjs",
+        "blob": "cfc262a1de498e46c7704265d8f8d94d7d82eac5"
+      },
+      {
+        "path": "src/games/andromedas-edge/physical-table.mjs",
+        "blob": "b39f490c052cf29f512df477894aa56f9cb9cd76"
+      },
+      {
+        "path": "src/games/andromedas-edge/table.html",
+        "blob": "432e6826bf1eff9f6bd6a931823a5cab0b1aa4b8"
+      }
+    ],
+    "features": [
+      {
+        "id": "face-27",
+        "label": "파랑 뒷면",
+        "kind": "pattern",
+        "sourceId": "xref-27",
+        "certainty": "observed",
+        "observation": "파란 표면의 큰 중앙 분화구와 아래 짙은 남색, 주변 밝은 능선",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-blue-back\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-28",
+        "label": "갈색 뒷면",
+        "kind": "pattern",
+        "sourceId": "xref-28",
+        "certainty": "observed",
+        "observation": "황갈색 상부와 짙은 갈색 하부, 중앙 함몰부",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-brown-back\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-29",
+        "label": "초록 뒷면",
+        "kind": "pattern",
+        "sourceId": "xref-29",
+        "certainty": "observed",
+        "observation": "밝은 녹색 상부와 짙은 청록 하부, 중앙 분화구",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-green-back\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-30",
+        "label": "빨강 뒷면",
+        "kind": "pattern",
+        "sourceId": "xref-30",
+        "certainty": "observed",
+        "observation": "붉은 표면과 상단 황색/주황 능선, 검붉은 함몰",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-red-back\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-31",
+        "label": "노랑 뒷면",
+        "kind": "pattern",
+        "sourceId": "xref-31",
+        "certainty": "observed",
+        "observation": "밝은 노란 상부와 황갈색 하부, 큰 중앙 분화구 및 작은 함몰",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-yellow-back\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-162",
+        "label": "성운 뒷면",
+        "kind": "pattern",
+        "sourceId": "xref-162",
+        "certainty": "observed",
+        "observation": "청회색과 녹색의 섞인 표면, 중앙 원형 함몰",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-nebula-back\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-32",
+        "label": "전술 카드",
+        "kind": "printing",
+        "sourceId": "xref-32",
+        "certainty": "observed",
+        "observation": "파란 바탕 중앙의 적색 직사각 카드·밝은 중앙 심볼",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-blue-tactics\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-33",
+        "label": "1점과 얼음",
+        "kind": "printing",
+        "sourceId": "xref-33",
+        "certainty": "observed",
+        "observation": "파란 바탕 위 왼쪽 위 분홍 1별점과 오른쪽 아래 얼음",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-blue-vp-ice\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-34",
+        "label": "에너지 / 티타늄",
+        "kind": "printing",
+        "sourceId": "xref-34",
+        "certainty": "observed",
+        "observation": "갈색 위 좌상 녹색 번개, 우하 금속 자원, 흰색 대각선",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-brown-energy-titanium\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-35",
+        "label": "교차 도구",
+        "kind": "printing",
+        "sourceId": "xref-35",
+        "certainty": "observed",
+        "observation": "초록 위 흰색 교차 공구 2개",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-green-repair\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-36",
+        "label": "나노카본 / 에너지",
+        "kind": "printing",
+        "sourceId": "xref-36",
+        "certainty": "observed",
+        "observation": "빨강 위 좌상 회색 돌, 우하 녹색 번개, 흰색 대각선",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-red-nanocarbon-energy\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-37",
+        "label": "얼음과 티타늄",
+        "kind": "printing",
+        "sourceId": "xref-37",
+        "certainty": "observed",
+        "observation": "노란 바탕에 겹친 얼음과 금속 자원",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-yellow-ice-titanium\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-38",
+        "label": "나노카본",
+        "kind": "printing",
+        "sourceId": "xref-38",
+        "certainty": "observed",
+        "observation": "노랑 중앙에 어두운 다각형 돌과 밝은 테두리",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-yellow-nanocarbon\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-163",
+        "label": "에너지 2개 문양",
+        "kind": "printing",
+        "sourceId": "xref-163",
+        "certainty": "observed",
+        "observation": "성운 바탕 위 서로 겹친 녹색 번개 두 개",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-nebula-energy-pair\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "face-164",
+        "label": "1점과 전술 카드",
+        "kind": "printing",
+        "sourceId": "xref-164",
+        "certainty": "observed",
+        "observation": "성운 위 분홍 1별점과 적색 카드 겹침",
+        "mapping": "실제 원본 위치와 색/심볼 대응한 자체 벡터, 공통 분화구 구조 및 색상별 능선, 독립 보상 심볼. 세부 그림과 정확 색은 후보.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-nebula-vp-tactics\""
+          }
+        ],
+        "review": "not-run"
+      }
+    ],
+    "limits": [
+      "15개 원본 인쇄면 예시만 확보·제작, 51개 물리 토큰의 보상 분포·개별 수량 미확인. 규칙 판정 및 실제 인벤토리 미연결.",
+      "지름18mm·두께3mm 후보. 정확 목재판 실측·미세 인쇄/아이콘 색·형태의 일치 검수는 미완료.",
+      "단독 렌더 15개 직접 확인; 원본보다 단순한 인쇄 질감과 일부 심볼 모양 차이. 실제 판 축소 이미지에서는 성운 xref163 직접 확인, 나머지 실제 보드 캡처는 CI 자동 결과이며 직접 모든 캡처 육안 확인은 아님."
+    ]
+  },
+  "inventory": {
+    "planetary": 45,
+    "orphanedNebula": 6,
+    "referenceFaces": 15,
+    "reverseTypes": 6,
+    "frontExamples": 9,
+    "fullRewardDistributionVerified": false,
+    "gameplayInstancesAdded": 0
+  },
+  "memory": {
+    "baseDefaultAssets": 71,
+    "previewAssets": 73,
+    "additionalBaseRgbaBytes": 18048,
+    "defaultAdditionalDecodedBytes": 0,
+    "fixedDetailBytes": 521088,
+    "baseBudget": 33554432,
+    "totalBaseDetailBudget": 41943040,
+    "notes": "9 pairs, 2 faces only resident; new SVG encoded bytes 86748 vs prior 8646/after refinement larger; no physical FPS measurement."
+  },
+  "visualReview": {
+    "isolated": "All 15 actual Chromium SVG masters viewed in 3 sheets, compared against extracted official reference. Colors, feature placement, rewards and thin edge identifiable; fidelity remains candidate.",
+    "board": "Actual deployed preview xref163 direct downsampled canvas inspection; 9 selectable choices, 73/73, failed0, gpu-continuous. All nine PC and one mobile pair captures automated."
+  },
+  "ci": {
+    "run": 47605772289,
+    "job": 145943971018,
+    "status": "completed/success",
+    "head": "7f8df78fbba98004be9d19323482c39add5a2b36",
+    "boardCases": 10,
+    "allAssetsReady": true
+  },
+  "deployment": {
+    "status": "staging-success",
+    "id": "09fe8625-034c-4b10-bffa-a072fccd47ca",
+    "url": "https://09fe8625.bgh-lab.pages.dev/games/andromedas-edge/table.html?moonPreview=1",
+    "files": 181,
+    "missing": 0,
+    "livePreserved": "fd15ee6b-7d23-4086-8e55-043418a6cc7a",
+    "canonicalPreserved": "14589627-1f81-4e46-b7aa-7b5bf6ba3568"
+  }
+}

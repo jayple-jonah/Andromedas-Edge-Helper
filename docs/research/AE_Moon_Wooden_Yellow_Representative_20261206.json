@@ -1,0 +1,240 @@
+{
+  "head": "8924aeafcf391ad389528848958de89e33731deb",
+  "status": "candidate",
+  "trace": {
+    "schema": "source-trace-v2",
+    "status": "candidate",
+    "sources": [
+      {
+        "id": "official-back",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf SHA256 12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3 p3 xref31",
+        "view": "직접 PDF 원본 이미지 추출/CMYK RGB 변환 후 확대 관찰. 노란 뒷면, 밝은 위쪽·황갈색 아래쪽, 큰 분화구와 주변 작은 함몰부.",
+        "access": "direct",
+        "frame": [
+          137,
+          137
+        ]
+      },
+      {
+        "id": "official-front",
+        "role": "official-art",
+        "reference": "AE_rulebook_main_final_part1.pdf same SHA256 p3 xref38",
+        "view": "직접 PDF 원본 그림 확대. 노란 행성 위성 나노카본 앞면, 어두운 회색 돌과 밝은 외곽선.",
+        "access": "direct",
+        "frame": [
+          138,
+          136
+        ]
+      },
+      {
+        "id": "wood",
+        "role": "photo",
+        "reference": "https://shopus.cardboardalchemy.com/cdn/shop/files/AE_shop_moons_mainU.jpg?v=1742787863 ; https://imgcdn.gamefound.com/richtextimage/richtext/d5e7793d-a353-4d1e-947e-b02efb136c16.png",
+        "view": "공식 제품 사진/캠페인 이미지의 양면 인쇄 원형 목재 원판, 옆면 색.",
+        "access": "direct"
+      },
+      {
+        "id": "setup",
+        "role": "rule-print",
+        "reference": "AE_rulebook_main_final_part1.pdf p5 xrefs477–492,373; p4/5 module 34.7142334pt =45mm; setup xref489 image width17.7486267pt, mask width54/74 at alpha>=128",
+        "view": "직접 PDF 원본 배치/mask: 16.79mm 인쇄 예시 지름. 목재 실물 치수 아님.",
+        "access": "direct"
+      },
+      {
+        "id": "size-community",
+        "role": "measurement",
+        "reference": "https://boardgamegeek.com/thread/3492542/moon-tokens-size",
+        "view": "검색 발췌 지름 18±1mm, 본문 재열기 실패; 목재 두께 확인되지 않음.",
+        "access": "approximate"
+      }
+    ],
+    "assets": [
+      {
+        "path": "scripts/build-moon-art.mjs",
+        "blob": "8e5e2ac02904aef7930e521f5249610f41ff5e10"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/moon-scale.mjs",
+        "blob": "cfc262a1de498e46c7704265d8f8d94d7d82eac5"
+      },
+      {
+        "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+        "blob": "c368caeb347ab41960e263cd7dfb6145df957e35"
+      },
+      {
+        "path": "src/games/andromedas-edge/physical-table.mjs",
+        "blob": "9c965612d0348c3120f4e82c3efefcaab221f17f"
+      }
+    ],
+    "features": [
+      {
+        "id": "round-wood",
+        "label": "납작한 원형 목재",
+        "kind": "silhouette",
+        "sourceId": "wood",
+        "certainty": "observed",
+        "observation": "원판형 측면과 평면 인쇄, 구체가 아님",
+        "mapping": "65도 평면 타원과 양의 y쪽 가시 목재 옆면",
+        "targets": [
+          {
+            "path": "scripts/build-moon-art.mjs",
+            "marker": "data-part=\"wood-edge\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "yellow-back",
+        "label": "노란 행성 뒷면 분화구",
+        "kind": "pattern",
+        "sourceId": "official-back",
+        "certainty": "observed",
+        "observation": "밝은 상부, 황갈색 하부, 중앙 대형 함몰·오프셋 원형 분화구와 소형 함몰부",
+        "mapping": "원본의 큰 특징에 대응한 벡터 지형과 인쇄 질감. 원본 픽셀 재사용 없음. 정확한 잔문양은 미대조.",
+        "targets": [
+          {
+            "path": "scripts/build-moon-art.mjs",
+            "marker": "data-part=\"large-crater\""
+          },
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-yellow-back\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "nanocarbon",
+        "label": "나노카본 인쇄",
+        "kind": "printing",
+        "sourceId": "official-front",
+        "certainty": "observed",
+        "observation": "회색 다각형 돌과 검정/밝은 테두리",
+        "mapping": "실제 모양을 참조해 코드 패널 구성. 보상 의미 자동 적용 없음.",
+        "targets": [
+          {
+            "path": "scripts/build-moon-art.mjs",
+            "marker": "data-part=\"nanocarbon-print\""
+          },
+          {
+            "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+            "marker": "id=\"moon-yellow-nanocarbon\""
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "physical-scale",
+        "label": "위성 지름 후보",
+        "kind": "structure",
+        "sourceId": "setup",
+        "certainty": "approximate",
+        "observation": "공식 배치 그림에서 16.79mm 추정, 커뮤니티 약18mm",
+        "mapping": "18mm 지름, 두께3mm 가정, 고정 시점/공통 축척. 최종 목재 실측 필요.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/art/moon-scale.mjs",
+            "marker": "diameter:18,thickness:3"
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "board-reference",
+        "label": "양면 비교 모드",
+        "kind": "contact",
+        "sourceId": "wood",
+        "certainty": "approximate",
+        "observation": "원형 평면 토큰이 판 위에 놓임",
+        "mapping": "실제 판의 인쇄 지름/접지/공유 자산 사용. 두 면의 비교용 정적 표시이며 실제 2개 토큰 아님.",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/physical-table.mjs",
+            "marker": "moonSampleWorld()"
+          }
+        ],
+        "review": "not-run"
+      }
+    ],
+    "limits": [
+      "전체 51개(행성45, 기본 성운6) 인쇄 조합·개별 수량, 추가 선택 성운 위성의 확장판 구분은 아직 미확인.",
+      "실제 목재 두께·지름은 미실측. 대표 양면만 제작한 후보, 자동 판정/게임 인벤토리 미반영.",
+      "두 차례 실제 단독 렌더 직접 관찰: 1차 과도한 각진 지형을 수정하여 2차 실제 렌더 확인. 원본의 미세 문양과 색 차이는 남아 있음. 실제 판 확인 별도."
+    ]
+  },
+  "sourceInventory": {
+    "planetary": 45,
+    "orphanedNebula": 6,
+    "verifiedReferenceFaces": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      163,
+      164
+    ],
+    "verifiedReverse": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      162
+    ],
+    "implemented": {
+      "faces": 2,
+      "distinctPhysicalSamples": 1
+    },
+    "unmappedFullFaceInventory": true
+  },
+  "visualReview": {
+    "isolatedRender": {
+      "blob": "c368caeb347ab41960e263cd7dfb6145df957e35",
+      "observations": "정면/뒷면 실제 Chromium 코드 렌더를 직접 확인. 원형 납작한 목재 두께 및 인쇄 색/큰 분화구/나노카본 식별. 잔문양 미세 차이와 목재 두께 미실측으로 후보 유지."
+    },
+    "board": {
+      "stage": "fa314fe9-fa0e-45d4-9521-0b43c5d57cfd",
+      "url": "https://fa314fe9.bgh-lab.pages.dev/games/andromedas-edge/table.html?moonPreview=1",
+      "viewport": "1280x900 DPR1, observed 320x225 downsampled capture",
+      "observation": "직접 실제 캔버스 캡처를 열어 노란색 위성 앞뒷면과 위쪽 주사위 공급처 비교, 얇은 원형 표면/인쇄 보상 구분 확인. 후보 축척이며 실제 실측 아님.",
+      "assets": "73/73, failed0, gpu-continuous",
+      "disposition": "대표 모양만 검수, 전체 인쇄/목재 두께 확인 전 일괄 생산 및 실사용 주소 반영 보류"
+    }
+  },
+  "memory": {
+    "defaultAdditionalDecodedBytes": 0,
+    "previewAdditionalDecodedBytes": 18048,
+    "baseCeiling": 33554432,
+    "fixedDetailCeiling": 524288,
+    "totalBaseDetailCeiling": 41943040
+  },
+  "ci": {
+    "failedInitial": 47604999307,
+    "reason": "extra closing parenthesis in new candidate asset map; fixed before staging",
+    "successful": 47605148875,
+    "job": 145941956080,
+    "results": "completed/success, actual Chromium mobile/desktop; default inventory unchanged; candidate73/73 failed0",
+    "captures": [
+      {
+        "viewport": "390x844 DPR2",
+        "sha256": "fefc3567d70807c28a6fda05215b2b35fbea784b34c00333f0b4f3df87c20bae"
+      },
+      {
+        "viewport": "1280x900 DPR1",
+        "sha256": "c843461bc09a372f8785dfc83fc3f5d9bbb97fdd988bca0c18aa77807a54af20"
+      }
+    ]
+  },
+  "deployment": {
+    "status": "staging-success",
+    "manifest": 180,
+    "missing": 0,
+    "changedRuntime": 4,
+    "livePreserved": "fd15ee6b-7d23-4086-8e55-043418a6cc7a",
+    "canonicalPreserved": "14589627-1f81-4e46-b7aa-7b5bf6ba3568"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-05",
+  "implementationCommit": "1300c69f15d096dee2d1367d8389bed78370b907",
+  "deployment": {
+    "id": "18dc365d-a8f5-457b-b34e-720150204d81",
+    "url": "https://18dc365d.bgh-lab.pages.dev",
+    "alias": "https://physical-table.bgh-lab.pages.dev",
+    "status": "success",
+    "files": 84
+  },
+  "catalog": {
+    "types": 14,
+    "copies": 22,
+    "publishedDimensions": 12,
+    "provisional": [
+      "hive",
+      "hornet"
+    ],
+    "source": "https://imgcdn.gamefound.com/richtextimage/richtext/0557f64c-0e68-494e-b5c3-4d032e2bf2c4.jpg",
+    "hiveSource": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/26"
+  },
+  "verification": [
+    "22 distinct reserve IDs, 14 types, no pairwise reserve rectangle overlap",
+    "deployed Chromium 800x600 supply view rendered all 22 models",
+    "synthetic short pointer tap on saucerian opened correct B-class reference card with illustration, ruling, source and 48×21×48 mm"
+  ],
+  "limitations": [
+    "original card front numerical stats not verified; reference card uses existing helper ruling",
+    "remaining 13 miniature designs are candidates",
+    "mobile and complete regression checks not run",
+    "search navigation not verified; checkpoint migration implemented but not end-to-end tested",
+    "production canonical unchanged"
+  ]
+}

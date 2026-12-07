@@ -1,0 +1,112 @@
+{
+  "schema": "source-trace-v2",
+  "status": "candidate",
+  "sources": [
+    {
+      "id": "production-purple",
+      "role": "photo",
+      "reference": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29 ; https://imgcdn.gamefound.com/richtextimage/richtext/3b8d61a6-1e47-48a1-922a-996c0c6c9b22.jpg",
+      "view": "출판사 생산 견본 사진 검색 표시본(보라색 주사위 여섯 개). 직접 표시본 시각 관찰, 실물 실측·모든 면 각도 및 원본 파일 미확인.",
+      "access": "direct"
+    },
+    {
+      "id": "previous-code",
+      "role": "existing-code",
+      "reference": "658240ba7dc1cd6433690c30a6600e12fa9be4a6:src/games/andromedas-edge/dice-tray-presentation.mjs",
+      "view": "기존 결과 기반 회전/면 좌표 코드",
+      "access": "direct"
+    }
+  ],
+  "assets": [
+    {
+      "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+      "blob": "61ce2bc8d42df2ba85241f5e226ec444c9fbd5ac"
+    }
+  ],
+  "features": [
+    {
+      "id": "rounded-cube",
+      "label": "둥근 모서리 주사위",
+      "kind": "silhouette",
+      "sourceId": "production-purple",
+      "certainty": "observed",
+      "observation": "큐브의 모서리와 코너가 둥글고 중앙 면이 평평함",
+      "mapping": "각 면의 동일 좌표계에서 정규화 radius .24 및 여섯 평면, 가장자리 bevel patch. 반경은 미실측 후보.",
+      "targets": [
+        {
+          "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+          "marker": "const roundRadius=.24"
+        },
+        {
+          "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+          "marker": "export const playerDieMesh"
+        }
+      ],
+      "review": "not-run"
+    },
+    {
+      "id": "purple-resin",
+      "label": "보라색 진주광택 수지",
+      "kind": "material",
+      "sourceId": "production-purple",
+      "certainty": "observed",
+      "observation": "보라색 몸체 내부에 밝고 어두운 물결 반사와 광택",
+      "mapping": "표면 법선별 색조·면 국소 결정적 곡선과 반사. 정확 색상/무늬 위치 미확정.",
+      "targets": [
+        {
+          "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+          "marker": "function playerResin"
+        },
+        {
+          "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+          "marker": "ctx.bezierCurveTo"
+        }
+      ],
+      "review": "not-run"
+    },
+    {
+      "id": "white-pips",
+      "label": "흰색 주사위 눈",
+      "kind": "printing",
+      "sourceId": "production-purple",
+      "certainty": "observed",
+      "observation": "사진에 보이는 면은 흰 점",
+      "mapping": "기존 1~6 눈 좌표를 평면 내부에 배치하고 어두운 음영 테두리, 흰색 채움",
+      "targets": [
+        {
+          "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+          "marker": "ring(.119)"
+        },
+        {
+          "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+          "marker": "const pips="
+        }
+      ],
+      "review": "not-run"
+    },
+    {
+      "id": "result-protection",
+      "label": "기존 회전 및 결과 보존",
+      "kind": "structure",
+      "sourceId": "previous-code",
+      "certainty": "observed",
+      "observation": "결과 기반 회전, 약탈자 별도 표시",
+      "mapping": "dicePose/upwardFace 및 raider 기존 경로 유지",
+      "targets": [
+        {
+          "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+          "marker": "export function dicePose"
+        },
+        {
+          "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+          "marker": "else for(const f of visible)"
+        }
+      ],
+      "review": "not-run"
+    }
+  ],
+  "limits": [
+    "출판사 견본의 보라색 플레이어 주사위만 대상으로 함. 다른 색/약탈자 실물 재질 및 실측 미확인.",
+    "정확한 외곽 반경·면 배치의 실물 원본 확인과 직접 렌더 시각 대조, 전체 게임판 및 실기기 검수 미완료."
+  ]
+}
