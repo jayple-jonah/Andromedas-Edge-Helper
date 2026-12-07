@@ -1,5 +1,8 @@
 # 개발 작업 최우선 지침
 
+## 저장소 역할 확정 — 2026-12-08 사용자 지시 (최우선)
+- 안드로메다 엣지 실물 앱의 신규 구성물과 게임별 구현·검수 증거·작업 원장은 `jayple-jonah/Andromedas-Edge-Helper`에 저장한다. 아래 과거 중앙 구현 경로 지시보다 우선한다. `Board-Game-Helper`는 공통 엔진/연구/제작 표준 및 임시 메인화면으로만 사용한다. 기존 중앙 AE 자산은 원본·버전·의존성 확인 후 안전하게 이관하고, 검수 없이 삭제하거나 배포 경로를 변경하지 않는다. 예약작업도 동일 원칙을 적용한다.
+
 ## 실사용 상호작용 사례 연구 통합 — 2026-12-04
 - UX01~UX10 제작 시 [상세 제작 실시명세](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Interaction_Production_Spec_20261204.md) 및 [검수 원장 U01~U55](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/research/BGH_interaction_acceptance_20261204.json)를 단일 세부 구현 기준으로 사용한다. C01~06 공통 계약, 기능별 API/알고리즘/화면·입력/상태·실패 처리/기존 파일·AE 규칙 연결 및 단계 의존성. 설계 작성 완료, 코드/실행 검수 미실시. 기존 P1~P5/I0~I6·사용자 확정 사항·승인 자산/운영 보존. 실제 구현 시 기존 최종 데이터/공식 근거 및 해당 기능의 최신 소스 대조.
 - 중앙 [사례 연구·통합 실시설계](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/BGH_Interaction_Research_and_Integration_20261204.md), [후보 원장](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/docs/research/BGH_interaction_case_candidates_20261204.json), AE 실시설계 3.4절 적용. TTS/BGA/MMORPG/모바일 보드게임 및 입력 가이드의 실제 근거를 활용한 UX01~UX10은 기존 I1~I6/P1~P5의 세부 후보. 정밀 선택, 묶음 이동·고정, 공간 즐겨찾기, 행동 미리보기, 비교, 공간 행동 기록, 확정/undo 경계, HUD 개인화, 부분 상태 질문, 복구. 기존 사용자 확정 UI/규칙 데이터/승인 디자인·운영 보호. 연구를 독립 선행 작업으로 확대하지 말고 실제 필요 기능의 구현/검수와 연결. 직접 게임 실행/실기기 검증·새 코드/배포 미실시.
@@ -22,7 +25,7 @@
 ## 필수 자동 호출 — 실물 구성물 제작·개선 스킬 (2026-12-03)
 - Codex에서는 `$physical-component-design`을 사용하거나 로컬 연결 스킬을 직접 읽는다. 중앙 main SHA와 대상 저장소 HEAD를 별도 확인하고, 중앙 체크아웃에서 `check-skill-entry.mjs --expected-head <독립 확인한 main SHA>`를 실행한다. 중앙 스킬·가이드·프로필·검사기는 동일 SHA 기준. 커넥터 전용 환경은 실제 파일 내용 및 blob을 대조하고 CLI 미실행을 기록한다. 최신 원장 관련 기록만 확인하며 기존 작업 변경을 리셋하지 않는다. 신규 대화에서도 이전 대화 전문을 요구하지 않는다. 단순 규칙 질문과 무관한 기능 작업에 제작 스킬 강제 금지.
 - 구성물 제작·그리기·개선·검수·등재 및 해당 작업의 '진행/계속' 요청은 [.agents/skills/physical-component-design/SKILL.md](.agents/skills/physical-component-design/SKILL.md)를 먼저 직접 읽고 실행한다. Codex 자동 탐색이 안 되는 새 대화/Work에서도 동일하다. [중앙 스킬](https://github.com/jayple-jonah/Board-Game-Helper/blob/main/.agents/skills/physical-component-design/SKILL.md) 및 제작 가이드의 최신 내용을 읽고, 공통 기술 60개 연구 ID·승인 함선·실물 대조·실제 렌더 검수·재작업 및 완료 게이트를 적용한다.
-- 실제 게임판은 중앙 Board-Game-Helper의 현행 구현 경로를 사용하고, 규칙 헬퍼/시연 작업은 현재 저장소의 기존 구현을 보호한다. 신규 대화에서도 별도 인수인계 전문이나 긴 지시를 요구하지 않는다. 기존 승인 자산 및 운영 보호, 미검수 합격 금지.
+- 실제 게임판의 안드로메다 엣지 전용 소스·구성물·자산·제작/검수 원장은 반드시 이 저장소(Andromedas-Edge-Helper)를 정본으로 저장한다. 중앙 Board-Game-Helper는 공통 엔진·제작 기술·공통 지침 및 임시 메인화면/시험 통합용이며, AE 전용 산출물의 정본 저장소가 아니다. 중앙의 기존 AE 구현은 이관/대조 및 임시 표시를 위해 보존하고, 기존 경로를 무단 삭제하거나 운영을 변경하지 않는다. 규칙 헬퍼/시연 작업은 현재 저장소의 기존 구현을 보호한다. 신규 대화에서도 별도 인수인계 전문이나 긴 지시를 요구하지 않는다. 기존 승인 자산 및 운영 보호, 미검수 합격 금지.
 
 
 사용자 요청에 따른 개발 실행 원칙 (2026-11-30)
