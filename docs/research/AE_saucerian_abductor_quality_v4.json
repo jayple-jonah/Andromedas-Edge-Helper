@@ -1,0 +1,39 @@
+{
+  "head": "192ec7cf322e1857a82878532b0775c838db6ba6",
+  "game": "andromedas-edge",
+  "items": [
+    {
+      "id": "raider-saucerian",
+      "status": "candidate",
+      "asset": {
+        "path": "src/games/andromedas-edge/art/raider-saucer-v4.svg",
+        "blob": "11065fb4c941b38ca04b07b7ca1f08c2efd232be"
+      },
+      "source": "제작사 Gamefound 업데이트 29호의 금색 생산 견본 두 각도와 공식 영문 부록 13쪽의 B급 소서리안 납치자 컬러 삽화.",
+      "changedFeatures": "낮게 붙인 중앙 돔, 세 방향 방사형 장갑, 좁은 점열 홈, 얇은 금색 베벨. 기존 기물 ID와 임시 표시 크기는 유지.",
+      "technologies": "G01 SVG 마스터. 기존 표시 경로·캐시 사용. 별도 엔진·이미지 생성 없음.",
+      "checks": {
+        "silhouette": "pass",
+        "structure": "not-run",
+        "material": "not-run",
+        "printing": "not-run",
+        "readability": "pass",
+        "placement": "not-run"
+      },
+      "evidence": {
+        "reference": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29 ; https://cardboardalchemy.com/downloads/AE_Appendix_Rulebook.pdf#page=13",
+        "render": "부록 삽화와 금색 생산 견본을 480×420 SVG 및 비교용 43픽셀 브라우저 렌더와 대조.",
+        "contactSheet": "사용자에게 전달한 비공개 HTML: AE_소서리안_납치자_실물_대조.html.",
+        "inApp": "https://b9759980.bgh-lab.pages.dev/ 배포 자산과 기록된 blob이 동일. 동일 배포 파일을 로컬로 복제하여 Chromium 1280×900·390×844에서 렌더와 선택을, PC에서 이동·되돌리기·복구를 확인."
+      },
+      "rules": "not-run",
+      "regression": "not-run",
+      "deviceReview": "pending",
+      "defects": [
+        "실물 치수 미확인: 43×37.625는 임시 게임판 단위. 사진은 보드 위 절대 크기의 증거가 아님.",
+        "형상·금속 마감의 최종 정밀 대조 및 실제 휴대전화 확인 미완료.",
+        "게임 규칙과 전체 게임판 회귀 검수 미완료. 확인한 브라우저 조작 범위만 증거에 기록."
+      ]
+    }
+  ]
+}

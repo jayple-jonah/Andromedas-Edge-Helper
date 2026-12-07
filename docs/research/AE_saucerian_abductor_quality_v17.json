@@ -1,0 +1,38 @@
+{
+  "head": "ed56cc0edd4c5496df073f1dafb15c260b7c95eb",
+  "game": "안드로메다 엣지",
+  "items": [
+    {
+      "id": "raider-saucerian-v17",
+      "status": "candidate",
+      "asset": {
+        "path": "src/games/andromedas-edge/art/raider-saucer-v17.svg",
+        "blob": "cb469905363e2e37f41274cdf354cd080316f15b"
+      },
+      "source": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29 및 출판사 공식 부록 13쪽 https://cardboardalchemy.com/downloads/AE_Appendix_Rulebook.pdf#page=13",
+      "changedFeatures": "v16 조형 경로와 금속 장갑 문양을 그대로 유지. 보라색 장갑에 공통 광원 방향의 따뜻한 금빛 반사를 추가하고 차분한 보라색과 어두운 홈을 대비. 기존 장갑 면에만 브러시 결·미세 요철 SVG 패턴을 얹음. 지지대는 변경하지 않음.",
+      "technologies": "G01/G03/R05. 공유 SVG 그라데이션과 정적 미세 질감 패턴을 기존 이미지 캐시에서 렌더. 조형·배치·시간축 변경 없음.",
+      "checks": {
+        "silhouette": "pass",
+        "structure": "not-run",
+        "material": "not-run",
+        "printing": "pass",
+        "readability": "pass",
+        "placement": "not-run"
+      },
+      "evidence": {
+        "reference": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29 및 출판사 공식 부록 13쪽 https://cardboardalchemy.com/downloads/AE_Appendix_Rulebook.pdf#page=13",
+        "render": "asset-v17-480.png SHA-256 bec3ca45c07366eefdbdf0f3b48b46dd5e911c6c13ef50f104dedc2bbfa455bf / asset-v17-43.png SHA-256 50d598d4ad0727b3e350a5f8b301dcc8e267751ba9b6bc36a4ae54fb376e35f2",
+        "contactSheet": "v16-v17.png SHA-256 47d4de31039596b3168fc84507d89b74abe824f093a6304ef561f0eace039795",
+        "inApp": "board-v17-1280.png SHA-256 6f73004914b7c4e44fed4a8f5417f85087557d86a3a7766dcb7e16777bc52ebc / board-v17-390.png SHA-256 42ab56afd4ad5e1e6a506adf320f16920dfdd4ea5381eb9a33026444e87a2bf7"
+      },
+      "rules": "pass",
+      "regression": "pass",
+      "deviceReview": "pending",
+      "defects": [
+        "실물 치수 및 실제 휴대전화 인수검수 대기. 공식 견본의 금색과 패널 깊이는 참고이며 내부 패널 배치는 앱용 자체 설계.",
+        "사용자 디자인 확인 대기."
+      ]
+    }
+  ]
+}

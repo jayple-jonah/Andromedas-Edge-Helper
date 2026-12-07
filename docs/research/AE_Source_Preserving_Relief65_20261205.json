@@ -1,0 +1,276 @@
+{
+  "date": "2026-12-05",
+  "head": "729a40e1749c0ecb3440e06000674c3295c29689",
+  "status": "authoring candidate; existing runtime unchanged",
+  "method": "Source-preserving projected texture + existing path-derived depth masks, actual XYZ mesh, inverse 65 degree projection. Visible-side relief, not complete CAD. Existing colors and perspective preserved; no second lighting.",
+  "sources": [
+    {
+      "id": "perilon-rifler",
+      "W": 29,
+      "H": 34,
+      "D": 24,
+      "w": 40.23121387283237,
+      "h": 40.23121387283237,
+      "groundContactY": 0.37916666666666665,
+      "kind": "raider",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/perilon-rifler.svg",
+      "blob": "8b7badc817a338cbe94a8da70a6430021a34fd22"
+    },
+    {
+      "id": "observatory",
+      "W": 36,
+      "H": 38,
+      "D": 36,
+      "w": 38.4,
+      "h": 51.08657427946597,
+      "groundContactY": 0.4417286825911596,
+      "mountContactY": 0.39303418214803965,
+      "kind": "development",
+      "path": "src/games/andromedas-edge/art/observatory-relief-v1.svg",
+      "blob": "0f3e54f443f7d82c5aefc6b05c4705eb027b6aae"
+    }
+  ],
+  "mathTests": [
+    {
+      "id": "perilon-rifler",
+      "error": 1.1102230246251565e-16,
+      "triangles": 512,
+      "zRange": [
+        -2.431748966453327,
+        36.43174896645333
+      ]
+    },
+    {
+      "id": "observatory",
+      "error": 1.1102230246251565e-16,
+      "triangles": 512,
+      "zRange": [
+        -1.419720949891495,
+        39.4197209498915
+      ]
+    }
+  ],
+  "browser": [
+    {
+      "id": "perilon-rifler",
+      "width": 384,
+      "height": 384,
+      "mappedFaces": 53,
+      "triangles": 32768,
+      "projectionError": 1.1102230246251565e-16,
+      "invalidFrameVertices": 1806,
+      "zRange": [
+        -2.431748966453327,
+        36.43174896645333
+      ],
+      "opaque": 30612,
+      "opaqueChanged": 0,
+      "maxOpaqueDelta": 0,
+      "alphaChanged": 0,
+      "alphaMax": 0
+    },
+    {
+      "id": "observatory",
+      "width": 384,
+      "height": 511,
+      "mappedFaces": 38,
+      "triangles": 32768,
+      "projectionError": 1.6653345369377348e-16,
+      "invalidFrameVertices": 1032,
+      "zRange": [
+        -1.419720949891495,
+        39.4197209498915
+      ],
+      "opaque": 132377,
+      "opaqueChanged": 0,
+      "maxOpaqueDelta": 0,
+      "alphaChanged": 0,
+      "alphaMax": 0
+    }
+  ],
+  "limits": [
+    "Only Perilon and Observatory have mapped surface profiles; other 17 pending.",
+    "Original masters and live asset links not changed.",
+    "Hidden geometry and physical stand/socket tolerances not verified."
+  ],
+  "profileExpansion": {
+    "date": "2026-12-05",
+    "basis": "bc00cd73e6144aede525c405224a1b18ea36c081",
+    "profiles": [
+      "factory",
+      "spaceport",
+      "city",
+      "obelisk",
+      "ancient-brain",
+      "chupa-vampra",
+      "galactic-kraken",
+      "hive",
+      "hornet",
+      "ice-pirates",
+      "ion-storm",
+      "korrugan-smugglers",
+      "mortality-sphere",
+      "saucerian",
+      "slasher",
+      "void-drake",
+      "vorticon-striker"
+    ],
+    "description": "Material IDs selected from each existing SVG; relative surface depths are authored candidates, not measured hidden-side geometry.",
+    "facilityResults": [
+      {
+        "id": "factory",
+        "width": 512,
+        "height": 630,
+        "mappedFaces": 42,
+        "triangles": 32768,
+        "projectionError": 1.1102230246251565e-16,
+        "invalidFrameVertices": 1032,
+        "zRange": [
+          -1.419720949891496,
+          30.419720949891495
+        ],
+        "opaque": 207432,
+        "opaqueChanged": 0,
+        "maxOpaqueDelta": 0,
+        "alphaChanged": 0,
+        "alphaMax": 0
+      },
+      {
+        "id": "spaceport",
+        "width": 512,
+        "height": 762,
+        "mappedFaces": 41,
+        "triangles": 32768,
+        "projectionError": 1.1102230246251565e-16,
+        "invalidFrameVertices": 774,
+        "zRange": [
+          -1.4197209498914987,
+          35.4197209498915
+        ],
+        "opaque": 211634,
+        "opaqueChanged": 0,
+        "maxOpaqueDelta": 0,
+        "alphaChanged": 0,
+        "alphaMax": 0
+      },
+      {
+        "id": "city",
+        "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='Error: Cloudflare API error: POST /accounts/9d8b8c74d9d3313b0e56f3e332346e1b/browser-rendering/content returned HTTP 429 (Ray ID a64fa4ea7f69af6d-NRT).\\n\\n{\\n  \"success\": false,\\n  \"errors\": [\\n    {\\n      \"code\": 2001,\\n      \"message\": \"Rate limit exceeded\"\\n    }\\n  ]\\n}\\n\\nCloudflare rate limited this request and asks to wait 10 seconds. Do not send it again soone"
+      },
+      {
+        "id": "obelisk",
+        "error": "INVALID_ARGUMENT: Error code: INVALID_ARGUMENT; Error: RuntimeException: Error calling MCP tool: [TextContent(type='text', text='Error: Cloudflare API error: POST /accounts/9d8b8c74d9d3313b0e56f3e332346e1b/browser-rendering/content returned HTTP 429 (Ray ID a64fa4ea7f69af6d-NRT).\\n\\n{\\n  \"success\": false,\\n  \"errors\": [\\n    {\\n      \"code\": 2001,\\n      \"message\": \"Rate limit exceeded\"\\n    }\\n  ]\\n}\\n\\nCloudflare rate limited this request and asks to wait 10 seconds. Do not send it again soone"
+      }
+    ],
+    "source": [
+      {
+        "id": "factory",
+        "W": 36,
+        "H": 29,
+        "D": 36,
+        "w": 38.4,
+        "h": 47.28300992379968,
+        "kind": "development",
+        "path": "src/games/andromedas-edge/art/factory-relief-v1.svg",
+        "blob": "11c2c0cffead46732bba2f558b6d00c04a8d5a8c",
+        "groundContactY": 0.43005558189862625,
+        "mountContactY": 0.3587510294594758
+      },
+      {
+        "id": "spaceport",
+        "W": 39,
+        "H": 34,
+        "D": 49.5,
+        "w": 41.4,
+        "h": 61.63125635749795,
+        "kind": "development",
+        "path": "src/games/andromedas-edge/art/spaceport-relief-v1.svg",
+        "blob": "9afda845907d860293ba61c542a3405e0bf4804d",
+        "groundContactY": 0.44453467118472256,
+        "mountContactY": 0.3797441927934271
+      },
+      {
+        "id": "city",
+        "W": 35,
+        "H": 54,
+        "D": 31,
+        "w": 37.4,
+        "h": 53.31692753213392,
+        "kind": "development",
+        "path": "src/games/andromedas-edge/art/city-relief-v1.svg",
+        "blob": "77ea72f72e1ba9ae0ec3474d0dc0800ec4a46820",
+        "groundContactY": 0.44907082131074105,
+        "mountContactY": 0.414964176654229
+      },
+      {
+        "id": "obelisk",
+        "W": 36,
+        "H": 66,
+        "D": 36,
+        "w": 38.4,
+        "h": 62.91988560820556,
+        "kind": "development",
+        "path": "src/games/andromedas-edge/art/obelisk-relief-v1.svg",
+        "blob": "bca15152d5e91e7368a3792757668bda5e637679",
+        "groundContactY": 0.4553095511857731,
+        "mountContactY": 0.4203753055873134
+      }
+    ]
+  },
+  "lightingRevision": {
+    "basis": "c74148847da0b1c51e88f2aa5b735505817f905a",
+    "method": "Smooth source-path depth field, normals, light, specular and local occlusion; preserve original silhouette, source emission and stand. Not full 3D solid reconstruction.",
+    "results": [
+      {
+        "id": "perilon-rifler",
+        "w": 480,
+        "h": 480,
+        "triangles": 32768,
+        "changed": 42345,
+        "meanDelta": 21.0824890778132,
+        "alphaChanged": 0,
+        "emissiveChanged": 0,
+        "projectionError": 1.1102230246251565e-16
+      },
+      {
+        "id": "observatory",
+        "w": 480,
+        "h": 639,
+        "triangles": 32768,
+        "changed": 198851,
+        "meanDelta": 14.320018506318801,
+        "alphaChanged": 0,
+        "emissiveChanged": 0,
+        "projectionError": 1.6653345369377348e-16
+      }
+    ],
+    "sources": [
+      {
+        "id": "perilon-rifler",
+        "W": 29,
+        "H": 34,
+        "D": 24,
+        "w": 40.23121387283237,
+        "h": 40.23121387283237,
+        "groundContactY": 0.37916666666666665,
+        "kind": "raider",
+        "path": "src/games/andromedas-edge/art/raider-batch-20261205/perilon-rifler.svg",
+        "blob": "8b7badc817a338cbe94a8da70a6430021a34fd22"
+      },
+      {
+        "id": "observatory",
+        "W": 36,
+        "H": 38,
+        "D": 36,
+        "w": 38.4,
+        "h": 51.08657427946597,
+        "groundContactY": 0.4417286825911596,
+        "mountContactY": 0.39303418214803965,
+        "kind": "development",
+        "path": "src/games/andromedas-edge/art/observatory-relief-v1.svg",
+        "blob": "0f3e54f443f7d82c5aefc6b05c4705eb027b6aae"
+      }
+    ],
+    "status": "candidate, not runtime integrated; actual board view, solid geometry and ship-quality acceptance pending"
+  }
+}

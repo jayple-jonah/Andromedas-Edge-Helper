@@ -1,0 +1,39 @@
+{
+  "head": "e134f3db93ad541b08e5f43f5e79a759f168c452",
+  "game": "안드로메다 엣지",
+  "items": [
+    {
+      "id": "raider-saucerian-v12",
+      "status": "candidate",
+      "asset": {
+        "path": "src/games/andromedas-edge/art/raider-saucer-v12.svg",
+        "blob": "c97fbaa77d38dd27723185051b79aa88f31dbbce"
+      },
+      "source": "공식 생산 업데이트 29호 금색 몰드 견본 두 방향 사진 https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29 (https://imgcdn.gamefound.com/richtextimage/richtext/0fcc905f-f426-421c-a45a-5d8d5ce8a89c.png), 공식 부록 13쪽 컬러 삽화. 업데이트 19호 측면 견본은 보조 비교.",
+      "changedFeatures": "사용자 v11 굴곡 인정(주관적 유사도 약 80%), 내부 패턴만 개선 지시. 동일 23*(1-r²/109²) 곡면 투영, 기존 림, 돔 외곽, 색 팔레트 유지. 큰 각진 판넬을 원주를 따르는 넓은 곡선형 장갑과 맞물리는 바깥 단차로 수정. 좁은 곡선 홈의 작은 돌기, 두 종류의 보강부 끝, 돔의 짧은 각진 분할 장갑 수정. 실물의 가려진 영역은 해석 후보.",
+      "technologies": "G01 SVG 독립 경로·기존 곡면 투영 및 공유 그라데이션, G03/G04 기존 공유 캐시; 생성 이미지 없음. 기존 기물 ID·앵커·해상도 유지.",
+      "checks": {
+        "silhouette": "not-run",
+        "structure": "not-run",
+        "material": "not-run",
+        "printing": "not-run",
+        "readability": "pass",
+        "placement": "not-run"
+      },
+      "rules": "not-run",
+      "regression": "pass",
+      "deviceReview": "pending",
+      "defects": [
+        "공식 사진과 모든 미세 조형 완전 일치 여부 미확정",
+        "최종 생산품 실측 치수 미확보",
+        "전체 게임판 브라우저 및 물리 기기 검수 미완료"
+      ],
+      "evidence": {
+        "reference": "공식 업데이트 29호 사진과 19호 초기 측면 사진, 공식 컬러 삽화",
+        "render": "saucer-v12-render.png, 96/43px Chromium 실제 인라인 SVG 렌더",
+        "contactSheet": "AE_saucer_v12.html 및 AE_saucer_v12_comparison.png",
+        "inApp": "JS 월드 이동/undo/redo/원복 확인; 시험판 배포 성공, 실제 전체 앱 브라우저 미실시"
+      }
+    }
+  ]
+}

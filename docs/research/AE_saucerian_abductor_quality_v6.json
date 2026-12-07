@@ -1,0 +1,39 @@
+{
+  "head": "593253a951e611c2d37e50ada639ff3eee4ac38d",
+  "game": "안드로메다 엣지",
+  "items": [
+    {
+      "id": "raider-saucerian-v6",
+      "status": "candidate",
+      "asset": {
+        "path": "src/games/andromedas-edge/art/raider-saucer-v6.svg",
+        "blob": "01f629ebb360e2ac16e3922858bf4250e1f4a857"
+      },
+      "source": "공식 부록 13쪽, 공식 생산 업데이트 29호(기존 v4 대조 근거, 이번 사진 URL 재접근 실패): https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29",
+      "changedFeatures": "공통 방향 광원 기반 세 장갑 구획별 명암, 실제 투영 곡률과 맞춘 측면 금속 띠, 중앙 돔 하향 및 금속면/반사/접합 음영",
+      "technologies": "G01 SVG 독립 재질·경로, G03/G04 기존 캐시. 투영 계산은 제작시 경로 생성으로만 수행, 엔진 추가 없음.",
+      "checks": {
+        "silhouette": "not-run",
+        "structure": "not-run",
+        "material": "not-run",
+        "printing": "not-run",
+        "readability": "pass",
+        "placement": "not-run"
+      },
+      "rules": "not-run",
+      "regression": "pass",
+      "deviceReview": "pending",
+      "defects": [
+        "공식 생산 사진 이번 접근 실패, 정확한 실물 치수 및 조형 재대조 미완료",
+        "사용자가 요구한 최고 재질 품질의 동등성 확인 미완료",
+        "전체 게임판 실제 브라우저 검수 미실시"
+      ],
+      "evidence": {
+        "reference": "공식 부록 13쪽 원본, 생산 사진 원본 URL은 기존 기록 참조",
+        "render": "AE_saucer_v6_browser.png: Chromium HTML 480/96/43px 렌더",
+        "contactSheet": "AE_saucer_v6_comparison.png: CairoSVG v5/v6 및 96/43px 대조",
+        "inApp": "JS 월드 이동/undo/redo/원복 통과, 전체 앱 브라우저 미실시"
+      }
+    }
+  ]
+}

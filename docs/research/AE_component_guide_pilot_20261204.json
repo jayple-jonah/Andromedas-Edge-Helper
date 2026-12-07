@@ -1,0 +1,69 @@
+{
+  "head": "4fdd6e4b1cad73f16e4ecf0931c52af589171bdf",
+  "game": "andromedas-edge",
+  "items": [
+    {
+      "id": "raider-saucerian-v5",
+      "status": "candidate",
+      "asset": {
+        "path": "src/games/andromedas-edge/art/raider-saucer-v5.svg",
+        "blob": "965721c11556b73ca8e4d0f7709dbbdb16c0d384"
+      },
+      "source": "Gamefound 제작사 업데이트 29호 금색 생산 견본과 공식 부록 13쪽 컬러 삽화.",
+      "changedFeatures": "v4 대비 v5의 곡면 돔, 보라 장갑 명암과 금색 외곽 베벨을 같은 표시 크기로 점검. 이번 검수에서 자산 변경 없음.",
+      "technologies": "G01 SVG 원본을 동일 배경 Chromium HTML로 직접 렌더. 게임판 캐시·스케일 불변.",
+      "checks": {
+        "silhouette": "pass",
+        "structure": "not-run",
+        "material": "not-run",
+        "printing": "not-run",
+        "readability": "pass",
+        "placement": "not-run"
+      },
+      "evidence": {
+        "reference": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29 ; https://cardboardalchemy.com/downloads/AE_Appendix_Rulebook.pdf#page=13",
+        "render": "Chromium 1120×900, 390×844에서 비교 HTML 표시 및 43픽셀 축소 확인.",
+        "contactSheet": "AE_구성물_가이드_비교_검수.html",
+        "inApp": "2026-12-04 00:28 UTC 조회: https://physical-table.bgh-lab.pages.dev/games/andromedas-edge/physical-table.mjs 는 v4를 참조했고 같은 호스트의 v5 SVG는 404. v5 게임판 확인으로 계산하지 않음."
+      },
+      "rules": "not-run",
+      "regression": "not-run",
+      "deviceReview": "pending",
+      "defects": [
+        "v5의 금색 림과 보라 장갑 명암은 v4보다 분리되어 보이나, 실물처럼 넓은 장갑 면과 낮게 이어지는 금속 결합부의 인상은 추가 대조 필요. 이전 시안보다 퇴행했다는 사용자 피드백을 시각 완료로 덮지 않음.",
+        "기록 당시 시험판은 v4. v5의 게임판 표시·조작 및 절대 실물 치수 미검수."
+      ]
+    },
+    {
+      "id": "maximus-field-v3-audit",
+      "status": "candidate",
+      "asset": {
+        "path": "src/games/andromedas-edge/art/maximus-v3.svg",
+        "blob": "ffb83163aed79266fe563b89714b26ffd19bdf02"
+      },
+      "source": "사용자가 승인한 막시무스 필드 v3; 제작사 기본판 규칙서 10쪽 동맹 기지 행동, 16쪽 모듈.",
+      "changedFeatures": "승인된 자산 유지 확인. 이번 감사 기록만 후보이며 기존 디자인 승인은 그대로 유지.",
+      "technologies": "G01 SVG 원본, 중앙 저장소와 실제 시험판 배포 파일의 Git blob 대조.",
+      "checks": {
+        "silhouette": "pass",
+        "structure": "not-run",
+        "material": "not-run",
+        "printing": "not-run",
+        "readability": "pass",
+        "placement": "not-run"
+      },
+      "evidence": {
+        "reference": "https://cardboardalchemy.com/downloads/AndromedasEdge_Rulebook_sm.pdf#page=10 ; https://cardboardalchemy.com/downloads/AndromedasEdge_Rulebook_sm.pdf#page=16",
+        "render": "Chromium 비교 HTML에서 데스크톱과 390px 폭의 이름, 이벤트 표식, ×2, 산업·과학 아이콘 판독 확인.",
+        "contactSheet": "AE_구성물_가이드_비교_검수.html",
+        "inApp": "https://physical-table.bgh-lab.pages.dev/games/andromedas-edge/art/maximus-v3.svg 파일의 Git blob이 승인본과 일치. 이번 검수에서 전체 게임판 조작은 실행하지 않음."
+      },
+      "rules": "not-run",
+      "regression": "not-run",
+      "deviceReview": "pending",
+      "defects": [
+        "정확한 실물 타일의 인쇄·배치 전수 대조와 전체 게임판 실행은 이번 가이드 비교 범위 밖. 기존 디자인 승인 또는 공식 행동 판정을 변경하지 않음."
+      ]
+    }
+  ]
+}

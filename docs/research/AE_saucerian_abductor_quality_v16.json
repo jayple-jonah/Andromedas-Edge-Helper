@@ -1,0 +1,38 @@
+{
+  "head": "c610c8a1d96115ae560cbf022f42502704753e37",
+  "game": "안드로메다 엣지",
+  "items": [
+    {
+      "id": "raider-saucerian-v16",
+      "status": "candidate",
+      "asset": {
+        "path": "src/games/andromedas-edge/art/raider-saucer-v16.svg",
+        "blob": "c8e87e519afc09329bbd5d08e6fb1b3608fd46f6"
+      },
+      "source": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29 및 출판사 공식 부록 13쪽 https://cardboardalchemy.com/downloads/AE_Appendix_Rulebook.pdf#page=13",
+      "changedFeatures": "네 구획마다 원판 장갑과 점열 사이의 중간 연결 장갑과 원판 외곽의 작은 장갑을 추가. 절개선과 이중 홈을 여러 길이·깊이로 제작. 보강부와 원판은 같은 주조 금속 계열로 재설계, 돔에 보조 장갑·접합선을 추가. 외곽·지지대·게임판 좌표 유지.",
+      "technologies": "G01/G03/R05, 기존 곡면 높이 함수와 애플리케이션 SVG 캐시 재사용. 새 장갑·홈·돔 경로를 독립 작성.",
+      "checks": {
+        "silhouette": "pass",
+        "structure": "not-run",
+        "material": "not-run",
+        "printing": "pass",
+        "readability": "pass",
+        "placement": "not-run"
+      },
+      "evidence": {
+        "reference": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29 및 출판사 공식 부록 13쪽 https://cardboardalchemy.com/downloads/AE_Appendix_Rulebook.pdf#page=13",
+        "render": "asset-v16-480.png SHA-256 71654a003eb80a70a32652a2c0abd8663da38a704ccd5e5b0034489fbddb2b5f / asset-v16-43.png SHA-256 9af7ebc8dfd0c5f6e706009f6b79c227f778a5f4e5a129d8c55c26f1e34fb37b",
+        "contactSheet": "v15-v16.png SHA-256 12fa229cb1cdf2db63e463b75ae1dd6a27e227db9948d1e823eed62779df0d94",
+        "inApp": "board-v16-1280.png SHA-256 debcd1500b6cb1dd9711e5c33bc61f75e540fb5291d2f8fe00e472a63449274b / board-v16-390.png SHA-256 1be06c04faa7cdb4236a81fe33172bf0ffe3ad20bd747ea1c457625adcdca3a6"
+      },
+      "rules": "pass",
+      "regression": "pass",
+      "deviceReview": "pending",
+      "defects": [
+        "실물 치수 및 실제 휴대전화 인수검수 대기. 공식 견본의 금색과 패널 깊이는 참고이며 내부 패널 배치는 앱용 자체 설계.",
+        "사용자 디자인 확인 대기."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-05",
+  "status": "user-approved-design",
+  "userDecision": "에너지 큐브에 번개 문양만 새기고 다른 자원 4종 그대로 제작",
+  "source": "v8 candidate HTML, 공식 규칙서 자원 심볼 기반 자체 번개 윤곽",
+  "asset": {
+    "path": "src/games/andromedas-edge/art/resource-deluxe-v9-candidate.html",
+    "blob": "d4888a6c763b4ec2c6b3a73961da3325d413f3fd"
+  },
+  "implementation": "65도 기존 CPU 제작 렌더의 energy top plane에 signed-distance height/normal relief와 국소 음영만 적용. 실제 절삭 메시가 아닌 음각 시각 표현. 기존 기하와 다른 재질 불변.",
+  "validation": {
+    "browser": "local Chromium 1320×560, v8/v9 actual HTML render success, page errors 0",
+    "atlas": "1280×318 RGBA",
+    "otherFourPixelIdentical": true,
+    "alphaIdentical": true,
+    "energyChangedPixels": 2049,
+    "trianglesUnchanged": [
+      748,
+      224,
+      224,
+      120,
+      512
+    ],
+    "visual": "확대 및 작은 표시 크기 렌더 확인",
+    "regression": "자산 국소 비교만; 게임판 통합 회귀 미실행",
+    "deviceReview": "pending",
+    "deployment": {
+      "status": "preview success",
+      "id": "e65b2380-f0c0-4c3a-ba88-97d07b854628",
+      "alias": "https://physical-table.bgh-lab.pages.dev",
+      "fixed": "https://e65b2380.bgh-lab.pages.dev",
+      "files": 69,
+      "canonicalUnchanged": "14589627-1f81-4e46-b7aa-7b5bf6ba3568"
+    },
+    "approvalRecheck": "2026-12-05: 기존 v8/v9 PNG 직접 재비교, 나머지 4종 RGBA 동일, 전체 alpha 동일, 에너지 변경 2049 px. 로컬 HTML Git blob과 등록 소스 SHA 동일."
+  },
+  "commit": "5deb09304a0054e6e04686bc5da225a0bee9985a",
+  "approval": {
+    "date": "2026-12-05",
+    "userDecision": "이걸로 등재",
+    "scope": "자원 5종 시각 디자인 확정; v9 소스 보호. 규칙서 인쇄 심볼/기존 runtime 식별자 및 좌표 보존. 실제 게임판 통합·규칙 검수·배포는 별도."
+  },
+  "approvedRender": {
+    "width": 1280,
+    "height": 318,
+    "bytes": 147203,
+    "sha256": "6b606991019a35a9d49126af2a329ac079db33da120cb2109a728279f2a3b0f8",
+    "gitBlobExpected": "cb8d2c27bd2748e561de13567650c50ec4d47960",
+    "storage": "GitHub registered PNG blob",
+    "path": "src/games/andromedas-edge/art/resource-deluxe-v9.png",
+    "gitBlob": "cb8d2c27bd2748e561de13567650c50ec4d47960"
+  },
+  "integration": {
+    "scope": "Only runtime resource atlas URL and master; existing IDs, slots, sizes, geometry, fallback, game rules unchanged",
+    "approvedPngHashMatch": true,
+    "regression": {
+      "id": 47451485333,
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    "commit": "62499f4b74b4f4962b539c1b7227d393e8590a15",
+    "browser": {
+      "mobile": "390×844 touch viewport energy supply canvas visually checked",
+      "desktop": "1280×900 supply canvas visually checked; all five v9 assets active",
+      "pngSha256": "6b606991019a35a9d49126af2a329ac079db33da120cb2109a728279f2a3b0f8",
+      "http": 200,
+      "framesMatch": true,
+      "pieces": 189,
+      "energySupply": 50,
+      "cacheBytes": 32943708,
+      "elevation": 65,
+      "planeRender": "gpu-continuous",
+      "oldPngOrSvgFallbackRequested": false
+    }
+  }
+}

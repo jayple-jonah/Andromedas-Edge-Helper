@@ -1,0 +1,27 @@
+{
+  "head": "e54ce4ede8fa38b88d2f769a877ce3f0e8efe6e3",
+  "game": "andromedas-edge",
+  "items": [
+    {
+      "id": "energy-tray-v1",
+      "status": "candidate",
+      "source": "Helper accessory per BGH_Physical_Tray_Implementation_Spec.md; existing resource-masters.svg energy bolt path, not official tray artwork",
+      "changedFeatures": "Fixed shared tray with same bolt on four rims, inset floor and shaded wall, existing token art shared across 50 deterministic placements",
+      "technologies": "G01/G03/G07/G15 SVG/master cache and seeded placement",
+      "checks": {
+        "silhouette": "not-run",
+        "structure": "not-run",
+        "material": "not-run",
+        "printing": "not-run",
+        "readability": "not-run",
+        "placement": "not-run"
+      },
+      "rules": "not-run",
+      "regression": "not-run",
+      "deviceReview": "pending",
+      "defects": [
+        "Actual browser render not inspected; candidate accessory, exact token scale and materials not independently approved; no formal setup or reward action yet"
+      ]
+    }
+  ]
+}

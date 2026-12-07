@@ -1,0 +1,38 @@
+{
+  "head": "b27df0c2b30d18d44e262ad80c22914122006f0c",
+  "game": "안드로메다 엣지",
+  "items": [
+    {
+      "id": "raider-saucerian-v13",
+      "status": "candidate",
+      "asset": {
+        "path": "src/games/andromedas-edge/art/raider-saucer-v13.svg",
+        "blob": "b44a426d3aa912aeb51cc78dc7c7af9239224fc1"
+      },
+      "source": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29 및 출판사 공식 부록 13쪽 https://cardboardalchemy.com/downloads/AE_Appendix_Rulebook.pdf#page=13",
+      "changedFeatures": "기존 v12 SVG 경로·돔 윤곽·림·투명 지지대 보존. 같은 방향의 광원 아래 원판 도색의 밝기와 베벨의 밝은 면, 홈의 어두운 면을 분리했다. 중심 장갑의 금속 반사와 돔 스커트의 접합 대비를 강화하고 기존 발광 비중을 낮췄다.",
+      "technologies": "G01/G03/R05: SVG의 기존 그라데이션과 경로를 재사용, 도색·금속·돔 재질을 분리. 기존 공유 자산 캐시 및 65도 스프라이트 계약 유지.",
+      "checks": {
+        "silhouette": "pass",
+        "structure": "not-run",
+        "material": "not-run",
+        "printing": "pass",
+        "readability": "pass",
+        "placement": "not-run"
+      },
+      "evidence": {
+        "reference": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29 및 출판사 공식 부록 13쪽 https://cardboardalchemy.com/downloads/AE_Appendix_Rulebook.pdf#page=13",
+        "render": "asset-v13-480.png SHA-256 2bb0fec1ccba1da152ca45bca9eda50a027c8bb50ebd34c5ca59d897d008633a / asset-v13-43.png SHA-256 91e99338fd3e2ee9969a0ead9ba93503e954fbc2ef3841fa2691bd2fe5f0a9df",
+        "contactSheet": "v12-v13.png SHA-256 6621ab8b46fddebb1f047b11d69bb719581b461a0921f6552e4f27a59e5c7617",
+        "inApp": "board-v13-1280.png SHA-256 38896cd9208c2028b568f4084d8507208a66279c063608748ecaab179cb5d190 / board-v13-390.png SHA-256 7a920ac3d56a443655ac60e7361ef8c24de606e1243d6bc9da80aef5ea429ff6"
+      },
+      "rules": "pass",
+      "regression": "pass",
+      "deviceReview": "pending",
+      "defects": [
+        "공식 피규어와 내부 조형의 정밀 일치 및 생산품 실측 치수는 검수 범위 밖. 사진 각도·조명은 SVG와 상이함.",
+        "입체 재질의 사용자 승인과 물리 기기 인수검수 미실시."
+      ]
+    }
+  ]
+}

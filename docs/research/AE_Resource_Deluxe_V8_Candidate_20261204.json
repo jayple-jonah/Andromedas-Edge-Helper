@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-04",
+  "status": "candidate",
+  "source": {
+    "rulebook": "AE_rulebook_main_final_part1.pdf pp.2,7 rendered from Library original",
+    "productionPhoto": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/32",
+    "photoURL": "https://imgcdn.gamefound.com/richtextimage/richtext/086e0066-b446-4c24-a5e4-47b8f320a574.jpg",
+    "campaignIndex": "docs/research/AE_Physical_Reference_Campaign_Index_20261204.json",
+    "limitations": "기존 원장 개별 CDN 원본 다운로드/직접 표시 실패. 추가 공식 #32 양산 사진 검색 표시 및 규칙서 원본 2,7쪽 직접 시각 확인. 팬메이드 토큰은 형상 기준에서 제외."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/resource-deluxe-v8-candidate.html",
+    "blob": "871f312ee975e5b94b64d38c6c9d0496e166c4e5"
+  },
+  "features": [
+    "energy: 녹색 둥근 모서리 큐브; 번개는 규칙서 심볼 유지",
+    "titanium: 은색 잉곳, 장방형 면과 베벨",
+    "ice: 밝은 청색 결정 군집",
+    "nanocarbon: 흑색 광석 군집",
+    "credit: 4방향 금색 조형과 실제 관통 구멍"
+  ],
+  "technology": "65도 고정 자체 3D 메시, 제작 단계 CPU z-buffer, 면 법선과 재질별 반사, 투명 배경 1280×318 atlas 기존 슬롯 유지. WebGL 실행 환경 차단; 실제 굴절이 아닌 조명 근사. 물리 축척 미확정.",
+  "validation": {
+    "chromium": "1320×560 자체 HTML 실제 렌더 확인; 390×844 캡처 확보",
+    "triangleCounts": [
+      748,
+      224,
+      224,
+      120,
+      512
+    ],
+    "coverage": [
+      0.667476624,
+      0.676867427,
+      0.517729423,
+      0.479499586,
+      0.407681063
+    ],
+    "sourceBlobIdentical": true,
+    "visual": "candidate; 공식 사진의 정확한 미세 문양, 투과 및 금속 광택, 실측, 상대 크기 미확정",
+    "rules": "기존 규칙/아이콘 미변경, 신규 조형 규칙 회귀 미실행",
+    "regression": "not-run",
+    "deviceReview": "pending",
+    "deployment": "not-connected; 기존 v7/운영/시험판 변경 없음"
+  }
+}
