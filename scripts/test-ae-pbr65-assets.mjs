@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {physicalArt} from '../src/games/andromedas-edge/physical-table.mjs';
+import {pbr65Manifest,pbr65Optimized,selectPbr65Assets} from '../src/games/andromedas-edge/pbr65-assets.mjs';
+import {planRaiderDetail} from '../src/games/andromedas-edge/physical-art.mjs';
+
+const base=physicalArt, candidate=selectPbr65Assets(base),original=selectPbr65Assets(base,undefined,{optimized:false});
+let originalBytes=0,optimizedBytes=0;
+const blobHash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const bytes=a=>Object.values(a).reduce((n,r)=>n+r.width*r.height*4,0);
+assert.equal(pbr65Manifest.length,19);
+assert.equal(pbr65Manifest.filter(r=>r.asset.startsWith('raider-')).length,14);
+assert.equal(pbr65Manifest.filter(r=>r.asset.startsWith('development-')).length,5);
+assert.equal(new Set(pbr65Manifest.map(r=>r.asset)).size,19);
+assert.equal(bytes(base),bytes(candidate));
+assert.ok(bytes(candidate)<=32*1024*1024);
+for(const row of pbr65Manifest){
+ const a=candidate[row.asset], b=base[row.asset];
+ assert.equal(a.width,b.width);assert.equal(a.height,b.height);
+ assert.equal(b.directBake,undefined);assert.equal(a.directBake,true);
+ assert.equal(a.bakeFrame.x,0);assert.equal(a.bakeFrame.y,0);
+ assert.equal(a.bakeFrame.w,row.width);assert.equal(a.bakeFrame.h,row.height);
+ const png=readFileSync(a.url);
+ assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ assert.equal(png.readUInt32BE(16),row.width);assert.equal(png.readUInt32BE(20),row.height);
+ const opt=pbr65Optimized[row.asset],source=readFileSync(original[row.asset].url);
+ assert.equal(blobHash(source),row.bakeBlob);assert.equal(opt.sourceBlob,row.bakeBlob);
+ assert.equal(blobHash(png),opt.blob);assert.equal(png.length,opt.bytes);assert.ok(png.length<source.length);
+ assert.equal(String(a.originalBakeUrl),String(original[row.asset].url));assert.equal(original[row.asset].originalBakeUrl,undefined);
+ originalBytes+=source.length;optimizedBytes+=png.length;
+ assert.equal(blobHash(readFileSync(new URL('../src/games/andromedas-edge/art/'+row.source,import.meta.url))),row.sourceBlob);
+ assert.ok(String(a.fallback.url).endsWith('.svg'));
+}
+assert.equal(originalBytes,8383132);assert.equal(optimizedBytes,6631116);
+const ids=new Set(pbr65Manifest.map(r=>r.asset));
+for(const id of Object.keys(base))if(!ids.has(id))assert.equal(candidate[id],base[id]);
+const items=pbr65Manifest.map(r=>({asset:r.asset,projection:'sprite',w:80,h:80}));
+const view={width:800,height:600,visible:()=>true,spritePose:()=>({x:400,y:300,s:16})};
+const detail=planRaiderDetail(items,{},view,candidate);
+assert.ok(detail.length>0);
+assert.ok(detail.reduce((n,r)=>n+r.bytes,0)<=8*1024*1024);
+assert.ok(detail.some(r=>r.id.startsWith('development-')));
+assert.ok(detail.some(r=>r.id.startsWith('raider-')));
+console.log('PBR65 source hashes, PNG headers, base cache, fallback, detail budget: PASS (browser appearance not tested)');

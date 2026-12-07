@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {planRaiderDetail,createRaiderDetail} from '../src/games/andromedas-edge/physical-art.mjs';
+import {makePhysicalTable} from '../src/games/andromedas-edge/physical-table.mjs';
+import {createPerspectiveBoardView} from '../src/engine/perspective-board-view.mjs';
+const {assets}=makePhysicalTable();
+const view=createPerspectiveBoardView({width:1280,height:900,elevation:65,minZoom:.05,maxZoom:4});
+const token={asset:'discovery-energy3',id:'sample',projection:'plane',x:1200,y:1000,w:29,h:29};
+const cam={x:1200,y:1000,z:4},zoomed=planRaiderDetail([token],cam,view,assets);
+assert.equal(zoomed.length,1);assert.ok(zoomed[0].px>=128);assert.ok(zoomed[0].px>assets[token.asset].width);
+assert.equal(planRaiderDetail([token],{...cam,z:.5},view,assets).length,0);
+assert.equal(planRaiderDetail([{...token,pickVisibility:'hidden'}],cam,view,assets).length,0);
+const rotated=planRaiderDetail([{...token,angle:Math.PI/4}],cam,view,assets);assert.ok(rotated[0].px>=128);
+const rows=planRaiderDetail([token,{...token,id:'second',x:1235}],cam,view,assets);assert.equal(rows.length,1);
+const tasks=[];let renders=0;const d=createRaiderDetail({assets,source:async()=>'',schedule:fn=>{tasks.push(fn);return fn},cancelSchedule:fn=>{const i=tasks.indexOf(fn);if(i>=0)tasks.splice(i,1)},rasterize:async r=>({...r,canvas:{width:r.w,height:r.h},sprite:true})});
+d.update([token],cam,view,()=>renders++,{interactive:true});assert.equal(tasks.length,1);await tasks.shift()();const detail=d.get(token);assert.ok(detail.canvas.width>=128);assert.equal(detail.sprite,false);assert.deepEqual([detail.x,detail.y,detail.w,detail.h,detail.sourceW,detail.sourceH],[0,0,40,40,40,40]);assert.equal(renders,1);
+d.update([token],{...cam,z:.5},view,()=>renders++);assert.equal(d.get(token).canvas,detail.canvas);d.update([token],cam,view,()=>renders++);assert.equal(tasks.length,0);d.dispose();assert.equal(detail.canvas.width,1);
+console.log('Token vector detail: projection-aware demand, during zoom, rotation, hidden stack, shared cache, full UV patch, retention and disposal passed');
