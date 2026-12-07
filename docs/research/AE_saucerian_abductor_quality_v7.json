@@ -1,0 +1,38 @@
+{
+  "head": "66dfe422ed82056220b33f75e14301bf122e2980",
+  "game": "안드로메다 엣지",
+  "items": [
+    {
+      "id": "raider-saucerian-v7",
+      "status": "candidate",
+      "asset": {
+        "path": "src/games/andromedas-edge/art/raider-saucer-v7.svg",
+        "blob": "15936856cc290558a5d6dbece949cd4fabafe9b9"
+      },
+      "source": "공식 부록 13쪽 및 기존 공식 생산 사진 대조 기록. 2026-12-04 사용자가 직접 첨부한 낮아진 돔의 황금 우주 원반(1).png는 색감·돔의 곡률·음영·반사·보라빛 발광의 품질 목표로만 적용하며 실물 조형 근거 또는 앱 이미지 자산으로 사용하지 않음.",
+      "changedFeatures": "연속 볼록 돔 경로로 재구성, 유리 반사·보라색 명암·분홍빛 내부 발광을 분리, 곡면 금색 이음부, 실제 세 구획 장갑의 측면 및 베벨, 림 반사광의 내부 클리핑.",
+      "technologies": "G01 SVG 경로·재질별 그라데이션·클립·국소 블러, G03/G04 기존 공유 캐시; 생성 이미지 미사용. 기존 기물 ID와 480×420 마스터, 배치 크기 유지.",
+      "checks": {
+        "silhouette": "not-run",
+        "structure": "not-run",
+        "material": "not-run",
+        "printing": "not-run",
+        "readability": "pass",
+        "placement": "not-run"
+      },
+      "rules": "not-run",
+      "regression": "pass",
+      "deviceReview": "pending",
+      "defects": [
+        "사용자 첨부 재질 수준과 완전히 동등하다는 판정 미확정",
+        "실물 조형/최종 생산품 치수 및 전체 게임판 브라우저·실기기 미검수"
+      ],
+      "evidence": {
+        "reference": "사용자 제공 재질 목표 이미지 및 공식 부록 13쪽, 공식 사진 링크 https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29",
+        "render": "AE_saucer_v7_browser.png, Chromium 실제 인라인 SVG 480/96/43px; 로컬/저장소 blob 일치",
+        "contactSheet": "AE_saucer_v7.html: v6/v7 확대 비교와 축소, 공식 컬러 원본",
+        "inApp": "JS 월드 이동/undo/redo/원복 통과, 전체 앱 브라우저 미실시"
+      }
+    }
+  ]
+}

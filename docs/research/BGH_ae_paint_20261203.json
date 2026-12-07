@@ -1,0 +1,94 @@
+{
+  "checks": 9178,
+  "scenes": 14,
+  "baselineStyleWrites": 550680,
+  "optimizedStyleWrites": 106530,
+  "reductionPercent": 80.65482675964262,
+  "rows": [
+    {
+      "id": "first",
+      "samples": 629,
+      "baselineStyleWrites": 37740,
+      "optimizedStyleWrites": 6900
+    },
+    {
+      "id": "next",
+      "samples": 629,
+      "baselineStyleWrites": 37740,
+      "optimizedStyleWrites": 6900
+    },
+    {
+      "id": "attack",
+      "samples": 629,
+      "baselineStyleWrites": 37740,
+      "optimizedStyleWrites": 6900
+    },
+    {
+      "id": "jump",
+      "samples": 661,
+      "baselineStyleWrites": 39660,
+      "optimizedStyleWrites": 7770
+    },
+    {
+      "id": "planet",
+      "samples": 629,
+      "baselineStyleWrites": 37740,
+      "optimizedStyleWrites": 6896
+    },
+    {
+      "id": "empty",
+      "samples": 629,
+      "baselineStyleWrites": 37740,
+      "optimizedStyleWrites": 7308
+    },
+    {
+      "id": "nebula",
+      "samples": 761,
+      "baselineStyleWrites": 45660,
+      "optimizedStyleWrites": 8944
+    },
+    {
+      "id": "trade",
+      "samples": 717,
+      "baselineStyleWrites": 43020,
+      "optimizedStyleWrites": 9676
+    },
+    {
+      "id": "monolith",
+      "samples": 713,
+      "baselineStyleWrites": 42780,
+      "optimizedStyleWrites": 9934
+    },
+    {
+      "id": "shipyard",
+      "samples": 665,
+      "baselineStyleWrites": 39900,
+      "optimizedStyleWrites": 7298
+    },
+    {
+      "id": "raid",
+      "samples": 629,
+      "baselineStyleWrites": 37740,
+      "optimizedStyleWrites": 6900
+    },
+    {
+      "id": "raid-blocked",
+      "samples": 629,
+      "baselineStyleWrites": 37740,
+      "optimizedStyleWrites": 6484
+    },
+    {
+      "id": "raid-swarm",
+      "samples": 629,
+      "baselineStyleWrites": 37740,
+      "optimizedStyleWrites": 7724
+    },
+    {
+      "id": "battle",
+      "samples": 629,
+      "baselineStyleWrites": 37740,
+      "optimizedStyleWrites": 6896
+    }
+  ],
+  "execution": "Actual pinned launch draw and revised draw executed on mock DOM, identical final attributes/styles/text/dataset at every sample. Not actual browser pixels, FPS or GPU cost."
+}

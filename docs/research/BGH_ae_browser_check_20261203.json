@@ -1,0 +1,37 @@
+{
+  "version": "0.12.0",
+  "unitChecks": 5,
+  "assetMock": {
+    "total": 4,
+    "finished": 4,
+    "failed": 1,
+    "items": [
+      {
+        "url": "a",
+        "ok": true,
+        "width": 12,
+        "height": 8
+      },
+      {
+        "url": "b",
+        "ok": true,
+        "width": 12,
+        "height": 8
+      },
+      {
+        "url": "bad",
+        "ok": false,
+        "error": "mock decode"
+      },
+      {
+        "url": "c",
+        "ok": true,
+        "width": 12,
+        "height": 8
+      }
+    ],
+    "peak": 2
+  },
+  "actualBrowser": "NOT RUN: Cloudflare Browser Run 429; local DNS cannot resolve public URL. TinyFish static HTML only, mount empty.",
+  "limits": "Only helper unit tests executed, browser check UI implemented but not yet exercised on whole real scene."
+}

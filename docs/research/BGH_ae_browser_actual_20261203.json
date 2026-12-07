@@ -1,0 +1,106 @@
+{
+  "testedLab": "v0.12.0",
+  "deployment": "14589627-1f81-4e46-b7aa-7b5bf6ba3568",
+  "sourceCommit": "a6c023a6ef8a097bee09179a69afd459aa99f5f8",
+  "workflowRun": 47066003527,
+  "job": 144113052589,
+  "artifact": 15699128392,
+  "artifactSHA256": "98625c4778bb39f1470df87180fb132e3db429e053fccf7431253f66d9c05b46",
+  "browser": "Chromium 143.0.7499.4, Playwright 1.57.0, Ubuntu 24.04, DPR 1",
+  "checks": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scenes": 14,
+      "checks": 902,
+      "failures": 0,
+      "domSamples": 284,
+      "domMatches": 284,
+      "decodedImages": 29,
+      "imageFailures": 0,
+      "approvedNodes": 10,
+      "sharedAssets": 4,
+      "warmHits": 4,
+      "loadsAfterWarm": 4,
+      "exactScreenshots": 8,
+      "totalScreenshots": 8,
+      "pageErrors": 0,
+      "requestFailures": 0
+    },
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "scenes": 14,
+      "checks": 902,
+      "failures": 0,
+      "domSamples": 284,
+      "domMatches": 284,
+      "decodedImages": 29,
+      "imageFailures": 0,
+      "approvedNodes": 10,
+      "sharedAssets": 4,
+      "warmHits": 4,
+      "loadsAfterWarm": 4,
+      "exactScreenshots": 6,
+      "totalScreenshots": 8,
+      "pageErrors": 0,
+      "requestFailures": 0
+    }
+  ],
+  "differences": [
+    {
+      "scene": "monolith",
+      "viewport": [
+        1280,
+        900
+      ],
+      "stage": "mid",
+      "imageSize": [
+        502,
+        678
+      ],
+      "differentPixels": 5,
+      "maxChannelDelta": 1,
+      "meanAbsRGBDelta": 0.000007834933618524917,
+      "bounds": [
+        498,
+        653,
+        501,
+        658
+      ],
+      "location": "lower-right rounded panel border; no identified content or piece difference"
+    },
+    {
+      "scene": "monolith",
+      "viewport": [
+        1280,
+        900
+      ],
+      "stage": "end",
+      "imageSize": [
+        502,
+        678
+      ],
+      "differentPixels": 5,
+      "maxChannelDelta": 1,
+      "meanAbsRGBDelta": 0.000007834933618524917,
+      "bounds": [
+        498,
+        653,
+        501,
+        658
+      ],
+      "location": "lower-right rounded panel border; no identified content or piece difference"
+    }
+  ],
+  "strictScreenshotGate": "FAIL: 14/16 byte-identical; two minor border deviations. No threshold retroactively changed.",
+  "functionalGate": "PASS for both headless Chromium viewports",
+  "physicalMobileGate": "NOT RUN",
+  "officialRulesGate": "NOT RUN",
+  "production": "unchanged",
+  "notes": "First run 47065897414 failed installing Playwright on ubuntu-latest (26.04); pinned Ubuntu 24.04 corrected. Raw artifact 7 day retention; permanent summary here. Next use numeric pixel metrics and preserve strict byte result; obtain device performance and official rules/visual acceptance before production."
+}

@@ -1,0 +1,134 @@
+{
+  "sourceBlob": "1188141a27739a7bf879e2715cf549f1fac26169",
+  "scenes": [
+    {
+      "id": "first",
+      "label": "첫 발사",
+      "rule": "B05-01",
+      "duration": 15180,
+      "tracks": 1,
+      "samples": 628,
+      "checks": 15072
+    },
+    {
+      "id": "next",
+      "label": "후속 발사",
+      "rule": "B05-01",
+      "duration": 15180,
+      "tracks": 1,
+      "samples": 628,
+      "checks": 15072
+    },
+    {
+      "id": "attack",
+      "label": "공격 예외",
+      "rule": "B05-01",
+      "duration": 15180,
+      "tracks": 1,
+      "samples": 628,
+      "checks": 15072
+    },
+    {
+      "id": "jump",
+      "label": "점프 예외",
+      "rule": "B05-01",
+      "duration": 16100,
+      "tracks": 2,
+      "samples": 678,
+      "checks": 16272
+    },
+    {
+      "id": "planet",
+      "label": "행성·위성",
+      "rule": "B05-01",
+      "duration": 15180,
+      "tracks": 1,
+      "samples": 628,
+      "checks": 15072
+    },
+    {
+      "id": "empty",
+      "label": "위성 없음",
+      "rule": "B05-01",
+      "duration": 15180,
+      "tracks": 1,
+      "samples": 628,
+      "checks": 15072
+    },
+    {
+      "id": "nebula",
+      "label": "성운·항해",
+      "rule": "B05-01",
+      "duration": 18440,
+      "tracks": 6,
+      "samples": 812,
+      "checks": 19488
+    },
+    {
+      "id": "trade",
+      "label": "동맹 기지",
+      "rule": "B05-01",
+      "duration": 17370,
+      "tracks": 5,
+      "samples": 770,
+      "checks": 18480
+    },
+    {
+      "id": "monolith",
+      "label": "모놀리스",
+      "rule": "B05-01",
+      "duration": 17270,
+      "tracks": 6,
+      "samples": 784,
+      "checks": 18816
+    },
+    {
+      "id": "shipyard",
+      "label": "조선소·수리",
+      "rule": "B05-01",
+      "duration": 16200,
+      "tracks": 2,
+      "samples": 682,
+      "checks": 16368
+    },
+    {
+      "id": "raid",
+      "label": "약탈자 공습",
+      "rule": "B05-01",
+      "duration": 15180,
+      "tracks": 1,
+      "samples": 628,
+      "checks": 15072
+    },
+    {
+      "id": "raid-blocked",
+      "label": "공습 없음",
+      "rule": "B05-01",
+      "duration": 15180,
+      "tracks": 0,
+      "samples": 616,
+      "checks": 14784
+    },
+    {
+      "id": "raid-swarm",
+      "label": "S급 집결",
+      "rule": "B05-01",
+      "duration": 15180,
+      "tracks": 2,
+      "samples": 628,
+      "checks": 15072
+    },
+    {
+      "id": "battle",
+      "label": "전투 판정",
+      "rule": "B15-01",
+      "duration": 15180,
+      "tracks": 0,
+      "samples": 616,
+      "checks": 14784
+    }
+  ],
+  "checks": 224496,
+  "maxCoordinateError": 0,
+  "limits": "Actual source motion regression in JS isolate; visibility and x/y only, no official rules revalidation, browser visual or mobile FPS."
+}

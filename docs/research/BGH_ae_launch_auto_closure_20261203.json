@@ -1,0 +1,948 @@
+{
+  "date": "2026-12-03",
+  "lab": "v0.12.0",
+  "deployment": "14589627-1f81-4e46-b7aa-7b5bf6ba3568",
+  "labSource": "a6c023a6ef8a097bee09179a69afd459aa99f5f8",
+  "workflowCommit": "72c041db20eddab257bc9a7f2c971324dd0097c7",
+  "run": 47067501937,
+  "job": 144118163055,
+  "artifact": 15699269943,
+  "environment": "Headless Chromium 143, Ubuntu 24.04, Playwright 1.57.0, DPR1",
+  "criteria": {
+    "dimensions": "equal",
+    "maxChannelDelta": 1,
+    "changedPixelFractionMax": 0.0001,
+    "strictByteEquality": "reported separately"
+  },
+  "results": [
+    {
+      "name": "mobile-layout",
+      "checks": [
+        {
+          "label": "launch root exists",
+          "ok": true
+        },
+        {
+          "label": "state restored",
+          "ok": true
+        },
+        {
+          "label": "all browser checks passed",
+          "ok": true
+        },
+        {
+          "label": "all scene pixel tolerance gate",
+          "ok": true
+        },
+        {
+          "label": "no failed requests",
+          "ok": true
+        },
+        {
+          "label": "no uncaught browser errors",
+          "ok": true
+        },
+        {
+          "label": "benchmark complete 0",
+          "ok": true
+        },
+        {
+          "label": "benchmark complete 1",
+          "ok": true
+        },
+        {
+          "label": "benchmark complete 2",
+          "ok": true
+        },
+        {
+          "label": "no errors after benchmarks",
+          "ok": true
+        }
+      ],
+      "sceneCount": 14,
+      "failures": [],
+      "assets": 0,
+      "strictScreenshotPass": false,
+      "visual": [
+        {
+          "idx": 0,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 0,
+          "stage": "end",
+          "same": false,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 11,
+            "maxChannelDelta": 1,
+            "meanRGBA": 0.000018553334652681577,
+            "pass": true
+          }
+        },
+        {
+          "idx": 1,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 1,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 2,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 2,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 3,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 3,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 4,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 4,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 5,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 5,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 6,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 6,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 7,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 7,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 8,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 8,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 9,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 9,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 10,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 10,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 11,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 11,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 12,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 12,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 13,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 13,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 242544,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        }
+      ],
+      "performance": [
+        [
+          {
+            "mode": "baseline",
+            "cpuP95": 0.5,
+            "frameP95": 16.700000000000728,
+            "styleWrites": 7260
+          },
+          {
+            "mode": "cached",
+            "cpuP95": 0.40000000000873115,
+            "frameP95": 16.700000000000728,
+            "styleWrites": 1702
+          }
+        ],
+        [
+          {
+            "mode": "baseline",
+            "cpuP95": 0.5,
+            "frameP95": 16.799999999999272,
+            "styleWrites": 7200
+          },
+          {
+            "mode": "cached",
+            "cpuP95": 0.40000000000873115,
+            "frameP95": 16.799999999999272,
+            "styleWrites": 1702
+          }
+        ],
+        [
+          {
+            "mode": "baseline",
+            "cpuP95": 0.5,
+            "frameP95": 16.700000000000728,
+            "styleWrites": 7200
+          },
+          {
+            "mode": "cached",
+            "cpuP95": 0.40000000000873115,
+            "frameP95": 16.799999999999272,
+            "styleWrites": 1702
+          }
+        ]
+      ],
+      "pageErrors": [],
+      "requestFailures": []
+    },
+    {
+      "name": "desktop-layout",
+      "checks": [
+        {
+          "label": "launch root exists",
+          "ok": true
+        },
+        {
+          "label": "state restored",
+          "ok": true
+        },
+        {
+          "label": "all browser checks passed",
+          "ok": true
+        },
+        {
+          "label": "all scene pixel tolerance gate",
+          "ok": true
+        },
+        {
+          "label": "no failed requests",
+          "ok": true
+        },
+        {
+          "label": "no uncaught browser errors",
+          "ok": true
+        },
+        {
+          "label": "benchmark complete 0",
+          "ok": true
+        },
+        {
+          "label": "benchmark complete 1",
+          "ok": true
+        },
+        {
+          "label": "benchmark complete 2",
+          "ok": true
+        },
+        {
+          "label": "no errors after benchmarks",
+          "ok": true
+        }
+      ],
+      "sceneCount": 14,
+      "failures": [],
+      "assets": 0,
+      "strictScreenshotPass": false,
+      "visual": [
+        {
+          "idx": 0,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 0,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 1,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 1,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 2,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 2,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 3,
+          "stage": "mid",
+          "same": false,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 5,
+            "maxChannelDelta": 1,
+            "meanRGBA": 0.000005876200213893688,
+            "pass": true
+          }
+        },
+        {
+          "idx": 3,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 4,
+          "stage": "mid",
+          "same": false,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 6,
+            "maxChannelDelta": 1,
+            "meanRGBA": 0.0000066107252406303985,
+            "pass": true
+          }
+        },
+        {
+          "idx": 4,
+          "stage": "end",
+          "same": false,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 5,
+            "maxChannelDelta": 1,
+            "meanRGBA": 0.000005876200213893688,
+            "pass": true
+          }
+        },
+        {
+          "idx": 5,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 5,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 6,
+          "stage": "mid",
+          "same": false,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 1,
+            "maxChannelDelta": 1,
+            "meanRGBA": 7.34525026736711e-7,
+            "pass": true
+          }
+        },
+        {
+          "idx": 6,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 7,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 7,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 8,
+          "stage": "mid",
+          "same": false,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 1,
+            "maxChannelDelta": 1,
+            "meanRGBA": 7.34525026736711e-7,
+            "pass": true
+          }
+        },
+        {
+          "idx": 8,
+          "stage": "end",
+          "same": false,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 1,
+            "maxChannelDelta": 1,
+            "meanRGBA": 7.34525026736711e-7,
+            "pass": true
+          }
+        },
+        {
+          "idx": 9,
+          "stage": "mid",
+          "same": false,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 1,
+            "maxChannelDelta": 1,
+            "meanRGBA": 7.34525026736711e-7,
+            "pass": true
+          }
+        },
+        {
+          "idx": 9,
+          "stage": "end",
+          "same": false,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 1,
+            "maxChannelDelta": 1,
+            "meanRGBA": 7.34525026736711e-7,
+            "pass": true
+          }
+        },
+        {
+          "idx": 10,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 10,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 11,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 11,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 12,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 12,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 13,
+          "stage": "mid",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        },
+        {
+          "idx": 13,
+          "stage": "end",
+          "same": true,
+          "metrics": {
+            "sameDimensions": true,
+            "pixels": 340356,
+            "changed": 0,
+            "maxChannelDelta": 0,
+            "meanRGBA": 0,
+            "pass": true
+          }
+        }
+      ],
+      "performance": [
+        [
+          {
+            "mode": "baseline",
+            "cpuP95": 0.5,
+            "frameP95": 16.799999999999272,
+            "styleWrites": 7260
+          },
+          {
+            "mode": "cached",
+            "cpuP95": 0.40000000000873115,
+            "frameP95": 16.700000000000728,
+            "styleWrites": 1702
+          }
+        ],
+        [
+          {
+            "mode": "baseline",
+            "cpuP95": 0.8000000000029104,
+            "frameP95": 16.700000000000728,
+            "styleWrites": 7200
+          },
+          {
+            "mode": "cached",
+            "cpuP95": 0.5,
+            "frameP95": 16.700000000000728,
+            "styleWrites": 1702
+          }
+        ],
+        [
+          {
+            "mode": "baseline",
+            "cpuP95": 0.5,
+            "frameP95": 16.799999999999272,
+            "styleWrites": 7200
+          },
+          {
+            "mode": "cached",
+            "cpuP95": 0.40000000000873115,
+            "frameP95": 16.700000000000728,
+            "styleWrites": 1702
+          }
+        ]
+      ],
+      "pageErrors": [],
+      "requestFailures": []
+    }
+  ],
+  "gate": "PASS — launch scene automated regression scope",
+  "strictExact": 47,
+  "totalScreenshots": 56,
+  "physicalDevice": "USER ACCEPTANCE PENDING, not a blocker to subsequent development",
+  "rules": "Existing source preserved; independent official rule audit not performed in this engine migration",
+  "production": "unchanged",
+  "adoption": "Use common timeline and cached SVG presentation as verified integration candidate; no claim of phone FPS or material frame-rate gain. No further rendering technology work absent a concrete defect. Next recall v99 migration."
+}

@@ -1,0 +1,53 @@
+{
+  "localBrowser": {
+    "execution": "Local headless Chromium: approved SVG direct and lossless PNG draw, not deployed full scene",
+    "masterSHA256": "a03cbf4ddf0ecae8189b444ffbfa78100e22a73eef855d4cfcdf17f3fcdde9aa",
+    "moduleSHA256": "cd4ec550b39ec39bc49efbc88b4697d97dc834a6593cc00cb563f742dd114c87",
+    "assets": [
+      {
+        "id": "transport",
+        "width": 256,
+        "height": 194,
+        "bytes": 198656,
+        "pngBytes": 50065,
+        "meanRGBA": 0,
+        "alphaDifferences": 0,
+        "activePixels": 19182
+      },
+      {
+        "id": "fighter",
+        "width": 159,
+        "height": 256,
+        "bytes": 162816,
+        "pngBytes": 46135,
+        "meanRGBA": 0,
+        "alphaDifferences": 0,
+        "activePixels": 22375
+      },
+      {
+        "id": "science",
+        "width": 149,
+        "height": 256,
+        "bytes": 152576,
+        "pngBytes": 55215,
+        "meanRGBA": 0,
+        "alphaDifferences": 0,
+        "activePixels": 23473
+      },
+      {
+        "id": "cruiser",
+        "width": 119,
+        "height": 256,
+        "bytes": 121856,
+        "pngBytes": 44561,
+        "meanRGBA": 0,
+        "alphaDifferences": 0,
+        "activePixels": 18984
+      }
+    ]
+  },
+  "mockChecks": 16,
+  "decodedBytes": 635904,
+  "encodedBytes": 195976,
+  "limits": "Raster pixel checks are fixed 256px in Chromium only. No full scene visual, mobile speed, rules or operating deployment approval. Encoded PNG and browser additional copies excluded from decoded budget."
+}
