@@ -1,0 +1,186 @@
+{
+  "basis": "a7992d84fb53682aaa9aa322caca8856e3dfeccc",
+  "head": "efc60054d670118cf9ac4c11b06bfd8bdab5ebec",
+  "status": "candidate",
+  "trace": {
+    "schema": "source-trace-v2",
+    "status": "candidate",
+    "sources": [
+      {
+        "id": "purple",
+        "role": "photo",
+        "reference": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29",
+        "view": "생산 사진 보라색 주사위, 둥근 모서리/흰 점",
+        "access": "direct"
+      },
+      {
+        "id": "base-colors",
+        "role": "photo",
+        "reference": "https://www.zatrolene-hry.cz/galerie-users/7856/13199/boj.jpg",
+        "view": "제품 플레이 사진, 파랑/초록/노랑/보라와 흰 눈",
+        "access": "direct"
+      },
+      {
+        "id": "raider",
+        "role": "photo",
+        "reference": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/27",
+        "view": "생산 견본 갈색 마블/흰 점; 소형 기본 주사위와 대형 별매품 구분",
+        "access": "direct"
+      },
+      {
+        "id": "white",
+        "role": "official-art",
+        "reference": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/18",
+        "view": "NOT FINAL RENDER 12mm 마블 D6 흰색/검은 눈. 실제 생산판 확인 필요",
+        "access": "approximate"
+      },
+      {
+        "id": "baseline",
+        "role": "existing-code",
+        "reference": "a7992d84fb53682aaa9aa322caca8856e3dfeccc:src/games/andromedas-edge/dice-tray-presentation.mjs",
+        "view": "이전 주사위 렌더 코드; 45개 명령 스트림 비교",
+        "access": "direct"
+      }
+    ],
+    "assets": [
+      {
+        "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+        "blob": "5e71824777d827d012fd8c3a78c7346cb41142aa"
+      },
+      {
+        "path": "src/games/andromedas-edge/table.html",
+        "blob": "30be2ddf90277848a60d431bb3b68058f4cb138f"
+      }
+    ],
+    "features": [
+      {
+        "id": "purple-body",
+        "label": "기존 보라색 몸체",
+        "kind": "material",
+        "sourceId": "purple",
+        "certainty": "observed",
+        "observation": "보라색 마블과 흰 점",
+        "mapping": "기존 소재 수치/그리기 명령 보존",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+            "marker": "purple:Object.freeze"
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "base-palettes",
+        "label": "파랑·초록·노랑",
+        "kind": "material",
+        "sourceId": "base-colors",
+        "certainty": "observed",
+        "observation": "사진의 세 색상과 흰 점",
+        "mapping": "동일 메시의 재질 파라미터만 변경",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+            "marker": "blue:Object.freeze"
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "raider-body",
+        "label": "갈색 약탈자",
+        "kind": "material",
+        "sourceId": "raider",
+        "certainty": "observed",
+        "observation": "갈색·금빛 마블, 흰 점, 둥근 큐브",
+        "mapping": "동일 54패치, 갈색 팔레트; 크기 미실측",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+            "marker": "raider:Object.freeze"
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "white-candidate",
+        "label": "흰색 확장판 참고",
+        "kind": "material",
+        "sourceId": "white",
+        "certainty": "approximate",
+        "observation": "생산 전 렌더의 흰색/검은 점",
+        "mapping": "확장 참고 표시; 실제 색과 눈 미확정",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+            "marker": "white:Object.freeze"
+          }
+        ],
+        "review": "not-run"
+      },
+      {
+        "id": "rotation-reuse",
+        "label": "동일 회전 재사용",
+        "kind": "structure",
+        "sourceId": "baseline",
+        "certainty": "observed",
+        "observation": "기존 매 정점 반복 삼각함수",
+        "mapping": "주사위별 여섯 계수 재사용; 45개 명령 스트림 일치",
+        "targets": [
+          {
+            "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+            "marker": "const size=22,c=Math.cos(d.rx)"
+          }
+        ],
+        "review": "not-run"
+      }
+    ],
+    "limits": [
+      "색상 사진 기반 근사. 흰색 최종 제품 확인 및 전체 판본/실측/면 방향 대조 미완료.",
+      "기존 65도·주사위 54개 패치 유지. 실제 UI/실기기 시각 합격 아님."
+    ]
+  },
+  "performance": {
+    "comparison": "same JS isolate/mock canvas draw command stream; 3 scales x 3 replay types x 5 timestamps",
+    "equalCases": 45,
+    "trigBefore": 1502748,
+    "trigAfter": 149346,
+    "projectionsBefore": 231372,
+    "projectionsAfter": 229518,
+    "meshPatches": 54,
+    "distinctPalettes": 6,
+    "addedTextures": 0,
+    "limits": "operation counts, not actual CPU/FPS/phone measurement"
+  },
+  "quality": {
+    "head": "efc60054d670118cf9ac4c11b06bfd8bdab5ebec",
+    "game": "andromedas-edge",
+    "items": [
+      {
+        "id": "dice-shared-palettes-v3",
+        "status": "candidate",
+        "asset": {
+          "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+          "blob": "5e71824777d827d012fd8c3a78c7346cb41142aa"
+        },
+        "source": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29; https://www.zatrolene-hry.cz/galerie-users/7856/13199/boj.jpg; https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/27; https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/18",
+        "changedFeatures": "다섯 플레이어 참고 팔레트와 갈색 약탈자, 동일 메시/법선/눈 재사용, 참가자 색상 설정 및 회전 계수 캐시",
+        "technologies": "dice profile, shared local 3D, deterministic material, per-pose trig reuse",
+        "checks": {
+          "silhouette": "not-run",
+          "structure": "not-run",
+          "material": "not-run",
+          "printing": "not-run",
+          "readability": "not-run",
+          "placement": "not-run"
+        },
+        "rules": "not-run",
+        "regression": "not-run",
+        "deviceReview": "pending",
+        "defects": [
+          "최종 실물 색/판본/크기·화면 직접 대조 및 실기기 미완료"
+        ]
+      }
+    ]
+  },
+  "ci": 47594820921
+}

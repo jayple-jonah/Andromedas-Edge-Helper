@@ -1,0 +1,991 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "sourceAudit": {
+    "bgh": "1300c69f15d096dee2d1367d8389bed78370b907",
+    "ae": "2ea135fc4328e3aa1e752974ceda0d5e32dce131",
+    "deployment": "e65b2380-f0c0-4c3a-ba88-97d07b854628",
+    "canonical": "14589627-1f81-4e46-b7aa-7b5bf6ba3568",
+    "scope": "static audit; no runtime or rulebook full audit"
+  },
+  "next": "E12",
+  "work": [
+    {
+      "id": "E00",
+      "phase": "P0/P1",
+      "title": "현재 기준선 확정과 회귀 불일치 정리",
+      "depends": [],
+      "files": [
+        "src/games/andromedas-edge/physical-table.mjs",
+        "src/games/andromedas-edge/raider-catalog.mjs",
+        "src/games/andromedas-edge/table-checkpoint.mjs",
+        "scripts/test-component-bake.mjs",
+        "scripts/verify-physical-table.mjs",
+        ".github/workflows/physical-table-regression.yml"
+      ],
+      "rule": "규칙 변경 없음",
+      "flow": "사용자 승인 자원 v9, 병행 약탈자 14종/22기 소스 및 저장 마이그레이션을 보존. 실제 latest main과 현재 배포 manifest를 대조하고 최신 구성물 포함한 기준 화면/ID별 inventory를 직접 확인.",
+      "implementation": "기존 189개/40종 고정 assert를 새 inventory와 대조(단순히 완화하거나 새로운 개수 추정 금지). 구성물 수는 판본별 catalog/instance manifest에서 검증, cache 한도는 실제 자산과 peak 측정 분리. test-component-bake 등 기존 test의 CI 누락·취소·실패 확인 후 관련 검사 연결. HEAD 및 PNG blob 고정. 최신 소스 전체와 배포를 혼동하지 않는다.",
+      "accept": [
+        "기존 승인 자산 변경 0",
+        "최신 구성물별 실제 수량 및 저장 복구 검증",
+        "기존 회귀의 진짜 실패 원인 기록 및 필요한 수정만 수행",
+        "검수된 동일 소스로 다음 기능 착수"
+      ],
+      "stop": "다른 작업의 후보 자산을 임의 승인하거나 연구를 반복하지 않는다. 미검수 기물은 표시 후보로 보존; 핵심 입력/상태 회귀 실패만 다음 패키지를 차단.",
+      "state": "implemented",
+      "testEvidence": [
+        {
+          "kind": "source-audit",
+          "head": "6c968dce6aac4267adaa3a810d5813536d9505c7",
+          "commit": "6de09f9185b44b137d5b90741d090586e5301102",
+          "observation": "14 raider types 22 copies; replaces one old asset; 5 stale hard-coded inventory assertions replaced with per-type inventory check; exact runtime execution deferred; browser rendering API 429"
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "runtime baseline execution pending (Cloudflare browser rendering rate limit); CI status not yet confirmed"
+      ],
+      "nextCheck": "Final E13 actual inventory/checkpoint/cache validation; minimum execution check as available"
+    },
+    {
+      "id": "E01",
+      "phase": "P1a/b/e · I1",
+      "title": "세로·가로 공통 화면, 카메라와 안내 세션",
+      "depends": [
+        "E00"
+      ],
+      "files": [
+        "src/engine/board-table.mjs",
+        "src/engine/anchor-layout.mjs",
+        "src/engine/perspective-board-view.mjs",
+        "src/games/andromedas-edge/table.html",
+        "scripts/test-anchor-layout.mjs",
+        "scripts/test-hold-interaction.mjs",
+        "scripts/verify-physical-table.mjs"
+      ],
+      "rule": "기존 입력·공간 명세 V01/V05, UX01/03/08/10",
+      "flow": "실물 판 전체 화면→수송선 탭→핵심 정보→카메라 수동 이동/회전→선택 안내 재배치→닫기→이전 위치. 우상단 검색/전체 기능, 좌하단 규칙서, 하단 손패, 기존 전체/이전/undo.",
+      "implementation": "기존 registry와 overlay를 유지하고 ViewSession에 selectedIds, activeCue, detailStack, query/scroll, hand/book, camera CSS scale, presentation time 저장. 현재 resize의 activeAnchor 제거를 재배치로 변경. orientation은 진행 거래/난수와 독립. 300ms 잡기 도중 resize/pinch는 원복. CSS safeRect를 실제 HUD rect·visualViewport와 합성, 기존 planAnchorPanel 사용. 카메라 자동 이동 중 수동 입력 우선. 65도 및 기존 world geometry 유지.",
+      "accept": [
+        "320×568·390×844·844×390·1280×900, DPR1/2 실제 대표 화면",
+        "탭/잡기 경계·겹침 렌즈·핀치·카메라 뒤로 회귀",
+        "회전 시 world snapshot 동일, 선택/검색/책·손패/시연 시간 보존",
+        "대상·목표·경로 가림/잘림·유령 입력 없음"
+      ],
+      "stop": "세로 전용 별도 화면 엔진/전체 화면 메뉴 신설 금지.",
+      "state": "implemented",
+      "testEvidence": [
+        {
+          "kind": "implementation",
+          "commit": "55c9aa7782232c42818798db28ef10a361f74a02",
+          "scope": "viewport notification after projection rebuild, pause presentation, preserve selection, reflow anchored menu, visualViewport handling, short landscape HUD; runtime/browser unverified"
+        },
+        {
+          "kind": "source-change",
+          "commit": "7dad0f62d6a4182450944d9a870a5957f1cd17b4",
+          "scope": "reflow selected anchored panel on camera movement, preserve prior placement, suspend/restore very small viewport, reset on close, search back closure, raider detail remains open on camera change. Full browser and orientation acceptance deferred."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [],
+      "nextCheck": "E13 integrated viewport/rotation/gesture/layout review (not executed)"
+    },
+    {
+      "id": "E02",
+      "phase": "P1e · I0/I2",
+      "title": "기물·인쇄·검색에서 즉답하는 단일 규칙 카드",
+      "depends": [
+        "E01"
+      ],
+      "files": [
+        "src/games/andromedas-edge/component-reference.mjs",
+        "src/games/andromedas-edge/ship-reference.mjs",
+        "src/games/andromedas-edge/table-search.mjs",
+        "src/games/andromedas-edge/public-reference-index.mjs",
+        "src/games/andromedas-edge/table.html",
+        "scripts/test-component-reference.mjs",
+        "scripts/test-ae-table-search.mjs"
+      ],
+      "rule": "B03-08/B10-01/B04-03/B12-01 및 확인된 연관 예외; 원본 ALL_RULES의 최종 적용 데이터",
+      "flow": "에너지 큐브/수송선/지역 탭 또는 검색→이름+핵심 답+중요 조건→관련 위치 보기/시범/전문을 선택→원래 판·검색 결과 복귀. 예: 보관 한도 질문은 실제 자원량 입력 없이 답변.",
+      "implementation": "ReferenceEntry/atomicDecision의 안정 ID와 edition/sourceRefs 연결, 기존 snapshot 전문과 원본 runtime 보완 대조. 답변 결과와 대상 위치를 분리: 일반 규칙은 현재 판 위 오버레이, 위치 질문만 자동 focus. 실제 인쇄 hit는 확인된 local polygon부터 등록. 373개 제목 인덱스는 유지하되 검증 전문부터 내장, 기존 외부 링크는 미연결 명시 대체. 정확명/별칭/상황/수치 질의 순위와 중복 제거, 전체 결과와 필터/더 보기.",
+      "accept": [
+        "대표 질문 12개: 자원·함선·지역·시설 각 3개, 원문/조건 대조",
+        "기물 탭 1회, 검색 열기+결과 선택 2회 목표(입력 제외)",
+        "핵심 답 10초 목표의 실제 소요시간 기록(측정 전 달성 주장 금지)",
+        "정확명·별칭·미지원/오탐·판본 분기와 닫기 복귀 검증"
+      ],
+      "stop": "12개 표본이 통과해도 전체 373개/모든 규칙 연결 완료로 표시 금지.",
+      "state": "implemented",
+      "testEvidence": [
+        {
+          "kind": "implementation",
+          "commit": "7dad0f62d6a4182450944d9a870a5957f1cd17b4",
+          "scope": "same component-reference source powers board and inline search answer; 12 explicit base-edition questions, detail/source, optional board focus, private/hidden exclusion, no world mutation by queries; existing helper fallback retained"
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Cloudflare Chromium imported exact component-reference/ship-reference/region-layout/table-search modules; 12/12 representative question IDs and nonempty source refs, energy 10, unknown query null. Not full app render or official rulebook re-audit."
+        },
+        {
+          "kind": "implementation",
+          "commit": "25fc77807faefb4f8ffc711e07fb7a9d50c903f0",
+          "scope": "13 station printed regions (4 launch bays, 5 storage zones, 4 core modules) mapped to existing SVG polygons/physical-scale and same rule detail panel, using board-table inverse projection only after no piece selected. Reactor opens existing isolated example on explicit selection. Latest AE original runtime text compared for B03-08/B04-05/B08-01/B12-01 conditional amendments. Credit polygon excludes curved edge."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Cloudflare Chromium imported exact five updated modules, 13/13 interior centers resolve and source refs nonempty, negative outside hit null, energy exception returned. Full board hit priority, inverse projection/browser UI, official independent review not run."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "Independent official rulebook/edition audit and full UI/rotation/hit-priority acceptance deferred to E13/E12. Only representative station print regions linked; remaining printed areas/tracks and complete expansion-specific data belong to subsequent packages."
+      ],
+      "nextCheck": "Integrated answer/search/print/position-return verification in E13; remaining reference expansion per E07–E12."
+    },
+    {
+      "id": "E03",
+      "phase": "P1c/d · I2",
+      "title": "대표 학습과 회수 보상의 시각 문법 확정",
+      "depends": [
+        "E01",
+        "E02"
+      ],
+      "files": [
+        "src/engine/placement-lesson.mjs",
+        "src/engine/move-presentation.mjs",
+        "src/games/andromedas-edge/reactor-practice.mjs",
+        "src/games/andromedas-edge/energy-tray.mjs",
+        "src/games/andromedas-edge/table.html",
+        "scripts/test-placement-lesson.mjs",
+        "scripts/test-reactor-practice.mjs",
+        "scripts/test-move-presentation.mjs"
+      ],
+      "rule": "B10-01 / B08-01 기존 회수 주 반응로 예시, 기본판 p.12–13 및 적용 조건 대조",
+      "flow": "수송선 직접 선택·이동 연습→원복. 회수 주 반응로 예시→순양함·모듈 집중→활성화→실제 에너지 2개 공급처에서 보관 위치로 이동→+2 도착 표시→정지/다시/원위치.",
+      "implementation": "기존 격리 world/receipt/clock 재사용. 현재의 고정 +2 예시를 일반 회수라고 확대 해석하지 않음. 원인→동작→결과 cue 및 카메라 프레이밍을 공유 규격으로 작성. 멀면 출발/도착 연속 표시. 기존 world의 변화는 연습 범위에만. 읽기 중 정지, pause/seek/retry/skip/exit, 감소 모션 동일 결과.",
+      "accept": [
+        "에너지 50→48과 실제 두 토큰 도착 및 표시 시점 일치(해당 예시)",
+        "다시 보기/seek/회전 후 보상 중복 0",
+        "연습 시작/종료 시 사용자 판·저장본 불변",
+        "세로/가로/PC 실제 동작 화면과 텍스트 가독성"
+      ],
+      "stop": "P1 대표 장면의 효과를 승인된 전체 회수 v99로 표시하지 않는다.",
+      "state": "implemented",
+      "testEvidence": [
+        {
+          "kind": "implementation",
+          "commit": "78a9a30d1975b295345b716c8cf8f55ea916e6e0",
+          "scope": "Existing isolated placement and reactor transaction retained. Cause/activation/supply/reward/result phases; optional interpolated camera frame, local SVG highlights, +1 arrival, departure/in-flight/arrival counts, final hold, manual input interrupts follow and pauses, seek/next/replay, viewport-safe guides."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Exact reactor-practice/move-presentation modules imported in Chromium with illustrative immutable receipt; 11 times including rewind, all frame values finite, stock+flight+arrived=50, duration7950, end48/0/2. No live world/browser acceptance run."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "Full UI/actual world transaction/replay/viewport testing deferred. Camera timing 7.95s is authored candidate, not measured comprehension. Full recall v99 belongs to E08."
+      ],
+      "nextCheck": "E13 integrated browser and actual-world isolation tests, motion readability/performance and reduced-motion acceptance."
+    },
+    {
+      "id": "E04",
+      "phase": "P1e/P3 · I2/I4",
+      "title": "게임 흐름 진입 및 행동별 바로가기",
+      "depends": [
+        "E02",
+        "E03"
+      ],
+      "files": [
+        "src/games/andromedas-edge/table.html",
+        "src/games/andromedas-edge/table-search.mjs",
+        "src/engine/ae-launch-adapter.mjs",
+        "src/engine/ae-recall-adapter.mjs"
+      ],
+      "rule": "B04-01/02/05, B05-01, B08-01~03, B09 계열, B15, B17; 공식 최종 자료 확인",
+      "flow": "규칙서→게임 흐름 파악→발사 또는 회수 선택을 실제 정거장/보드 강조로 설명. 자유 행동·전투·종료는 발생 시점에 연결. 원하는 행동 즉시 선택, 언제든 판으로 복귀.",
+      "implementation": "현재 flow placeholder를 실제 FunctionEntry로 연결. 흐름은 고정 영상 강제 재생이 아닌 선택형 SceneManifest; 실행 지원/규칙 상세만/미지원 구분. 기존 발사 14·회수 6 구간·자유 8 행동의 ID/조건/참조를 최종 runtime 등록과 대조하며 순차 연결. 준비/도감으로도 같은 actionId 사용.",
+      "accept": [
+        "발사와 회수가 한 턴의 순차 필수 단계로 표시되지 않음",
+        "책/전체 기능/검색/기물에서 동일 항목 접근",
+        "선택한 행동만 시연, 미지원은 설명 전문 제공",
+        "흐름/시연 취소 시 실제 판 및 카메라 복귀"
+      ],
+      "stop": "버튼 수만 늘리고 실제 설명이나 시연 없는 진입을 완료로 표시 금지.",
+      "state": "implemented",
+      "testEvidence": [
+        {
+          "kind": "implementation",
+          "commit": "cf82965fcb16e4338dff472019fb754ed6bc4aec",
+          "scope": "Read-only turn-choice panel over the actual gameboard. Launch 14 and free action 8 original scene identifiers matched against ae-progress.js, recall 3 official steps plus reactor example, end 4. Exact aliases/rule IDs via same scene directory, book/function/search and station print entry points. Optional area focus and outline, explicit return pose, reactor example entry and return. No unsupported action simulation or official state mutation."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Chromium executed directory module logic, 30 unique scenes with valid title lookup/group and rule reference fields, unknown query empty, one playable example, turn choice and shipyard B06-09. No integrated browser UI test."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "Original recall v99 six visual chapters and full launch/free animations remain E07–E09; only E03 reactor is playable, no claim of complete motion migration. Official independent PDF/edition and integrated UI verification deferred. Existing source B17-01 reserved-but-unresolved event uncertainty retained via detailed link."
+      ],
+      "nextCheck": "E13 integrated navigation/return/search/viewport and rule-source verification; E07–E11 implement actual scene effects."
+    },
+    {
+      "id": "E05",
+      "phase": "P2 · I3",
+      "title": "공용·개인 준비 17단계의 실물 안내",
+      "depends": [
+        "E04"
+      ],
+      "files": [
+        "src/games/andromedas-edge/setup-reference.mjs",
+        "src/games/andromedas-edge/setup-region-deck.mjs",
+        "src/games/andromedas-edge/table.html",
+        "src/games/andromedas-edge/table-checkpoint.mjs",
+        "scripts/test-ae-setup-checkpoint.mjs",
+        "scripts/test-ae-setup-region-deck.mjs"
+      ],
+      "rule": "기본판 B02/B03, p.4–7; 인원·게임 길이·확장 분기",
+      "flow": "책→준비→필요한 인원/길이/판본만 선택→공용 10단계·개인 7단계에서 해당 위치 집중→가져오기/놓기 시범→실물 확인 체크→다음/건너뛰기/재개.",
+      "implementation": "기존 17단계 체크에 stable stepId/targetRefs/requiredQty/sourceRef/status, 설정별 저장 및 재개 추가. 준비 안내 확인과 가상 판 변경 분리. 대상 기물 미구현이면 확인된 기존 이미지/상세 및 미연결 표시. 현재 행성 종류 뽑기와 실제 타일 인스턴스를 구분. 보유 색·세력·업그레이드·위성·약탈자 조건은 해당 단계에서만 질문. 확장 선택은 확인된 근거 및 실제 자산 있는 범위만.",
+      "accept": [
+        "기본 2/3/4인×3 길이 9조합 및 단계 17개 전수 확인",
+        "닫기/회전/재접속 체크 복원, 조건 변경 시 영향받는 체크만 명시 재설정",
+        "현재 종류 뽑기의 공개 전 비공개/수량/순서 보존",
+        "실제 없는 타일·확장 기능 임의 자동 배치 없음"
+      ],
+      "stop": "실제 준비를 앱에서 완전히 재현해야 준비 규칙을 볼 수 있는 구조 금지.",
+      "state": "implemented",
+      "testEvidence": [
+        {
+          "kind": "implementation",
+          "commits": [
+            "059a3baab067079eaf3929a316deeb99bdca5a74",
+            "5ec878c7fa839cd214d2b725aa96eb2c1977e8bc",
+            "6ce569bf7316328a2faad36e711511ff01b8f001",
+            "2e5b77335b393071f4262101ae31132c89cc2132",
+            "7c4361b4ce0f64f042e9b603cb65a7cfcf391714"
+          ],
+          "scope": "17-step manual checklist and metadata; independent local progress, selective invalidation, resume region type-only draw, physical target outlines, explicit return camera; existing example world unchanged."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Chromium exact module imports, 9 variants and 153 metadata entries, 17 checks reload, length invalidates terminus only, player change invalidates six steps; region guide 10/12/14 revealed positions identical after resume, hidden IDs not returned in view. No actual UI or official rulebook audit."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "Full UI/rotation/physical-device/official source independent audit deferred. Base checklist only; missing actual region variants, moons, leader/dice/markers/cards and expansion setup not simulated. No automatic setup transaction. Spatial cues are illustrative, not completed placement animation."
+      ],
+      "nextCheck": "E13 integrated setup navigation, persistence, camera and coverage; E06+ add missing physical inventory, E12 expansion rules."
+    },
+    {
+      "id": "E06",
+      "phase": "P2 · I3",
+      "title": "공용 공급처, 실제 자원·토큰·위성·카드 더미",
+      "depends": [
+        "E05"
+      ],
+      "files": [
+        "src/games/andromedas-edge/physical-table.mjs",
+        "src/games/andromedas-edge/energy-tray.mjs",
+        "src/games/andromedas-edge/world-package.mjs",
+        "src/games/andromedas-edge/setup-region-deck.mjs",
+        "src/engine/board-world.mjs",
+        "src/games/andromedas-edge/table-checkpoint.mjs"
+      ],
+      "rule": "B01-02/B02-04~10/B03-08/B11/B14 및 확장별 구성물; 기존 트레이/격자·더미 명세",
+      "flow": "공용 트레이 탭→종류/총량/남은 수량→잡아 꺼내기/반환→동기 수량. 타일·카드 더미→맨 위 공개/뽑기/뒤집기/버림, 숨은 정보는 보호.",
+      "implementation": "기존 에너지 50개 및 v9 5종 자산 재사용, 나머지 4종 각각 25개(기본판 총150) 실제 인스턴스/컨테이너 추가 시 샘플 중복 제거. 자원별 독립 트레이·네 벽 식별 심볼. 공용/개인/사용 중/미기록 구분. 카드/위성/타일 stable instanceId, owner/container, face, order, visibility. 실제 앞뒤/슬롯 좌표 검증 후 적용. batch move 및 snapshot migration으로 기존 배치 보존. asset 캐시 상주/임시/피크 분리 측정.",
+      "accept": [
+        "기본판 공급량 보존 및 임의 중복/잘못된 종류 반환 방지",
+        "트레이 재배치는 수량 불변, 꺼내기/반환/undo 동기",
+        "더미 섞기/뽑기/공개/저장 후 숨은 정보 노출 없음",
+        "v2 저장본과 병행 약탈자 마이그레이션 및 캐시 검수"
+      ],
+      "stop": "미확인 원본 앞뒤/판본 수량 추정 및 기존 v9 재디자인 금지.",
+      "state": "in-progress",
+      "testEvidence": [
+        {
+          "kind": "implementation",
+          "commits": [
+            "4aae659a8c6a448523e90d1ccc2941e43f7164a7",
+            "e0c5c73417888be9b6aacf63dbb2e01d23b74920",
+            "7532baa927b11033d7690062045a16c43f0d3201",
+            "54bcde13f7db3fcdddaa1b8f54508c5b2470e302",
+            "b6095b94d49938cd281a7124f55c3aa32e2767ef",
+            "a4ccf8031ac1d7251740704b8174060639493a3e",
+            "e5b0e3f0f9cd57640b4298d0678a750ff495274e",
+            "23efc8db97abe25c5b8f7187662fcf673d8a6258",
+            "a6d47d21d76f48e5489528a42c37fcab783d5bd3"
+          ],
+          "scope": "Five independent resource trays, 150 unique resources (50/25/25/25/25); existing energy positions, v9 PNG and user-moved old sample preserved; new trays right of original table, wall symbols reference actual resource sprites, navigation/stock/search/setup link. Type and wall boundary checks, membership/undo and v2 sample migration. New tray floor cache only reduced to 112x106."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Chromium actual makePhysicalTable module, 310 display objects, all five inventories initialized correct; wrong tray rejection, outside movement, undo/redo, return, save/restore, old inventory migration with moved ice at (800,1250) preserved and 24 remaining. Declared cache 33,583,196 bytes before reduction; calculated 33,525,340 after, below unchanged 32 MiB cap. Not browser visual/live memory profiling."
+        },
+        {
+          "kind": "implementation",
+          "commits": [
+            "879270f2c2e30bcccc0f9511e87cc32ade166fe1",
+            "c1b5a20a0b0629ba15bb6297122b861ab178c70c",
+            "c633b56ee9beac89383eba102fa64c49111d1a3f"
+          ],
+          "scope": "Generic optional stack policy in existing world: ordered membership, top-only selection/drag, typed snap, top return, reorder transaction, undo/redo and checkpoint validation; 3 existing back-only example piles (Dawn 10, discovery 21, supremacy 8), no extra physical game items, fixed empty stack pads and anchored count/draw/shuffle/return controls. Explicit example/no face/owner/effect claims. Old v2 dispersed-token positions preserved for moved pieces; untouched rows consolidated. RNG rejection sampler reused."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Chromium exact world/stack/checkpoint modules: 115 assertions incl top-only, wrong stack rejection, draw-to-empty, return, shuffle, undo/redo, saved order, duplicate order rejection, prior v2 moved discovery (820,1250) preserved and 20 remain. 313 display rows incl three helper pads, declared cache 33,534,556 bytes under 32 MiB. No whole-app screen, actual touch, peak cache or official face/edition verification."
+        },
+        {
+          "kind": "implementation",
+          "commit": "5ca8331e0669117ee8e13910d618d9b73019e9a9",
+          "scope": "Official final appendix pp14–15 reopened, 10 Galactic Dawn identities crosschecked with legacy A04-01..10; attach to existing ten instances, explicit outside-pile reference reveal/conceal state in common world history/checkpoint, return conceals, no hidden card name in default pile panel. Korean label aligned to existing helper 은하의 새벽. Actual printed face artwork and complete printed effects unavailable; only appendix notes shown. Tests registered but not executed due to tool call limit."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Exact stack-policy/board-world/dawn-reference modules in isolated ten-card fixture; 34 assertions reveal gate, draw, undo, restore, return concealment, invalid in-stack reveal and old missing face. Full registered physical-world checkpoint/stack test blocked by tool call limit, not counted as pass."
+        },
+        {
+          "kind": "implementation",
+          "commit": "7c5590678673f2444dab69ac77252b2b5bb93c92",
+          "scope": "Official Appendix pp14–17 text and page images rechecked; 30 public event reference entries, three decks of ten. Correct p16 left-column classification for five cards A04-17..21 as Twilight, retain stable IDs and ARK A04-16 as Shadows. Public deck browsing and inline search answer separated from world/hidden order; no new physical Twilight/Shadows assets. Legacy original helper not modified."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "103 exact catalog-module assertions, unique IDs, 10/10/10 grouping, corrected five classifications, exact title search, no physical instance ID exposed by public rows. Whole UI not run."
+        },
+        {
+          "kind": "implementation",
+          "commits": [
+            "0aa87f573f493a844f57635adcc4274e50feb6de",
+            "cd01a451308a87135f950521e2e14473a8938c0a",
+            "23f93d45d3d4aae5b3353da5431f1c15ff205de5",
+            "7d707f4e9a9ff80c4f19d1593bade3f6c70bdf80"
+          ],
+          "scope": "Official base rulebook pp2–4,17 re-read: 15 planet tiles/6 bases, 45 planetary and 6 orphaned nebula moons, three planets per type. Existing virtual region draw labels mapped in sequence to 14 existing full-cell anchors; explicit focus on reveal and revisitable positions. Six nebula/each revealed planet moon allocation, 3-token reserve groups by planet type, manual slot checks persisted keyed to revealed plan and reset on player/region changes. No hidden face ID or sample world mutation."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Chromium exact board-layout/region-layout/setup-map-guide modules with registered regression, 1265 assertions across 15 representative reveal orders and all prefixes, 2/3/4-player, 45 planetary conservation plus 6 nebula, invalid duplicate bases/four same planets/unknown input, manual confirmation dedupe. Not full UI or actual physical placement validation."
+        },
+        {
+          "kind": "implementation",
+          "commit": "ec946c4beb482bde8b757a612fdae40336621c23",
+          "scope": "Base final rulebook p20 Resolve Event Card: discard face up after effects and reset. Existing ten Dawn IDs share draw, outside, and separate discard zone (provisional x1290/y335; shared stack-pad asset). Explicit user confirms actual score/raider/special/reset completion; no automatic effect applied. Concealed or still-stacked card rejected, direct UI drag blocked, discard locked against draw/shuffle/move, top appendix reference only, counts and world history/restore. Actual printed front not connected."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Chromium exact stack-policy, board-world and dawn-reference modules in isolated 10-card fixture: 24 assertions, 8 draw+2 discard, reference gate, top-only info, discard immobility, undo/redo, snapshot restore and invalid face/order rejection. Full physical world checkpoint and UI tests registered but not executed."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "Verified event discard state and explicit local confirmation implemented. Actual front rendering, full printed event effects, other event decks, moon/planet variants and remaining card/token assets still unconfirmed. Region/moon placement guide is manual type-only. Real private hand/ownership, full physical world regression and actual device acceptance pending. New discard position provisional; no visual overlap or peak cache measurement yet."
+      ],
+      "nextCheck": "Do not repeatedly research unavailable face art. Resolve remaining physical identities only from verified assets. If blocked, document E06 residual dependencies and implement independent E07 launch examples without assuming missing moon/owner state; E06 remains incomplete. E13 integrated acceptance."
+    },
+    {
+      "id": "E07",
+      "phase": "P3/P4 · I4",
+      "title": "발사와 지역 활성화",
+      "depends": [
+        "E04",
+        "E06"
+      ],
+      "files": [
+        "src/engine/ae-launch-adapter.mjs",
+        "src/games/andromedas-edge/physical-table.mjs",
+        "src/games/andromedas-edge/art/region-layout.mjs",
+        "src/games/andromedas-edge/component-reference.mjs",
+        "src/games/andromedas-edge/table.html"
+      ],
+      "rule": "B05-01~05/B06-01~14/B07, B10-01; 기존 발사 14 사례와 조건별 원문",
+      "flow": "정거장 함선 탭→사거리·이동 가능 위치→목표 지역 선택→함선 이동→활성 지역 윤곽→위성/자원/기지 행동→약탈자 공습·전투 확인. 사용자 직접 선택 또는 짧은 시범.",
+      "implementation": "발사 대상의 소유/출발/사거리/특수 능력/점유·판본 조건을 필요한 경우만 입력. 인접 관계와 타일 인쇄를 기존 실제 격자에 연결. 활성 지역 ID를 처음 발사 위치로 유지. 검증된 행동의 preview/receipt를 기존 이동 시간축에 연결; 자유 드래그와 규칙적 발사 분리. 행성·기지·성운의 차이와 기지 행동 시점/자유행동 허용 조건 원자 매핑. 공습/전투는 실제 조건 충족 시 후속 기능 호출.",
+      "accept": [
+        "기존 발사 14개 예시 개별 매핑·보존; 실제 신규 장면별 검증",
+        "합법/불가/정보부족/특수능력과 최초 활성 지역 유지",
+        "위성 소진·지역별 보상/행동·공습/전투 진입 정확",
+        "직접 시범·취소·원복 및 세로/가로 경로 가림 없음"
+      ],
+      "stop": "검증 전 사거리·점유·공습을 임의 자동 판정 금지.",
+      "state": "in-progress",
+      "testEvidence": [
+        {
+          "kind": "implementation",
+          "commits": [
+            "e2e46ce466252df9b6e06a1b7017708b069173e5",
+            "136f10522d08545a607be7aad7199f960cda4b6d"
+          ],
+          "scope": "Official final base rulebook pp9–11,15 re-read text/page visuals. Basic ship explicit-fact allowed/blocked/unknown evaluator; six isolated launch examples first, subsequent, attack, jump, nebula, depleted moon planet. Actual physical world instances reused via isolated copy, energy payment then launch, depleted civ planet ice reward, active region fixed. Manual unknown moon/nebula/raid/battle instructions only. Flow entry, local hex highlight, source/target/reference ship focus, counterexample branch, pause/seek/replay/retry and restoration of real board. Actual UI not run."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Chromium exact evaluator/engine/stack/region layout/basic ship/scale modules in reduced eight-piece fixture. 74 checks: basic decision conditions, six scenario execution, duplicate prevention, frame finiteness, counterexamples, receipt and untouched actual fixture. Full physical world registered test not run. Subsequent inter-leg camera smoothing and scaled highlight are authored adjustments, not measured."
+        },
+        {
+          "kind": "implementation",
+          "commits": [
+            "d87e9e4659978c03a18db020d3944c5a31843f45",
+            "c19130f140a5d66cfc480980ebb3a07e9a57906f",
+            "eb4137b3e979cfa59ec1090649711c25e0fd0fb5"
+          ],
+          "scope": "Base pp7,9–11,23 and Appendix pp12–13 re-read. Fourteen existing flow entries now connected to isolated authored example. Trade: pay titanium+ice then gain two actual credits, cost-insufficient comparison. Shipyard: damaged fighter to Repair Barge, cannot launch before return. Planet with moons and Monolith: launch/known costs with manual missing moon/card reward. Nebula: physical Voyage launch plus manual moon and private event peek. Raider examples: one B-class eligible, occupied non-S prevents extra strike, two different S-class models move simultaneously, battle required based on distinct opposing sides. Candidate selection and unknown eligibility gates; actual range/card-specific eligibility facts supplied explicitly, not guessed. Corrected same-type restriction in flow reference. Group camera follows simultaneous legs, no actual state mutation."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Chromium exact six module imports, reduced thirteen-piece world fixture, 262 assertions across all 14 scenarios incl movement receipts, trade payment/reward, repair, raid selection/blocked/mixed S, battle entry, invalid/unknown conditions, frame and isolation. Full physical-world registered suite blocked by tool call limit. Follow-up nebula partial flag and return-to-battle camera authored, not executed."
+        },
+        {
+          "kind": "implementation",
+          "commits": [
+            "12b59262b2ff4f7a309713673f882948c3642ed9",
+            "c159358a823980e94efc920f8ab65ab855acc2e8",
+            "ada82c8eab2ee95371d50750eff3fa977be20d75"
+          ],
+          "scope": "Base rulebook pp4–5,8–10,15–17 reopened. Region graph from actual snapped normal tile anchors and six nebulae; shared hex side adjacency, BFS multi-source shortest distance, tap/select target and manually identified own occupied regions, basic built ship and explicit occupancy/base-action/jump energy input. Read-only preview with candidate outlines, selected target status, shortest line; no mutation or inferred ownership. Existing ship panel and launch flow entry, map/list selection, camera return. All six alliance base actions concise guidance, not full action simulation. Empty printed slots excluded as current base map interpretation; special regions placed on map or unsnapped tiles stop calculation, reserve specials ignored. Corrected existing duplicate event-discard summary declaration."
+        },
+        {
+          "kind": "minimal-runtime-check",
+          "result": "pass",
+          "scope": "Chromium six exact source modules, default ten placed tile type fixture + six nebulae: 677 assertions (16 nodes, 31 undirected edges, every center and pair path, symmetric links, nearest source, unknown/blocked/allowed, basic abilities, six base guides, no state mutation). Subsequent five checks on actual reserve-coordinate fixture completed before syntax error surfaced; found and fixed legacy duplicate summary in table.html. Separate final async-function parse of module body passed after fix; full ESM linking/actual browser screen not run."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "All fourteen authored launch entries and direct basic-map preview implemented, but real physical asset dependencies E06 remain. Three named partial scenarios and unrecorded moon/owner/special effect/actual action completion unresolved; direct selection is read-only, not legal move commit. Geometry graph on current placed base regions, empty slots/nebula distance interpretation and variant rules need independent official edge-case confirmation at E13; no upgraded/faction/expansion auto-evaluation. Maximus/Odessa/development office guidance only, no full transactions. Whole app/rotation/gesture and registered full-world tests pending."
+      ],
+      "nextCheck": "Independent E07 implementation substantially connected, retain in-progress and unresolved dependencies. Proceed E08 recall sequence in isolated examples; finish asset-backed E06/E07 items when available and integrate E12/E13. Do not count E07 fully implemented or verified."
+    },
+    {
+      "id": "E08",
+      "phase": "P3 · I4",
+      "title": "회수 전체와 모듈 활성화·정리",
+      "depends": [
+        "E03",
+        "E06",
+        "E07"
+      ],
+      "files": [
+        "src/engine/ae-recall-adapter.mjs",
+        "src/engine/move-presentation.mjs",
+        "src/games/andromedas-edge/reactor-practice.mjs",
+        "src/games/andromedas-edge/physical-table.mjs",
+        "src/games/andromedas-edge/table.html",
+        "src/games/andromedas-edge/recall-reference.mjs",
+        "scripts/test-ae-flow-reference.mjs",
+        "src/games/andromedas-edge/recall-return-practice.mjs",
+        "src/games/andromedas-edge/recall-core-practice.mjs",
+        "src/games/andromedas-edge/recall-extra-practice.mjs",
+        "src/games/andromedas-edge/recall-blocked-practice.mjs"
+      ],
+      "rule": "B08-01~03/B03-08/B04-05/B11-01 및 회수 v99; 산소·설계자·세관·확장 예외",
+      "flow": "회수 선택→모듈별 활성화→실제 함선 회수→사용 에너지/지속 카드/보관 한도 정리. 원하는 단계 즉시 선택. 독립 모듈 동시 효과는 실제 각 위치에서 구분.",
+      "implementation": "기존 v99 6개 구간/곡선/빛·읽기시간·효과·설명을 최종 AE 소스에서 추출해 causeEvent/target/시간으로 이관. 기존 주 반응로 예시를 재사용하고 다른 모듈의 비용·조건·보상은 별도 원자 판정. 이미 활성/손상/입력 위성 없음 등 실패 분기, 함선과 에너지 활성 조건, 복합 의존 효과의 비용 선행. 실제 자원/카드/트랙 위치와 수량 일치. 모듈/카드 미확인은 상세 대체. 사용자는 한 모듈 질문만 선택 가능.",
+      "accept": [
+        "6구간 및 기존 승인 효과·조건·속도·설명 누락 검사",
+        "비용→효과, 독립 병렬, 자원 도착/정리/한도 시점 정확",
+        "금지·예외·유니티 등 분기별 근거 확인",
+        "읽기·pause/seek/재생·회전/취소에 중복 효과 0"
+      ],
+      "stop": "기존 v99보다 보기 어렵거나 조건을 삭제한 시연은 합격 금지.",
+      "state": "in-progress",
+      "testEvidence": [
+        {
+          "kind": "module-function-execution",
+          "commits": [
+            "848597db8dc3e65cb9e6c585e0089f1b1346c416",
+            "c78e07c8496bcac4ee0a2bfed8141ce2c585fa3e",
+            "1f30985275d607eb454086ec24e0a793144f12c9",
+            "2d0863871c179b55d7f8fb7bf80c2da995fac136"
+          ],
+          "checks": 27,
+          "result": "pass",
+          "scope": "Exact module body executed in JS isolate (exports removed), table.html module-body syntax parsed with imports omitted; existing flow test updated, Node/CI/full browser not run.",
+          "source": "AE 2ea135fc4328e3aa1e752974ceda0d5e32dce131 final practicalDecisions / recallExceptions, not independent full rulebook review."
+        },
+        {
+          "kind": "physical-world-module-execution",
+          "commits": [
+            "3cf98bb9b5fcf7a302d2cfe0b908afa013943c0a",
+            "c57015b65be9f802e98e222c41e040e8159cb699",
+            "f5ae8350414387aa26072f7e8e67a197e87fd5ce"
+          ],
+          "checks": 158,
+          "result": "pass",
+          "scope": "19 actual GitHub modules evaluated in JS isolate via import/export transformation; 314 display objects, four returning ships, used/unused energy, mounted transport, shield marker, seek, replay state, retry, actual world isolation. HTML module-body syntax checked; CI registration only; browser, native ESM execution and visual quality not verified.",
+          "source": "Existing AE B08-02/03, B04-05 and preserved v99 six chapter labels in src/lab/ae-recall.mjs; chapter 6 parallel return/cleanup adapted to physical coordinate system, candidate timing, not original curves or glow."
+        },
+        {
+          "kind": "implementation-and-test-registration",
+          "commits": [
+            "afeb9a3e7e244ca3a835af895a3fd15d04680364",
+            "f71704e5706f5559df56108ff718a7ab51922c48",
+            "a3314c165e0c518ba38cd865dcdc82f9191e4db0",
+            "af97321a960ac96a07867362a16075a4f25dcb32"
+          ],
+          "scope": "Core 3 independent module activations and rewards, real physical pieces; original movement durations preserved. HTML body syntax passed. Corrected final chapter rule order (ships and shield damage, then used energy) after native AE source comparison. New regressions registered but execution blocked by tool-call cap; no new pass claim."
+        },
+        {
+          "kind": "isolated-fixture-execution",
+          "result": "pass",
+          "checks": 287,
+          "scope": "8 exact source modules using 82-piece simplified placement fixture in JS isolate (244 core, 43 corrected cleanup). Full actual-world dependency graph execution exceeded tool-call limit; Node/CI and full browser unverified."
+        },
+        {
+          "kind": "three-recall-chapters-fixture-execution",
+          "commits": [
+            "0c42b768d70bbe18c7c8ae3030e2d203388c610f",
+            "d366fce13579cff3233b2fa001630ddda0a6c95f",
+            "d0f1a62e6c15679d67c296751d4c7353d7fea581"
+          ],
+          "checks": 288,
+          "result": "pass",
+          "scope": "8 exact production modules in JS isolate with 107-piece simplified placement fixture: oxygen 94, architect 72, customs 112 plus formula/unknown checks 10. Source B08-01, Appendix pp19–20 via AE 2ea135fc, v99 chapter wording. Actual energy/ice/credit/ship moves, mounted city, reference-only module/card/score/progress effects. Full actual world regression registered not executed; HTML module-body syntax pass; no browser/CI."
+        },
+        {
+          "kind": "blocked-recall-and-navigation-fixture",
+          "commits": [
+            "9ff5d1ff1a18ecfb4c0d8eb31de16a8943f26f0d",
+            "c6c6c2fd0b62feb791f741e58b3bf6c422df4eb3",
+            "eca97987ebc695fbac25f606b11f2542670652ba"
+          ],
+          "checks": 98,
+          "result": "pass",
+          "scope": "6 exact modules in JS isolate, 3-piece simplified placement fixture. Damage/occupied/empty required input, repeated refusal (no movement or reward), comparison, retry, unexpected-state refusal, six navigation IDs and previous/next. HTML module-body syntax pass. Full physical-world regression registered only; browser navigation, native ESM, full v99 visual/time transfer not verified."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "E06/E07 dependent incomplete assets and transactions remain; six chapters now accessible as independent examples, not a continuous same-state turn or complete v99 transfer.",
+        "Unconfirmed physical cards, module identities and expansion exceptions are references only. Full UI/CI and independent rulebook verification deferred to E13.",
+        "Actual sustain card discard is reference only until card identity/state linked. Damage marker placement and adapted camera/timing await E13 visual audit.",
+        "Oxygen/Customs tile, tactical deck, player VP and progress marker instances not linked. Reference coordinates outside station and timing are candidates; Customs row follows existing v99 illustration, actual tile placement awaits verification."
+      ],
+      "nextCheck": "Six independent chapter entry points connected. Remaining actual module/moon/card/VP/progress instances, same-state continuous choreography, full v99 visual/curve/reading timing and expansions remain incomplete; resolve when dependent assets/data available, then integrated E13 verification. Avoid repeated isolated verification before more functionality."
+    },
+    {
+      "id": "E09",
+      "phase": "P3/P4 · I4",
+      "title": "자유행동·개발시설·카드 사용",
+      "depends": [
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "files": [
+        "src/games/andromedas-edge/component-reference.mjs",
+        "src/games/andromedas-edge/physical-table.mjs",
+        "src/games/andromedas-edge/table.html",
+        "src/engine/board-world.mjs",
+        "src/games/andromedas-edge/table-checkpoint.mjs",
+        "src/games/andromedas-edge/free-action-reference.mjs",
+        "src/games/andromedas-edge/free-bonus-practice.mjs",
+        "scripts/test-ae-flow-reference.mjs",
+        "src/games/andromedas-edge/free-development-practice.mjs",
+        "src/games/andromedas-edge/free-discard-reward-practice.mjs",
+        "src/games/andromedas-edge/free-slot-leader-reference.mjs",
+        "src/games/andromedas-edge/development-construction-practice.mjs",
+        "src/games/andromedas-edge/free-tactics-faction-reference.mjs"
+      ],
+      "rule": "B09-01~08/B12-01/B11-01, 실제 활성 FREE_ACTIONS 8개, 카드별 조건/개발 및 공식 FAQ",
+      "flow": "위성·카드·시설·정거장 탭→현재 가능한 행동과 조건→비용/대상 선택→실제 자원 이동·시설 결합·카드 앞뒤/트랙 변화→결과. 필요할 때만 필수 상태 입력.",
+      "implementation": "기존 자유 행동 8개를 실제 최종 런타임과 대조해 한 행동씩 구현. 수송선과 시설의 물리 결합은 기존 코드 재사용하되 공식 영구 건설/마지막 함선 금지/비용/보상과 구분. 손패 placeholder를 실제 소유 공개 권한이 있는 카드 인스턴스로 단계별 연결, 미기록≠빈 상태. 조회/정렬/드래그가 자동 소비되지 않음. 지속 카드와 버림·엑소테크 덱·사용 시점은 판본별 원자 판정 이후 연결.",
+      "accept": [
+        "8개 행동 개별 정상/조건부/금지/취소 검사",
+        "개발시설 결합·수송선 영구 사용·점수/트랙·관련 예외 근거",
+        "카드 열기/회전/검색만으로 소비/공개 없음",
+        "기존 자유 배치/저장 복구와 공존"
+      ],
+      "stop": "공식 판정 없이 자유 배치의 결합을 건설 완료로 처리 금지.",
+      "state": "in-progress",
+      "testEvidence": [
+        {
+          "kind": "free-action-and-bonus-fixture",
+          "commits": [
+            "5c1d77f2e24976d351fb193e6d884530d5c8afe7",
+            "e742963056957dc45a79b02882bb8c995e8889b0",
+            "f531fc08b5c4bba39a38f5fd37824a89801f0218",
+            "ad3db163212c9744de538463694e4468eba61c78",
+            "6072116b4011bf6c7f1bef15cae3db31e42eeeba"
+          ],
+          "checks": 271,
+          "result": "pass",
+          "scope": "7 exact source modules in JS isolate, simplified 14-piece placement fixture: 113 general free-action checks and 158 bonus checks. AE final 2ea135fc B09-01..08 and active FREE_ACTIONS checked. Actual-world regression registered; HTML module-body syntax passes. Browser direct-selection, full actual world, CI, and actual ownership inference not verified."
+        },
+        {
+          "kind": "development-card-effect-fixture",
+          "commits": [
+            "4f795828a5d2064d12fa7e72843b16a3c0be5f5b",
+            "e765f31702123472984089422592a19aa4ed0ec7",
+            "4438c41338ef9c7541767d958d53fa5abd304853"
+          ],
+          "checks": 496,
+          "result": "pass",
+          "scope": "7 exact source modules in JS isolate, simplified 32-piece placement fixture: factory 111, spaceport 202, obelisk 156, common rule and scoring 27. B09-03/B12-01 based on existing final rule mapping; five definitions, three actual physical effects, example-only one-use state, blocked conditions, cost before reward, retry and replay. HTML module-body syntax passed; full physical-world regression registered only; actual cards/market/discovery, UI and CI not verified."
+        },
+        {
+          "kind": "discard-reward-fixture",
+          "commits": [
+            "48fc3ca5a58968ccd69e24a0247acd4aab497a2e",
+            "dae9dd27e4217c981d2be4ac331f42fc357c2b84",
+            "aee2ce36e5e4370134ecd97cc7ff8dbd8c51371e"
+          ],
+          "checks": 221,
+          "result": "pass",
+          "scope": "6 exact source modules in JS isolate with 12-piece simplified placement fixture: discovery 105, moon abandon 116. AE final 2ea135fc B09-04/B09-06 and active FREE_ACTIONS, assets/manifest.json keys/hashes matched; asset binary retrieval failed due DNS. Actual resources moved, reference-only token discard, no back-only pile consumption, no reward for excess, count boundaries and duplicate refusal; HTML module-body syntax passed; full physical regression registered not executed; browser/CI unverified."
+        },
+        {
+          "kind": "leader-moon-slot-reference-fixture",
+          "commits": [
+            "d73091248408e47b9dafb15dbc7941b4796764f9",
+            "93d2189149cd25a7b39d41194ffb98cea16cd56c",
+            "2c6ee4fbfb9b49562ac40cd526df4cf2ce1758e3"
+          ],
+          "checks": 136,
+          "result": "pass",
+          "scope": "6 exact modules in JS isolate with 2-ship simplified placement fixture: leader 31, moon slot 105. Source AE 2ea135fc B09-01/05/B11-01, real ship example positions, reference-only leader selection/recruit and slot replacement/score/industrial conditions. No actual leader/moon movement; HTML module-body syntax pass; full actual-world regression registered only; browser/CI unverified."
+        },
+        {
+          "kind": "five-planet-construction-fixture",
+          "commits": [
+            "572e236980c10d3b2eef0dcda14f29d172db6031",
+            "d9d1efb58bba177859b36b1a6362118341d873fb",
+            "77770fd7a57f804a97cf35f34892f5afeaae4350"
+          ],
+          "checks": 736,
+          "result": "pass",
+          "scope": "9 exact source modules in JS isolate, simplified 42-piece placement fixture; 5 planet-specific costs and authorization, leader insufficiency, actual resource payments and mount transaction, permanent-assignment example, score cap, stage order, replay/undo isolation. 164/143/164/143/122 checks. HTML module-body syntax pass; full actual-world regression registered only. Actual physical placement geometry, camera and visual mount, browser/CI not run."
+        },
+        {
+          "kind": "tactics-faction-reference",
+          "commits": [
+            "1d906fd2eb2b03934d3f19bf026ee41d81f76983",
+            "0655d2c5caa4a7e7cba8066beb1d7eb57fdcd34e",
+            "9d07455e4eaa6c6234f843b50b5bac0e51200ea6"
+          ],
+          "checks": 261,
+          "result": "pass",
+          "scope": "2 exact production modules in JS isolate, 163 tactics and 98 faction checks. AE final 2ea135fc B09-02/B09-08/B08-03, B15-01 and active FREE_ACTIONS, appendix targeting cap. Five card-type timing predicates, Targeting Computers hand/sustain/discard and cap5, Zodian once-per-own-turn cost1/draw2, explicit known diplomacy count and abstract deck/discard count reshuffle. Reference-only, no authentic hidden identities, real card movement or actual random shuffle. HTML module-body syntax passed; regression registered, no native CI/browser."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "E06/E07/E08 dependent missing module/card/track assets and transactions: implement independent verified-source free actions first; never infer an unrecorded state or mark dependency complete.",
+        "All eight general condition checks connected; B09-07, three of five B09-03 base effects, B09-04 discovery energy and B09-06 moon resource examples have partial physical transactions. Actual token consumption/ownership and other printed effects remain unlinked.",
+        "Development card physical front/back, ownership, persistent per-card identity and Genesis replacements are unlinked. Observatory and city remain references; construction and track benefits not implemented. Scoring helper is numeric only, not live region computation.",
+        "Source manifest identifies discovery-04.webp and moon-planet-11.webp by SHA-256, but exact asset binaries unavailable (source host DNS failure). No actual discard or reveal; excess branch is example-only count, not whole end-turn cleanup.",
+        "Leader/moon reference state and position labels connected; authentic miniature and token identities, actual module slot topology, ownership, persistent state and VP application remain absent.",
+        "Construction authorization/leader/card/track/score and permanent assignment are explicit isolated example state, not live gameplay transactions or persistent ownership. Five planet types use existing printed catalog; science reserve is placed in a candidate empty region-3-1 in example, not an actual setup change. Full real-world mount/visual verification and actual card/leader/track instances remain pending.",
+        "Tactics and faction example state is isolated; real deck/hand, card face/ownership/visibility, exact individual timing/effects, faction abilities, persistent once-per-turn state and recall/combat integration pending. Eight free action entry points connected but E09 acceptance remains unmet; no completed flag."
+      ],
+      "nextCheck": "Eight free actions have partial physical or interactive reference examples, plus five construction examples. Resolve missing asset/data/real state dependencies later in integrated implementation and E12/E13; proceed with independent E10 combat now."
+    },
+    {
+      "id": "E10",
+      "phase": "P2/P3/P4 · I3/I4",
+      "title": "주사위·약탈자 공습·전투",
+      "depends": [
+        "E06",
+        "E07",
+        "E09"
+      ],
+      "files": [
+        "src/games/andromedas-edge/raider-catalog.mjs",
+        "src/games/andromedas-edge/physical-table.mjs",
+        "src/games/andromedas-edge/table.html",
+        "src/engine/board-world.mjs",
+        "src/engine/move-presentation.mjs",
+        "src/games/andromedas-edge/battle-roll.mjs",
+        "scripts/test-ae-flow-reference.mjs",
+        "src/games/andromedas-edge/battle-phases.mjs",
+        "src/games/andromedas-edge/battle-outcome.mjs",
+        "src/games/andromedas-edge/raider-strike.mjs",
+        "src/games/andromedas-edge/launch-practice.mjs",
+        "src/games/andromedas-edge/dice-tray-presentation.mjs"
+      ],
+      "rule": "B07-01~09/B15-01~08/B03-01, 약탈자/전술/확장 공식 부록·FAQ; 기존 주사위 명세",
+      "flow": "활성 지역→공습 대상/참가자→확전·외교 등 공식 단계→주사위 준비/실물 눈 입력 또는 선택 굴림→조준/재굴림→높은 눈 순서 비교→전술 작전·피해·보상/후속. 해당 단계부터 바로 보기.",
+      "implementation": "기본판·확장 약탈자 14종 시각 catalog와 실제 카드/규칙 ID/선택 조건 대조(13개 기존 부록 행과 물리 14종 차이는 미확인, 무단 통합 금지). 주사위 RollTransaction은 결과와 연출 분리, 실제 값 직접 입력 우선 지원; 국소 3D 트레이는 기존 별도 실시명세에 따라 구현하되 기능을 기다리게 하지 않는다. 실제 참가자/조준/추가 결과/동률/외교/전술·피해 순서 및 확장 예외 검증. 비용/피해/보상은 실제 대상 위치에. 전체 세계 자동 전투 금지.",
+      "accept": [
+        "주사위 개수/조준/재굴림/정렬 비교/동률/예외 기준별 확인",
+        "공습 대상과 활성 지역·특수 약탈자/확장 판정 검증",
+        "수동 눈/디지털 굴림 동일 판정, seek/재진입 난수 불변",
+        "예시/실제 입력/미확인 상태 구분과 취소/복구"
+      ],
+      "stop": "확률 예측이나 실제 3D 충돌을 전체 전투 정확성으로 대체 금지.",
+      "state": "in-progress",
+      "testEvidence": [
+        {
+          "kind": "battle-roll-core",
+          "commits": [
+            "a142acda316ed3eb6feaa1b967bec9bbe10f0447",
+            "9ec1218ae383fc59fb49dc8cfd40b7dfb8118919",
+            "eae11ff4420873bc0840c9ef364bdaadf84d9ef6"
+          ],
+          "checks": 60,
+          "result": "pass",
+          "scope": "6 exact production modules loaded in JS isolate, B15-05/06/07 and B03-01 final AE 2ea135fc; preparation and six-die cap, target cap5, S-class sum, mandatory reroll only below target, zero-dice, independent extra result faces with explicit confirmation, ordered comparison and top tie all lose, shared manual/digital state history and unbiased entropy, repeated state reads not reroll. HTML module-body syntax pass. Native CI and browser unverified; actual roll input/digital UI not exercised."
+        },
+        {
+          "kind": "battle-phase-reference",
+          "commits": [
+            "44022b063069a17aff1d5abf0061a13482848a3e",
+            "7ded3836834684e58f10d85623c7460b2879b3ca",
+            "4474c75831aead329a1120e3886e1a250a4a7011",
+            "92939b9b746ae95f7c10c710f9ef9d5d1682c11c"
+          ],
+          "checks": 54,
+          "result": "pass",
+          "scope": "Exact battle-phases module JS isolate; final AE 2ea135fc B15-01/03/04. Occurrence, active-player order, nonparticipant join, range/nebula/jump and combined cost, one opportunity, explicit external diplomacy effects, skip removed player, early termination, no ordinary rewards, preparation seed. HTML module syntax checked; persistent DOM panels preserve records within current page across panel close/reentry by design, browser not run. Concurrent table.html write conflict resolved by reading latest blob and reapplying changes."
+        },
+        {
+          "kind": "battle-outcome-damage",
+          "commits": [
+            "1b706009c42ab463c87e24df8468d8da5d4bc0e6",
+            "09119b3a2ff2a539fabc798d8236370fec822bbb",
+            "47473e7f43bb258a18922cc9a561b9579edf8ee8"
+          ],
+          "checks": 506,
+          "result": "pass",
+          "scope": "10 actual source modules in JS isolate with 6-piece simplified placement fixture: 38 outcome logic, 468 physical example/timeline checks. B15-02/07/08, B16-01/02 and R05 from AE 2ea135fc. Result verification, winner progress and raider reward reference, each losing player tactical choice before damage, all losing ships vs one raider, shield/immune/scrapyard/card return, p24 credit/card/pass and real transport/cruiser/marker/Saucerian example. Actual-world regression registered but not executed; HTML module-body syntax pass. Browser/CI and coordinate precision pending."
+        },
+        {
+          "kind": "raider-strike-and-appendix",
+          "commits": [
+            "d7a52c0f7fb7f5bfa397a2500d3332a077cf36e3",
+            "bc1a43ea9511e1c4cb7a9434179d196e38490946",
+            "75cc1e225d8d2ad403ecdcb0c495d0e10b561bbf",
+            "3dfa4f2f6258ad5671a9612b76b7845d087d4626",
+            "35b178cfdb369299d9cf7255ebcbd123d46333b5"
+          ],
+          "checks": 208,
+          "result": "pass",
+          "scope": "7 exact source modules in JS isolate and 6-piece simplified placement fixture: 89 identity/rule checks, 119 physical launch/strike/frame/restore checks. Direct AE source 2ea135fc B07-01/03/04/05/06/07, B15-02 and 13 appendix row IDs; all 14 physical catalog IDs/grades match, Hive and Hornet share row 11. Direct base map distance inputs, mandatory eligible choice, occupied grade blocking, S group including Hornet, individual distinctions, post-effect battle gate; restored-turn skip. Saucerian range 2 sourced p24; other ranges explicit input, Ancient Brain alliance special eligibility explicit. Existing 4 physical example branches use new planner; normal same-card S two units with assumed range >=1, no invented printed range. HTML syntax passed, native browser/full physical-world/CI not run."
+        },
+        {
+          "kind": "local-dice-mesh-presentation",
+          "commits": [
+            "0554b213186b60cb296afb03d0bc3ab0af69348d",
+            "778fdb1cf26d2506cdf3cc46fc7b68535ccb8e4e",
+            "4ba3b91d02e9763f9ee3a93b9410ad619d49f87c",
+            "77760a5a1b0da55481cbdb7fbf689045082287c0"
+          ],
+          "checks": 3088,
+          "result": "pass",
+          "scope": "7 exact source modules in JS isolate, 933 state/geometry checks and 2155 simulated Canvas finite-coordinate draw checks (264 fill calls). 0–6 dice, six final upward faces, pending-only reroll, immutable history/entropy, rotation floor extent, deterministic replay. Local 3D cube geometry projected using existing camera, 65-degree height approximation, generic unverified pip design, candidate 600x250 world tray at x1780 y910. HTML module-body syntax pass; no actual browser/pixel/physics/device/CI verification. Existing manual result entry remains; single participant visual tray, button-driven digital/replay; actual collision and drag not implemented."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "E06/E07/E09 asset and ownership gaps remain; use explicit inputs, do not infer actual participants or consume unlinked tactical cards.",
+        "Battle participant, card and physical ownership not inferred. Core calculator and phase reference use explicit input; page-local record panels retained, no persisted reload state. Local outcome-driven dice mesh candidate connected; actual physical tray instance, drag, collisions, multiple participants, source artwork, full physical costs/damage and special team/Unity state remain pending. Native CI/browser not run.",
+        "Escalation is reference-only with user-confirmed base-map topology/ownership and aggregate energy; no actual pieces moved. Diplomacy records external resolved effects, not actual individual card effects/consumption. New participants during diplomacy require individual exception verification; independent dice calculator remains available.",
+        "Outcome reference uses explicit confirmed rewards, slotted moon/actual card choices and shield counts, no live card/track/ownership mutation. Physical p24 example moves two transports, one damage marker, Saucerian and optional credit in isolated world; opponent not physically present, raider returns to example reserve instead of missing card, shield coordinate approximate, exact visual/browser verification pending. Physical tactical card, full individual raider reward and special immunity exceptions remain unlinked.",
+        "Raider card full faces and exact printed ranges/abilities/weapon/shield/rewards for all types still absent (Saucerian range 2 only prefilled). 14 physical type/13 appendix entry mapping resolved by shared Hive/Hornet row. Individual exception checks reference-only, direct strike guide requires confirmed actual map identities and card restrictions, no real user board mutation. Existing authored S example assumes range>=1, not source-verified printed value. Special-region routes, spawning, individual effects and integrated battle state/3D dice remain incomplete.",
+        "Dice tray is a camera-projected Canvas candidate overlay, not persistent board-world tray inventory or WebGL physics. Generic pip/color design and placement not source/visual verified. No 300ms drag/drop, actual wall/dice collision, simultaneous multiplayer roll, per-owner persistent tray, preparation/spawn reuse, or performance/device verification. Reduced-motion and same record replay implemented by design; browser not exercised."
+      ],
+      "nextCheck": "Independent basic battle preparation, phase, outcome, raid and local dice presentation entry points implemented; keep E10 in-progress for remaining source assets/real state, physical dice tray interactions and integrated verification. Proceed to E11 without claiming completion."
+    },
+    {
+      "id": "E11",
+      "phase": "P4/P5 · I6",
+      "title": "진보·이벤트·종료 및 점수",
+      "depends": [
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "files": [
+        "src/games/andromedas-edge/art/main-board-layout.mjs",
+        "src/games/andromedas-edge/physical-table.mjs",
+        "src/games/andromedas-edge/component-reference.mjs",
+        "src/games/andromedas-edge/table.html",
+        "src/games/andromedas-edge/track-event-practice.mjs",
+        "src/games/andromedas-edge/flow-reference.mjs",
+        "scripts/test-ae-flow-reference.mjs",
+        "src/games/andromedas-edge/end-game-reference.mjs"
+      ],
+      "rule": "B04-05/B13-01/B14-01/B16/B17-01~03 및 확장별 정정",
+      "flow": "트랙/표식 탭→다음 칸 효과/조건→실제 표식 이동→해당 이벤트 발생 위치·카드·후속→종료 발동/남은 턴→점수 항목별 실제 기물 강조와 필요한 값만 입력.",
+      "implementation": "트랙 인쇄 hit/순서/표식 인스턴스 및 ruleRef. 이벤트 발생과 턴 종료 해결 구분, 중복 발동 방지. 점수 계산은 공식 항목/동점 규칙만, 누락 수치 unknown. 계산기 선택 사용, 전체 게임 로그 요구 금지. 각 항목 결과와 출처를 실제 대응 기물/트랙에서 표시. 확장별 다른 점수/종료 조건 별도.",
+      "accept": [
+        "트랙/이벤트 조건·처리 순서·재진입 중복 방지",
+        "종료 발동과 즉시 종료 혼동 없음, 필요한 턴/동점 확인",
+        "점수 중간값·미입력·수정·판본 정상/경계/예외",
+        "실제 기물에서 점수 근거 확인 및 원위치"
+      ],
+      "stop": "누락 값을 0으로 처리하거나 최종 점수 임의 확정 금지.",
+      "state": "in-progress",
+      "testEvidence": [
+        {
+          "kind": "progress-event-reference-marker",
+          "commits": [
+            "463a9a8326c86eb351c747c4cda07c39d58c2a76",
+            "a0fb73335553127cf86170af5a2529b680033866",
+            "7e55d34eefc1baef429ad3497e1e361051e9a06b",
+            "d5898f47aaf0d19c7fa9088f669e5cd2add5d650",
+            "6fa0bf1ff65ac890bb2380e2dcf098bdb00e73af"
+          ],
+          "checks": 435,
+          "result": "pass",
+          "scope": "5 actual modules in JS isolate, 339 reference rules/anchor checks and 96 isolated single-event-marker fixture checks. AE final 2ea135fc B13-01/B14-01/B04-05 and existing main-board-layout/physical-table coordinates. 52 track cells, top cap, development level, vault/hand limit, explicit discovery/upgrade/supremacy/draw effects, event advancement and trigger/reveal/scheduled/score/spawn/special/reset sequence, 2/3/4-player start, map-full exception, damage module floor, end suppression, event continues once triggered, physical event marker moves and rollback on failure. HTML module syntax passed. Actual full board regression registered, not run. Printed values/geometry independent source reinspection and browser/CI pending."
+        },
+        {
+          "kind": "end-game-final-score-reference",
+          "commits": [
+            "00acfe1461fd8463f77d04e50c6e3e4a9a401880",
+            "8ea50c413cfa42e273140d300bab490f2ec0f926",
+            "b9485cdc0320fa7380130794af45bda1e2185ee7",
+            "9424d2be24f40afc84918400fb16bb1710ec2f6d",
+            "4997ea4417888229f5122dd234c14638bb1dea2f",
+            "66304f6268390873282a06b0cebbb0d91fd54b49"
+          ],
+          "checks": 865,
+          "result": "pass",
+          "scope": "4 actual source modules JS isolate, all 29 combinations of 2/3/4-player active/trigger players; exact AE final 2ea135fc B17-01/02/03 and B18-01/02; current turn then all extra turns once, active-player-relative ordering, duplicate trigger guard, resolving event completion, scheduled unresolved rule gate, seven-stage explicit scoring, p25 62→165, damage exception, highest vault, destiny opponent counts, missing values, tie breaks. HTML module-body syntax passed. Native CI/browser not run; regression registered."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "Existing board-layout registered track values/effects and coordinates reused; independent printed-board validation pending. Progress markers not present, reference position circles only. Physical event marker moves within isolated example, station reminder point candidate; no actual planet, moons, event card, raider spawn, progress/VP marker, effect ownership or faction mutation. All those effects require explicit external confirmation. Base 2–4 players only, expansion/Unity separate. Browser/full board/CI unverified; current page session only.",
+        "End and scoring panels are independent reference state with page-local retention, not integrated live game state. Actual VP marker, physical removal of event marker on end trigger, individual module/ownership data, precise per-item board highlighting and full expansion/team/Unity scoring absent. Optional special-region and other card/ability points externally confirmed; scheduled-but-not-started event rule explicitly unresolved by original B17-01 and gated. Source example total module count unknown, remains unknown for tie. Browser/CI/device unverified."
+      ],
+      "nextCheck": "Independent E11 progress/event/end/scoring core connected. Keep in-progress pending actual state, all card effects/expansion data, physical markers and integration. Continue E12 exact source inventory and missing data mapping, then E13 integrated regression and device acceptance."
+    },
+    {
+      "id": "E12",
+      "phase": "P5 · I5/I6",
+      "title": "자료 전체 연결·확장판·상황 질문 전수화",
+      "depends": [
+        "E02",
+        "E05",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11"
+      ],
+      "files": [
+        "docs/AE_Tabletop_Source_Inventory.json",
+        "src/games/andromedas-edge/public-reference-index.mjs",
+        "src/games/andromedas-edge/table-search.mjs",
+        "src/games/andromedas-edge/component-reference.mjs",
+        "src/games/andromedas-edge/table.html",
+        "src/games/andromedas-edge/source-reference-base.mjs",
+        "src/games/andromedas-edge/source-reference-appendix.mjs",
+        "src/games/andromedas-edge/source-reference-icons.mjs",
+        "src/games/andromedas-edge/source-reference-extra.mjs",
+        "src/games/andromedas-edge/source-reference-meta.mjs",
+        "src/games/andromedas-edge/source-reference-loader.mjs",
+        "scripts/test-ae-source-reference.mjs"
+      ],
+      "rule": "기본판+Escalation+Genesis 공식 영문 룰북/부록/FAQ 및 최종 수정; 기존 한글 본문 유지",
+      "flow": "기물·인쇄·검색·도감·FAQ 어디서든 같은 답/관련 예외/출처→필요한 위치 또는 시연. 공개 카드는 판에 없어도 확인, 현재 적용하지 않는 확장도 자료 조회 가능.",
+      "implementation": "I0의 정적 인벤토리 209 카드/69 구성물/52 기본 아이콘/140 용어/62 도판/17 초기 FAQ/119 직접 규칙 정의 후보와 225 참조 후보는 시작점. 최종 ALL_RULES/runtime/후속 FAQ·용어 branch·판본을 실제 대조 후 원자 매핑 원장 갱신. 공식 규칙 기반 질문 표본, 잘못된 검색 결과/누락/동명 충돌 추적. 모든 콘텐츠 종류는 해당 앞 패키지에 필요한 범위 먼저 이관; E12는 최종 잔여 전수 검사. 검토는 가능/불가/조건부/판정불가 및 확인 근거, 실제 적용 선택. 기존 전문 손실 금지.",
+      "accept": [
+        "최종 원본 기준 규칙/카드/아이콘/용어/FAQ/도판/route의 미매핑·끊긴 링크 0 또는 명시 blocked",
+        "기본·확장 분기와 검색 정답/오탐·질문 조건 전수 확인",
+        "권한 없는 손패/덱 정보 검색/저장/공유 노출 없음",
+        "사용 가능한 기능만 정확한 상태 표기"
+      ],
+      "stop": "정적 항목 수로 완성률 계산 금지.",
+      "state": "in-progress",
+      "testEvidence": [
+        {
+          "kind": "final-public-source-reconciliation",
+          "commits": [
+            "324b20adf731b3a6c9024047ec5de8f7964e7dfe",
+            "9ea4a63e1c80fe218242c9e27fcb6d6dc540e689",
+            "a6226f3359841a001a55e82d6dbdc7769d356e18",
+            "a7cea74121f9839bef32421568320fb3e6fb6f6c",
+            "518ba207d69e3273c28b3669f97f69ae37b3f69c",
+            "aa5d6545e643cdef132a7d951975d10a42c23022",
+            "3d9f115607bc9d57b0cc902cc759c7bac22872f0",
+            "e9edb02c3cd79af98a187174d8ba59501c84b8a3",
+            "7fe3a878ae99e4d21984afe5ace39946aeda462d",
+            "4cd18cebf89786fd09340a8e9961796d5854a81d"
+          ],
+          "checks": 12055,
+          "result": "pass",
+          "scope": "8 exact source/search/loader modules in JS isolate, simulated lazy module loading. Pinned final AE 2ea135fc, source registration scripts evaluated with render disabled, 433 unique rule IDs, 209 card rules, 52 icon rules, 20 selected profile configurations/536 distinct text variants, 69 component rows, 26 actual main glossary terms, 114 prior branch-only candidate titles/routes, 62 figure metadata rows; 642 unique public search rows, zero missing related IDs or internal route identifiers in checked dataset. All exact IDs lookup, category filter, public-only fake private identifiers. HTML module-body syntax passed; native test registered only, no real browser/CI or independent PDF/card face validation."
+        }
+      ],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [
+        "E12 public text reference is not full physical integration. 114 glossary branch-only candidates have metadata and linked rule, not verified complete glossary body; selected 20 profiles do not exhaust all setting combinations; source registration script data evaluation is not a browser runtime export. Original direct PDF/card-face/manifest binary verification, actual printed ranges and rewards, individual effect/ownership state, figure images, full situational query recall/precision and URL runtime checks remain pending. No claim of completion based on counts."
+      ],
+      "nextCheck": "Next prioritize physical-component data gaps: read actual pinned source card records and printed art/manifest access, map explicit verified values for raider weapons/range/shield/rewards, leaders/moons/progress/VP marker identities, deck/module/tactics card data; integrate only verified printed/identity values. Compare glossary branch and remaining situation questions, no invented data. Then E13 integration/CI/device audit."
+    },
+    {
+      "id": "E13",
+      "phase": "P5 · I6",
+      "title": "실사용 검증·복구·오프라인·운영 전환",
+      "depends": [
+        "E12"
+      ],
+      "files": [
+        "src/games/andromedas-edge/table-checkpoint.mjs",
+        "src/games/andromedas-edge/table.html",
+        "src/engine/view-bookmarks.mjs",
+        "scripts/verify-physical-table.mjs",
+        ".github/workflows/physical-table-regression.yml"
+      ],
+      "rule": "기존 V01~06, UX01~10, 사용자 실제 게임 보조 목적",
+      "flow": "실제 플레이 중 짧은 질문→답→필요한 시연→종료, 네트워크 끊김/화면 숨김/다시 열기/저장 복구. 처음부터 준비 학습 및 진행의 대표 전체 흐름도 확인.",
+      "implementation": "상태별 저장 schema와 migration, 권한/예시 구분 및 손상·용량·오프라인 오류 복구. 오프라인/PWA는 실제 필요 자산·버전별 캐시/업데이트 및 롤백 검증. 실제 게임 상황의 사용 시간/탭/답 정확도/불필요한 조작/글 가림·시각 이해를 기록. 핵심 기능 먼저 완료된 시험판을 반복 배포하며 운영 canonical은 승인/게이트 전 유지. 사용자 물리 폰 검수 별도.",
+      "accept": [
+        "대표 사용자 시나리오 실측(검색·준비·진행·전투·종료) 및 주요 실패 해결",
+        "CI 필수 검사 완료 성공, 실제 세로/가로/PC 화면 증거",
+        "오프라인·저장 복구·업데이트/롤백·이전 버전 보존 검증",
+        "물리 폰 인수검수와 운영 전환 승인 상태 명시"
+      ],
+      "stop": "회귀 취소/미실행, 미검증 판본/규칙 또는 미실측 성능을 합격으로 표기 금지.",
+      "state": "planned",
+      "testEvidence": [],
+      "deployment": null,
+      "deviceAcceptance": "not-run",
+      "blockers": [],
+      "nextCheck": "대표 사용자 시나리오 실측(검색·준비·진행·전투·종료) 및 주요 실패 해결"
+    }
+  ],
+  "reviewPolicy": {
+    "date": "2026-12-05",
+    "user": "모두 끝나고 나서 한번에 검수",
+    "minimalChecksDuringImplementation": true,
+    "integratedReview": "E13 after implementation",
+    "intermediateDeployment": "deferred unless requested",
+    "statusRule": "implemented is not verified"
+  }
+}
