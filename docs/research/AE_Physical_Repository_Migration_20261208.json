@@ -1,0 +1,1787 @@
+{
+  "date": "2026-12-08",
+  "canonicalRepository": "jayple-jonah/Andromedas-Edge-Helper",
+  "sourceRepository": "jayple-jonah/Board-Game-Helper",
+  "sourceCommit": "58882dd36571c487dfc469e9c43180d10af1bebd",
+  "verifiedDestinationCommit": "a826faec4d4797295d38d60fafaade35195a47f3",
+  "status": "game-specific files migrated; runtime integration pending",
+  "verifiedCounts": {
+    "gameFiles": 222,
+    "svg": 82,
+    "png": 61,
+    "gameAdapters": 2,
+    "productionAndVerificationScripts": 54,
+    "designAndEvidenceRecords": 54,
+    "total": 332,
+    "bytes": 31854553,
+    "blobMismatches": 0
+  },
+  "files": [
+    {
+      "path": "docs/AE_Immersive_Function_Execution_Plan_20261205.md",
+      "blob": "158a7044b346e838f1cc78605fb5f1ae0dcdbe04",
+      "bytes": 33008
+    },
+    {
+      "path": "docs/AE_Physical_Zoom_Measurement_20261205.md",
+      "blob": "431ec12bd1b27424f21bf531e3b1449e52b9b9de",
+      "bytes": 3048
+    },
+    {
+      "path": "docs/AE_Recall_Board_Layout_v38_20261130.md",
+      "blob": "26cdc863c77b590fb614e15ae5a28831cf156de1",
+      "bytes": 1543
+    },
+    {
+      "path": "docs/AE_Recall_Grouped_Overview_v48_20261130.md",
+      "blob": "5769cbc551d3e3a9fa83feed12887a56b7f0f012",
+      "bytes": 1813
+    },
+    {
+      "path": "docs/AE_Recall_InScene_Narration_v41_20261130.md",
+      "blob": "f4f821e1e055d69426c7a2457d29b0f6f18cc2b4",
+      "bytes": 1754
+    },
+    {
+      "path": "docs/AE_Recall_Module_Inversion_Dock_Moon_v44_20261130.md",
+      "blob": "b61cf6f17948b73f59610b92d9c4b1a99d80a90d",
+      "bytes": 1879
+    },
+    {
+      "path": "docs/AE_Recall_Overview_Steps_v46_20261130.md",
+      "blob": "0ea5d690319ebd8b6e81febef6d11fc0635af9d8",
+      "bytes": 1976
+    },
+    {
+      "path": "docs/AE_Recall_Reading_Pace_v43_20261130.md",
+      "blob": "0a942ddb020a818cd4b0991cc637540a1393c8d6",
+      "bytes": 1782
+    },
+    {
+      "path": "docs/AE_Recall_Semantic_Cues_v39_20261130.md",
+      "blob": "b34fe88dfc23d401d9c7f6a2a05dc64aebaf47a7",
+      "bytes": 1532
+    },
+    {
+      "path": "docs/AE_Recall_Timeline_v42_20261130.md",
+      "blob": "20b4d3cbcad2ff3a2643377f29727e48785d7020",
+      "bytes": 1340
+    },
+    {
+      "path": "docs/AE_Tabletop_Implementation_Master.md",
+      "blob": "da48eb6fb945837cc1740df7c47a018a2e5ee90e",
+      "bytes": 24907
+    },
+    {
+      "path": "docs/AE_Tabletop_Source_Inventory.json",
+      "blob": "ed08c64f7f2d909a34c4193b1483253559a1778d",
+      "bytes": 280173
+    },
+    {
+      "path": "docs/research/AE_Dice_Shared_Palettes_V3_20261206.json",
+      "blob": "ee63a7fbc7813ecb5f8beb094bd4a4c649bcbc2c",
+      "bytes": 6760
+    },
+    {
+      "path": "docs/research/AE_Immersive_Function_Work_Queue_20261205.json",
+      "blob": "b21edec42d1befe46ad4e91d40a185fd4269bc76",
+      "bytes": 77476
+    },
+    {
+      "path": "docs/research/AE_Large_Raider_Rebake_20261205.json",
+      "blob": "4a43bf5c5daa8c8792d37316327956f7a43396ee",
+      "bytes": 7170
+    },
+    {
+      "path": "docs/research/AE_Leader_Mating_Peg_V1_20261206.json",
+      "blob": "520dd90979fd469fb4f8d4339209c31b64ac6561",
+      "bytes": 7824
+    },
+    {
+      "path": "docs/research/AE_Miniature_Mesh65_Candidates_20261205.json",
+      "blob": "af4cff99e6bed895a8af926f8af3aa05a3a6fedd",
+      "bytes": 7994
+    },
+    {
+      "path": "docs/research/AE_Moon_Inventory_Evidence_20261206.json",
+      "blob": "f0d2da08afa64aaa5523761e1fff0c07fbff0502",
+      "bytes": 1383
+    },
+    {
+      "path": "docs/research/AE_Moon_Reference_Faces_V2_20261206.json",
+      "blob": "ed478e5825f155f009f803f70c50b9839c94bef4",
+      "bytes": 19909
+    },
+    {
+      "path": "docs/research/AE_Moon_Wooden_Yellow_Representative_20261206.json",
+      "blob": "514d17c35e14780af7a9596a35591503877ad3b6",
+      "bytes": 8974
+    },
+    {
+      "path": "docs/research/AE_PBR65_Lossless_Conversion_20261205.json",
+      "blob": "cd1eb1a4d10e301d56ef2b25c91d5c2099b50477",
+      "bytes": 11182
+    },
+    {
+      "path": "docs/research/AE_PBR65_Optimized_PNG_20261205.json",
+      "blob": "3f2f1a559dafbea691d71da474e3ad705d080315",
+      "bytes": 25367
+    },
+    {
+      "path": "docs/research/AE_Physical_Deployment_Manifest_20261207.json",
+      "blob": "2c7f379cf86b470bb0608cda3f8a6ef476751f80",
+      "bytes": 37435
+    },
+    {
+      "path": "docs/research/AE_Physical_Reference_Campaign_Index_20261204.json",
+      "blob": "b4bb0321fc8d8bf5613fbd4c634d7026c1aa1747",
+      "bytes": 19162
+    },
+    {
+      "path": "docs/research/AE_Physical_Zoom_Measurement_20261205.json",
+      "blob": "f5a7fad08a628e162c68aa11da0ca4acf15bc917",
+      "bytes": 7803
+    },
+    {
+      "path": "docs/research/AE_Player_Dice_Resin_V2_Quality_20261206.json",
+      "blob": "656b41c9f1a5a63e6b7989e6c88c8089ba9d07fa",
+      "bytes": 1381
+    },
+    {
+      "path": "docs/research/AE_Player_Dice_Resin_V2_Trace_20261206.json",
+      "blob": "5374af3ba50b54f9b0caf7d5e6cde7c60257ea79",
+      "bytes": 4136
+    },
+    {
+      "path": "docs/research/AE_Raider_Integration_20261205.json",
+      "blob": "6760481234e992aec8ebeb0ac58647d8da560b38",
+      "bytes": 1344
+    },
+    {
+      "path": "docs/research/AE_Resource_Deluxe_V8_Candidate_20261204.json",
+      "blob": "6bc53efc66d06289810d058c6d7949ed4ae38179",
+      "bytes": 2105
+    },
+    {
+      "path": "docs/research/AE_Resource_Deluxe_V9_Engraving_20261205.json",
+      "blob": "d78b3662e666decc90bfc2a37e31daf39922fd82",
+      "bytes": 3273
+    },
+    {
+      "path": "docs/research/AE_Source_Preserving_PBR65_20261205.json",
+      "blob": "687b2ba21300768486ba9acb7c253905c876a34c",
+      "bytes": 18366
+    },
+    {
+      "path": "docs/research/AE_Source_Preserving_Relief65_20261205.json",
+      "blob": "5ffc1c0b20fb78ad59dcaa774b2089360c39cf34",
+      "bytes": 8764
+    },
+    {
+      "path": "docs/research/AE_component_guide_pilot_20261204.json",
+      "blob": "9e6b45d1e01e24d923414e0086767857fb875c26",
+      "bytes": 3890
+    },
+    {
+      "path": "docs/research/AE_energy_tray_v1_quality_20261204.json",
+      "blob": "77d53b17de48c2cef3ec2a3d1a088ba7ad75db83",
+      "bytes": 1076
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_quality_v12.json",
+      "blob": "6c32ba9a436dcb7bfec3feff48e9cb7cb58da938",
+      "bytes": 2324
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_quality_v13.json",
+      "blob": "9d06a5ae351a14c7af384803ba700b121117108a",
+      "bytes": 2393
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_quality_v14.json",
+      "blob": "eb230ecdaecc3688f8d2a5c5938caae79d435357",
+      "bytes": 2278
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_quality_v15.json",
+      "blob": "95bb48e6f5c101691ba9e338df467592afe941ca",
+      "bytes": 2359
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_quality_v16.json",
+      "blob": "d8dc072b82c51bb2556db21fb4646e80b9a92a29",
+      "bytes": 2358
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_quality_v17.json",
+      "blob": "d982795424097b8d2d4aa6a108259d789565cef0",
+      "bytes": 2355
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_quality_v4.json",
+      "blob": "84720e849493ae1cbaa9af863808b4d70a9d15db",
+      "bytes": 2185
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_quality_v6.json",
+      "blob": "9973e16c8dfd1d06dafdb004b77844c194ba4cbc",
+      "bytes": 1886
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_quality_v7.json",
+      "blob": "d23ca809554ab0712ccc9946b8376da995cffbdb",
+      "bytes": 2190
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_trace_v17.json",
+      "blob": "a9fc9b74abda9df3c0010f2ed921f359b64390d6",
+      "bytes": 15544
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_trace_v18.json",
+      "blob": "b889a94007f6a41b70bdeb62ff30395e2cfe48c5",
+      "bytes": 18722
+    },
+    {
+      "path": "docs/research/AE_saucerian_abductor_trace_v19.json",
+      "blob": "b667de04f290f965639ab1747fa1dfaad121e857",
+      "bytes": 19427
+    },
+    {
+      "path": "docs/research/AE_saucerian_trace_v18_overlay.svg",
+      "blob": "4adfe196b92294212eb23245f2b8d1a1e65478d4",
+      "bytes": 16400
+    },
+    {
+      "path": "docs/research/AE_saucerian_trace_v18_review.html",
+      "blob": "4ff2895c84db1a4704ec4c0fc67366eca5e00e34",
+      "bytes": 2660
+    },
+    {
+      "path": "docs/research/BGH_ae_browser_actual_20261203.json",
+      "blob": "3c702e87558e1c3057555e076b18593ec4ee3438",
+      "bytes": 2826
+    },
+    {
+      "path": "docs/research/BGH_ae_browser_check_20261203.json",
+      "blob": "184d9a86ea3a4a948041adba06f107c56713602b",
+      "bytes": 795
+    },
+    {
+      "path": "docs/research/BGH_ae_launch_auto_closure_20261203.json",
+      "blob": "07d63aff599f8b4b5e394599e478cd9ea361ce0a",
+      "bytes": 22787
+    },
+    {
+      "path": "docs/research/BGH_ae_launch_integration_20261203.json",
+      "blob": "1812e1cf4fc206b53afc894af9e864b746bc5089",
+      "bytes": 2791
+    },
+    {
+      "path": "docs/research/BGH_ae_paint_20261203.json",
+      "blob": "3ba267d80cf08d1bf808b4581679f81b7c2696fe",
+      "bytes": 2149
+    },
+    {
+      "path": "docs/research/BGH_ae_ship_assets_20261203.json",
+      "blob": "ce43543e488f8434cccbfeecb6464fe500cbf786",
+      "bytes": 1520
+    },
+    {
+      "path": "scripts/assert-physical-inventory.mjs",
+      "blob": "9d57ff94100c0bdf2101d294b45bf7287d1a297d",
+      "bytes": 2721
+    },
+    {
+      "path": "scripts/build-dice-reserve-art.mjs",
+      "blob": "0fe704006d0e2a8478f48cac2aebd6c9bc66ad71",
+      "bytes": 5182
+    },
+    {
+      "path": "scripts/build-leader-art.mjs",
+      "blob": "1f5cbfce387d94ba33c2abac604920beacfb7592",
+      "bytes": 4150
+    },
+    {
+      "path": "scripts/build-moon-art.mjs",
+      "blob": "593b94f97790ac165c4a6a4cb0e11ecfe3f4e718",
+      "bytes": 15747
+    },
+    {
+      "path": "scripts/measure-physical-table-zoom.mjs",
+      "blob": "448e2c0ed22f11e08d71907cbc21d4af9069e7e3",
+      "bytes": 6535
+    },
+    {
+      "path": "scripts/prepare-pbr65-lossless.py",
+      "blob": "dc10ab8704d24a7f402982320593bdd156526d17",
+      "bytes": 3866
+    },
+    {
+      "path": "scripts/rebake-large-raiders.py",
+      "blob": "c3e4f25b59c27065ec47708f199e37ef9bf5cbe7",
+      "bytes": 6886
+    },
+    {
+      "path": "scripts/test-ae-basic-markers.mjs",
+      "blob": "33c38fd1fabe0d313fe7d3619b5721c9641af9ca",
+      "bytes": 2539
+    },
+    {
+      "path": "scripts/test-ae-clean-tokens-mechaphage.mjs",
+      "blob": "91d578fbb0269d2a48ef32e07f96cb3139ed2b51",
+      "bytes": 2291
+    },
+    {
+      "path": "scripts/test-ae-fixed-view.mjs",
+      "blob": "862f78b2c38c4923a2276f1bc2b9b118c4bfc946",
+      "bytes": 1783
+    },
+    {
+      "path": "scripts/test-ae-flow-reference.mjs",
+      "blob": "43f7e26eb9eb409505fe612f7fb61b0b2ed23d2d",
+      "bytes": 64379
+    },
+    {
+      "path": "scripts/test-ae-launch-adapter.mjs",
+      "blob": "a0438825bc6b68cbd98739862e73cb2767b58ee5",
+      "bytes": 2000
+    },
+    {
+      "path": "scripts/test-ae-launch-practice.mjs",
+      "blob": "4227ce961acb9fc08785b4a71131189af2dc3aa5",
+      "bytes": 5044
+    },
+    {
+      "path": "scripts/test-ae-launch-range.mjs",
+      "blob": "d82192f6e2037dcc65ac01760b7a03d72754c83d",
+      "bytes": 3615
+    },
+    {
+      "path": "scripts/test-ae-moon-inventory-contract.mjs",
+      "blob": "f2749ac51559ef033be87a13957827b6687cddf1",
+      "bytes": 2230
+    },
+    {
+      "path": "scripts/test-ae-moon-state.mjs",
+      "blob": "b672b29db903fdfbc2bb1a89053af5e53bf9ec17",
+      "bytes": 6055
+    },
+    {
+      "path": "scripts/test-ae-pbr65-assets.mjs",
+      "blob": "e750753c122508546812728ace1f412161bd1199",
+      "bytes": 3033
+    },
+    {
+      "path": "scripts/test-ae-printed-reference.mjs",
+      "blob": "b4063a8033511abb5154fb9a8c403cc72b8a6b03",
+      "bytes": 1247
+    },
+    {
+      "path": "scripts/test-ae-recall-adapter.mjs",
+      "blob": "359fcec736fd03d5fe5f90fba8996694d54a995a",
+      "bytes": 1056
+    },
+    {
+      "path": "scripts/test-ae-reward-token-faces.mjs",
+      "blob": "965bf02b71e1fd2d88e3a665fc9454544ab29474",
+      "bytes": 2547
+    },
+    {
+      "path": "scripts/test-ae-setup-checkpoint.mjs",
+      "blob": "b7fd098cef1bfb008b4f15edefbce5f051ed5167",
+      "bytes": 3770
+    },
+    {
+      "path": "scripts/test-ae-setup-map-guide.mjs",
+      "blob": "3f2386ce2903da2d29277eef5ba83678b7941456",
+      "bytes": 1904
+    },
+    {
+      "path": "scripts/test-ae-setup-region-deck.mjs",
+      "blob": "eff2b4fbfc6dc9e894c667939ae13f9ff81361d4",
+      "bytes": 2664
+    },
+    {
+      "path": "scripts/test-ae-source-reference.mjs",
+      "blob": "c9a796579206b9a179881a6b9b335ec8d37e9083",
+      "bytes": 2989
+    },
+    {
+      "path": "scripts/test-ae-table-search.mjs",
+      "blob": "7235bf4fa53db385f5ea930b34ca9017c784a598",
+      "bytes": 2658
+    },
+    {
+      "path": "scripts/test-ae-token-zoom-detail.mjs",
+      "blob": "1d92bcec36034322dd8c3a0169ce4da5e4db5421",
+      "bytes": 2101
+    },
+    {
+      "path": "scripts/test-component-bake.mjs",
+      "blob": "970b5c8c082e138b654640d0992def3290d0d8c9",
+      "bytes": 2117
+    },
+    {
+      "path": "scripts/test-component-reference.mjs",
+      "blob": "8f19b99cf0ddfc83c54e4b020e428f732df21ba3",
+      "bytes": 2026
+    },
+    {
+      "path": "scripts/test-dawn-discard.mjs",
+      "blob": "13980f59ab2c1f33873ce374ae22fbc896c0b2a3",
+      "bytes": 2566
+    },
+    {
+      "path": "scripts/test-dawn-reference.mjs",
+      "blob": "a138b9a2f0ba253cb31c6b205d52779bdde9dc30",
+      "bytes": 2201
+    },
+    {
+      "path": "scripts/test-development-mount.mjs",
+      "blob": "9892bc53a8840551cebe2c15a82739019170e99f",
+      "bytes": 1552
+    },
+    {
+      "path": "scripts/test-development-relief.mjs",
+      "blob": "834421aa176f30ff37293d326b9210fb634a7977",
+      "bytes": 1399
+    },
+    {
+      "path": "scripts/test-energy-tray.mjs",
+      "blob": "b86c37e4ff71bd3e41a546f5e332924092c86f00",
+      "bytes": 1847
+    },
+    {
+      "path": "scripts/test-event-catalog.mjs",
+      "blob": "9ff271a16bbe8ed8f099d542b70ba2d5282e0afd",
+      "bytes": 987
+    },
+    {
+      "path": "scripts/test-example-stacks.mjs",
+      "blob": "5c2b6b97f309b32578e4160d6939ad0e7dc8498d",
+      "bytes": 3312
+    },
+    {
+      "path": "scripts/test-miniature-zoom-demand.mjs",
+      "blob": "a555e8ec5318854f5d06d5ec35a0c6161b276c0a",
+      "bytes": 2332
+    },
+    {
+      "path": "scripts/test-physical-art-source-cache.mjs",
+      "blob": "f2b12371d9c0317ea9b7606736abde3a3a8f943a",
+      "bytes": 1904
+    },
+    {
+      "path": "scripts/test-raider-resident-zoom.mjs",
+      "blob": "7c2755db489ff8702bc13e9d007f105b7cc95061",
+      "bytes": 2177
+    },
+    {
+      "path": "scripts/test-reactor-practice.mjs",
+      "blob": "7715fde8cffaff80a80bc103af1b94e71b361232",
+      "bytes": 2900
+    },
+    {
+      "path": "scripts/test-resource-trays.mjs",
+      "blob": "70c7ddb46b9e26b30b7737ab423a1f8a515ecf1e",
+      "bytes": 2423
+    },
+    {
+      "path": "scripts/test-ship-bake.mjs",
+      "blob": "ab658a699bd489a63b060e3fd51d116ef824b35a",
+      "bytes": 1323
+    },
+    {
+      "path": "scripts/test-ship-hulls.mjs",
+      "blob": "e23b20c0f7854f76885482914a7c14cd9a2e376f",
+      "bytes": 1922
+    },
+    {
+      "path": "scripts/test-ship-reference.mjs",
+      "blob": "9518ba217ce3b91d29c04baddca7b09064850f4a",
+      "bytes": 961
+    },
+    {
+      "path": "scripts/test-ship-relief.mjs",
+      "blob": "18c9a62639111710d61ac400bd36c9008404fb3f",
+      "bytes": 1539
+    },
+    {
+      "path": "scripts/test-surface-detail.mjs",
+      "blob": "49cd792923ee55fc5eac8d0a1d8ec2da899f777f",
+      "bytes": 1804
+    },
+    {
+      "path": "scripts/test-surface-zoom-cache.mjs",
+      "blob": "e159152fb7e6c7ae29a14ccc625b2e161ecc8d8f",
+      "bytes": 2083
+    },
+    {
+      "path": "scripts/test-table-relief.mjs",
+      "blob": "a3de33871f0e075c07d747382cec4136c0c4cbeb",
+      "bytes": 1657
+    },
+    {
+      "path": "scripts/verify-ae-browser.mjs",
+      "blob": "361c06038b92edfef81c3aafff408c7bb4757b6c",
+      "bytes": 5833
+    },
+    {
+      "path": "scripts/verify-ae-dice-art.mjs",
+      "blob": "e3a6fc828c3efc6fc7000b70ed13fe6a2c0702a2",
+      "bytes": 4859
+    },
+    {
+      "path": "scripts/verify-ae-dice-supply.mjs",
+      "blob": "74d61be824c6d1343775c36bb126ed62ff938674",
+      "bytes": 7138
+    },
+    {
+      "path": "scripts/verify-ae-moon-preview.mjs",
+      "blob": "e7b0df7e1ddd7794e099cfd0c8b8ce942c59a707",
+      "bytes": 11955
+    },
+    {
+      "path": "scripts/verify-large-raider-detail.py",
+      "blob": "bbde3d69369a5a7a22a8043936cd3a3e0b41fd68",
+      "bytes": 5294
+    },
+    {
+      "path": "scripts/verify-pbr65-integrated-board.py",
+      "blob": "7cbdf5cf832f7ac5bcba29204a0231f1c54d12aa",
+      "bytes": 5485
+    },
+    {
+      "path": "scripts/verify-physical-table.mjs",
+      "blob": "84ed5b83262215a2de5fcc91160fada8775f46ab",
+      "bytes": 22611
+    },
+    {
+      "path": "src/engine/ae-launch-adapter.mjs",
+      "blob": "45743ecd6c2f7a2d8925a22e4ec51de779e426d3",
+      "bytes": 839
+    },
+    {
+      "path": "src/engine/ae-recall-adapter.mjs",
+      "blob": "039c5ce270dde4ec86b73681b97630d170f4bc99",
+      "bytes": 2752
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ancient-brain-source-pbr65-v1-opt.png",
+      "blob": "063473c97bf8de791f29e836437187a0d61be4ba",
+      "bytes": 308739
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ancient-brain-source-pbr65-v1.png",
+      "blob": "5f1104cc3b6d05733eda63479925bfe02de1d1cd",
+      "bytes": 365459
+    },
+    {
+      "path": "src/games/andromedas-edge/art/chupa-vampra-source-pbr65-v1-opt.png",
+      "blob": "b40573cd01a10210fe79a6923856de4a49c73202",
+      "bytes": 333755
+    },
+    {
+      "path": "src/games/andromedas-edge/art/chupa-vampra-source-pbr65-v1.png",
+      "blob": "0ac48cb350fb44b6dde16d740876a4012039ae6d",
+      "bytes": 424820
+    },
+    {
+      "path": "src/games/andromedas-edge/art/city-mini-v1.svg",
+      "blob": "613162e054d5e9a85be4e99140692669cba57247",
+      "bytes": 7703
+    },
+    {
+      "path": "src/games/andromedas-edge/art/city-mini-v2.svg",
+      "blob": "abc72d944f212e870e5dce67089fb3ebbd5e3315",
+      "bytes": 8786
+    },
+    {
+      "path": "src/games/andromedas-edge/art/city-relief-v1.svg",
+      "blob": "77ea72f72e1ba9ae0ec3474d0dc0800ec4a46820",
+      "bytes": 10349
+    },
+    {
+      "path": "src/games/andromedas-edge/art/city-source-pbr65-v1-opt.png",
+      "blob": "4b72b8987ced81a62fd656c62597bd6d2746152a",
+      "bytes": 567643
+    },
+    {
+      "path": "src/games/andromedas-edge/art/city-source-pbr65-v1.png",
+      "blob": "e6895243dc4eacfd6229959b8a230a288aabaa43",
+      "bytes": 728647
+    },
+    {
+      "path": "src/games/andromedas-edge/art/component-bake-atlas.mjs",
+      "blob": "8bd69f8d8110482e916e1bd59f4ae689c9bd204e",
+      "bytes": 630
+    },
+    {
+      "path": "src/games/andromedas-edge/art/component-bake-candidate-v1.png",
+      "blob": "1fcf8843302dcc5a09b5e2265c5af3958881dcaf",
+      "bytes": 250139
+    },
+    {
+      "path": "src/games/andromedas-edge/art/component-bake-v2.png",
+      "blob": "af2644be911733693ecc4fabbeba379e7ed1bf70",
+      "bytes": 268173
+    },
+    {
+      "path": "src/games/andromedas-edge/art/component-bake-v3.png",
+      "blob": "2abc510ecc69fa36e52b94c2b57cff86718b0207",
+      "bytes": 302351
+    },
+    {
+      "path": "src/games/andromedas-edge/art/development-mount-atlas.mjs",
+      "blob": "d1ca0adba78576ee75d7603d274f41114a055caf",
+      "bytes": 827
+    },
+    {
+      "path": "src/games/andromedas-edge/art/development-mount-bake-v1.png",
+      "blob": "13244b90eda459b5b1e9c99a3b3da8d154da9a68",
+      "bytes": 903348
+    },
+    {
+      "path": "src/games/andromedas-edge/art/development-relief-builder.mjs",
+      "blob": "bb0bae71dbddb829f6a8548610e83caff93efde6",
+      "bytes": 5984
+    },
+    {
+      "path": "src/games/andromedas-edge/art/dice-supply-masters.svg",
+      "blob": "2fc4065129be228f1d03fe50da44c649591c7255",
+      "bytes": 375112
+    },
+    {
+      "path": "src/games/andromedas-edge/art/dice-supply-tray.svg",
+      "blob": "88ebd8feac28767eddc27a077808a003197a213c",
+      "bytes": 2244
+    },
+    {
+      "path": "src/games/andromedas-edge/art/energy-tray-floor-v2.svg",
+      "blob": "b96df97fb7e50af2a336506a76a99041ae06d470",
+      "bytes": 1215
+    },
+    {
+      "path": "src/games/andromedas-edge/art/energy-tray-v1.svg",
+      "blob": "ecd0e67e025b2765f18b869145f745f760bca425",
+      "bytes": 2222
+    },
+    {
+      "path": "src/games/andromedas-edge/art/event-board.svg",
+      "blob": "2ce5aad3b38f9611f9de0e761e16f835c73c68b7",
+      "bytes": 32390
+    },
+    {
+      "path": "src/games/andromedas-edge/art/event-token-masters.svg",
+      "blob": "2bfb5d220dfb87614321c40c0101e464eebe75c9",
+      "bytes": 18652
+    },
+    {
+      "path": "src/games/andromedas-edge/art/factory-mini-v1.svg",
+      "blob": "970a9cb4f1a69a05b728bc82aabcc5b5361253ba",
+      "bytes": 6689
+    },
+    {
+      "path": "src/games/andromedas-edge/art/factory-mini-v2.svg",
+      "blob": "17999370aa9f247e534196c8aa6430b2720523a6",
+      "bytes": 7738
+    },
+    {
+      "path": "src/games/andromedas-edge/art/factory-relief-v1.svg",
+      "blob": "11c2c0cffead46732bba2f558b6d00c04a8d5a8c",
+      "bytes": 9209
+    },
+    {
+      "path": "src/games/andromedas-edge/art/factory-source-pbr65-v1-opt.png",
+      "blob": "c7345a37a532b53a3f20e821eb7d5eb18f91da5f",
+      "bytes": 535415
+    },
+    {
+      "path": "src/games/andromedas-edge/art/factory-source-pbr65-v1.png",
+      "blob": "310cd3b47c37c461775ab4a1828a4983f5977c63",
+      "bytes": 694921
+    },
+    {
+      "path": "src/games/andromedas-edge/art/factory-source-relief65-candidate.png",
+      "blob": "bb58a1ce3ce92fd26c98ebcc83b1268873a8725a",
+      "bytes": 311422
+    },
+    {
+      "path": "src/games/andromedas-edge/art/galactic-kraken-source-pbr65-hi-candidate.png",
+      "blob": "1169e550dfd405ecec4fc33803c420ad365950f9",
+      "bytes": 573701
+    },
+    {
+      "path": "src/games/andromedas-edge/art/galactic-kraken-source-pbr65-v1-opt.png",
+      "blob": "320cac4bcb0ea384ce6f043972a0f1a72fca4759",
+      "bytes": 258218
+    },
+    {
+      "path": "src/games/andromedas-edge/art/galactic-kraken-source-pbr65-v1.png",
+      "blob": "d46bada98636e638b41be3ef0210d95f4b9c1542",
+      "bytes": 324311
+    },
+    {
+      "path": "src/games/andromedas-edge/art/hive-source-pbr65-v1-opt.png",
+      "blob": "60010395e4c336447ccbc652508ffc23b8ec82fb",
+      "bytes": 419017
+    },
+    {
+      "path": "src/games/andromedas-edge/art/hive-source-pbr65-v1.png",
+      "blob": "8d4ffb5fe8a6a9f4a718af8ea7a97ebed2a6987e",
+      "bytes": 509671
+    },
+    {
+      "path": "src/games/andromedas-edge/art/hornet-source-pbr65-v1-opt.png",
+      "blob": "2c636dec9a48bda676926666bb771a1225bf1a71",
+      "bytes": 197754
+    },
+    {
+      "path": "src/games/andromedas-edge/art/hornet-source-pbr65-v1.png",
+      "blob": "763cd8852c3865fabceb7c8ffd14b0312765e340",
+      "bytes": 234401
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ice-pirates-source-pbr65-v1-opt.png",
+      "blob": "2eb59ebbc6f1d00ad15e0467baace85fc8c909fa",
+      "bytes": 234269
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ice-pirates-source-pbr65-v1.png",
+      "blob": "6829ccaa4eff9739567befa583e640baf9efaf9c",
+      "bytes": 290918
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ion-storm-source-pbr65-v1-opt.png",
+      "blob": "aeaba99a857e280b20bcd5a884040450eeac25f7",
+      "bytes": 218927
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ion-storm-source-pbr65-v1.png",
+      "blob": "eee19ea8c99f3c6912b56e23052f44dc447baef1",
+      "bytes": 275707
+    },
+    {
+      "path": "src/games/andromedas-edge/art/korrugan-smugglers-source-pbr65-v1-opt.png",
+      "blob": "225bac79e22c2a61b0bb3a47d8e9f1404e649576",
+      "bytes": 244011
+    },
+    {
+      "path": "src/games/andromedas-edge/art/korrugan-smugglers-source-pbr65-v1.png",
+      "blob": "15beae8b8eb4cde7c704ab82c622940b18861759",
+      "bytes": 305593
+    },
+    {
+      "path": "src/games/andromedas-edge/art/leader-masters.svg",
+      "blob": "5f48e1c9ff8c93fc583731a8c00c41501a43ee0a",
+      "bytes": 62808
+    },
+    {
+      "path": "src/games/andromedas-edge/art/leader-supply-tray.svg",
+      "blob": "6f8a2033fea387444186bb15137e0bf0d94b92d2",
+      "bytes": 2025
+    },
+    {
+      "path": "src/games/andromedas-edge/art/main-board-layout.mjs",
+      "blob": "57a34bd4549ca7a98c4b117dba4153725db33b3f",
+      "bytes": 16864
+    },
+    {
+      "path": "src/games/andromedas-edge/art/main-board.svg",
+      "blob": "033c9a9ff6e96ff5338a289a033747bc5524b723",
+      "bytes": 117428
+    },
+    {
+      "path": "src/games/andromedas-edge/art/maximus-v3.svg",
+      "blob": "ffb83163aed79266fe563b89714b26ffd19bdf02",
+      "bytes": 8409
+    },
+    {
+      "path": "src/games/andromedas-edge/art/mechaphage-catalog.mjs",
+      "blob": "321ac5480023aa1f8fa1f006f7a8c9eb2c546327",
+      "bytes": 1170
+    },
+    {
+      "path": "src/games/andromedas-edge/art/mechaphage-token-candidate.svg",
+      "blob": "4659f585101112062e7f50a589f545193b6f12b8",
+      "bytes": 1287
+    },
+    {
+      "path": "src/games/andromedas-edge/art/miniature-scale.mjs",
+      "blob": "9dfec8c7ec24fad20bf926e1986fbfad723bce16",
+      "bytes": 4233
+    },
+    {
+      "path": "src/games/andromedas-edge/art/monolith-v2.svg",
+      "blob": "5efc3f17d54c633bf937e7669c7f6f6b60123ee0",
+      "bytes": 11714
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-inventory-contract.mjs",
+      "blob": "2844e156f96bb5eb97ee8b90f2fb088d6bb32e2e",
+      "bytes": 2192
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+      "blob": "bedaaea703d1a66a476c1fec47eb38a3937a982c",
+      "bytes": 86748
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-reference-catalog.mjs",
+      "blob": "c2bcca8e32be4d356ea126e44aab429ce15f8dc7",
+      "bytes": 1616
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-scale.mjs",
+      "blob": "cfc262a1de498e46c7704265d8f8d94d7d82eac5",
+      "bytes": 794
+    },
+    {
+      "path": "src/games/andromedas-edge/art/mortality-sphere-source-pbr65-hi-candidate.png",
+      "blob": "99aa7de5bd482f7ff576e72c2a2dd2ae1b2c9caf",
+      "bytes": 912869
+    },
+    {
+      "path": "src/games/andromedas-edge/art/mortality-sphere-source-pbr65-v1-opt.png",
+      "blob": "7d28ab1ddea60786194defc6a61c8f5b9135a6b9",
+      "bytes": 313171
+    },
+    {
+      "path": "src/games/andromedas-edge/art/mortality-sphere-source-pbr65-v1.png",
+      "blob": "6d9546241522c14fdf285cdbb9a569022f372544",
+      "bytes": 396327
+    },
+    {
+      "path": "src/games/andromedas-edge/art/obelisk-mini-v1.svg",
+      "blob": "b3d71b1eb82fa1bad876db17b750182f7902befd",
+      "bytes": 6339
+    },
+    {
+      "path": "src/games/andromedas-edge/art/obelisk-mini-v2.svg",
+      "blob": "6effc94010b6bdb42c12941af268dea12705ee21",
+      "bytes": 7517
+    },
+    {
+      "path": "src/games/andromedas-edge/art/obelisk-relief-v1.svg",
+      "blob": "bca15152d5e91e7368a3792757668bda5e637679",
+      "bytes": 9242
+    },
+    {
+      "path": "src/games/andromedas-edge/art/obelisk-source-pbr65-v1-opt.png",
+      "blob": "d4db295d4d80cbf519447a99babd4ccaa2f89c30",
+      "bytes": 494598
+    },
+    {
+      "path": "src/games/andromedas-edge/art/obelisk-source-pbr65-v1.png",
+      "blob": "335d43a2d26a048a3d0fac217f12b1f1db1c42ad",
+      "bytes": 620323
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mesh65-candidate-v1.png",
+      "blob": "ef8168d26e5c19038cfd2792c503fd4c0febe4b0",
+      "bytes": 545814
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mesh65-candidate-v2.png",
+      "blob": "081add380b54bb9a1e8cac49fb731dc8d34f8623",
+      "bytes": 545814
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v1.svg",
+      "blob": "b08aefef7cabe65b0e2cd8fe5b1f8b7d96b48fab",
+      "bytes": 7398
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v2.svg",
+      "blob": "f10929601632c741727d4a22955f785a75f17519",
+      "bytes": 8148
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v3.svg",
+      "blob": "7d35e5fe63539a697a5d75a3e7b3914ab118f370",
+      "bytes": 15695
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v4.svg",
+      "blob": "f39e39af8929074d81f6d3e01e76caa1aaaeb7b6",
+      "bytes": 15926
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v5.svg",
+      "blob": "af4ef072bff3abad7f856c1b8c3a5e5ca5df72ef",
+      "bytes": 15860
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v6.svg",
+      "blob": "373fd89dc46cb3dcde334f6676a324e0517c4b5b",
+      "bytes": 17633
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-relief-v1.svg",
+      "blob": "0f3e54f443f7d82c5aefc6b05c4705eb027b6aae",
+      "bytes": 19242
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-source-pbr65-v1-opt.png",
+      "blob": "0eb653555c71c0bf37936efa1d15f9ac1e7effbc",
+      "bytes": 595971
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-source-pbr65-v1.png",
+      "blob": "40ff3be6c9b190a8aa34ede926b46e207a224e1f",
+      "bytes": 799357
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-source-relief65-candidate.png",
+      "blob": "4db4b514eb9363aa3fa234ac4e57ac3adb9a3481",
+      "bytes": 247219
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-source-relief65-lit-v2.png",
+      "blob": "7c31b9feff453143fa6ddef85fe0cf79ec7a8ef2",
+      "bytes": 439985
+    },
+    {
+      "path": "src/games/andromedas-edge/art/perilon-mesh65-candidate-v1.png",
+      "blob": "b3e35adbaacdaaf5e9b2522ff2b62f8acdde92a0",
+      "bytes": 503536
+    },
+    {
+      "path": "src/games/andromedas-edge/art/perilon-mesh65-candidate-v2.png",
+      "blob": "ee97ac9eb5fd987fe54e99f9f594471c6831c723",
+      "bytes": 503536
+    },
+    {
+      "path": "src/games/andromedas-edge/art/perilon-rifler-source-pbr65-v1-opt.png",
+      "blob": "75b2d579d66ebf2ebaa75fa163398880f2ef9a0a",
+      "bytes": 245743
+    },
+    {
+      "path": "src/games/andromedas-edge/art/perilon-rifler-source-pbr65-v1.png",
+      "blob": "d458d13c66181197f5c112d79c490b384796f04d",
+      "bytes": 297562
+    },
+    {
+      "path": "src/games/andromedas-edge/art/perilon-rifler-source-relief65-candidate.png",
+      "blob": "7142d144731023a0521476ff8535239db9921b1a",
+      "bytes": 113026
+    },
+    {
+      "path": "src/games/andromedas-edge/art/perilon-rifler-source-relief65-lit-v2.png",
+      "blob": "b841e61719100c1351e28619d52b54e56df3eb09",
+      "bytes": 173667
+    },
+    {
+      "path": "src/games/andromedas-edge/art/physical-scale.mjs",
+      "blob": "ff5a25ae065419d4decc412833bf515b1a1b8cae",
+      "bytes": 6094
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/ancient-brain.svg",
+      "blob": "6cbe90df4ca220b47a9d7db8938672e2dae63e1e",
+      "bytes": 39020
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/chupa-vampra.svg",
+      "blob": "d6caa4a613b4e03c801eb4238a108eb4ca515998",
+      "bytes": 24814
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/galactic-kraken.svg",
+      "blob": "d536676df9d7787b94d55de0225d19e2945f0198",
+      "bytes": 21110
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/hive.svg",
+      "blob": "c56d9c49512dead276766371304ec3ad0fc48bb1",
+      "bytes": 81724
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/hornet.svg",
+      "blob": "552ef256344d8c75dcd3d9fbd3e699eda6acdc48",
+      "bytes": 27755
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/ice-pirates.svg",
+      "blob": "9c577a432bb82019d5feaf03e5054df24408f5b8",
+      "bytes": 43207
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/ion-storm.svg",
+      "blob": "ca5626f3e5dbbde1b4e1bb8f3d2868155f61fb0b",
+      "bytes": 37491
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/korrugan-smugglers.svg",
+      "blob": "8afcc6344c1d5951ff05b8db102ca7fac3ebcea0",
+      "bytes": 32759
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/manifest-batch3.json",
+      "blob": "a194a8aa77090531de418599034aeecefc292617",
+      "bytes": 2169
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/manifest-batch4.json",
+      "blob": "5acfc8e56d6936682e654041baf31618e9c37a38",
+      "bytes": 1994
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/manifest.json",
+      "blob": "f72753c1f25a4c6443fac72f4a0605853c567d19",
+      "bytes": 3563
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/mortality-sphere.svg",
+      "blob": "4756aea8f62517ee35763a000ae518ef12258e2f",
+      "bytes": 29921
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/perilon-rifler.svg",
+      "blob": "8b7badc817a338cbe94a8da70a6430021a34fd22",
+      "bytes": 33342
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/review-batch3.html",
+      "blob": "5a4eaaab896878a303b00701cc35843b06209b00",
+      "bytes": 413948
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/review-batch4.html",
+      "blob": "d535eaf22c3f6192419715b856129a335b6bf3c0",
+      "bytes": 474016
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/review.html",
+      "blob": "0c2019e685de264941b2fe74e608605d35283771",
+      "bytes": 333722
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/saucerian-abductor-v16-approved.svg",
+      "blob": "ef9c71ab1117bcb9c1a2e8c086e80327690a6ddd",
+      "bytes": 79866
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/slasher.svg",
+      "blob": "df1f4ea429400c791b98b3f75c54de7357bb539d",
+      "bytes": 23394
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/void-drake.svg",
+      "blob": "8904c8450ee7ee9fd0aaa3f3798019ac3a83df74",
+      "bytes": 33764
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/vorticon-striker.svg",
+      "blob": "429c2a0b3d91dc6cd18882d2abe5e33739a4860f",
+      "bytes": 26989
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v10.svg",
+      "blob": "04a28f325b3e0b07e99c5194f717ce325004734d",
+      "bytes": 51442
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v11.svg",
+      "blob": "9058917d7fa3f4eb18f18571631c9941d9ff4f76",
+      "bytes": 100316
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v12.svg",
+      "blob": "c97fbaa77d38dd27723185051b79aa88f31dbbce",
+      "bytes": 116176
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v13.svg",
+      "blob": "b44a426d3aa912aeb51cc78dc7c7af9239224fc1",
+      "bytes": 118385
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v14.svg",
+      "blob": "970042afe3170ad50fea3765619a59a24e2b6783",
+      "bytes": 77148
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v15.svg",
+      "blob": "94dcaa87abba64dd8b38065112c5530d9feed947",
+      "bytes": 78738
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v16.svg",
+      "blob": "c8e87e519afc09329bbd5d08e6fb1b3608fd46f6",
+      "bytes": 95193
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v17-stand.svg",
+      "blob": "979d1ac25d1cafbdc2d9535e0b5d860bca8a35dc",
+      "bytes": 119058
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v17-trace.svg",
+      "blob": "8628a3a526b60aa92b4489ca535c9c389f8605bd",
+      "bytes": 71832
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v17.svg",
+      "blob": "cb469905363e2e37f41274cdf354cd080316f15b",
+      "bytes": 118971
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v18-trace.svg",
+      "blob": "5015e7b7255704a8cfac51ad75f00943bd1c1b75",
+      "bytes": 92192
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v19-trace.svg",
+      "blob": "ca0fcb4d788077a59752e2a9e352937e0ed915e7",
+      "bytes": 112996
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v2.svg",
+      "blob": "09b5d5c067b054fba2ce78d9fd2eae4dac2723fe",
+      "bytes": 7139
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v4.svg",
+      "blob": "11065fb4c941b38ca04b07b7ca1f08c2efd232be",
+      "bytes": 9793
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v5.svg",
+      "blob": "965721c11556b73ca8e4d0f7709dbbdb16c0d384",
+      "bytes": 18139
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v6.svg",
+      "blob": "01f629ebb360e2ac16e3922858bf4250e1f4a857",
+      "bytes": 39763
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v7.svg",
+      "blob": "15936856cc290558a5d6dbece949cd4fabafe9b9",
+      "bytes": 48022
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v8.svg",
+      "blob": "faf0d704d73493a7e38bfbffcac5ebb7d630f037",
+      "bytes": 59230
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v9.svg",
+      "blob": "77549ab2b563538479a3135062a45b5d09e6e65d",
+      "bytes": 46753
+    },
+    {
+      "path": "src/games/andromedas-edge/art/region-layout.mjs",
+      "blob": "6de0a90d9163b8d0213bfeb029aa497405fafc78",
+      "bytes": 3089
+    },
+    {
+      "path": "src/games/andromedas-edge/art/region-masters-ko.svg",
+      "blob": "dbd68380ef106689a4b6ea99c7abfc478b9b5455",
+      "bytes": 464687
+    },
+    {
+      "path": "src/games/andromedas-edge/art/region-masters.svg",
+      "blob": "df6e2895b68855397c28829a20fe7a45234dc8bc",
+      "bytes": 199053
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-bake-atlas.mjs",
+      "blob": "9c58fe735d7d51f9513963b72fb353f1968d64e4",
+      "bytes": 381
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-bake-v4.png",
+      "blob": "ad11beaa504e11657f581bc95b11a52cccd07acd",
+      "bytes": 97515
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-bake-v5.png",
+      "blob": "0ee1f6bdae511e5d8462c8d14f8e5a60c0429653",
+      "bytes": 283791
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-bake-v6.png",
+      "blob": "ba002aff0250013de1e86f8a953713a3c893476a",
+      "bytes": 249885
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-bake-v7.png",
+      "blob": "3accace5464b31ab5f786e8f6072523a5b453e14",
+      "bytes": 252945
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-deluxe-v8-candidate.html",
+      "blob": "871f312ee975e5b94b64d38c6c9d0496e166c4e5",
+      "bytes": 8616
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-deluxe-v9-candidate.html",
+      "blob": "d4888a6c763b4ec2c6b3a73961da3325d413f3fd",
+      "bytes": 9858
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-deluxe-v9.png",
+      "blob": "cb8d2c27bd2748e561de13567650c50ec4d47960",
+      "bytes": 147203
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-masters.svg",
+      "blob": "aec65c259f1d9d13f60307db830fae44584cd1d4",
+      "bytes": 5412
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-relief-builder.mjs",
+      "blob": "bb38396204efe17553ca0dbd8d8c7eab1acf7c72",
+      "bytes": 3770
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-relief-v2.svg",
+      "blob": "646f8e93d4addb7406531e81eba08de64254872e",
+      "bytes": 8045
+    },
+    {
+      "path": "src/games/andromedas-edge/art/reward-token-catalog.mjs",
+      "blob": "cab0eaf90a13d99baa1dd82c87f2da401b246574",
+      "bytes": 2021
+    },
+    {
+      "path": "src/games/andromedas-edge/art/reward-token-faces.svg",
+      "blob": "f37b6db8607f72f9edf15b3e377e892109aca036",
+      "bytes": 9654
+    },
+    {
+      "path": "src/games/andromedas-edge/art/saucerian-source-pbr65-v1-opt.png",
+      "blob": "57cbf8f26b56a5958eaf8f671c6ac3ded7c801e6",
+      "bytes": 481979
+    },
+    {
+      "path": "src/games/andromedas-edge/art/saucerian-source-pbr65-v1.png",
+      "blob": "de12231be44c787e0f24a19106e7506e7a7bdf36",
+      "bytes": 599526
+    },
+    {
+      "path": "src/games/andromedas-edge/art/scrapyard-board.svg",
+      "blob": "bff4bd2f8d52366617aa2665a4dcf1d6db5c418d",
+      "bytes": 36834
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-bake-atlas-v1.png",
+      "blob": "776772945326064983658c7f9ae46ee287109aae",
+      "bytes": 440106
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-bake-atlas.mjs",
+      "blob": "dfdd5e3b7d2f3966666f714a73952289473ad73e",
+      "bytes": 344
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-hull-builder.mjs",
+      "blob": "05f7579a3aaf0cccb26fae8000508d89eb0a803a",
+      "bytes": 4568
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-hulls-v1.svg",
+      "blob": "2dbc064c915dbe71661c625dae24d9b3afde0ce5",
+      "bytes": 97116
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-masters.svg",
+      "blob": "b2065bf52980355aa22b764c4ff13ce7f89eca02",
+      "bytes": 25330
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-relief-builder.mjs",
+      "blob": "553e14eea9f57981bdc16f34cd7ba3a6efac0e6a",
+      "bytes": 11827
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-relief-v2.svg",
+      "blob": "b5cc5eb074a55bed737be87fc92329fa687cff3a",
+      "bytes": 412018
+    },
+    {
+      "path": "src/games/andromedas-edge/art/slasher-source-pbr65-v1-opt.png",
+      "blob": "890951547f253e1f12c74be0fdf46bfe735c9644",
+      "bytes": 207372
+    },
+    {
+      "path": "src/games/andromedas-edge/art/slasher-source-pbr65-v1.png",
+      "blob": "e11d2cdca3edf3bf6b6575b6023140e51c0cd28f",
+      "bytes": 265355
+    },
+    {
+      "path": "src/games/andromedas-edge/art/spaceport-mini-v1.svg",
+      "blob": "f09ea653b7255e9fd2aa139858d578aa79be74e6",
+      "bytes": 6683
+    },
+    {
+      "path": "src/games/andromedas-edge/art/spaceport-mini-v2.svg",
+      "blob": "880e4559b0f4c431552b8dd6094f2ecb134eda84",
+      "bytes": 7796
+    },
+    {
+      "path": "src/games/andromedas-edge/art/spaceport-relief-v1.svg",
+      "blob": "9afda845907d860293ba61c542a3405e0bf4804d",
+      "bytes": 9715
+    },
+    {
+      "path": "src/games/andromedas-edge/art/spaceport-source-pbr65-v1-opt.png",
+      "blob": "11279e16f2ee9a514a91abebe3994b01adbc0f95",
+      "bytes": 582459
+    },
+    {
+      "path": "src/games/andromedas-edge/art/spaceport-source-pbr65-v1.png",
+      "blob": "adef971fe8cafc78c6124556416f703c3fe52ddc",
+      "bytes": 768024
+    },
+    {
+      "path": "src/games/andromedas-edge/art/spaceport-source-relief65-candidate.png",
+      "blob": "f13d863d260d3e9196df35b3fb04bb232ffb9ff1",
+      "bytes": 345762
+    },
+    {
+      "path": "src/games/andromedas-edge/art/stack-pad.svg",
+      "blob": "e3813c9c012047175978ca9ca2df92a8c88b5e99",
+      "bytes": 293
+    },
+    {
+      "path": "src/games/andromedas-edge/art/station-purple.svg",
+      "blob": "bff63e9c9817e818ad412aa28120687ea8ab64a2",
+      "bytes": 28702
+    },
+    {
+      "path": "src/games/andromedas-edge/art/track-marker-blue.svg",
+      "blob": "9eac93365784ae062c0694945eca04c85988e167",
+      "bytes": 1518
+    },
+    {
+      "path": "src/games/andromedas-edge/art/track-marker-catalog.mjs",
+      "blob": "9e0494af3005ed53fc122daee421e71051de8563",
+      "bytes": 2410
+    },
+    {
+      "path": "src/games/andromedas-edge/art/track-marker-green.svg",
+      "blob": "56e3a7133255536c1110d2043589edab402670eb",
+      "bytes": 1521
+    },
+    {
+      "path": "src/games/andromedas-edge/art/track-marker-purple.svg",
+      "blob": "fcc21bbd7890e4543b47b1c36cbd0dc455bd593f",
+      "bytes": 1524
+    },
+    {
+      "path": "src/games/andromedas-edge/art/track-marker-yellow.svg",
+      "blob": "ce0bfab6433df65e603d47c8a8cb70c078d6dcca",
+      "bytes": 1524
+    },
+    {
+      "path": "src/games/andromedas-edge/art/trade-hub-v2.svg",
+      "blob": "1908907b78c1bfc72e62b8d9f3b49860644ccbf9",
+      "bytes": 11038
+    },
+    {
+      "path": "src/games/andromedas-edge/art/trade-hub-v3.svg",
+      "blob": "692b3312b51bc3a52713204364dcd40f72f50d2e",
+      "bytes": 16515
+    },
+    {
+      "path": "src/games/andromedas-edge/art/void-drake-source-pbr65-hi-candidate.png",
+      "blob": "18ef45ff5a0b4c6809c8d5b69447b361aac244a6",
+      "bytes": 302241
+    },
+    {
+      "path": "src/games/andromedas-edge/art/void-drake-source-pbr65-v1-opt.png",
+      "blob": "022d44546d3d0b2b903e4afed125cb4bc38051d1",
+      "bytes": 180154
+    },
+    {
+      "path": "src/games/andromedas-edge/art/void-drake-source-pbr65-v1.png",
+      "blob": "a58a5a156bd8b036caeb83076228a5b5892316e4",
+      "bytes": 220311
+    },
+    {
+      "path": "src/games/andromedas-edge/art/vorticon-striker-source-pbr65-v1-opt.png",
+      "blob": "72590fccb9c0eaf959872fd1b575ffb5d6f85ab5",
+      "bytes": 211921
+    },
+    {
+      "path": "src/games/andromedas-edge/art/vorticon-striker-source-pbr65-v1.png",
+      "blob": "8848dbdf7964eafff08da00dfe1df7722a7f39e4",
+      "bytes": 261899
+    },
+    {
+      "path": "src/games/andromedas-edge/battle-outcome.mjs",
+      "blob": "378949e0bd4521f909cac7c0906e7462eece60d8",
+      "bytes": 8606
+    },
+    {
+      "path": "src/games/andromedas-edge/battle-phases.mjs",
+      "blob": "c007896b98bf20eed31a4c14d1bb4c10dd147fde",
+      "bytes": 6626
+    },
+    {
+      "path": "src/games/andromedas-edge/battle-roll.mjs",
+      "blob": "07a1228415f3dbbdbf4100f9326963456d71640c",
+      "bytes": 5433
+    },
+    {
+      "path": "src/games/andromedas-edge/board-world.mjs",
+      "blob": "d493f21892ce9a27fbfd01bfd5b5e9bca1062c4e",
+      "bytes": 1318
+    },
+    {
+      "path": "src/games/andromedas-edge/component-reference.mjs",
+      "blob": "c1509479cb27968d968c7a40defc3c6997d12b42",
+      "bytes": 22366
+    },
+    {
+      "path": "src/games/andromedas-edge/dawn-reference.mjs",
+      "blob": "bc0cbcfce18673deec1bcbc4cfcd1124c179b269",
+      "bytes": 3552
+    },
+    {
+      "path": "src/games/andromedas-edge/development-construction-practice.mjs",
+      "blob": "bb61b77ff89d52e0b99e0456a42e4fa3d40aefba",
+      "bytes": 8946
+    },
+    {
+      "path": "src/games/andromedas-edge/dice-tray-presentation.mjs",
+      "blob": "6206c706d980639525f7a760a0a3e3e02f37b438",
+      "bytes": 10924
+    },
+    {
+      "path": "src/games/andromedas-edge/end-game-reference.mjs",
+      "blob": "13509556f2d202b2a373010337ccda87367af18b",
+      "bytes": 8189
+    },
+    {
+      "path": "src/games/andromedas-edge/energy-tray.mjs",
+      "blob": "c82ca5c87adaac22ae3cac2cb811ed785862c4cd",
+      "bytes": 1613
+    },
+    {
+      "path": "src/games/andromedas-edge/event-catalog.mjs",
+      "blob": "d6b8fc1db0ebb64212387ad3ba5ccd9fa0f39714",
+      "bytes": 6412
+    },
+    {
+      "path": "src/games/andromedas-edge/example-stacks.mjs",
+      "blob": "0bd2934ffa0cc1ac36e8dba471b584ec51a5baca",
+      "bytes": 4897
+    },
+    {
+      "path": "src/games/andromedas-edge/flow-reference.mjs",
+      "blob": "51d55f084341aa6645db7f9d7e55338c029e6c00",
+      "bytes": 10670
+    },
+    {
+      "path": "src/games/andromedas-edge/free-action-reference.mjs",
+      "blob": "86ffffd9a5a7970151dc40979a003c1ee215b37e",
+      "bytes": 5386
+    },
+    {
+      "path": "src/games/andromedas-edge/free-bonus-practice.mjs",
+      "blob": "be361cfea2059d64c210f8738f123e1692511cc1",
+      "bytes": 4556
+    },
+    {
+      "path": "src/games/andromedas-edge/free-development-practice.mjs",
+      "blob": "30424564871b83fbae99af06e424fc30a0523a3d",
+      "bytes": 7750
+    },
+    {
+      "path": "src/games/andromedas-edge/free-discard-reward-practice.mjs",
+      "blob": "20bdd60f2c3d9599b43422907e466867c2b662ae",
+      "bytes": 5907
+    },
+    {
+      "path": "src/games/andromedas-edge/free-slot-leader-reference.mjs",
+      "blob": "6471a3fd868de8c5944cfe2a53bc8e80cc853b5b",
+      "bytes": 6359
+    },
+    {
+      "path": "src/games/andromedas-edge/free-tactics-faction-reference.mjs",
+      "blob": "2cca07cb22130d7536d199d65eedabf986dfdbb2",
+      "bytes": 6531
+    },
+    {
+      "path": "src/games/andromedas-edge/launch-practice.mjs",
+      "blob": "4e71e63f7d707d11a37603b8c4b0a6a2a0272172",
+      "bytes": 19223
+    },
+    {
+      "path": "src/games/andromedas-edge/launch-range.mjs",
+      "blob": "be94a5a79b62eef13cd054f7f946e1593d2ec18d",
+      "bytes": 5569
+    },
+    {
+      "path": "src/games/andromedas-edge/moon-state.mjs",
+      "blob": "798b1b30c23ce833e634b3b42887e610155c431b",
+      "bytes": 9220
+    },
+    {
+      "path": "src/games/andromedas-edge/pbr65-assets.mjs",
+      "blob": "85017a3b3b4b85fff15a60b1663a4cb3967b5908",
+      "bytes": 12695
+    },
+    {
+      "path": "src/games/andromedas-edge/physical-art.mjs",
+      "blob": "fd289b42f4dee7d582814b59eef29dc028e0d6e7",
+      "bytes": 21417
+    },
+    {
+      "path": "src/games/andromedas-edge/physical-table.mjs",
+      "blob": "d1f0845cb5e6eaa6c1e3247cd5d20968eb631cdb",
+      "bytes": 21673
+    },
+    {
+      "path": "src/games/andromedas-edge/printed-reference.mjs",
+      "blob": "487c7bc2a688d83f890e1f940e8942df10580798",
+      "bytes": 2642
+    },
+    {
+      "path": "src/games/andromedas-edge/public-reference-index.mjs",
+      "blob": "c48cb116c5b39eca4bb4a59813b7294016ea6248",
+      "bytes": 60449
+    },
+    {
+      "path": "src/games/andromedas-edge/raider-catalog.mjs",
+      "blob": "30fe632e97082ea80a3adf5e02a85fa0e857a9fe",
+      "bytes": 11306
+    },
+    {
+      "path": "src/games/andromedas-edge/raider-strike.mjs",
+      "blob": "0981f4b7b51b65f9d63cbbfacf31add7e7fea6e9",
+      "bytes": 8492
+    },
+    {
+      "path": "src/games/andromedas-edge/reactor-practice.mjs",
+      "blob": "12d382f09db1868afad3a0ac5022a647957162c4",
+      "bytes": 4818
+    },
+    {
+      "path": "src/games/andromedas-edge/recall-blocked-practice.mjs",
+      "blob": "145fae3d9e5d11bfb95cf9cb41088c2a6f36f2e8",
+      "bytes": 3517
+    },
+    {
+      "path": "src/games/andromedas-edge/recall-core-practice.mjs",
+      "blob": "fa7f3a81182b42574ce76ccc79b8374db09cd0a1",
+      "bytes": 6106
+    },
+    {
+      "path": "src/games/andromedas-edge/recall-extra-practice.mjs",
+      "blob": "3e56a39ad402ea7f4ff0d86a115402a2aa074986",
+      "bytes": 9274
+    },
+    {
+      "path": "src/games/andromedas-edge/recall-reference.mjs",
+      "blob": "1be7e227dafbb0919b11b94bbc6f36e8f2fcb3da",
+      "bytes": 7015
+    },
+    {
+      "path": "src/games/andromedas-edge/recall-return-practice.mjs",
+      "blob": "da394916e5535d82713ed87cf776429fdb0b0bef",
+      "bytes": 4812
+    },
+    {
+      "path": "src/games/andromedas-edge/resource-trays.mjs",
+      "blob": "c50b9cf32ca4c1e271b1526a664d49bfbd78912e",
+      "bytes": 3963
+    },
+    {
+      "path": "src/games/andromedas-edge/setup-map-guide.mjs",
+      "blob": "bb0b743440044f6ed3448f4cd77067ce17a3b380",
+      "bytes": 2927
+    },
+    {
+      "path": "src/games/andromedas-edge/setup-progress.mjs",
+      "blob": "b8ada4184ae29aec923987c59d52becc2d9915b8",
+      "bytes": 2248
+    },
+    {
+      "path": "src/games/andromedas-edge/setup-reference.mjs",
+      "blob": "c550b7dfe65fa3704472574e30985b4290cb53d6",
+      "bytes": 7885
+    },
+    {
+      "path": "src/games/andromedas-edge/setup-region-deck.mjs",
+      "blob": "5820ef26dd8607f788c3421f609c5f54a7f4c863",
+      "bytes": 5248
+    },
+    {
+      "path": "src/games/andromedas-edge/ship-reference.mjs",
+      "blob": "527fedebb4cb3ebf132ddac5a65ec6806d601ef6",
+      "bytes": 4572
+    },
+    {
+      "path": "src/games/andromedas-edge/source-reference-appendix.mjs",
+      "blob": "e01260ea249511a42ae4a08b70369d2adbfcdf8b",
+      "bytes": 222772
+    },
+    {
+      "path": "src/games/andromedas-edge/source-reference-base.mjs",
+      "blob": "d19304cae4f84cf22b537ce55c559f20a4057ac8",
+      "bytes": 421992
+    },
+    {
+      "path": "src/games/andromedas-edge/source-reference-extra.mjs",
+      "blob": "059140954c61264f9aaf581e8579e9e51fe6fe75",
+      "bytes": 71247
+    },
+    {
+      "path": "src/games/andromedas-edge/source-reference-icons.mjs",
+      "blob": "cfc42328d8563446e0d7721b672bf1b0e4b4f6f1",
+      "bytes": 87523
+    },
+    {
+      "path": "src/games/andromedas-edge/source-reference-loader.mjs",
+      "blob": "f02b45c3947df5074956874677018ab35a8dc7b6",
+      "bytes": 1481
+    },
+    {
+      "path": "src/games/andromedas-edge/source-reference-meta.mjs",
+      "blob": "c14158d160731af183bdd73e74028135da203d2e",
+      "bytes": 9905
+    },
+    {
+      "path": "src/games/andromedas-edge/surface-detail.mjs",
+      "blob": "63d5d1625834a60dfd4b0605eb46f024360fcdc0",
+      "bytes": 5301
+    },
+    {
+      "path": "src/games/andromedas-edge/table-checkpoint.mjs",
+      "blob": "d0cc9da2fd436455fc31d1b638062479824977e5",
+      "bytes": 4301
+    },
+    {
+      "path": "src/games/andromedas-edge/table-search.mjs",
+      "blob": "e37936464c49459163e30e15e79efde1a3eeb1cc",
+      "bytes": 3548
+    },
+    {
+      "path": "src/games/andromedas-edge/table.html",
+      "blob": "35714b894132295b8054015e3991dc6ab2874561",
+      "bytes": 312056
+    },
+    {
+      "path": "src/games/andromedas-edge/track-event-practice.mjs",
+      "blob": "5be01a9b2606d3a923d6823e2a3b73d32d2a68e7",
+      "bytes": 9193
+    },
+    {
+      "path": "src/games/andromedas-edge/world-package.mjs",
+      "blob": "89bddedaf69e90b01afebf3a7157f48344e64a2a",
+      "bytes": 101710
+    }
+  ],
+  "sharedEngine": {
+    "canonicalRepository": "jayple-jonah/Board-Game-Helper",
+    "commit": "58882dd36571c487dfc469e9c43180d10af1bebd",
+    "policy": "Pinned common dependencies only. Do not fork the shared engine or treat central AE preview as canonical.",
+    "files": [
+      {
+        "path": "src/engine/anchor-layout.mjs",
+        "blob": "5acfa3fdf2c3460db6f05f71632b69c254a39394",
+        "bytes": 1972
+      },
+      {
+        "path": "src/engine/asset-provider.mjs",
+        "blob": "fa8ea4dd90e560a4f43cc13328f2cb91daf56baa",
+        "bytes": 3940
+      },
+      {
+        "path": "src/engine/board-engine.mjs",
+        "blob": "54b195140060c0a8b2f5ee346e25e794019cbf0e",
+        "bytes": 12941
+      },
+      {
+        "path": "src/engine/board-table.mjs",
+        "blob": "e7d6e9a4705b498daaaf4135d6cc4efdb9dc413c",
+        "bytes": 14393
+      },
+      {
+        "path": "src/engine/board-view.mjs",
+        "blob": "a0e199a9efa6b7314cff3336fe4eab5ea676b1be",
+        "bytes": 7273
+      },
+      {
+        "path": "src/engine/board-world.mjs",
+        "blob": "8b20759355e8ca24c70558827ce71c1363590764",
+        "bytes": 10572
+      },
+      {
+        "path": "src/engine/continuous-plane.mjs",
+        "blob": "5087d2c92aeef3694b7c667ff0b643e4580a631e",
+        "bytes": 14729
+      },
+      {
+        "path": "src/engine/fixed-view-cue.mjs",
+        "blob": "ddab32108f1afdaba76cc645f180f43cc2a4210b",
+        "bytes": 5687
+      },
+      {
+        "path": "src/engine/grid-placement.mjs",
+        "blob": "247088c093ff7dd2c5e9d87c010a208f5e2d9fc4",
+        "bytes": 1074
+      },
+      {
+        "path": "src/engine/hold-interaction.mjs",
+        "blob": "689ae958aa2b75e84a39fa24ff36ece88a247ad1",
+        "bytes": 3997
+      },
+      {
+        "path": "src/engine/move-presentation.mjs",
+        "blob": "bb0f7b85b4f2e5a8431cb2b417660dcba95de352",
+        "bytes": 1835
+      },
+      {
+        "path": "src/engine/paint-cache.mjs",
+        "blob": "4ffdb1e061445da60ef7c6fa3fc4baa20fc12a00",
+        "bytes": 938
+      },
+      {
+        "path": "src/engine/perspective-board-view.mjs",
+        "blob": "74e828878d21236276044ebcce3930511ddb1f87",
+        "bytes": 13627
+      },
+      {
+        "path": "src/engine/placement-lesson.mjs",
+        "blob": "ffe8c49fb29e1a5d2ddd46f0820f058cad9f348d",
+        "bytes": 1762
+      },
+      {
+        "path": "src/engine/ship-assets.mjs",
+        "blob": "c8c5ae88f67c4df3a959aff8aef7b87612ea2602",
+        "bytes": 3467
+      },
+      {
+        "path": "src/engine/stack-policy.mjs",
+        "blob": "6cd2553d54098519db7c55e1205c7a6abd63be4e",
+        "bytes": 3034
+      },
+      {
+        "path": "src/engine/view-bookmarks.mjs",
+        "blob": "b915243d4dda072661a63a9e14aaf7d7971e40a7",
+        "bytes": 2494
+      }
+    ]
+  },
+  "validation": {
+    "gitBlobEquality": "passed",
+    "existingDestinationFiles": "preserved",
+    "sourceFiles": "preserved",
+    "runtimeBrowser": "not executed",
+    "physicalDevice": "not executed",
+    "deployment": "unchanged",
+    "previewSynchronization": "not yet wired"
+  },
+  "notes": [
+    "Historical candidate and approval statuses preserved; migration does not certify design quality.",
+    "The previous deployed table and world-package blobs matched the recorded deployment manifest.",
+    "The central repository is private; the destination repository is public. No new source-photo files were introduced by the standalone review pages. Existing deployed image-bearing main files were matched to the deployment manifest."
+  ]
+}
