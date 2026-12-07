@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-08",
+  "scope": "패권 행성 v6 세부 묘사 개선 및 베이크",
+  "basis": {
+    "ae": "2fad4dcb648b7597930553da6777202d386d64c7",
+    "central": "bba2b9452c9605ee7fd60f85c7987ad000abb317",
+    "previous": "docs/research/AE_Supremacy_Planet_V4_Bake_20261208.json",
+    "profile": "tile"
+  },
+  "status": "candidate; locally rendered and baked; app integration and original printed face verification pending",
+  "changes": [
+    "v4 암반 요철과 v5의 정돈된 회로군 결합",
+    "중간 강도의 다중 지표 질감 및 층간 명암",
+    "전경 회로군 밀도와 가는 암반 세부선 보강",
+    "기둥 하부 접지 그림자 및 부드러운 녹색 반사광",
+    "기존 인쇄 영역과 viewBox 보존"
+  ],
+  "sourceTrace": "v4 원장의 원본 근거 재사용; 개별 회로/지형/기둥 위치는 근사. 이번 단계는 사용자가 긍정적으로 평가한 v4 방향의 마감 개선이며 실물 최종본을 새로 대조하지 못함.",
+  "assets": [
+    {
+      "name": "planet-supremacy-v6.svg",
+      "bytes": 368428,
+      "sha": "b3a2b8060ae5f37345ca2e1531ca7590f6645088"
+    },
+    {
+      "name": "planet-supremacy-v6-base.webp",
+      "bytes": 182266,
+      "sha": "37948d351dc44355a9b478ce1dcb4704e410064d"
+    },
+    {
+      "name": "planet-supremacy-v6-detail.webp",
+      "bytes": 633098,
+      "sha": "fdad7440294b38d565459bc0da7cf2229037aafc"
+    },
+    {
+      "name": "scene_v6.mjs",
+      "bytes": 10617,
+      "sha": "01a869dec847802b29e6cee5f89abf0aed103eeb"
+    },
+    {
+      "name": "bake_v6.py",
+      "bytes": 1293,
+      "sha": "8393517e715be0973be156f876bdb7a4d67a46f7"
+    },
+    {
+      "name": "check_bake_v6.py",
+      "bytes": 2846,
+      "sha": "c5ff82c55652a198fc0d77300ae9ec58af8a313d"
+    }
+  ],
+  "checks": {
+    "base": {
+      "size": [
+        540,
+        420
+      ],
+      "png": 260447,
+      "webp": 182266,
+      "visibleRGBAEqual": true,
+      "alphaEqual": true,
+      "decodedBytes": 907200,
+      "fileReductionPercent": 30.02,
+      "benchmarkLocalChromium": {
+        "svg": {
+          "medianMs": 102.8,
+          "samplesMs": [
+            126.4,
+            103.7,
+            103.5,
+            101.8,
+            102.1,
+            100.2
+          ]
+        },
+        "webp": {
+          "medianMs": 15.6,
+          "samplesMs": [
+            14.9,
+            18.9,
+            11.9,
+            16.7,
+            13.6,
+            16.3
+          ]
+        }
+      }
+    },
+    "detail": {
+      "size": [
+        1080,
+        840
+      ],
+      "png": 882450,
+      "webp": 633098,
+      "visibleRGBAEqual": true,
+      "alphaEqual": true,
+      "decodedBytes": 3628800,
+      "fileReductionPercent": 28.26,
+      "benchmarkLocalChromium": {
+        "svg": {
+          "medianMs": 240.55,
+          "samplesMs": [
+            243.9,
+            284.9,
+            237.2,
+            233.6,
+            236.4,
+            248
+          ]
+        },
+        "webp": {
+          "medianMs": 50.15,
+          "samplesMs": [
+            47.5,
+            54.2,
+            50.3,
+            50,
+            48.7,
+            54.5
+          ]
+        }
+      }
+    },
+    "checks": {
+      "xmlParse": true,
+      "protectedPrintExact": true,
+      "localReferences": true,
+      "noExternalImageOrScript": true,
+      "viewBox": "0 0 360 280",
+      "scope": "isolated local Chromium decode + canvas draw/readback; not full app FPS or device"
+    }
+  },
+  "visual": {
+    "isolated": "1440×1120, 540×420 직접 육안 확인; v5 평탄화 보완, 전경 회로 분포 및 기둥 접지 개선",
+    "gameboard": "not-run",
+    "physicalReference": "not-run this turn",
+    "device": "not-run",
+    "captureSHA256": {
+      "master-render-v6.png": "9ae0402e0e01bfaa0a12a93879ef7a15e063bfd724c9fc3fe3312b0bdf18f1b3",
+      "planet-supremacy-v6-base.png": "1b9ad9f3fb4496e87cba617ebc1fd2406f67af6dae172edfb33b6f56a96f3019",
+      "planet-supremacy-v6-detail.png": "439080f28b394302f7a72dbb8cf683679997c417445d7da796bb77fed81504cf"
+    }
+  },
+  "deployment": "unchanged; no runtime mapping change",
+  "limitations": [
+    "실물 원본의 세부 회로와 지형 일치 검수, 65도 게임판 및 캐시 예산 회귀 미실시",
+    "개별 렌더 처리시간은 전체 FPS가 아님",
+    "중앙 CLI 검사 미실시; 기존 v4 보호 및 로컬 구조 검사"
+  ]
+}
