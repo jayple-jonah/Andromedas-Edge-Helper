@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05",
+  "status": "candidate collection; 14 design types in agreed original scope; only saucerian-abductor-v16 user-approved",
+  "newAssets": [
+    {
+      "id": "vorticon-striker",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/vorticon-striker.svg",
+      "commit": "f85d7fd45a86d66612e36b6dc2d1a69e26845e42",
+      "status": "candidate"
+    },
+    {
+      "id": "korrugan-smugglers",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/korrugan-smugglers.svg",
+      "commit": "b82e545e8cd333214aaa5f17507a0558ab1a0633",
+      "status": "candidate"
+    }
+  ],
+  "review": "src/games/andromedas-edge/art/raider-batch-20261205/review-batch4.html",
+  "previous": "src/games/andromedas-edge/art/raider-batch-20261205/review-batch3.html",
+  "source": [
+    "Official English appendix p.12: archived components-13.ndjson card-raider-01.webp and card-raider-05.webp, both directly inspected; original card illustrations not included in SVGs.",
+    "Official base rulebook p.3: archived components-06.ndjson raider-standees-01.webp, matching Vorticon card art.",
+    "https://cardboardalchemy.com/downloads/AE_Appendix_Rulebook.pdf#page=12"
+  ],
+  "geometry": "Card-derived silhouette and inferred plate subdivisions, not exact final miniatures. Exact final sculpture photos, dimensions, elevation and physical placement unverified. Korrugan palette dark green; Vorticon blue/cyan from illustrations.",
+  "verification": "Local Chromium set_content: 1200 and 390 viewport, 14 SVGs, no embedded image nodes and no page errors; previous 12 SVGs identical to prior repository review. Review image inspected. No live app change or deployment.",
+  "remaining": [],
+  "defects": [
+    "Final gold miniature identification and detailed comparison of these two remain incomplete",
+    "All candidate designs still require shape/material acceptance and in-app physical checks",
+    "Genesis new raiders beyond the agreed fourteen are not included"
+  ]
+}

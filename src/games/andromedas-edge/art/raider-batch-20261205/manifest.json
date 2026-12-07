@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-05",
+  "approval": "User explicitly approved Saucerian Abductor v16 design only; other eight are candidate designs.",
+  "review": "src/games/andromedas-edge/art/raider-batch-20261205/review.html",
+  "assets": [
+    {
+      "id": "void-drake",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/void-drake.svg",
+      "commit": "7ec061091080b2e895733b205e364976f3eb402e",
+      "status": "candidate"
+    },
+    {
+      "id": "ice-pirates",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/ice-pirates.svg",
+      "commit": "8d07808927120859599ab6e43e02e8b4015ad97e",
+      "status": "candidate"
+    },
+    {
+      "id": "galactic-kraken",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/galactic-kraken.svg",
+      "commit": "6b18a8c4b25c505f1be72d452be90cbdc7a0fe5f",
+      "status": "candidate"
+    },
+    {
+      "id": "mortality-sphere",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/mortality-sphere.svg",
+      "commit": "f550e14405d1cb336e190014cb0ceaff6c1b81c8",
+      "status": "candidate"
+    },
+    {
+      "id": "ion-storm",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/ion-storm.svg",
+      "commit": "d8f0eb754e8d204dcae2b9c0a960156ef3ef6f7e",
+      "status": "candidate"
+    },
+    {
+      "id": "saucerian-abductor-v16-approved",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/saucerian-abductor-v16-approved.svg",
+      "commit": "62f86677bf5b9041b80808162ee3e79dd5a2a367",
+      "status": "user-approved design"
+    },
+    {
+      "id": "ancient-brain",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/ancient-brain.svg",
+      "commit": "c3c0f25de004e65ce30c3f684bd91ef26d195959",
+      "status": "candidate"
+    },
+    {
+      "id": "hive",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/hive.svg",
+      "commit": "376a9b168667a0de04b9774410afe2a76dc7178d",
+      "status": "candidate"
+    },
+    {
+      "id": "hornet",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/hornet.svg",
+      "commit": "4cdd7f091bd80b72a042359b686a16176ad49bd3",
+      "status": "candidate"
+    }
+  ],
+  "verification": "Chromium locally rendered nine inline SVGs, zero image elements or JS errors; desktop 1200px and mobile 390px. Visual geometry approximations, exact 65 degree projection and gameboard dimensions/placement not verified. Colors on Kraken referenced Genesis official update 5 card; Void Drake and Ice Pirates use physical/prototype translucent hues, Ion Storm physical yellow, Mortality Sphere provisional neutral violet-gray. Previous three candidate colors remain provisional. No physical-table runtime edits or deployment.",
+  "references": [
+    "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/26",
+    "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/30",
+    "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/31",
+    "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/38",
+    "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge-genesis/updates/5",
+    "https://cardboardalchemy.com/downloads/AE_Appendix_Rulebook.pdf"
+  ],
+  "remaining": [
+    "Vorticon Striker",
+    "Slasher",
+    "Chupa Vampra",
+    "Korrugan Smugglers",
+    "Perilon Rifler"
+  ],
+  "limits": "Official appendix page screenshots unavailable; remaining exact card palettes and final miniatures insufficiently verified. Not complete or deployed."
+}

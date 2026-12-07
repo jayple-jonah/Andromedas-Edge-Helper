@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-05",
+  "newAssets": [
+    {
+      "id": "perilon-rifler",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/perilon-rifler.svg",
+      "commit": "063a8fb174c98775348965f19b3b931c4e710200",
+      "status": "candidate",
+      "blob": "8b7badc817a338cbe94a8da70a6430021a34fd22",
+      "revision": "User requested more threatening fluorescent lime interior; existing gold armor, path geometry and transparent stand preserved. Core, inner panels and existing light seams adjusted only.",
+      "verification": "Updated SVG retrieved from main; render, physical reference comparison and deployment pending. Prior inline review remains historical."
+    },
+    {
+      "id": "chupa-vampra",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/chupa-vampra.svg",
+      "commit": "f315287e8620510cc96d39b1678dc934ba219c4f",
+      "status": "candidate"
+    },
+    {
+      "id": "slasher",
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/slasher.svg",
+      "commit": "e0041a045c3fd7490ecfc51ac75f478081df1fd3",
+      "status": "candidate"
+    }
+  ],
+  "priorReview": "src/games/andromedas-edge/art/raider-batch-20261205/review.html",
+  "review": "src/games/andromedas-edge/art/raider-batch-20261205/review-batch3.html",
+  "verification": "Local Chromium: 3 new and 12 total inline SVGs, no SVG image elements, no page errors, mobile width 390px. Shapes interpreted from available photos; full final sculpt, exact palette, physical dimensions and game-board placement not verified. Perilon official sample cropped; Chupa and Slasher based on photographed standees/card colors rather than exact final miniatures. No runtime changes or deployment.",
+  "references": [
+    "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/29",
+    "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/16",
+    "https://www.thingiverse.com/thing:6946969",
+    "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/11"
+  ],
+  "remaining": [
+    "Vorticon Striker",
+    "Korrugan Smugglers"
+  ],
+  "status": "candidate; approved saucer remains unchanged"
+}
