@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 644" width="680" height="644"><defs>
+<linearGradient id="edge" x2=".8" y2="1"><stop stop-color="#77847e"/><stop offset=".22" stop-color="#53615a"/><stop offset=".64" stop-color="#34423d"/><stop offset="1" stop-color="#202e2b"/></linearGradient>
+<linearGradient id="floor" x2=".8" y2="1"><stop stop-color="#2c3732"/><stop offset=".55" stop-color="#3e4b40"/><stop offset="1" stop-color="#26342f"/></linearGradient>
+<linearGradient id="inner" x2="0" y2="1"><stop stop-color="#141f1b"/><stop offset="1" stop-color="#4c5b50"/></linearGradient>
+<pattern id="grain" width="29" height="31" patternUnits="userSpaceOnUse"><path d="M3 6l4-1m10 7 5 1M8 26l4-2m10-2 2 1" stroke="#899785" stroke-width=".65" opacity=".17"/></pattern>
+<g id="bolt"><path d="M55 21 31 48 47 48 42 70 70 40 54 41Z" fill="#9bad8c" stroke="#17281e" stroke-width="3.5" stroke-linejoin="round"/><path d="M55 24 36 45H50L46 62 64 43H51Z" fill="#d1dfba" opacity=".6"/></g></defs><rect x="0" y="0" width="680" height="644" rx="28" fill="#26332d"/><rect x="39" y="39" width="602" height="566" rx="19" fill="url(#floor)"/><rect x="39" y="39" width="602" height="566" rx="19" fill="url(#grain)"/></svg>
