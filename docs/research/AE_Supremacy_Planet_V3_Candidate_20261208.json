@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-08",
+  "game": "andromedas-edge",
+  "head": "b82f406615b6731a9969a76cf623d075723b887e",
+  "centralHead": "bba2b9452c9605ee7fd60f85c7987ad000abb317",
+  "guide": "v1.8",
+  "status": "candidate; blocked for runtime integration",
+  "asset": {
+    "path": "src/games/andromedas-edge/art/planet-supremacy-v3-candidate.svg",
+    "blob": "f9900f41322a21cd382d0970d762682b6516d1fa"
+  },
+  "previous": {
+    "path": "src/games/andromedas-edge/art/region-masters-ko.svg",
+    "blob": "dbd68380ef106689a4b6ea99c7abfc478b9b5455"
+  },
+  "source": [
+    {
+      "kind": "publisher artwork",
+      "url": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/updates/28",
+      "image": "https://imgcdn.gamefound.com/richtextimage/richtext/a9744a49-6bdb-4fb6-a345-861a80df9e12.jpg",
+      "observed": "blue-black starfield, bright low horizon, red-orange terrain, gold circuit-like surface, green luminous upright pylons"
+    },
+    {
+      "kind": "physical photo",
+      "url": "https://www.sirengames.at/media/images/org/andromedas_edge_-_de-4_2024-08-07_12-31-52.jpg",
+      "observed": "printed red planet tile has left cost/leader/facility symbols, right energy symbol, dark thin outer border; perspective/partial occlusion prevents full trace"
+    }
+  ],
+  "trace": [
+    {
+      "element": "blue-nebula/starfield/sun-horizon",
+      "status": "approximate",
+      "note": "source colors and composition; no pixel registration"
+    },
+    {
+      "element": "red-planet/red-ridges/gold-circuit-network",
+      "status": "approximate",
+      "note": "source visible color and circuit motif; route coordinates are illustrative, not individually traced"
+    },
+    {
+      "element": "pylons/green-pylon-1..7",
+      "status": "approximate",
+      "note": "reference confirms green-lit structures; count and exact position not certified"
+    },
+    {
+      "element": "existing print layer",
+      "status": "existing-code-preserved",
+      "note": "exact old bytes, not independent official visual verification"
+    }
+  ],
+  "tests": {
+    "balancedTags": true,
+    "uniqueIds": true,
+    "noMissingLocalReferences": true,
+    "unchangedPrintLayer": true,
+    "sameViewBox": true,
+    "noExternalImage": true,
+    "sourceAssetUnchanged": true
+  },
+  "checks": {
+    "silhouette": "not-run",
+    "structure": "not-run",
+    "material": "not-run",
+    "printing": "not-run",
+    "readability": "not-run",
+    "placement": "not-run"
+  },
+  "rules": "existing print bytes preserved; independent official PDF visual comparison unavailable",
+  "regression": "static only",
+  "browser": "Cloudflare HTTP 429, server requested no retry before 3693 seconds; local Git DNS failed; no actual render inspected",
+  "deviceReview": "not-run",
+  "deployment": "unchanged; existing physicalArt mapping protected",
+  "next": "Inspect exact candidate render and official printed face, correct approximate features, run applicable fixed view and performance tests before integration. Compare remaining distinct region designs and base 25 tile inventory (15 planet / 6 alliance / 4 special) separately."
+}
