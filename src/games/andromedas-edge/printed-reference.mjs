@@ -5,6 +5,7 @@ import {getComponentReference,coreModuleReference} from './component-reference.m
 const shipPolygon=[[175,31],[286,31],[297,44],[297,70],[291,80],[297,98],[285,108],[285,139],[295,153],[295,239],[284,257],[179,257],[167,243],[167,155],[178,140],[178,109],[167,97],[176,78],[167,66],[167,45]];
 const modulePolygon=[[779,67],[892,67],[907,81],[907,192],[893,206],[779,206],[768,194],[768,79]];
 const entries=[
+ ['tactical-moon','전술 작전 · 위성 장착',[[42,231],[58,223],[133,223],[148,240],[148,412],[129,448],[64,448],[41,417]],null],
  ...['transport','fighter','science','cruiser'].map((asset,i)=>[asset,['수송선','전투기','과학선','중순양함'][i]+' 발사 구역',shipPolygon.map(([x,y])=>[x+145*i,y]),null]),
  ['energy','에너지 보관 구역',[[290,299],[307,282],[322,282],[335,297],[371,297],[371,422],[358,441],[304,441],[290,428]],null],
  ['ice','얼음 보관 구역',[[379,292],[389,284],[487,358],[379,436]],null],
@@ -15,7 +16,7 @@ const entries=[
 ];
 export const printedReferences=Object.freeze(entries.map(([asset,title,poly,action])=>Object.freeze({id:'print-station-'+asset,asset,title,action,polygon:Object.freeze(poly.map(([x,y])=>Object.freeze(stationPoint(x,y))))})));
 export const getPrintedReference=id=>printedReferences.find(x=>x.id===id)||null;
-export const printedInfo=entry=>entry&&(coreModuleReference(entry.asset)||getComponentReference(entry.asset));
+export const printedInfo=entry=>entry&&(entry.asset==='tactical-moon'?{caption:'전술 작전 공간',stats:[],lines:['획득한 위성을 장착하는 위치입니다.','대표 빈 슬롯 장착 시연은 실제 게임 배치를 변경하지 않습니다.'],rules:[],route:'B09-01',summary:'관련 규칙'}:coreModuleReference(entry.asset)||getComponentReference(entry.asset));
 function inside(p,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.y>p.y)!==(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)hit=!hit}return hit}
 export function hitPrintedReference(p){if(!p||![p.x,p.y].every(Number.isFinite))return null;return printedReferences.find(e=>inside(p,e.polygon))||null}
 export function printedScreenBounds(entry,project){if(!entry)return null;const pts=entry.polygon.map(project);if(pts.some(p=>!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)))return null;const x=Math.min(...pts.map(p=>p.x)),y=Math.min(...pts.map(p=>p.y));return {x,y,w:Math.max(...pts.map(p=>p.x))-x,h:Math.max(...pts.map(p=>p.y))-y}}
