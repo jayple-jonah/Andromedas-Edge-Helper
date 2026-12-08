@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-08",
+  "scope": "M01–M06, first existing physical moon attachment example only",
+  "status": "implemented-partial; visual and native integration acceptance pending",
+  "baseline": {
+    "table": "35714b894132295b8054015e3991dc6ab2874561",
+    "pinnedCommonCommit": "58882dd36571c487dfc469e9c43180d10af1bebd",
+    "fixedCue": "ddab32108f1afdaba76cc645f180f43cc2a4210b",
+    "anchor": "5acfa3fdf2c3460db6f05f71632b69c254a39394"
+  },
+  "changes": [
+    {
+      "path": "src/games/andromedas-edge/mobile-fixed-cue.mjs",
+      "blob": "28e0eb2c9557d790e3dc3e05a277de30bc01f574",
+      "commit": "e6523d2f72fb626beb78dac23969d9846351b286",
+      "scope": "CSS-pixel route envelope sampled at 33 points including lift; bounded sprite-only enlargement; protected label and compact controls; no unsafe layout playback; 14px label; 2500ms result hold; beam return; reduced motion; existing shared anchor and timing reused"
+    },
+    {
+      "path": "src/games/andromedas-edge/table.html",
+      "blob": "c273765e59fa7031d18eb49aac124337acb4ca4b",
+      "commit": "37a826a018c1764a16d8fc7a001c40916a8a65ca",
+      "scope": "moon attachment only; manual viewport gate; compact controls safe placement; pause when projected route/controls cannot fit; central board pause/play; isolated receipt and fixedCamera; explicit replay; no assets/rule changes"
+    },
+    {
+      "path": "scripts/test-ae-mobile-fixed-cue.mjs",
+      "commit": "7ed23bb0ecd01f6adda1dab45534a6727c3f555f"
+    }
+  ],
+  "verification": {
+    "result": "pass for limited fixture",
+    "checks": 1820,
+    "canvasDraws": 24,
+    "viewports": [
+      "320x568",
+      "360x740",
+      "360x800",
+      "390x844",
+      "844x390",
+      "1280x900"
+    ],
+    "dpr": [
+      1,
+      2
+    ],
+    "method": "exact fetched source bodies evaluated in JS isolate with imported common functions from pinned blobs; pure geometry and mock Canvas; HTML module body syntax parsed with import lines removed and import.meta replaced; native ESM and actual renderer/browser/device not run",
+    "nativeScript": "registered, not executed in checkout because DNS prevents clone and shared engine is not in AE tree"
+  },
+  "gates": {
+    "M-A01": "fixedCamera and manual visibility guard connected; actual pose/viewport frame audit pending",
+    "M-A02": "mock invariant and capped enlargement pass; actual sprite bounds/printed symbol and physical world check pending",
+    "M-A03": "mock path/panel and blocked-control checks pass; actual board/HUD/print occlusion and continuous projected envelope validation pending",
+    "M-A04": "existing moon receipt/labels and timing retained with longer hold; real beam DOM rendering and source rule independent recheck pending",
+    "M-A05": "controls/central tap connected; actual touch/rotation/seek/replay and receipt regression pending",
+    "M-A06": "not run"
+  },
+  "blockers": [
+    "AE common engine dependency integration not finished; central preview is not canonical",
+    "No current-turn real browser/physical-device screenshots or performance measurement; no visual acceptance claim",
+    "Only representative moon example is connected, other scene routes retain legacy camera motion",
+    "Required printed symbol geometry is not exhaustive; nearby sprite and HUD guards are not proof of all printed-area visibility",
+    "Existing source route uses 33 samples with padding, continuous exact projection verification pending",
+    "Local repository clone DNS failure; GitHub connector reads/writes successful"
+  ],
+  "deployment": null,
+  "next": "Integrate and execute shared-dependency build on existing test path; actual mobile moon frames at maximum enlargement, mid-flight, arrival and blocked/manual reframe; fix findings before claiming visual pass. Then apply shared cue contract to launch E07, recall E03/E08, free actions E09 without changing assets."
+}
