@@ -108,7 +108,7 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
    }else clearBeam();
    if(inside&&(f.phase==='departure'||f.phase==='arrival')){const p=f.phase==='arrival'?dest:point;ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.globalAlpha=.28+.65*f.strength;ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(7,(f.phase==='arrival'?end.w:current.w)/2),Math.max(5,(f.phase==='arrival'?end.h:current.h)/2),0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
    if(placement){const {x,y,w,h,variant}=placement,lines=variant==='full'?full:[label];
-    ctx.fillStyle='rgba(7,9,10,0.2)';ctx.strokeStyle=color;ctx.lineWidth=1;ctx.shadowColor=color;ctx.shadowBlur=4;ctx.beginPath();ctx.roundRect(x,y,w,h,7);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+    ctx.fillStyle='rgba(7,9,10,0.5)';ctx.strokeStyle=color;ctx.lineWidth=1;ctx.shadowColor=color;ctx.shadowBlur=4;ctx.beginPath();ctx.roundRect(x,y,w,h,7);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
     ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.shadowColor='#000';ctx.shadowBlur=2;ctx.lineWidth=2.5;ctx.strokeStyle='rgba(0,0,0,.85)';for(let i=0;i<lines.length;i++){ctx.strokeText?.(lines[i],x+11,y+16+i*20);ctx.fillText(lines[i],x+11,y+16+i*20)}ctx.shadowBlur=0;
    }
    ctx.restore();
