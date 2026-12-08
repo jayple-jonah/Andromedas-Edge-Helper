@@ -19,15 +19,15 @@ export function receiptSceneFrame(receipt,frame,items=[]){
 }
 const moduleNames={reactor:'주 반응로',treasury:'재무부',shipwright:'조선공',oxygen:'산소 분출구',architect:'설계자',customs:'세관'};
 const resources={energy:'에너지',ice:'얼음',credit:'크레딧',titanium:'티타늄',nanocarbon:'나노카본'};
-function resource(l){const a=l.from?.asset??l.to?.asset??l.asset??l.id;return Object.keys(resources).find(k=>a===k||a.startsWith('resource-'+k))||null}
+function resource(l){const a=l.from?.asset??l.to?.asset??l.asset??l.id;return typeof a==='string'?(Object.keys(resources).find(k=>a===k||a.startsWith('resource-'+k))||null):null}
 export function receiptActionLabel(kind,r,l,count,arrived){
  const k=l.kind, res=resource(l),rn=res?resources[res]:'자원',n=count>1?' '+count+'개':'';
- if(kind==='launch'){if(l.id===r.shipId)return arrived?'발사 완료':'함선 발사';if(l.id.startsWith('raider-'))return arrived?'공습 도착':'약탈자 공습';if(l.caption)return l.caption;return res?rn+n+(arrived?' 획득':' 이동'):'이동 확인'}
+ if(kind==='launch'){if(l.id===r.shipId)return arrived?'발사 완료':'함선 발사';if(l.id.startsWith('raider-'))return arrived?'공습 도착':'약탈자 공습';if(l.caption)return l.caption;const ship=r.legs?.find(p=>p.id===r.shipId);if(res==='energy'&&r.verdict?.energyCost&&ship&&end(l)<=ship.delay)return '에너지 '+count+'개 '+(arrived?'지불 완료':'지불');return res?rn+' '+count+'개 '+(arrived?'획득':'이동'):'이동 확인'}
  if(kind==='recall'){if(k==='activate')return moduleNames[l.module]??'모듈 배치';if(k==='energy'||k==='credit'||k==='ice')return (resources[k]??rn)+' '+(arrived?'+':'')+count+'개';if(k==='repair')return arrived?'수리 완료':'과학선 수리';if(k==='ship')return arrived?'설계자 배치':'과학선 배치';if(k==='energy-use')return '세관 에너지 1개';if(k==='pay')return '크레딧 1개 지불';if(l.id===r.energyId)return '사용 에너지 반환';if(l.id==='damage-1')return '방패 피해 제거';return '함선 '+count+'기 '+(arrived?'복귀':'회수')}
  if(kind==='free-bonus')return rn+' '+count+'개 '+(arrived?'획득':'선택');
- if(kind==='free-development')return k==='pay'?'자원 '+count+'개 지불':k==='repair'?'함선 '+count+'기 수리':rn+' '+count+'개 획득';
+ if(kind==='free-development')return k==='pay'?rn+' '+count+'개 '+(arrived?'지불 완료':'지불'):k==='repair'?'함선 '+count+'기 '+(arrived?'수리 완료':'수리'):rn+' '+count+'개 '+(arrived?'획득':'이동');
  if(kind==='free-discard')return rn+' '+count+'개 '+(arrived?'획득':'보상');
- if(kind==='construction')return k==='mount'?'시설 결합':'자원 '+count+'개 지불';
+ if(kind==='construction')return k==='mount'?(arrived?'시설 결합 완료':'시설 결합'):rn+' '+count+'개 '+(arrived?'지불 완료':'지불');
  if(kind==='battle-damage')return k==='scrap'?'함선 '+count+'기 폐기':k==='shield'?'방패 피해':k==='raider-return'?'약탈자 복귀':'피해 처리';
  return '이동 확인';
 }
@@ -47,7 +47,7 @@ export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()
    for(const {row,b} of bounds.filter(o=>active.has(o.row.id)))scales.set(row.id,boundedScale(b,safe,[...hud,...other,...bounds.filter(o=>active.has(o.row.id)&&o.row.id!==row.id).map(o=>o.b)],2.5));
    cache={key,hud,ink,other,scales,labels:[]};ctx.save();ctx.font='600 14px system-ui,sans-serif';
    if(phase.mode!=='move')for(const g of phase.groups){const targets=g.legs.map(l=>bounds.find(o=>o.row.id===l.id)).filter(Boolean);if(!targets.length)continue;const guard=targets.map(o=>{const cap=scales.get(o.row.id)??1,b=o.b;return pad({x:b.x-b.w*(cap-1)/2,y:b.y-b.h*(cap-1)/2,w:b.w*cap,h:b.h*cap},3)});const text=receiptActionLabel(kind,receipt,g.legs[0],g.legs.length,phase.mode==='arrival'),words=text.split(' '),variants=[[text]];if(words.length>1)for(let i=1;i<words.length;i++)variants.push([words.slice(0,i).join(' '),words.slice(i).join(' ')]);const sizes=variants.map(lines=>({lines,w:Math.ceil(Math.max(...lines.map(t=>{const m=ctx.measureText(t);return Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))})))+14,h:lines.length*20+10}));
-    const target=guard[0],otherActive=bounds.filter(o=>active.has(o.row.id)&&!targets.includes(o)).map(o=>{const b=o.b,s=scales.get(o.row.id)??1;return pad({x:b.x-b.w*(s-1)/2,y:b.y-b.h*(s-1)/2,w:b.w*s,h:b.h*s},3)});const p=planNearCue({safe,target,sizes,obstacles:[...hud,...ink,...other,...guard,...otherActive,...cache.labels]});if(p)cache.labels.push({...p,color:color(g.legs[0])});
+    const otherActive=bounds.filter(o=>active.has(o.row.id)&&!targets.includes(o)).map(o=>{const b=o.b,s=scales.get(o.row.id)??1;return pad({x:b.x-b.w*(s-1)/2,y:b.y-b.h*(s-1)/2,w:b.w*s,h:b.h*s},3)});const obstacles=[...hud,...ink,...other,...guard,...otherActive,...cache.labels];const p=guard.map(target=>planNearCue({safe,target,sizes,obstacles})).filter(Boolean).sort((a,b)=>Number(!a.link)-Number(!b.link)||a.score-b.score)[0];if(p)cache.labels.push({...p,color:color(g.legs[0])});
    }ctx.restore();
   }
   ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);for(const g of phase.groups)for(const l of g.legs){const o=bounds.find(o=>o.row.id===l.id);if(!o||!within(safe,o.b))continue;const b=o.b;ctx.strokeStyle=color(l);ctx.lineWidth=1.5;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,Math.max(6,b.w/2+3),Math.max(5,b.h/2+3),0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}
