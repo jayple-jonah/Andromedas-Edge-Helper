@@ -153,8 +153,8 @@ export function makePhysicalTable({lesson=false,moonPreview=false,moonFace=38,mo
  const placement=(id,p,state)=>resolveResourcePlacement(id,p,state)??mountTarget(id,p,state)??gridPlacement(id,p,state);
  const legacyAssetIds=[...new Set([...surfaces,...pieces].flatMap(p=>[p.asset,...(p.referenceFaces||[])]))];
  const compactLayout=compact?applyCompactLayout({anchors,pieces,surfaces,assets:selectedArt,areas:selectedAreas}):null;
- const world=createBoardWorld({bounds:{x:0,y:0,w:Math.max(raiderWorldWidth,resourceWorldWidth,diceSupplyArea.x+diceSupplyArea.w+20,leaderSupplyArea.x+leaderSupplyArea.w+20,compactLayout?.bounds.w??0),h:Math.max(1900,compactLayout?.bounds.h??0)},anchors,surfaces,pieces,assets:selectedArt},{show:pieces.map(p=>p.id)},{mode:'free',placement,stacks:[...allExampleStacks,...(compactLayout?.stacks||[])]});
- if(compactLayout){world.compactStackDefs=compactLayout.byId;const assetIds=world.assetIds;world.assetIds=()=>[...new Set([...assetIds(),...legacyAssetIds])];}
+ const world=createBoardWorld({bounds:{x:0,y:0,w:Math.max(raiderWorldWidth,resourceWorldWidth,diceSupplyArea.x+diceSupplyArea.w+20,leaderSupplyArea.x+leaderSupplyArea.w+20,compactLayout?.bounds.w??0),h:Math.max(1900,compactLayout?.bounds.h??0)},anchors,surfaces,pieces,assets:selectedArt},{show:pieces.map(p=>p.id)},{mode:'free',placement,stacks:[...allExampleStacks.map(d=>compactLayout?.stackOverrides.get(d.id)||d),...(compactLayout?.stacks||[])]});
+ if(compactLayout){world.compactStackDefs=compactLayout.byId;world.compactExampleStackDefs=compactLayout.stackOverrides;const assetIds=world.assetIds;world.assetIds=()=>[...new Set([...assetIds(),...legacyAssetIds])];}
  // The mounted visual shares the ship's position and its raised mating socket.
  const baseList=world.displayList.bind(world),baseMove=world.move.bind(world),baseMoveMany=world.moveMany.bind(world);
  world.displayList=(preview=null)=>{

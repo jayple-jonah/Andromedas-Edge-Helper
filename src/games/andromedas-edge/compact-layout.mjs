@@ -34,8 +34,28 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  for(const [id,asset,label,x] of [['damage-stack','damage-marker','피해 표식',1035],['mechaphage-stack','mechaphage-token','메카파지',1115]]){
   const rows=pieces.filter(p=>p.asset===asset);addStack({id,asset,label,x,y:934,w:48,h:42,count:rows.length},{existing:rows});
  }
+ // Existing discovery/supremacy instances retain their IDs, face selections and stack order.
+ const stackOverrides=new Map();
+ for(const [id,x] of [['stack-discovery',1190],['stack-supremacy',1260]]){
+  const d=exampleStacks.find(v=>v.id===id);if(!d)throw Error('missing reward stack '+id);
+  const moved={...d,x,y:934,draw:{x,y:985}};stackOverrides.set(id,moved);anchors[id]={x,y:934};
+  labels.push({x,y:906,text:d.label});
+ }
  rack('compact-resource-rack',compactResourceArea,'공용 자원 · 토큰',labels.splice(0),'#9a8963');
- areas.common={x:980,y:745,w:350,h:450};
+ areas.common={x:980,y:745,w:350,h:220};
+ // The original five representative planet IDs remain on map/in reserve. Ten
+ // additional tile backs represent the remaining base inventory (15 total).
+ // Their unverified face identities are deliberately not assigned.
+ const tileBack='compact-planet-back';
+ const tileSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280"><path d="M180 3 357 70V210L180 277 3 210V70Z" fill="#142437" stroke="#8da4bc" stroke-width="5"/><path d="M180 22 336 82V198L180 258 24 198V82Z" fill="none" stroke="#506e8a" stroke-width="3"/><circle cx="180" cy="124" r="50" fill="#263f55" stroke="#91aec4" stroke-width="2"/><path d="M90 145Q180 95 270 145" stroke="#bad0df" stroke-width="3" fill="none"/><text x="180" y="205" text-anchor="middle" fill="#f7f4e9" font-size="20" font-family="sans-serif">행성 지역</text><text x="180" y="225" text-anchor="middle" fill="#cbd5df" font-size="12" font-family="sans-serif">임시 뒷면</text></svg>';
+ register(tileBack,{url:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(tileSvg),width:180,height:140,master:tileBack,label:'행성 타일 · 임시 뒷면'});
+ const [tw,th]=regionWorldSize;
+ addStack({id:'compact-planet-reserve',asset:tileBack,label:'남은 행성 타일',count:10,x:1073,y:1094,w:tw,h:th,edgeShape:'hex'});
+ // The fourth special tile's exact printed identity is not independently verified.
+ const special='compact-special-reserve';register(special,{url:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(tileSvg.replace('행성 지역','특수 지역')),width:144,height:112,master:special,label:'특수 지역 · 미확인 앞면'});
+ addStack({id:'compact-special-stack',asset:special,label:'특수 지역 예비',count:1,x:1247,y:1094,w:tw*.80,h:th*.80,edgeShape:'hex'});
+ rack('compact-tile-rack',{x:980,y:975,w:350,h:220},'지역 타일 예비 공급',labels.splice(0),'#7192b3');
+ areas['tile-reserve']={x:980,y:975,w:350,h:220};
  const moonStart=labels.length;
  for(const [i,c] of ['blue','brown','green','red','yellow','nebula'].entries()){
   const asset='compact-moon-'+c;newArt(asset,'moon-masters-candidate.svg','moon-'+c+'-back',48,47,['파랑','갈색','초록','빨강','노랑','성운'][i]+' 위성');
@@ -90,7 +110,7 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  // caches use a smaller raster only in the compact workspace to preserve the
  // global 32 MiB base texture budget. The SVG/detail bakes remain available.
  for(const [id,a] of Object.entries(assets))if(/^(planet-|base-|quasar-|vortex-)/.test(id)&&a.width>=540){const w=360;assets[id]={...a,width:w,height:Math.round(a.height*w/a.width)}}
- return {stacks,byId,bounds:{w:2920,h:2250}};
+ return {stacks,byId,stackOverrides,bounds:{w:2920,h:2250}};
 }
 export function compactStackInfo(world,id){
  const d=world.compactStackDefs?.get(id);if(!d)return null;
