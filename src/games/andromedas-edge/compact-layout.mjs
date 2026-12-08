@@ -27,7 +27,7 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
   anchors[id]={x:a.x+a.w/2,y:a.y+a.h/2};surfaces.push({id,asset:id,anchor:id,w:a.w,h:a.h,z:0,selectable:false});
  };
  for(const [i,t] of resourceTrays.entries()){
-  removeSurface(t.id);const x=1015+i*70,y=864,rows=pieces.filter(p=>p.asset===t.asset&&p.containerId===t.id);
+  removeSurface(t.id);const x=1015+i*70,y=872,rows=pieces.filter(p=>p.asset===t.asset&&p.containerId===t.id);
   addStack({id:t.id,asset:t.asset,label:t.label,x,y,w:53,h:42,count:rows.length,projection:'sprite'},{existing:rows});
   areas[t.asset+'-supply']={x:x-35,y:y-35,w:70,h:70};
  }
@@ -84,7 +84,7 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  const extra=[['e-nethervoid','네더보이드',1,'e-nethervoid'],['e-moon','고대 성운 위성',6,'e-moon'],['e-unity-conn','지휘권',1,'e-unity-conn'],['e-probe','탐사선',1,'e-probe'],['e-upgrades','유니티 업그레이드',5,'e-upgrades'],['g-star','오염된 별',2,'g-star'],['g-shrine','신전',6,'g-shrine'],['g-swamp','우주 늪',1,'g-swamp'],['g-lock','지배 잠금',5,'g-lock'],['g-raider','신규 약탈자',2,'g-raider']];
  const expand={x:1780,y:1985,w:1116,h:170};const start=labels.length;
  extra.forEach(([id,label,count,symbol],i)=>{const a='compact-'+id;newArt(a,'batch-first-pass.svg',symbol,96,86,label+' · 임시');addStack({id:a+'-stack',asset:a,label,count,x:expand.x+56+i*111,y:expand.y+100,w:83,h:74,edgeShape:'rect'})});
- rack('compact-expansion-pieces',expand,'에스컬레이션  /  제네시스 전용 기물',labels.splice(start),'#a68b69');
+ const expansionLabels=labels.splice(start);rack('compact-escalation-pieces',{...expand,w:558},'에스컬레이션 전용 기물',expansionLabels.filter(l=>l.x<expand.x+558),'#5779a4');rack('compact-genesis-pieces',{...expand,x:expand.x+558,w:558},'제네시스 전용 기물',expansionLabels.filter(l=>l.x>=expand.x+558),'#a68b69');
  areas['expansion-pieces']=expand;
  // Store extra player boards as scaled reference surfaces, with real individual ships
  // and separate white markers. Main station and all existing pieces retain IDs/scale.
@@ -100,11 +100,11 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
    addStack({id:a+'-stack',asset:a,label:['수송선','전투기','과학선','중순양함'][j],count,x:x-75+j*50,y:1810,w,h:hh,projection:'sprite',geometry:miniatureWorldGeometry(ship)});
   }
  }
- const unity='compact-unity-station';newArt(unity,'batch-first-pass.svg','e-unity-station',260,179,'유니티 정거장 · 임시 보관용');anchors[unity]={x:1525,y:1840};surfaces.push({id:unity,asset:unity,anchor:unity,w:205,h:141,z:1,selectable:false});
- for(const k of ['track','vp']){const a='compact-'+k+'-white';newArt(a,'track-marker-white-first-pass.svg',k+'-white',48,48,'흰색 '+(k==='track'?'진보':'승점')+' 표식');addStack({id:a+'-stack',asset:a,label:k==='track'?'흰색 진보':'흰색 승점',count:k==='track'?5:1,x:k==='track'?1420:1630,y:1775,w:24,h:24,projection:'sprite'})}
- for(const [i,c] of colors.entries()){const a='compact-gen-leader-'+c;newArt(a,'leader-masters.svg','leader-'+c,48,72,'제네시스 추가 '+ko[i]+' 지도자');addStack({id:a+'-stack',asset:a,label:ko[i]+' 추가',count:1,x:1850+i*85,y:2213,w:19,h:28,projection:'sprite'})}
+ const unity='compact-unity-station';newArt(unity,'batch-first-pass.svg','e-unity-station',260,179,'유니티 정거장 · 임시 보관용');anchors[unity]={x:1550,y:2045};surfaces.push({id:unity,asset:unity,anchor:unity,w:205,h:141,z:1,selectable:false});
+ for(const k of ['track','vp']){const a='compact-'+k+'-white';newArt(a,'track-marker-white-first-pass.svg',k+'-white',48,48,'흰색 '+(k==='track'?'진보':'승점')+' 표식');addStack({id:a+'-stack',asset:a,label:k==='track'?'흰색 진보':'흰색 승점',count:k==='track'?5:1,x:k==='track'?1455:1635,y:2160,w:24,h:24,projection:'sprite'})}
+ for(const [i,c] of colors.entries()){const a='compact-gen-leader-'+c;newArt(a,'leader-masters.svg','leader-'+c,48,72,'제네시스 추가 '+ko[i]+' 지도자');addStack({id:a+'-stack',asset:a,label:ko[i]+' 추가',count:1,x:2410+i*85,y:2213,w:19,h:28,projection:'sprite'})}
  rack('compact-player-rack',pr,'추가 플레이어 · 정거장 축소 보관 / 함선 실물 비율',labels.splice(pstart).filter(l=>l.y<1900&&l.x<948),'#738596');
- rack('compact-gen-leader-rack',{x:1780,y:2160,w:450,h:80},'제네시스 추가 지도자',[],'#a68b69');
+ rack('compact-unity-rack',{x:1360,y:1940,w:380,h:285},'에스컬레이션 · 유니티 정거장 / 추가 표식',[{x:1550,y:1976,text:'유니티 정거장 (축소 보관)'},{x:1455,y:2135,text:'흰색 진보'},{x:1635,y:2135,text:'흰색 승점'}],'#5779a4');rack('compact-gen-leader-rack',{x:2340,y:2160,w:556,h:80},'제네시스 추가 지도자',[],'#a68b69');
  Object.assign(areas,compactAreas);
  // All geometry/source details of existing assets remain; normal-size tile
  // caches use a smaller raster only in the compact workspace to preserve the
