@@ -1164,13 +1164,14 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   for(const row of rows){const at=ui.screenPoint(row.point);if(!at||![at.x,at.y].every(Number.isFinite))continue;const el=document.createElementNS('http://www.w3.org/2000/svg','text');for(const [k,v] of Object.entries({x:at.x,y:at.y,'text-anchor':'middle','font-size':12,fill:row.color,stroke:'#111c23','stroke-width':3,'paint-order':'stroke'}))el.setAttribute(k,String(v));el.textContent=row.text;host.append(el)}flowMark.removeAttribute('hidden');
  }
  // Shared proximity contract for all board-related text windows.
+ const relatedLayoutCache=new WeakMap();
  const screenRect=el=>{if(!el||el.hidden||!el.getClientRects().length)return null;const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}};
  const validRect=r=>r&&[r.x,r.y,r.w,r.h].every(Number.isFinite)&&r.w>0&&r.h>0;
  function pointRect(p,pad=16){if(!p||![p.x,p.y].every(Number.isFinite))return null;return {x:p.x-pad,y:p.y-pad,w:pad*2,h:pad*2}}
  function worldPointRect(p,pad=16){return p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?pointRect(ui.screenPoint(p),pad):null}
  function rectUnion(rs){const a=rs.filter(validRect);if(!a.length)return null;const x=Math.min(...a.map(r=>r.x)),y=Math.min(...a.map(r=>r.y));return {x,y,w:Math.max(...a.map(r=>r.x+r.w))-x,h:Math.max(...a.map(r=>r.y+r.h))-y}}
  function projectAreaRect(a){if(!a)return null;return rectUnion([[a.x,a.y],[a.x+a.w,a.y],[a.x+a.w,a.y+a.h],[a.x,a.y+a.h]].map(([x,y])=>worldPointRect({x,y},1)))}
- function clearRelatedPanel(el){if(!el)return;for(const k of ['left','right','top','bottom','max-height'])el.style.removeProperty(k);delete el.dataset.relatedPosition}
+ function clearRelatedPanel(el){if(!el)return;for(const k of ['left','right','top','bottom','max-height'])el.style.removeProperty(k);delete el.dataset.relatedPosition;relatedLayoutCache.delete(el)}
  function localHUD(exclude){return [document.querySelector('header'),document.querySelector('.tools'),$('book-toggle'),hand.classList.contains('open')?hand:$('hand-toggle'),$('status')].filter(el=>el!==exclude&&!exclude?.contains(el)&&el?.dataset?.localStatus!=='true').map(screenRect).filter(validRect)}
  function receiptRects(receipt){return (receipt?.legs??[]).flatMap(l=>{const from=worldPointRect(l.from,24),to=worldPointRect(l.to??activeWorld.snapshot()[l.id],24);return [rectUnion([from,to]),ui.screenBounds(l.id)]}).filter(validRect)}
  function localTarget(){
@@ -1191,6 +1192,8 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   const heights=[Math.min(originalHeight,max),Math.min(originalHeight,180,max),Math.min(originalHeight,116,max)].filter(h=>h>=44);
   if(!heights.length)heights.push(Math.min(max,Math.max(44,originalHeight)));
   const sizes=[...new Set(heights)].map(h=>({w:width,h,variant:'near'})),hud=localHUD(el),prior=el.dataset.relatedPosition==='safe'?screenRect(el):null;
+  const key=JSON.stringify([safe,target,obstacles,soft,hud,sizes].map(v=>Array.isArray(v)?v.map(r=>[r.x,r.y,r.w,r.h].map(n=>Math.round(n??0))):[v.x,v.y,v.w,v.h].map(n=>Math.round(n??0)))),cached=relatedLayoutCache.get(el);
+  if(cached?.key===key&&el.dataset.relatedPosition){if(link&&cached.chosen.link)showRelatedLink(cached.chosen.link);return !cached.limited}
   let chosen=null,best=Infinity;
   for(const extras of [soft,[]]){for(const size of sizes){const candidate=chooseCuePanel({safe,target,sizes:[size],obstacles:[...hud,...obstacles,...extras],previous:prior});if(!candidate)continue;const cx=target.x+target.w/2,cy=target.y+target.h/2,d=Math.hypot(Math.max(candidate.x-cx,0,cx-candidate.x-candidate.w),Math.max(candidate.y-cy,0,cy-candidate.y-candidate.h))+(sizes[0].h-size.h)*.18;if(d<best){best=d;chosen=candidate}}if(chosen)break}
   // If all protected regions fill the screen, keep a compact, explicitly marked
@@ -1199,9 +1202,11 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   if(!chosen){limited=true;chosen=chooseCuePanel({safe,target,sizes:[{w:width,h:Math.min(max,116)}],obstacles:hud,previous:prior})}
   if(!chosen){limited=true;const h=Math.min(max,116),x=Math.max(safe.x,Math.min(safe.x+safe.w-width,target.x+target.w+8)),y=Math.max(safe.y,Math.min(safe.y+safe.h-h,target.y+target.h+8));chosen={x,y,w:width,h}}
   el.style.left=chosen.x+'px';el.style.top=chosen.y+'px';el.style.right='auto';el.style.bottom='auto';el.style.maxHeight=chosen.h+'px';el.dataset.relatedPosition=limited?'limited':'safe';
-  if(link&&chosen.link){const svg=$('related-window-link'),line=svg.firstElementChild;svg.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);for(const [k,v] of Object.entries({x1:chosen.link.start.x,y1:chosen.link.start.y,x2:chosen.link.end.x,y2:chosen.link.end.y}))line.setAttribute(k,String(v));svg.removeAttribute('hidden')}
+  relatedLayoutCache.set(el,{key,chosen,limited});if(link&&chosen.link)showRelatedLink(chosen.link);
+  if(limited&&(el===flowPanel||el===reactorGuide)&&ui.presentationState()?.playing)queueMicrotask(()=>{if(!el.hidden&&el.dataset.relatedPosition==='limited'&&ui.presentationState()?.playing){ui.pausePresentation();say('관련 행동과 설명을 함께 볼 수 있도록 화면을 조절하세요.')}});
   return !limited;
  }
+ function showRelatedLink(link){const svg=$('related-window-link'),line=svg.firstElementChild;svg.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);for(const [k,v] of Object.entries({x1:link.start.x,y1:link.start.y,x2:link.end.x,y2:link.end.y}))line.setAttribute(k,String(v));svg.removeAttribute('hidden')}
  localStatusSync=()=>{const status=$('status');if(!status)return;const text=status.textContent??'',system=/구성물 준비 중|로딩 실패|구성물을 표시하는 중 오류/.test(text),parent=system?null:[context,flowPanel,reactorGuide,setupPanel,$('raider-card-panel'),guide].find(el=>el&&!el.hidden);
  const urgent=/실패|오류|가려|조절|불가|부족|다시 시도|확인하세요/.test(text);status.dataset.urgent=String(urgent);
  const next=parent??document.querySelector('main');if(next&&status.parentElement!==next)next.append(status);status.dataset.localStatus=String(!!parent);
