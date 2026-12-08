@@ -13,6 +13,7 @@ import {regionCatalog,startingRegionIds,startingRegionAnchors} from './art/regio
 import {createBoardWorld} from '../../engine/board-world.mjs';
 import {createGridPlacement} from '../../engine/grid-placement.mjs';
 import {energyTray} from './energy-tray.mjs';
+import {applyCompactLayout} from './compact-layout.mjs';
 import {exampleStacks,allExampleStacks} from './example-stacks.mjs';
 import {resourceTrays,resourceTrayAreas,resourceWorldWidth,packResource,resolveResourcePlacement} from './resource-trays.mjs';
 import {raiderArt,raiderGeometry,raiderReserve,raiderReserveArea,raiderWorldWidth} from './raider-catalog.mjs';
@@ -67,12 +68,12 @@ export const moonPreviewAssets=moonPairAssets(38);
  // 12 × 3.5 mm is a candidate scale, not a physical measurement. Two shared 48px sprites.
 export const markerPreviewAssets=Object.freeze({'track-purple':markerArt['track-purple'],'vp-purple':markerArt['vp-purple']});
 export const markerPreviewGeometry=markerGeometry;
-export function makePhysicalTable({lesson=false,moonPreview=false,moonFace=38,moonPractice=false,markerPreview=false}={}){
+export function makePhysicalTable({lesson=false,moonPreview=false,moonFace=38,moonPractice=false,markerPreview=false,compact=false}={}){
  if(markerPreview&&moonPreview)throw Error('choose only one representative preview');
  if(moonPractice&&!moonPreview)throw Error('moon practice requires reference assets');
  const selectedMoonAssets=moonPreview?moonPairAssets(moonFace):{};
- const selectedArt=moonPreview?{...physicalArt,...selectedMoonAssets}:physicalArt;
- const selectedAreas=moonPreview?{...physicalAreas,'moon-preview':moonPreviewArea}:physicalAreas;
+ const selectedArt={...physicalArt,...selectedMoonAssets};
+ const selectedAreas={...physicalAreas,...(moonPreview?{'moon-preview':moonPreviewArea}:{})};
  const anchors={...boardLayout.anchors,...Object.fromEntries(Object.entries(stationAnchors).map(([id,p])=>[id,stationPoint(p.x,p.y)])),board:{x:474,y:597.5},station:stationPoint(485,333.5)};
  // Actual launch bay holds three overlapping transports (rulebook p.7).
  if(lesson){anchors['station-transport-1']={...lessonLayout.source};anchors['station-transport-2']={...lessonLayout.wrong};}
@@ -150,7 +151,10 @@ export function makePhysicalTable({lesson=false,moonPreview=false,moonFace=38,mo
   return host?{kind:'snap',slotId:mountPrefix+host.id,x:host.x,y:host.y,angle:host.angle}:null;
  };
  const placement=(id,p,state)=>resolveResourcePlacement(id,p,state)??mountTarget(id,p,state)??gridPlacement(id,p,state);
- const world=createBoardWorld({bounds:{x:0,y:0,w:Math.max(raiderWorldWidth,resourceWorldWidth,diceSupplyArea.x+diceSupplyArea.w+20,leaderSupplyArea.x+leaderSupplyArea.w+20),h:1900},anchors,surfaces,pieces,assets:selectedArt},{show:pieces.map(p=>p.id)},{mode:'free',placement,stacks:allExampleStacks});
+ const legacyAssetIds=[...new Set([...surfaces,...pieces].flatMap(p=>[p.asset,...(p.referenceFaces||[])]))];
+ const compactLayout=compact?applyCompactLayout({anchors,pieces,surfaces,assets:selectedArt,areas:selectedAreas}):null;
+ const world=createBoardWorld({bounds:{x:0,y:0,w:Math.max(raiderWorldWidth,resourceWorldWidth,diceSupplyArea.x+diceSupplyArea.w+20,leaderSupplyArea.x+leaderSupplyArea.w+20,compactLayout?.bounds.w??0),h:Math.max(1900,compactLayout?.bounds.h??0)},anchors,surfaces,pieces,assets:selectedArt},{show:pieces.map(p=>p.id)},{mode:'free',placement,stacks:[...allExampleStacks,...(compactLayout?.stacks||[])]});
+ if(compactLayout){world.compactStackDefs=compactLayout.byId;const assetIds=world.assetIds;world.assetIds=()=>[...new Set([...assetIds(),...legacyAssetIds])];}
  // The mounted visual shares the ship's position and its raised mating socket.
  const baseList=world.displayList.bind(world),baseMove=world.move.bind(world),baseMoveMany=world.moveMany.bind(world);
  world.displayList=(preview=null)=>{
@@ -162,7 +166,7 @@ export function makePhysicalTable({lesson=false,moonPreview=false,moonFace=38,mo
    r.x=host.x;r.y=host.y;r.lift=host.lift||0;r.angle=host.angle||0;
    r.supportHeight=mmToWorld(8.7);r.supportOffsetY=-mmToWorld(31.5*.15);
    r.groundContactY=developmentMountAtlas.frames[r.asset.slice(12)].mountContactY;r.mountedOn=host.id;
-  }return list;
+  }return compactLayout?list.filter(r=>!compactLayout.byId.has(r.containerId)||r.pickVisibility!=='hidden').map(r=>{const d=compactLayout.byId.get(r.containerId);return d&&preview?.id!==r.id?{...r,x:d.x,y:d.y}:r}):list;
  };
  world.move=(id,dest)=>{
   const state=world.snapshot(),mounted=Object.values(state).filter(a=>a.anchor===mountPrefix+id);

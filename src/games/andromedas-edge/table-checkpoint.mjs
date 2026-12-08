@@ -11,8 +11,9 @@ const labels={
  empty:'이 기기에 저장한 배치가 없습니다.',
  corrupt:'저장본이 손상되었거나 현재 배치 형식과 다릅니다.',
 };
-export function createTableCheckpoint({world,getStorage,now=()=>new Date()}){
+export function createTableCheckpoint({world,getStorage,now=()=>new Date(),compact=false}){
  const baseline=world.snapshot();
+ const activeKey=compact?'bgh.ae.physical-table.placement.compact.v1':checkpointKey;
  const migrate=board=>{
   if(!board||typeof board!=='object'||Array.isArray(board))return board;
   const next={};
@@ -27,13 +28,14 @@ export function createTableCheckpoint({world,getStorage,now=()=>new Date()}){
  };
  const load=()=>{
   try{
-   const storage=getStorage(),current=storage.getItem(checkpointKey),legacy=current===null,raw=legacy?storage.getItem(legacyKey):current;
+   const storage=getStorage(),current=storage.getItem(activeKey),legacy=!compact&&current===null,raw=legacy?storage.getItem(legacyKey):current;
    if(raw===null)return {ok:false,reason:labels.empty};
-   if(typeof raw!=='string'||raw.length>180000)return {ok:false,reason:labels.corrupt};
+   if(typeof raw!=='string'||raw.length>(compact?600000:180000))return {ok:false,reason:labels.corrupt};
    const data=JSON.parse(raw);
    if(data?.schemaVersion!==(legacy?1:schemaVersion)||data.game!==game||data.scope!==scope||
       typeof data.savedAt!=='string'||!Number.isFinite(Date.parse(data.savedAt))||!data.board)
     return {ok:false,reason:labels.corrupt};
+   if(compact){const check=world.restoreSnapshot(data.board,{validateOnly:true});return check.ok?{ok:true,data}:check;}
    if(legacy)data.board=migrate(data.board);
    // Only untouched old reserve home coordinates are relocated; user moves remain intact.
    const formerRows={factory:1100,spaceport:1190,city:1300,obelisk:1430};
@@ -58,7 +60,7 @@ export function createTableCheckpoint({world,getStorage,now=()=>new Date()}){
    try{
     const board=world.snapshot(),check=world.restoreSnapshot(board,{validateOnly:true});if(!check.ok)return check;
     const savedAt=now().toISOString();
-    getStorage().setItem(checkpointKey,JSON.stringify({schemaVersion,game,scope,savedAt,board}));
+    getStorage().setItem(activeKey,JSON.stringify({schemaVersion,game,scope,savedAt,board}));
     return {ok:true,savedAt};
    }catch{return {ok:false,reason:labels.unavailable}}
   },
