@@ -9,7 +9,6 @@ const contains=(a,b)=>b.x>=a.x&&b.y>=a.y&&b.x+b.w<=a.x+a.w&&b.y+b.h<=a.y+a.h;
 const pad=(r,n)=>({x:r.x-n,y:r.y-n,w:r.w+2*n,h:r.h+2*n});
 const union=(a,b)=>({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.max(a.x+a.w,b.x+b.w)-Math.min(a.x,b.x),h:Math.max(a.y+a.h,b.y+b.h)-Math.min(a.y,b.y)});
 const scaleRect=(r,s)=>({x:r.x+r.w*(1-s)/2,y:r.y+r.h*(1-s)/2,w:r.w*s,h:r.h*s});
-const same=(a,b)=>a&&b&&a.x===b.x&&a.y===b.y&&a.w===b.w&&a.h===b.h;
 export function boundedScale(target,safe,obstacles=[],max=2.35){
  if(!valid(target)||!valid(safe)||target.w<=0||target.h<=0||!contains(safe,target))return 1;
  const limit=Math.max(1,Math.min(max,Math.max(1,44/Math.max(target.w,target.h))));
@@ -38,11 +37,11 @@ export function mobileCueFrame(time,moveEnd,reduced=false){
  if(time>=moveEnd+fixedCueTiming.arrival&&time<moveEnd+mobileCueHold)return {...f,phase:'result',complete:false,scale:1,strength:0};
  return f;
 }
-export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabel,arrivalLabel,relatedLabel,color='#d7b4ff',obstacles=()=>[],cameraKey=()=>'',reduced=()=>false}){
+export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabel,arrivalLabel,relatedLabel,color='#d7b4ff',obstacles=()=>[],cameraKey=()=>'',reduced=()=>false,placeControls=()=>true,onBlocked=()=>{},resetControls=()=>{}}){
  if(!leg?.id||!leg.from||!leg.to||!Number.isFinite(moveEnd))throw Error('invalid mobile cue');
  let cache=null,placement=null,last=null,beam=null;
  const clearBeam=()=>{beam?.remove();beam=null};
- function clear(){clearBeam();cache=null;placement=null;last=null}
+ function clear(){clearBeam();cache=null;placement=null;last=null;resetControls()}
  const frame=s=>mobileCueFrame(s.time,moveEnd,reduced());
  function project(view,camera,row,ratio){const b=view.screenBounds(row,camera);return {x:b.x/ratio,y:b.y/ratio,w:b.w/ratio,h:b.h/ratio}}
  function geometry({view,camera,items,canvas,cssRatio}){
@@ -58,7 +57,9 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
    if(samples.some(r=>!valid(r)))return null;
    const route=protectedRoute(samples),start=samples[0],end=samples[32];
    const near=items.filter(r=>r.id!==leg.id&&r.visible!==false&&r.pickVisibility!=='hidden'&&r.projection==='sprite').map(r=>project(view,camera,r,ratio)).filter(r=>valid(r)&&overlap(pad(route,65),r));
-   cache={key,safe,route,start,end,near};placement=null;
+   const controlRoute=protectedRoute([route,scaleRect(start,boundedScale(start,safe,near)),scaleRect(end,boundedScale(end,safe,near))]);
+   cache={key,safe,route,start,end,near,controlRoute,controlsReady:contains(safe,route)&&placeControls({safe,route:controlRoute,near,rect})};placement=null;
+   if(!cache.controlsReady)onBlocked();
   }
   // UI rectangles are measured once per phase/viewport or explicit invalidation.
   return {cache,rect,row,ratio};
@@ -73,17 +74,17 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
   const head=beam.children[2];head.setAttribute('cx',x);head.setAttribute('cy',y);head.setAttribute('r',3);head.setAttribute('fill',color);head.setAttribute('opacity',opacity);
  }
  return {clear,frame,invalidate(){cache=null;placement=null},
-  decorate(items,s){const f=frame(s),g=cache;if(!g||!g.key.startsWith(cameraKey()+'|')||!f.strength||reduced())return items;
+  decorate(items,s){const f=frame(s),g=cache;if(!g||!g.controlsReady||!g.key.startsWith(cameraKey()+'|')||!f.strength||reduced())return items;
    const cap=f.phase==='arrival'?g.endScale:g.startScale;if(!Number.isFinite(cap)||cap<=1)return items;
    return items.map(r=>r.id===leg.id&&r.projection==='sprite'?{...r,presentationScale:1+(cap-1)*f.strength,presentationGlow:color}:r)},
   draw(args){const {ctx,view,camera,items,state,canvas}=args,f=frame(state);if(f.complete){clear();return}
-   const g=geometry(args);if(!g){clearBeam();return}const {cache:c,rect,row,ratio}=g;
+   const g=geometry(args);if(!g){clearBeam();return}const {cache:c,rect,row,ratio}=g;if(!c.controlsReady){clearBeam();return}
    if(last!==f.phase||!c.hud){c.hud=hudRects(rect);c.startScale=boundedScale(c.start,c.safe,[...c.hud,...c.near]);c.endScale=boundedScale(c.end,c.safe,[...c.hud,...c.near]);placement=null;last=f.phase}
    const current=project(view,camera,row,ratio);if(!valid(current))return;
    const start=pad(scaleRect(c.start,c.startScale),4),end=pad(scaleRect(c.end,c.endScale),4),target=f.phase==='arrival'||f.phase==='result'?end:start;
    const point={x:current.x+current.w/2,y:current.y+current.h/2};
    const dest={x:c.end.x+c.end.w/2,y:c.end.y+c.end.h/2};
-   const inside=contains(c.safe,current)&&contains(c.safe,c.end);
+   const inside=contains(c.safe,current)&&contains(c.safe,c.route);
    const blocked=[c.route,start,end,pad(current,6),...c.near,...c.hud];
    const label=!inside?'화면 밖 · 위치 직접 확인':f.phase==='beam'||f.phase==='departure'?departureLabel:f.phase==='move'?moveLabel:arrivalLabel;
    ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);ctx.font='600 14px system-ui,sans-serif';
