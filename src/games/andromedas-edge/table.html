@@ -236,11 +236,11 @@ function showRaiderCard(asset){const r=getRaider(asset),a=r&&appendixRaiderCards
    const host=$('ship-reference'),actions=[];
    if(entry.asset==='tactical-moon'&&!markerPreview)actions.push(['위성 장착 시연',e=>directMoonAction(e.currentTarget)]);
    if(entry.action)actions.push(['주 반응로 보상 시연',e=>functions.get(entry.action)?.run(e.currentTarget)]);
-   if(['shipwright','treasury','architect'].includes(entry.asset))actions.push(['회수 · 모듈 활성화 예시',()=>{showFlow(null,'recall-activate');startRecallReturn(entry.asset==='architect'?'designer':'core')}]);
+   if(['shipwright','treasury','architect'].includes(entry.asset))actions.push(['회수 · 모듈 활성화 예시',()=>{showFlow(null,'recall-activate');startRecallReturn(entry.asset==='architect'?'architect':'core')}]);
    if(basicShips[entry.asset])actions.push(['발사 위치 확인',()=>{showFlow(null,'launch-first');startRangeGuide(entry.asset)}],['회수·정리 예시',()=>{showFlow(null,'recall-return');startRecallReturn()}]);
    prependContextActions(host,actions);
   }
-  const sceneId=entry.asset==='reactor'?'recall-reactor':['shipwright','treasury','architect'].includes(entry.asset)?'recall-activate':['transport','fighter','science','cruiser'].includes(entry.asset)?'launch-first':null;if(sceneId&&!lesson&&!reactor){const b=document.createElement('button');b.type='button';b.textContent='관련 행동 규칙';b.onclick=()=>showFlow(b,sceneId);$('ship-reference').append(b)}
+  const sceneId=entry.asset==='reactor'?'recall-reactor':['shipwright','treasury','architect'].includes(entry.asset)?'recall-activate':['transport','fighter','science','cruiser'].includes(entry.asset)?'launch-first':null;if(sceneId&&!lesson&&!reactor&&!launchSession&&!rangeSession){const b=document.createElement('button');b.type='button';b.textContent='관련 행동 규칙';b.onclick=()=>showFlow(b,sceneId);$('ship-reference').append(b)}
   context.hidden=false;positionMenu(p,[entry.id]);refreshLesson();say(entry.title+' · 인쇄 규칙');return true;
  }
  function showStack(id,p){
@@ -259,10 +259,11 @@ function showRaiderCard(asset){const r=getRaider(asset),a=r&&appendixRaiderCards
  if(!lesson&&!reactor&&!launchSession&&!rangeSession){const actions=[];
   if(basicShips[ship])actions.push(['발사 위치 확인',()=>{showFlow(null,'launch-first');startRangeGuide(ship)}],['회수·정리 예시',()=>{showFlow(null,'recall-return');startRecallReturn()}]);
   if(ship==='transport')actions.push(['개발시설 건설 예시',()=>showFlow(null,'free-development')]);
+  const planet=constructionInfo(ship),facility=constructionPlanets.find(p=>'development-'+p.facility===ship);if(planet||facility||ship==='base-development')actions.push(['개발시설 건설 예시',()=>{showFlow(null,'free-development');if(planet||facility)startConstructionPractice((planet||facility).id)}]);
   if(id==='terminus-marker')actions.push(['게임 종료·마지막 턴 확인',()=>showFlow(null,'end-game')]);
   if(id==='event-marker')actions.push(['이벤트 표식 진행 예시',()=>showFlow(null,'end-event')]);
   prependContextActions($('ship-reference'),actions);
- }if(!lesson&&!reactor&&!launchSession&&!rangeSession&&id==='terminus-marker')$('ship-reference').append(flowButton('게임 종료·마지막 턴 확인',()=>showFlow(null,'end-game')));if(!lesson&&!reactor&&!launchSession&&!rangeSession&&id==='event-marker')$('ship-reference').append(flowButton('이벤트 표식 진행 예시',()=>showFlow(null,'end-event')));if(!lesson&&!reactor&&!launchSession&&!rangeSession){const planet=constructionInfo(ship),facility=constructionPlanets.find(p=>'development-'+p.facility===ship);if(planet||facility||ship==='base-development')$('ship-reference').append(flowButton('개발시설 건설 예시',()=>{showFlow(null,'free-development');if(planet||facility)startConstructionPractice((planet||facility).id);else renderFlow()}));}$('piece-name').textContent=label(id);$('piece-hint').textContent=trayById(id)?'트레이 속 자원을 0.3초 눌러 꺼내거나 다시 넣을 수 있습니다.':linked?'0.3초 누른 뒤 자유 배치할 수 있습니다.':'0.3초 누른 뒤 원하는 곳에 배치할 수 있습니다. 관련 규칙 연결 예정.';context.hidden=false;positionMenu(p,[id]);refreshLesson();say(label(id)+' · 0.3초 누른 후 이동')}
+ }$('piece-name').textContent=label(id);$('piece-hint').textContent=trayById(id)?'트레이 속 자원을 0.3초 눌러 꺼내거나 다시 넣을 수 있습니다.':linked?'0.3초 누른 뒤 자유 배치할 수 있습니다.':'0.3초 누른 뒤 원하는 곳에 배치할 수 있습니다. 관련 규칙 연결 예정.';context.hidden=false;positionMenu(p,[id]);refreshLesson();say(label(id)+' · 0.3초 누른 후 이동')}
  function showCandidates(ids,p){
   if(reactorPlaying)ui.pausePresentation();close();previousPlacement=null;list.replaceChildren();$('piece-name').textContent='구성물 선택';$('piece-hint').textContent='선택한 기물을 다시 0.3초 누르면 이동할 수 있습니다.';
   for(const id of ids){const btn=document.createElement('button'),thumb=document.createElement('canvas'),title=document.createElement('span');thumb.width=72;thumb.height=72;thumb.setAttribute('aria-hidden','true');ui.paintCandidate(thumb,id);title.textContent=label(id);btn.append(thumb,title);btn.onclick=()=>{if(ui.chooseCandidate(id))showPiece(id,p);else close()};list.append(btn)}
