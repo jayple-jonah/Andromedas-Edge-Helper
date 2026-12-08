@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-08",
+  "scope": "AE 구성물 제작 11: 과학 행성",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "710f1d4ec6d8831b35bfc27d1d4735530bf2b5ea",
+    "centralHead": "bba2b9452c9605ee7fd60f85c7987ad000abb317",
+    "guideVersion": "1.8",
+    "profile": "tile/vector-print",
+    "sourceRegionBlob": "dbd68380ef106689a4b6ea99c7abfc478b9b5455"
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/planet-science-v2.svg",
+    "blob": "10e772033df1670cb7978f6d603fa6be59087e17",
+    "commit": "a2b35fe0bea4899343641cb4799247bd4c841885",
+    "bytes": 122772
+  },
+  "source": {
+    "reference": "AE_rulebook_main_final_part1.pdf p.5 xref 460",
+    "access": "direct",
+    "frame": [
+      174,
+      132
+    ],
+    "limitations": "공식 인쇄 이미지 직접 확인. 174×132의 저해상도 때문에 지표 미세 경계 및 곡선 구조물의 세부 구성은 근사. 물리 사진·실측 미확보."
+  },
+  "trace": [
+    {
+      "marker": "teal-star-and-rays",
+      "observation": "중앙 청록색 별과 횡방향 광원",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "vertical-teal-nebula",
+      "observation": "어두운 청록 대기와 세로 구름",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "white-horizon",
+      "observation": "밝은 수평선",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "green-terraced-surface",
+      "observation": "녹색 지표의 층과 명암",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "irregular-white-surface-corridors",
+      "observation": "굽고 갈라지는 흰색 표면 통로",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "distinct-curved-structures",
+      "observation": "원본 하단의 반원형 구조물",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "central-green-surface-glow",
+      "observation": "중앙 지표 광원",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "nonrepeating-green-relief",
+      "observation": "격자형 인공 반복을 없앤 지표 미세 질감",
+      "certainty": "approximate"
+    }
+  ],
+  "changedFeatures": [
+    "기존 인쇄층 그대로 보존: 한글, 나노카본 비용 2, 관측소, 지도자 1, 나노카본 보상",
+    "v1에서 별빛의 명칭 가림과 반복 격자 발견, v2에서 별빛 하향 배치·불규칙 녹색 미세 지형·곡선 구조물 면 분할·통로 폭 개선",
+    "SVG 자체 제작. v1은 로컬 검수본, v2만 정본 저장소에 후보 등록"
+  ],
+  "technologies": "G01/G02/G07 정면 SVG 마스터, 고정 seed의 자체 벡터 미세 형상, 정적 해상도별 lossless WebP; runtime mapping 변경 없음",
+  "evidence": {
+    "standaloneBrowser": "Chromium DPR 1; v1/v2 기본·소형 및 원본 시각 비교, page errors 0, 실제 v2 Git blob 로컬·원격 일치",
+    "v1": {
+      "baseBytes": 161060,
+      "detailBytes": 512652
+    },
+    "base": {
+      "size": [
+        540,
+        420
+      ],
+      "pngSHA256": "b10fd7ed3ea0af07e041e2caf343b98a72d1d00958d857b49a9adc3b7fb5f96c",
+      "webpBytes": 151390,
+      "webpSHA256": "87dcc9d9e757e79e6754e96d8dfb4262e205fa31c8eaeacb6e7e08b201cbcee3",
+      "exactRGBA": true,
+      "decodedBytes": 907200
+    },
+    "detail": {
+      "size": [
+        1080,
+        840
+      ],
+      "pngSHA256": "286ae2da81598b08263e8d3c25d76326092d588c9b03f812f185c5588fcaa8e4",
+      "webpBytes": 471468,
+      "webpSHA256": "c6a6a474d6e329bbc193b4bfd22f3aa8e0ba2a8fda12ecad0e301204ad77ec68",
+      "exactRGBA": true,
+      "decodedBytes": 3628800
+    },
+    "small": {
+      "size": [
+        180,
+        140
+      ],
+      "pngSHA256": "49109aad6b96d0347083420640d55e7811b8223ce2ebd2180a299f6d32963157"
+    },
+    "comparison": {
+      "file": "science-comparison.jpg",
+      "sha256": "a3d608534dc2706c15040699b573d06508b5234f6fc24d4d7c23e396cceee92a",
+      "location": "local only; 원본 자료 공개 저장소 미등록"
+    },
+    "bakeScript": "scripts/bake-ae-science-v2.py",
+    "binaryStatus": "local only"
+  },
+  "checks": {
+    "xml": "pass",
+    "uniqueIds": "pass (15)",
+    "resolvedReferences": "pass (31)",
+    "printBytePreserved": "pass",
+    "localSVGBlobMatch": "pass",
+    "standaloneBrowser": "pass",
+    "losslessRGBA": "pass",
+    "silhouette": "candidate",
+    "structure": "candidate: 원본 반원 내부 형상 및 미세 지형 근사",
+    "material": "candidate: 원본의 광학적 깊이와 밀도 추가 대조 필요",
+    "printing": "existing print exact, no comprehensive rules audit",
+    "readability": "standalone 180×140 and 540×420 visual check",
+    "placement": "not-run",
+    "rules": "not-run comprehensive",
+    "regression": "not-run in-app",
+    "centralCLI": "not-run; central SHA unchanged from previous read, local GitHub DNS blocked",
+    "deviceReview": "pending",
+    "deploy": "not executed"
+  },
+  "remaining": [
+    "실물 원본 정밀 대조 및 시각 최종 합격",
+    "5종 행성의 베이크 바이너리 등록·65도 실제 게임판 연결·확대/성능/조작 회귀 검수",
+    "다음 동맹 기지 중 기존 독립 개선본 없는 오데사 필드(최신 원장 확인 후)"
+  ],
+  "note": "후보 1종, 최종 합격 0종. 현재 게임판·운영 배포·동시 개발 변경 보존."
+}
