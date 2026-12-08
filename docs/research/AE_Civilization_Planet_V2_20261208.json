@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-08",
+  "scope": "AE 구성물 제작 9 후속: 문명 행성 단독 개선",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "19eaa66a083a49bb2d902014663699add918ac74",
+    "centralHead": "bba2b9452c9605ee7fd60f85c7987ad000abb317",
+    "centralSkillBlob": "4a200e0e9052e8675cc78ff38e2908116e12bf25",
+    "guideVersion": "1.8",
+    "guideBlob": "765132fbfd348b59003d13ac3b6028158b6b663f",
+    "profile": "tile/vector-print",
+    "performanceBlob": "716657a2b99e3505ffd8d601d9c73412c1ce93bf",
+    "oldRegionBlob": "dbd68380ef106689a4b6ea99c7abfc478b9b5455"
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/planet-civilization-v2.svg",
+    "blob": "47d942ae354a4e0a69ded7859093367697ea5b42",
+    "commit": "b92851415f4ac8cb5fdbba8e27577c2c09e1889a"
+  },
+  "sources": [
+    {
+      "id": "official-print",
+      "role": "official-art/rule-print",
+      "reference": "AE_rulebook_main_final_part1.pdf p.8 xref 812",
+      "access": "direct",
+      "frame": [
+        357,
+        262
+      ],
+      "observation": "정면 인쇄 그림: 청색 우주와 녹색 중앙 광원, 밝은 수평선, 청록 도시와 얼음 분지, 양쪽 짙은 청색 절벽 위 흰 눈, 얼음 비용 4/지도자 3/도시/얼음 보상",
+      "limit": "저해상도 삽화. 개별 도시 건물 수 및 미세 지형 경계는 근사; 실물 사진 및 치수 미확보. 원본 바이너리 저장소에 미등록."
+    }
+  ],
+  "changedFeatures": [
+    "v1 자체 벡터 재구성, v2 지형 균열·부조 및 눈 곡률 보정, 도시 폭/높이 감소와 청록 안개",
+    "기존 한글 명칭·인쇄층 전체 바이트 동일, 육각 외곽 유지",
+    "기존 운영 및 다른 자산 변경 없음"
+  ],
+  "trace": [
+    {
+      "marker": "sky-nebula",
+      "observed": "청색 우주와 우상단 푸른 성운",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "central-sky-light",
+      "observed": "중앙 녹색 광원",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "bright-horizon",
+      "observed": "행성의 흰 수평선",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "ice-basin",
+      "observed": "중앙 얼음 골과 청록 지형",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "central-turquoise-city",
+      "observed": "중앙 도시군, 정확한 개별 건물 수 미확정",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "left-ice-cliff",
+      "observed": "좌측 짙은 청색 절벽과 흰 눈",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "right-ice-cliff",
+      "observed": "우측 짙은 청색 절벽과 흰 눈",
+      "certainty": "approximate"
+    },
+    {
+      "marker": "foreground-snow-rim",
+      "observed": "전면 굽은 눈 지형",
+      "certainty": "approximate"
+    }
+  ],
+  "evidence": {
+    "standaloneBrowser": "Chromium, DPR 1; actual source blob matched local reconstruction via git hash-object before rendering; v2 GitHub blob also matches",
+    "base": {
+      "size": [
+        540,
+        420
+      ],
+      "pngSHA256": "5cff666521ada85d9560d62d312b19a9001b7a996751fba7bbe9f9507b247c78",
+      "webpBytes": 148684,
+      "webpSHA256": "2970d6a08472e828e9bab38525cb965b10f09dcc09ade90781139547c030378e",
+      "exactRGBA": true,
+      "decodedBytes": 907200
+    },
+    "detail": {
+      "size": [
+        1080,
+        840
+      ],
+      "pngSHA256": "2af2fa8465e4e665f2d1da9d05e3104e4fb20fbf96cf79ae376eb4e414115e39",
+      "webpBytes": 462978,
+      "webpSHA256": "61f635695f5287204704e4c6dac097767ef673a9cc801893e4b51e7019529634",
+      "exactRGBA": true,
+      "decodedBytes": 3628800
+    },
+    "small": {
+      "size": [
+        180,
+        140
+      ],
+      "pngSHA256": "aa1ee332c5ae2a2c8102ff8671a22312622fb56e5ffda764d96d1c6210df5201"
+    },
+    "location": "이번 작업 컨테이너의 로컬 렌더/베이크 증거; 재현 스크립트 scripts/bake-ae-civilization-v2.py 저장소에 등록. 바이너리 전송 불가로 베이크 파일은 GitHub에 미등록."
+  },
+  "checks": {
+    "printBytePreserved": "pass",
+    "localSVGBlobMatch": "pass",
+    "standaloneBrowser": "pass",
+    "losslessRGBA": "pass",
+    "silhouette": "not-run as physical gate",
+    "structure": "candidate: 도시군·얼음지형 세부 근사",
+    "material": "candidate: 원본보다 단순한 부분 잔존",
+    "printing": "existing print preserved and major icons visually matched; no comprehensive rules audit",
+    "readability": "180x140 and 540x420 isolated visual comparison; in-game pending",
+    "placement": "not-run",
+    "rules": "not-run comprehensive",
+    "regression": "not-run in-app",
+    "centralCLI": "not-run: local git DNS blocked; remote pinned file reads performed",
+    "deviceReview": "pending",
+    "deploy": "not executed"
+  },
+  "remaining": [
+    "실물 사진 추가 대조 및 미세 경계/재질 개선",
+    "실제 게임판 65도 투영과 입력·확대·성능 회귀 및 전체 품질 게이트",
+    "베이크 바이너리 등록 후 시험판 연결 및 검수된 운영 반영",
+    "이후 산업 행성"
+  ],
+  "note": "후보 1종, 최종 합격 0종. 기존 runtime asset mapping/운영 release unchanged. 별도 실제 성능 실측 미실행."
+}
