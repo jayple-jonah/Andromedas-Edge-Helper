@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-08",
+  "status": "production deployed and online browser verified",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "aed711f3-0195-48c9-9805-b5742c8b1511",
+  "previousDeployment": "3e67c9e2-0f5b-426f-9d7d-068540c9512e",
+  "previewDeployment": "cf3540c4-cfbe-44c0-ba3d-e89c7060b0ba",
+  "sourceCommit": "bf2604a2e7d95828f45a096da4aff16bf9c68d72",
+  "sourcePath": "src/main-app-physical-entry-worker.mjs",
+  "physicalRelease": "https://b7d24d7a.bgh-lab.pages.dev",
+  "physicalCommit": "c67573fe349550f15b1891d11f8f8128561cab19",
+  "physicalManifest": "docs/research/AE_Game_Native_UI_Deployment_20261208.json",
+  "legacyService": "andromedas-edge-helper-source-v0946",
+  "legacyRoute": "/rules.html",
+  "pwa": {
+    "identity": "existing manifest ID, start_url and scope retained",
+    "serviceWorker": "same origin /sw.js; path-aware runtime caching, previous legacy cache retained"
+  },
+  "verification": {
+    "canonical": "success, confirmed production id",
+    "mobile": "390x844 Chromium main root redirected within same origin to /games/andromedas-edge/table.html; 88/88 assets, 0 failed; 5 guides, 31 action entries; tactical selection action hit and completed; camera unchanged; active sw.js and manifest main origin",
+    "legacy": "main root #B08-01 routed to /rules.html#B08-01; original v0946 module rule and source text rendered",
+    "limitations": "Physical release is currently served via one fixed immutable preview origin (194 allowlisted paths), not full native asset deployment. Main Pages asset storage had none of 196 preview hashes and external fetch in connector prohibited. No change to original source service, other games, assets or trial release. Trial-domain local data does not transfer across origins. Existing installed handset update and full offline behavior not tested; fresh browser service worker active. Only first native UI and representative moon completed; other scenes pending. For subsequent deployments, materialize direct main-project assets and common engine build instead of accumulating proxy chains."
+  }
+}
