@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-08",
+  "scope": "상업 행성 v2 암반 단층, 빛줄기 정밀화 및 베이크",
+  "basis": {
+    "aeHead": "40b0823c25bdb03bb643a55915d2e75a42e0449c",
+    "centralHead": "bba2b9452c9605ee7fd60f85c7987ad000abb317",
+    "v1Svg": "ddbbaa04600d96d351b8ea56e757d006f9b3e00e"
+  },
+  "status": "locally rendered, refined and baked; final full-face visual and runtime gates pending",
+  "sources": [
+    {
+      "url": "https://bravojogos.com.br/jogos-de-tabuleiro-e-cardgames/jogo-andromeda-s-edge-p",
+      "image": "https://67287.cdn.simplo7.net/static/67287/sku/jogos-de-tabuleiro-e-cardgames-jogo-andromeda-s-edge-p-1755106582831.jpg",
+      "observation": "visible golden commerce tile has layered warm-yellow/orange landforms and bright curving streaks; perspective and glare limit detail trace"
+    }
+  ],
+  "trace": [
+    {
+      "element": "terrace-1..12",
+      "status": "source-informed approximate",
+      "change": "preserved v1 contour; exposed cliff faces and directional strata, micro veins"
+    },
+    {
+      "element": "blue-light-shafts",
+      "status": "source-informed approximate",
+      "change": "tapered gradient and blurred light, not pixel tracing"
+    },
+    {
+      "element": "illuminated-arcs / pale-surface-bands",
+      "status": "source-informed approximate",
+      "change": "soft halo, etched bright core, intermittent highlights"
+    }
+  ],
+  "assets": [
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v2.svg",
+      "sha": "98a19dc0d8129b495032f563fb745e4bb49e24f5",
+      "bytes": 680035
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v2-base.webp",
+      "sha": "da721f284d2bf3da0e31192ce6b4e008c9bcb479",
+      "bytes": 195432
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v2-detail.webp",
+      "sha": "f0e7a09ff33562359d0634623a2d3d91e1df2141",
+      "bytes": 656170
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v2.html",
+      "sha": "7d75a16d9a3a58006a22f3efab3bf292e6f080f6",
+      "bytes": 1129
+    },
+    {
+      "path": "scripts/build-ae-commerce-v2.py",
+      "sha": "7907658389e34c4f98e184f7d1e51deebf1c7626",
+      "bytes": 12194
+    },
+    {
+      "path": "scripts/bake-ae-commerce-v2.py",
+      "sha": "38b4251743d47bf33f1a91fa98e0674fc1f4f535",
+      "bytes": 1284
+    },
+    {
+      "path": "scripts/check-ae-commerce-v2-bake.py",
+      "sha": "4f1afd1b851758ddf0575438a19e4910caaaf814",
+      "bytes": 3122
+    },
+    {
+      "path": "docs/research/AE_Commerce_Planet_V2_Bake_Checks_20261208.json",
+      "sha": "4ed77ccedbc471c886541f6217e316bd978e9fb3",
+      "bytes": 1503
+    }
+  ],
+  "renderEvidence": {
+    "master-render.png": "b289e7a844704f64ecd04b00b2c718fdfe4be23fdce4699c50c44b0abf3aa38d",
+    "planet-commerce-v2-base.png": "a4b7dbd3f9ba2d6650659789d81d03cbf73b38e2f7a46cc8f8c6ea4d36055a49",
+    "planet-commerce-v2-detail.png": "a902a6e898b1205f985568e7383a31e8cb0516faba7725d01eb0bce0b98c8918"
+  },
+  "visual": "540x420 and master render directly inspected. Initial v2 flat terrain corrected with multiscale relief and veins; exact arc and cliff coordinates remain approximate. No generated image used.",
+  "print": "v1 exact byte equality after print marker; existing rules data unchanged",
+  "bake": {
+    "base": {
+      "size": [
+        540,
+        420
+      ],
+      "png": 269634,
+      "webp": 195432,
+      "visibleRGBAEqual": true,
+      "alphaEqual": true,
+      "decodedBytes": 907200,
+      "fileReductionPercent": 27.52,
+      "benchmarkLocalChromium": {
+        "svg": {
+          "medianMs": 165.45,
+          "samplesMs": [
+            232.1,
+            181.1,
+            159.2,
+            170.4,
+            158.6,
+            160.5
+          ]
+        },
+        "webp": {
+          "medianMs": 17.65,
+          "samplesMs": [
+            18.2,
+            21.3,
+            15.6,
+            21.4,
+            16.4,
+            17.1
+          ]
+        }
+      }
+    },
+    "detail": {
+      "size": [
+        1080,
+        840
+      ],
+      "png": 903111,
+      "webp": 656170,
+      "visibleRGBAEqual": true,
+      "alphaEqual": true,
+      "decodedBytes": 3628800,
+      "fileReductionPercent": 27.34,
+      "benchmarkLocalChromium": {
+        "svg": {
+          "medianMs": 327.5,
+          "samplesMs": [
+            422.3,
+            328,
+            327,
+            332.1,
+            322.4,
+            325.6
+          ]
+        },
+        "webp": {
+          "medianMs": 50.8,
+          "samplesMs": [
+            49.9,
+            49.8,
+            50.2,
+            54.6,
+            51.4,
+            57.2
+          ]
+        }
+      }
+    },
+    "checks": {
+      "xmlParse": true,
+      "protectedPrintExact": true,
+      "localReferences": true,
+      "noExternalImageOrScript": true,
+      "viewBox": "0 0 360 280",
+      "scope": "isolated local Chromium decode + canvas draw/readback; not full app FPS or device"
+    }
+  },
+  "performanceTradeoff": "higher detail increases v1 baked file size; unchanged dimensions and decoded memory; isolated timings only",
+  "checks": {
+    "localRender": "pass isolated",
+    "sourceFidelity": "not complete",
+    "fixedView65": "not run",
+    "fullBoard": "not run",
+    "device": "not run",
+    "centralCli": "not run"
+  },
+  "deployment": "unchanged; existing live mapping protected"
+}
