@@ -1,0 +1,995 @@
+{
+  "date": "2026-12-08",
+  "status": "production success",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "3cdac915-7f5c-4d13-9ff7-b87d1c19bfad",
+  "previousDeployment": "aed711f3-0195-48c9-9805-b5742c8b1511",
+  "sourceCommit": "d4e6849cf5fd1694442f1937444c08e10cb1abf2",
+  "physicalCommit": "ed7026b656f4a52db577c5cbcea3dcb81699046c",
+  "physicalRelease": "https://3a1819af.bgh-lab.pages.dev",
+  "physicalDeployment": "3a1819af-0641-44a7-bebd-93c8000d98e7",
+  "files": [
+    {
+      "path": "/engine/ae-launch-adapter.mjs",
+      "blob": "45743ecd6c2f7a2d8925a22e4ec51de779e426d3",
+      "key": "45743ecd6c2f7a2d8925a22e4ec51de7"
+    },
+    {
+      "path": "/engine/ae-recall-adapter.mjs",
+      "blob": "039c5ce270dde4ec86b73681b97630d170f4bc99",
+      "key": "039c5ce270dde4ec86b73681b97630d1"
+    },
+    {
+      "path": "/engine/anchor-layout.mjs",
+      "blob": "5acfa3fdf2c3460db6f05f71632b69c254a39394",
+      "key": "5acfa3fdf2c3460db6f05f71632b69c2"
+    },
+    {
+      "path": "/engine/asset-provider.mjs",
+      "blob": "fa8ea4dd90e560a4f43cc13328f2cb91daf56baa",
+      "key": "fa8ea4dd90e560a4f43cc13328f2cb91"
+    },
+    {
+      "path": "/engine/board-engine.mjs",
+      "blob": "54b195140060c0a8b2f5ee346e25e794019cbf0e",
+      "key": "54b195140060c0a8b2f5ee346e25e794"
+    },
+    {
+      "path": "/engine/board-table.mjs",
+      "blob": "e7d6e9a4705b498daaaf4135d6cc4efdb9dc413c",
+      "key": "e7d6e9a4705b498daaaf4135d6cc4efd"
+    },
+    {
+      "path": "/engine/board-view.mjs",
+      "blob": "a0e199a9efa6b7314cff3336fe4eab5ea676b1be",
+      "key": "a0e199a9efa6b7314cff3336fe4eab5e"
+    },
+    {
+      "path": "/engine/board-world.mjs",
+      "blob": "8b20759355e8ca24c70558827ce71c1363590764",
+      "key": "8b20759355e8ca24c70558827ce71c13"
+    },
+    {
+      "path": "/engine/continuous-plane.mjs",
+      "blob": "5087d2c92aeef3694b7c667ff0b643e4580a631e",
+      "key": "5087d2c92aeef3694b7c667ff0b643e4"
+    },
+    {
+      "path": "/engine/fixed-view-cue.mjs",
+      "blob": "ddab32108f1afdaba76cc645f180f43cc2a4210b",
+      "key": "ddab32108f1afdaba76cc645f180f43c"
+    },
+    {
+      "path": "/engine/grid-placement.mjs",
+      "blob": "247088c093ff7dd2c5e9d87c010a208f5e2d9fc4",
+      "key": "247088c093ff7dd2c5e9d87c010a208f"
+    },
+    {
+      "path": "/engine/hold-interaction.mjs",
+      "blob": "689ae958aa2b75e84a39fa24ff36ece88a247ad1",
+      "key": "689ae958aa2b75e84a39fa24ff36ece8"
+    },
+    {
+      "path": "/engine/move-presentation.mjs",
+      "blob": "bb0f7b85b4f2e5a8431cb2b417660dcba95de352",
+      "key": "bb0f7b85b4f2e5a8431cb2b417660dcb"
+    },
+    {
+      "path": "/engine/paint-cache.mjs",
+      "blob": "4ffdb1e061445da60ef7c6fa3fc4baa20fc12a00",
+      "key": "4ffdb1e061445da60ef7c6fa3fc4baa2"
+    },
+    {
+      "path": "/engine/perspective-board-view.mjs",
+      "blob": "74e828878d21236276044ebcce3930511ddb1f87",
+      "key": "74e828878d21236276044ebcce393051"
+    },
+    {
+      "path": "/engine/placement-lesson.mjs",
+      "blob": "ffe8c49fb29e1a5d2ddd46f0820f058cad9f348d",
+      "key": "ffe8c49fb29e1a5d2ddd46f0820f058c"
+    },
+    {
+      "path": "/engine/ship-assets.mjs",
+      "blob": "c8c5ae88f67c4df3a959aff8aef7b87612ea2602",
+      "key": "c8c5ae88f67c4df3a959aff8aef7b876"
+    },
+    {
+      "path": "/engine/stack-policy.mjs",
+      "blob": "6cd2553d54098519db7c55e1205c7a6abd63be4e",
+      "key": "6cd2553d54098519db7c55e1205c7a6a"
+    },
+    {
+      "path": "/engine/view-bookmarks.mjs",
+      "blob": "b915243d4dda072661a63a9e14aaf7d7971e40a7",
+      "key": "b915243d4dda072661a63a9e14aaf7d7"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ancient-brain-source-pbr65-v1-opt.png",
+      "blob": "063473c97bf8de791f29e836437187a0d61be4ba",
+      "key": "063473c97bf8de791f29e836437187a0"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ancient-brain-source-pbr65-v1.png",
+      "blob": "5f1104cc3b6d05733eda63479925bfe02de1d1cd",
+      "key": "5f1104cc3b6d05733eda63479925bfe0"
+    },
+    {
+      "path": "/games/andromedas-edge/art/chupa-vampra-source-pbr65-v1-opt.png",
+      "blob": "b40573cd01a10210fe79a6923856de4a49c73202",
+      "key": "b40573cd01a10210fe79a6923856de4a"
+    },
+    {
+      "path": "/games/andromedas-edge/art/chupa-vampra-source-pbr65-v1.png",
+      "blob": "0ac48cb350fb44b6dde16d740876a4012039ae6d",
+      "key": "0ac48cb350fb44b6dde16d740876a401"
+    },
+    {
+      "path": "/games/andromedas-edge/art/city-mini-v2.svg",
+      "blob": "abc72d944f212e870e5dce67089fb3ebbd5e3315",
+      "key": "abc72d944f212e870e5dce67089fb3eb"
+    },
+    {
+      "path": "/games/andromedas-edge/art/city-relief-v1.svg",
+      "blob": "77ea72f72e1ba9ae0ec3474d0dc0800ec4a46820",
+      "key": "77ea72f72e1ba9ae0ec3474d0dc0800e"
+    },
+    {
+      "path": "/games/andromedas-edge/art/city-source-pbr65-v1-opt.png",
+      "blob": "4b72b8987ced81a62fd656c62597bd6d2746152a",
+      "key": "4b72b8987ced81a62fd656c62597bd6d"
+    },
+    {
+      "path": "/games/andromedas-edge/art/city-source-pbr65-v1.png",
+      "blob": "e6895243dc4eacfd6229959b8a230a288aabaa43",
+      "key": "e6895243dc4eacfd6229959b8a230a28"
+    },
+    {
+      "path": "/games/andromedas-edge/art/component-bake-atlas.mjs",
+      "blob": "8bd69f8d8110482e916e1bd59f4ae689c9bd204e",
+      "key": "8bd69f8d8110482e916e1bd59f4ae689"
+    },
+    {
+      "path": "/games/andromedas-edge/art/component-bake-v3.png",
+      "blob": "2abc510ecc69fa36e52b94c2b57cff86718b0207",
+      "key": "2abc510ecc69fa36e52b94c2b57cff86"
+    },
+    {
+      "path": "/games/andromedas-edge/art/development-mount-atlas.mjs",
+      "blob": "d1ca0adba78576ee75d7603d274f41114a055caf",
+      "key": "d1ca0adba78576ee75d7603d274f4111"
+    },
+    {
+      "path": "/games/andromedas-edge/art/development-mount-bake-v1.png",
+      "blob": "13244b90eda459b5b1e9c99a3b3da8d154da9a68",
+      "key": "13244b90eda459b5b1e9c99a3b3da8d1"
+    },
+    {
+      "path": "/games/andromedas-edge/art/development-relief-builder.mjs",
+      "blob": "bb0bae71dbddb829f6a8548610e83caff93efde6",
+      "key": "bb0bae71dbddb829f6a8548610e83caf"
+    },
+    {
+      "path": "/games/andromedas-edge/art/dice-supply-masters.svg",
+      "blob": "2fc4065129be228f1d03fe50da44c649591c7255",
+      "key": "2fc4065129be228f1d03fe50da44c649"
+    },
+    {
+      "path": "/games/andromedas-edge/art/dice-supply-tray.svg",
+      "blob": "88ebd8feac28767eddc27a077808a003197a213c",
+      "key": "88ebd8feac28767eddc27a077808a003"
+    },
+    {
+      "path": "/games/andromedas-edge/art/energy-tray-floor-v2.svg",
+      "blob": "b96df97fb7e50af2a336506a76a99041ae06d470",
+      "key": "b96df97fb7e50af2a336506a76a99041"
+    },
+    {
+      "path": "/games/andromedas-edge/art/energy-tray-v1.svg",
+      "blob": "ecd0e67e025b2765f18b869145f745f760bca425",
+      "key": "ecd0e67e025b2765f18b869145f745f7"
+    },
+    {
+      "path": "/games/andromedas-edge/art/event-board.svg",
+      "blob": "2ce5aad3b38f9611f9de0e761e16f835c73c68b7",
+      "key": "2ce5aad3b38f9611f9de0e761e16f835"
+    },
+    {
+      "path": "/games/andromedas-edge/art/event-token-masters.svg",
+      "blob": "2bfb5d220dfb87614321c40c0101e464eebe75c9",
+      "key": "2bfb5d220dfb87614321c40c0101e464"
+    },
+    {
+      "path": "/games/andromedas-edge/art/factory-mini-v2.svg",
+      "blob": "17999370aa9f247e534196c8aa6430b2720523a6",
+      "key": "17999370aa9f247e534196c8aa6430b2"
+    },
+    {
+      "path": "/games/andromedas-edge/art/factory-relief-v1.svg",
+      "blob": "11c2c0cffead46732bba2f558b6d00c04a8d5a8c",
+      "key": "11c2c0cffead46732bba2f558b6d00c0"
+    },
+    {
+      "path": "/games/andromedas-edge/art/factory-source-pbr65-v1-opt.png",
+      "blob": "c7345a37a532b53a3f20e821eb7d5eb18f91da5f",
+      "key": "c7345a37a532b53a3f20e821eb7d5eb1"
+    },
+    {
+      "path": "/games/andromedas-edge/art/factory-source-pbr65-v1.png",
+      "blob": "310cd3b47c37c461775ab4a1828a4983f5977c63",
+      "key": "310cd3b47c37c461775ab4a1828a4983"
+    },
+    {
+      "path": "/games/andromedas-edge/art/galactic-kraken-source-pbr65-hi-candidate.png",
+      "blob": "1169e550dfd405ecec4fc33803c420ad365950f9",
+      "key": "1169e550dfd405ecec4fc33803c420ad"
+    },
+    {
+      "path": "/games/andromedas-edge/art/galactic-kraken-source-pbr65-v1-opt.png",
+      "blob": "320cac4bcb0ea384ce6f043972a0f1a72fca4759",
+      "key": "320cac4bcb0ea384ce6f043972a0f1a7"
+    },
+    {
+      "path": "/games/andromedas-edge/art/galactic-kraken-source-pbr65-v1.png",
+      "blob": "d46bada98636e638b41be3ef0210d95f4b9c1542",
+      "key": "d46bada98636e638b41be3ef0210d95f"
+    },
+    {
+      "path": "/games/andromedas-edge/art/hive-source-pbr65-v1-opt.png",
+      "blob": "60010395e4c336447ccbc652508ffc23b8ec82fb",
+      "key": "60010395e4c336447ccbc652508ffc23"
+    },
+    {
+      "path": "/games/andromedas-edge/art/hive-source-pbr65-v1.png",
+      "blob": "8d4ffb5fe8a6a9f4a718af8ea7a97ebed2a6987e",
+      "key": "8d4ffb5fe8a6a9f4a718af8ea7a97ebe"
+    },
+    {
+      "path": "/games/andromedas-edge/art/hornet-source-pbr65-v1-opt.png",
+      "blob": "2c636dec9a48bda676926666bb771a1225bf1a71",
+      "key": "2c636dec9a48bda676926666bb771a12"
+    },
+    {
+      "path": "/games/andromedas-edge/art/hornet-source-pbr65-v1.png",
+      "blob": "763cd8852c3865fabceb7c8ffd14b0312765e340",
+      "key": "763cd8852c3865fabceb7c8ffd14b031"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ice-pirates-source-pbr65-v1-opt.png",
+      "blob": "2eb59ebbc6f1d00ad15e0467baace85fc8c909fa",
+      "key": "2eb59ebbc6f1d00ad15e0467baace85f"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ice-pirates-source-pbr65-v1.png",
+      "blob": "6829ccaa4eff9739567befa583e640baf9efaf9c",
+      "key": "6829ccaa4eff9739567befa583e640ba"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ion-storm-source-pbr65-v1-opt.png",
+      "blob": "aeaba99a857e280b20bcd5a884040450eeac25f7",
+      "key": "aeaba99a857e280b20bcd5a884040450"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ion-storm-source-pbr65-v1.png",
+      "blob": "eee19ea8c99f3c6912b56e23052f44dc447baef1",
+      "key": "eee19ea8c99f3c6912b56e23052f44dc"
+    },
+    {
+      "path": "/games/andromedas-edge/art/korrugan-smugglers-source-pbr65-v1-opt.png",
+      "blob": "225bac79e22c2a61b0bb3a47d8e9f1404e649576",
+      "key": "225bac79e22c2a61b0bb3a47d8e9f140"
+    },
+    {
+      "path": "/games/andromedas-edge/art/korrugan-smugglers-source-pbr65-v1.png",
+      "blob": "15beae8b8eb4cde7c704ab82c622940b18861759",
+      "key": "15beae8b8eb4cde7c704ab82c622940b"
+    },
+    {
+      "path": "/games/andromedas-edge/art/leader-masters.svg",
+      "blob": "5f48e1c9ff8c93fc583731a8c00c41501a43ee0a",
+      "key": "5f48e1c9ff8c93fc583731a8c00c4150"
+    },
+    {
+      "path": "/games/andromedas-edge/art/leader-supply-tray.svg",
+      "blob": "6f8a2033fea387444186bb15137e0bf0d94b92d2",
+      "key": "6f8a2033fea387444186bb15137e0bf0"
+    },
+    {
+      "path": "/games/andromedas-edge/art/main-board-layout.mjs",
+      "blob": "57a34bd4549ca7a98c4b117dba4153725db33b3f",
+      "key": "57a34bd4549ca7a98c4b117dba415372"
+    },
+    {
+      "path": "/games/andromedas-edge/art/main-board.svg",
+      "blob": "033c9a9ff6e96ff5338a289a033747bc5524b723",
+      "key": "033c9a9ff6e96ff5338a289a033747bc"
+    },
+    {
+      "path": "/games/andromedas-edge/art/maximus-v3.svg",
+      "blob": "ffb83163aed79266fe563b89714b26ffd19bdf02",
+      "key": "ffb83163aed79266fe563b89714b26ff"
+    },
+    {
+      "path": "/games/andromedas-edge/art/mechaphage-catalog.mjs",
+      "blob": "321ac5480023aa1f8fa1f006f7a8c9eb2c546327",
+      "key": "321ac5480023aa1f8fa1f006f7a8c9eb"
+    },
+    {
+      "path": "/games/andromedas-edge/art/mechaphage-token-candidate.svg",
+      "blob": "4659f585101112062e7f50a589f545193b6f12b8",
+      "key": "4659f585101112062e7f50a589f54519"
+    },
+    {
+      "path": "/games/andromedas-edge/art/miniature-scale.mjs",
+      "blob": "9dfec8c7ec24fad20bf926e1986fbfad723bce16",
+      "key": "9dfec8c7ec24fad20bf926e1986fbfad"
+    },
+    {
+      "path": "/games/andromedas-edge/art/monolith-v2.svg",
+      "blob": "5efc3f17d54c633bf937e7669c7f6f6b60123ee0",
+      "key": "5efc3f17d54c633bf937e7669c7f6f6b"
+    },
+    {
+      "path": "/games/andromedas-edge/art/moon-inventory-contract.mjs",
+      "blob": "2844e156f96bb5eb97ee8b90f2fb088d6bb32e2e",
+      "key": "2844e156f96bb5eb97ee8b90f2fb088d"
+    },
+    {
+      "path": "/games/andromedas-edge/art/moon-masters-candidate.svg",
+      "blob": "bedaaea703d1a66a476c1fec47eb38a3937a982c",
+      "key": "bedaaea703d1a66a476c1fec47eb38a3"
+    },
+    {
+      "path": "/games/andromedas-edge/art/moon-reference-catalog.mjs",
+      "blob": "c2bcca8e32be4d356ea126e44aab429ce15f8dc7",
+      "key": "c2bcca8e32be4d356ea126e44aab429c"
+    },
+    {
+      "path": "/games/andromedas-edge/art/moon-scale.mjs",
+      "blob": "cfc262a1de498e46c7704265d8f8d94d7d82eac5",
+      "key": "cfc262a1de498e46c7704265d8f8d94d"
+    },
+    {
+      "path": "/games/andromedas-edge/art/mortality-sphere-source-pbr65-hi-candidate.png",
+      "blob": "99aa7de5bd482f7ff576e72c2a2dd2ae1b2c9caf",
+      "key": "99aa7de5bd482f7ff576e72c2a2dd2ae"
+    },
+    {
+      "path": "/games/andromedas-edge/art/mortality-sphere-source-pbr65-v1-opt.png",
+      "blob": "7d28ab1ddea60786194defc6a61c8f5b9135a6b9",
+      "key": "7d28ab1ddea60786194defc6a61c8f5b"
+    },
+    {
+      "path": "/games/andromedas-edge/art/mortality-sphere-source-pbr65-v1.png",
+      "blob": "6d9546241522c14fdf285cdbb9a569022f372544",
+      "key": "6d9546241522c14fdf285cdbb9a56902"
+    },
+    {
+      "path": "/games/andromedas-edge/art/obelisk-mini-v2.svg",
+      "blob": "6effc94010b6bdb42c12941af268dea12705ee21",
+      "key": "6effc94010b6bdb42c12941af268dea1"
+    },
+    {
+      "path": "/games/andromedas-edge/art/obelisk-relief-v1.svg",
+      "blob": "bca15152d5e91e7368a3792757668bda5e637679",
+      "key": "bca15152d5e91e7368a3792757668bda"
+    },
+    {
+      "path": "/games/andromedas-edge/art/obelisk-source-pbr65-v1-opt.png",
+      "blob": "d4db295d4d80cbf519447a99babd4ccaa2f89c30",
+      "key": "d4db295d4d80cbf519447a99babd4cca"
+    },
+    {
+      "path": "/games/andromedas-edge/art/obelisk-source-pbr65-v1.png",
+      "blob": "335d43a2d26a048a3d0fac217f12b1f1db1c42ad",
+      "key": "335d43a2d26a048a3d0fac217f12b1f1"
+    },
+    {
+      "path": "/games/andromedas-edge/art/observatory-mini-v6.svg",
+      "blob": "373fd89dc46cb3dcde334f6676a324e0517c4b5b",
+      "key": "373fd89dc46cb3dcde334f6676a324e0"
+    },
+    {
+      "path": "/games/andromedas-edge/art/observatory-relief-v1.svg",
+      "blob": "0f3e54f443f7d82c5aefc6b05c4705eb027b6aae",
+      "key": "0f3e54f443f7d82c5aefc6b05c4705eb"
+    },
+    {
+      "path": "/games/andromedas-edge/art/observatory-source-pbr65-v1-opt.png",
+      "blob": "0eb653555c71c0bf37936efa1d15f9ac1e7effbc",
+      "key": "0eb653555c71c0bf37936efa1d15f9ac"
+    },
+    {
+      "path": "/games/andromedas-edge/art/observatory-source-pbr65-v1.png",
+      "blob": "40ff3be6c9b190a8aa34ede926b46e207a224e1f",
+      "key": "40ff3be6c9b190a8aa34ede926b46e20"
+    },
+    {
+      "path": "/games/andromedas-edge/art/perilon-rifler-source-pbr65-v1-opt.png",
+      "blob": "75b2d579d66ebf2ebaa75fa163398880f2ef9a0a",
+      "key": "75b2d579d66ebf2ebaa75fa163398880"
+    },
+    {
+      "path": "/games/andromedas-edge/art/perilon-rifler-source-pbr65-v1.png",
+      "blob": "d458d13c66181197f5c112d79c490b384796f04d",
+      "key": "d458d13c66181197f5c112d79c490b38"
+    },
+    {
+      "path": "/games/andromedas-edge/art/physical-scale.mjs",
+      "blob": "ff5a25ae065419d4decc412833bf515b1a1b8cae",
+      "key": "ff5a25ae065419d4decc412833bf515b"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/ancient-brain.svg",
+      "blob": "6cbe90df4ca220b47a9d7db8938672e2dae63e1e",
+      "key": "6cbe90df4ca220b47a9d7db8938672e2"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/chupa-vampra.svg",
+      "blob": "d6caa4a613b4e03c801eb4238a108eb4ca515998",
+      "key": "d6caa4a613b4e03c801eb4238a108eb4"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/galactic-kraken.svg",
+      "blob": "d536676df9d7787b94d55de0225d19e2945f0198",
+      "key": "d536676df9d7787b94d55de0225d19e2"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/hive.svg",
+      "blob": "c56d9c49512dead276766371304ec3ad0fc48bb1",
+      "key": "c56d9c49512dead276766371304ec3ad"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/hornet.svg",
+      "blob": "552ef256344d8c75dcd3d9fbd3e699eda6acdc48",
+      "key": "552ef256344d8c75dcd3d9fbd3e699ed"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/ice-pirates.svg",
+      "blob": "9c577a432bb82019d5feaf03e5054df24408f5b8",
+      "key": "9c577a432bb82019d5feaf03e5054df2"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/ion-storm.svg",
+      "blob": "ca5626f3e5dbbde1b4e1bb8f3d2868155f61fb0b",
+      "key": "ca5626f3e5dbbde1b4e1bb8f3d286815"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/korrugan-smugglers.svg",
+      "blob": "8afcc6344c1d5951ff05b8db102ca7fac3ebcea0",
+      "key": "8afcc6344c1d5951ff05b8db102ca7fa"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/mortality-sphere.svg",
+      "blob": "4756aea8f62517ee35763a000ae518ef12258e2f",
+      "key": "4756aea8f62517ee35763a000ae518ef"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/perilon-rifler.svg",
+      "blob": "8b7badc817a338cbe94a8da70a6430021a34fd22",
+      "key": "8b7badc817a338cbe94a8da70a643002"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/saucerian-abductor-v16-approved.svg",
+      "blob": "ef9c71ab1117bcb9c1a2e8c086e80327690a6ddd",
+      "key": "ef9c71ab1117bcb9c1a2e8c086e80327"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/slasher.svg",
+      "blob": "df1f4ea429400c791b98b3f75c54de7357bb539d",
+      "key": "df1f4ea429400c791b98b3f75c54de73"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/void-drake.svg",
+      "blob": "8904c8450ee7ee9fd0aaa3f3798019ac3a83df74",
+      "key": "8904c8450ee7ee9fd0aaa3f3798019ac"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-batch-20261205/vorticon-striker.svg",
+      "blob": "429c2a0b3d91dc6cd18882d2abe5e33739a4860f",
+      "key": "429c2a0b3d91dc6cd18882d2abe5e337"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-saucer-v17-stand.svg",
+      "blob": "979d1ac25d1cafbdc2d9535e0b5d860bca8a35dc",
+      "key": "979d1ac25d1cafbdc2d9535e0b5d860b"
+    },
+    {
+      "path": "/games/andromedas-edge/art/raider-saucer-v17.svg",
+      "blob": "cb469905363e2e37f41274cdf354cd080316f15b",
+      "key": "cb469905363e2e37f41274cdf354cd08"
+    },
+    {
+      "path": "/games/andromedas-edge/art/region-layout.mjs",
+      "blob": "6de0a90d9163b8d0213bfeb029aa497405fafc78",
+      "key": "6de0a90d9163b8d0213bfeb029aa4974"
+    },
+    {
+      "path": "/games/andromedas-edge/art/region-masters-ko.svg",
+      "blob": "dbd68380ef106689a4b6ea99c7abfc478b9b5455",
+      "key": "dbd68380ef106689a4b6ea99c7abfc47"
+    },
+    {
+      "path": "/games/andromedas-edge/art/resource-bake-atlas.mjs",
+      "blob": "9c58fe735d7d51f9513963b72fb353f1968d64e4",
+      "key": "9c58fe735d7d51f9513963b72fb353f1"
+    },
+    {
+      "path": "/games/andromedas-edge/art/resource-bake-v4.png",
+      "blob": "ad11beaa504e11657f581bc95b11a52cccd07acd",
+      "key": "ad11beaa504e11657f581bc95b11a52c"
+    },
+    {
+      "path": "/games/andromedas-edge/art/resource-bake-v5.png",
+      "blob": "0ee1f6bdae511e5d8462c8d14f8e5a60c0429653",
+      "key": "0ee1f6bdae511e5d8462c8d14f8e5a60"
+    },
+    {
+      "path": "/games/andromedas-edge/art/resource-bake-v7.png",
+      "blob": "3accace5464b31ab5f786e8f6072523a5b453e14",
+      "key": "3accace5464b31ab5f786e8f6072523a"
+    },
+    {
+      "path": "/games/andromedas-edge/art/resource-deluxe-v9.png",
+      "blob": "cb8d2c27bd2748e561de13567650c50ec4d47960",
+      "key": "cb8d2c27bd2748e561de13567650c50e"
+    },
+    {
+      "path": "/games/andromedas-edge/art/resource-masters.svg",
+      "blob": "aec65c259f1d9d13f60307db830fae44584cd1d4",
+      "key": "aec65c259f1d9d13f60307db830fae44"
+    },
+    {
+      "path": "/games/andromedas-edge/art/resource-relief-builder.mjs",
+      "blob": "bb38396204efe17553ca0dbd8d8c7eab1acf7c72",
+      "key": "bb38396204efe17553ca0dbd8d8c7eab"
+    },
+    {
+      "path": "/games/andromedas-edge/art/resource-relief-v2.svg",
+      "blob": "646f8e93d4addb7406531e81eba08de64254872e",
+      "key": "646f8e93d4addb7406531e81eba08de6"
+    },
+    {
+      "path": "/games/andromedas-edge/art/reward-token-catalog.mjs",
+      "blob": "cab0eaf90a13d99baa1dd82c87f2da401b246574",
+      "key": "cab0eaf90a13d99baa1dd82c87f2da40"
+    },
+    {
+      "path": "/games/andromedas-edge/art/reward-token-faces.svg",
+      "blob": "f37b6db8607f72f9edf15b3e377e892109aca036",
+      "key": "f37b6db8607f72f9edf15b3e377e8921"
+    },
+    {
+      "path": "/games/andromedas-edge/art/saucerian-source-pbr65-v1-opt.png",
+      "blob": "57cbf8f26b56a5958eaf8f671c6ac3ded7c801e6",
+      "key": "57cbf8f26b56a5958eaf8f671c6ac3de"
+    },
+    {
+      "path": "/games/andromedas-edge/art/saucerian-source-pbr65-v1.png",
+      "blob": "de12231be44c787e0f24a19106e7506e7a7bdf36",
+      "key": "de12231be44c787e0f24a19106e7506e"
+    },
+    {
+      "path": "/games/andromedas-edge/art/scrapyard-board.svg",
+      "blob": "bff4bd2f8d52366617aa2665a4dcf1d6db5c418d",
+      "key": "bff4bd2f8d52366617aa2665a4dcf1d6"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ship-bake-atlas-v1.png",
+      "blob": "776772945326064983658c7f9ae46ee287109aae",
+      "key": "776772945326064983658c7f9ae46ee2"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ship-bake-atlas.mjs",
+      "blob": "dfdd5e3b7d2f3966666f714a73952289473ad73e",
+      "key": "dfdd5e3b7d2f3966666f714a73952289"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ship-hull-builder.mjs",
+      "blob": "05f7579a3aaf0cccb26fae8000508d89eb0a803a",
+      "key": "05f7579a3aaf0cccb26fae8000508d89"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ship-hulls-v1.svg",
+      "blob": "2dbc064c915dbe71661c625dae24d9b3afde0ce5",
+      "key": "2dbc064c915dbe71661c625dae24d9b3"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ship-masters.svg",
+      "blob": "b2065bf52980355aa22b764c4ff13ce7f89eca02",
+      "key": "b2065bf52980355aa22b764c4ff13ce7"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ship-relief-builder.mjs",
+      "blob": "553e14eea9f57981bdc16f34cd7ba3a6efac0e6a",
+      "key": "553e14eea9f57981bdc16f34cd7ba3a6"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ship-relief-v2.svg",
+      "blob": "b5cc5eb074a55bed737be87fc92329fa687cff3a",
+      "key": "b5cc5eb074a55bed737be87fc92329fa"
+    },
+    {
+      "path": "/games/andromedas-edge/art/slasher-source-pbr65-v1-opt.png",
+      "blob": "890951547f253e1f12c74be0fdf46bfe735c9644",
+      "key": "890951547f253e1f12c74be0fdf46bfe"
+    },
+    {
+      "path": "/games/andromedas-edge/art/slasher-source-pbr65-v1.png",
+      "blob": "e11d2cdca3edf3bf6b6575b6023140e51c0cd28f",
+      "key": "e11d2cdca3edf3bf6b6575b6023140e5"
+    },
+    {
+      "path": "/games/andromedas-edge/art/spaceport-mini-v2.svg",
+      "blob": "880e4559b0f4c431552b8dd6094f2ecb134eda84",
+      "key": "880e4559b0f4c431552b8dd6094f2ecb"
+    },
+    {
+      "path": "/games/andromedas-edge/art/spaceport-relief-v1.svg",
+      "blob": "9afda845907d860293ba61c542a3405e0bf4804d",
+      "key": "9afda845907d860293ba61c542a3405e"
+    },
+    {
+      "path": "/games/andromedas-edge/art/spaceport-source-pbr65-v1-opt.png",
+      "blob": "11279e16f2ee9a514a91abebe3994b01adbc0f95",
+      "key": "11279e16f2ee9a514a91abebe3994b01"
+    },
+    {
+      "path": "/games/andromedas-edge/art/spaceport-source-pbr65-v1.png",
+      "blob": "adef971fe8cafc78c6124556416f703c3fe52ddc",
+      "key": "adef971fe8cafc78c6124556416f703c"
+    },
+    {
+      "path": "/games/andromedas-edge/art/stack-pad.svg",
+      "blob": "e3813c9c012047175978ca9ca2df92a8c88b5e99",
+      "key": "e3813c9c012047175978ca9ca2df92a8"
+    },
+    {
+      "path": "/games/andromedas-edge/art/station-purple.svg",
+      "blob": "bff63e9c9817e818ad412aa28120687ea8ab64a2",
+      "key": "bff63e9c9817e818ad412aa28120687e"
+    },
+    {
+      "path": "/games/andromedas-edge/art/track-marker-blue.svg",
+      "blob": "9eac93365784ae062c0694945eca04c85988e167",
+      "key": "9eac93365784ae062c0694945eca04c8"
+    },
+    {
+      "path": "/games/andromedas-edge/art/track-marker-catalog.mjs",
+      "blob": "9e0494af3005ed53fc122daee421e71051de8563",
+      "key": "9e0494af3005ed53fc122daee421e710"
+    },
+    {
+      "path": "/games/andromedas-edge/art/track-marker-green.svg",
+      "blob": "56e3a7133255536c1110d2043589edab402670eb",
+      "key": "56e3a7133255536c1110d2043589edab"
+    },
+    {
+      "path": "/games/andromedas-edge/art/track-marker-purple.svg",
+      "blob": "fcc21bbd7890e4543b47b1c36cbd0dc455bd593f",
+      "key": "fcc21bbd7890e4543b47b1c36cbd0dc4"
+    },
+    {
+      "path": "/games/andromedas-edge/art/track-marker-yellow.svg",
+      "blob": "ce0bfab6433df65e603d47c8a8cb70c078d6dcca",
+      "key": "ce0bfab6433df65e603d47c8a8cb70c0"
+    },
+    {
+      "path": "/games/andromedas-edge/art/trade-hub-v3.svg",
+      "blob": "692b3312b51bc3a52713204364dcd40f72f50d2e",
+      "key": "692b3312b51bc3a52713204364dcd40f"
+    },
+    {
+      "path": "/games/andromedas-edge/art/void-drake-source-pbr65-hi-candidate.png",
+      "blob": "18ef45ff5a0b4c6809c8d5b69447b361aac244a6",
+      "key": "18ef45ff5a0b4c6809c8d5b69447b361"
+    },
+    {
+      "path": "/games/andromedas-edge/art/void-drake-source-pbr65-v1-opt.png",
+      "blob": "022d44546d3d0b2b903e4afed125cb4bc38051d1",
+      "key": "022d44546d3d0b2b903e4afed125cb4b"
+    },
+    {
+      "path": "/games/andromedas-edge/art/void-drake-source-pbr65-v1.png",
+      "blob": "a58a5a156bd8b036caeb83076228a5b5892316e4",
+      "key": "a58a5a156bd8b036caeb83076228a5b5"
+    },
+    {
+      "path": "/games/andromedas-edge/art/vorticon-striker-source-pbr65-v1-opt.png",
+      "blob": "72590fccb9c0eaf959872fd1b575ffb5d6f85ab5",
+      "key": "72590fccb9c0eaf959872fd1b575ffb5"
+    },
+    {
+      "path": "/games/andromedas-edge/art/vorticon-striker-source-pbr65-v1.png",
+      "blob": "8848dbdf7964eafff08da00dfe1df7722a7f39e4",
+      "key": "8848dbdf7964eafff08da00dfe1df772"
+    },
+    {
+      "path": "/games/andromedas-edge/battle-outcome.mjs",
+      "blob": "378949e0bd4521f909cac7c0906e7462eece60d8",
+      "key": "378949e0bd4521f909cac7c0906e7462"
+    },
+    {
+      "path": "/games/andromedas-edge/battle-phases.mjs",
+      "blob": "c007896b98bf20eed31a4c14d1bb4c10dd147fde",
+      "key": "c007896b98bf20eed31a4c14d1bb4c10"
+    },
+    {
+      "path": "/games/andromedas-edge/battle-roll.mjs",
+      "blob": "07a1228415f3dbbdbf4100f9326963456d71640c",
+      "key": "07a1228415f3dbbdbf4100f932696345"
+    },
+    {
+      "path": "/games/andromedas-edge/board-world.mjs",
+      "blob": "d493f21892ce9a27fbfd01bfd5b5e9bca1062c4e",
+      "key": "d493f21892ce9a27fbfd01bfd5b5e9bc"
+    },
+    {
+      "path": "/games/andromedas-edge/component-reference.mjs",
+      "blob": "c1509479cb27968d968c7a40defc3c6997d12b42",
+      "key": "c1509479cb27968d968c7a40defc3c69"
+    },
+    {
+      "path": "/games/andromedas-edge/dawn-reference.mjs",
+      "blob": "bc0cbcfce18673deec1bcbc4cfcd1124c179b269",
+      "key": "bc0cbcfce18673deec1bcbc4cfcd1124"
+    },
+    {
+      "path": "/games/andromedas-edge/development-construction-practice.mjs",
+      "blob": "bb61b77ff89d52e0b99e0456a42e4fa3d40aefba",
+      "key": "bb61b77ff89d52e0b99e0456a42e4fa3"
+    },
+    {
+      "path": "/games/andromedas-edge/dice-tray-presentation.mjs",
+      "blob": "6206c706d980639525f7a760a0a3e3e02f37b438",
+      "key": "6206c706d980639525f7a760a0a3e3e0"
+    },
+    {
+      "path": "/games/andromedas-edge/end-game-reference.mjs",
+      "blob": "13509556f2d202b2a373010337ccda87367af18b",
+      "key": "13509556f2d202b2a373010337ccda87"
+    },
+    {
+      "path": "/games/andromedas-edge/energy-tray.mjs",
+      "blob": "c82ca5c87adaac22ae3cac2cb811ed785862c4cd",
+      "key": "c82ca5c87adaac22ae3cac2cb811ed78"
+    },
+    {
+      "path": "/games/andromedas-edge/event-catalog.mjs",
+      "blob": "d6b8fc1db0ebb64212387ad3ba5ccd9fa0f39714",
+      "key": "d6b8fc1db0ebb64212387ad3ba5ccd9f"
+    },
+    {
+      "path": "/games/andromedas-edge/example-stacks.mjs",
+      "blob": "0bd2934ffa0cc1ac36e8dba471b584ec51a5baca",
+      "key": "0bd2934ffa0cc1ac36e8dba471b584ec"
+    },
+    {
+      "path": "/games/andromedas-edge/flow-reference.mjs",
+      "blob": "51d55f084341aa6645db7f9d7e55338c029e6c00",
+      "key": "51d55f084341aa6645db7f9d7e55338c"
+    },
+    {
+      "path": "/games/andromedas-edge/free-action-reference.mjs",
+      "blob": "86ffffd9a5a7970151dc40979a003c1ee215b37e",
+      "key": "86ffffd9a5a7970151dc40979a003c1e"
+    },
+    {
+      "path": "/games/andromedas-edge/free-bonus-practice.mjs",
+      "blob": "be361cfea2059d64c210f8738f123e1692511cc1",
+      "key": "be361cfea2059d64c210f8738f123e16"
+    },
+    {
+      "path": "/games/andromedas-edge/free-development-practice.mjs",
+      "blob": "30424564871b83fbae99af06e424fc30a0523a3d",
+      "key": "30424564871b83fbae99af06e424fc30"
+    },
+    {
+      "path": "/games/andromedas-edge/free-discard-reward-practice.mjs",
+      "blob": "20bdd60f2c3d9599b43422907e466867c2b662ae",
+      "key": "20bdd60f2c3d9599b43422907e466867"
+    },
+    {
+      "path": "/games/andromedas-edge/free-slot-leader-reference.mjs",
+      "blob": "6471a3fd868de8c5944cfe2a53bc8e80cc853b5b",
+      "key": "6471a3fd868de8c5944cfe2a53bc8e80"
+    },
+    {
+      "path": "/games/andromedas-edge/free-tactics-faction-reference.mjs",
+      "blob": "2cca07cb22130d7536d199d65eedabf986dfdbb2",
+      "key": "2cca07cb22130d7536d199d65eedabf9"
+    },
+    {
+      "path": "/games/andromedas-edge/launch-practice.mjs",
+      "blob": "4e71e63f7d707d11a37603b8c4b0a6a2a0272172",
+      "key": "4e71e63f7d707d11a37603b8c4b0a6a2"
+    },
+    {
+      "path": "/games/andromedas-edge/launch-range.mjs",
+      "blob": "be94a5a79b62eef13cd054f7f946e1593d2ec18d",
+      "key": "be94a5a79b62eef13cd054f7f946e159"
+    },
+    {
+      "path": "/games/andromedas-edge/moon-state.mjs",
+      "blob": "798b1b30c23ce833e634b3b42887e610155c431b",
+      "key": "798b1b30c23ce833e634b3b42887e610"
+    },
+    {
+      "path": "/games/andromedas-edge/pbr65-assets.mjs",
+      "blob": "85017a3b3b4b85fff15a60b1663a4cb3967b5908",
+      "key": "85017a3b3b4b85fff15a60b1663a4cb3"
+    },
+    {
+      "path": "/games/andromedas-edge/physical-art.mjs",
+      "blob": "fd289b42f4dee7d582814b59eef29dc028e0d6e7",
+      "key": "fd289b42f4dee7d582814b59eef29dc0"
+    },
+    {
+      "path": "/games/andromedas-edge/physical-table.mjs",
+      "blob": "d1f0845cb5e6eaa6c1e3247cd5d20968eb631cdb",
+      "key": "d1f0845cb5e6eaa6c1e3247cd5d20968"
+    },
+    {
+      "path": "/games/andromedas-edge/printed-reference.mjs",
+      "blob": "d84e8e8a8afaa79ce7b9546437c4df693fdfb45e",
+      "key": "d84e8e8a8afaa79ce7b9546437c4df69"
+    },
+    {
+      "path": "/games/andromedas-edge/public-reference-index.mjs",
+      "blob": "c48cb116c5b39eca4bb4a59813b7294016ea6248",
+      "key": "c48cb116c5b39eca4bb4a59813b72940"
+    },
+    {
+      "path": "/games/andromedas-edge/raider-catalog.mjs",
+      "blob": "30fe632e97082ea80a3adf5e02a85fa0e857a9fe",
+      "key": "30fe632e97082ea80a3adf5e02a85fa0"
+    },
+    {
+      "path": "/games/andromedas-edge/raider-strike.mjs",
+      "blob": "0981f4b7b51b65f9d63cbbfacf31add7e7fea6e9",
+      "key": "0981f4b7b51b65f9d63cbbfacf31add7"
+    },
+    {
+      "path": "/games/andromedas-edge/reactor-practice.mjs",
+      "blob": "12d382f09db1868afad3a0ac5022a647957162c4",
+      "key": "12d382f09db1868afad3a0ac5022a647"
+    },
+    {
+      "path": "/games/andromedas-edge/recall-blocked-practice.mjs",
+      "blob": "145fae3d9e5d11bfb95cf9cb41088c2a6f36f2e8",
+      "key": "145fae3d9e5d11bfb95cf9cb41088c2a"
+    },
+    {
+      "path": "/games/andromedas-edge/recall-core-practice.mjs",
+      "blob": "fa7f3a81182b42574ce76ccc79b8374db09cd0a1",
+      "key": "fa7f3a81182b42574ce76ccc79b8374d"
+    },
+    {
+      "path": "/games/andromedas-edge/recall-extra-practice.mjs",
+      "blob": "3e56a39ad402ea7f4ff0d86a115402a2aa074986",
+      "key": "3e56a39ad402ea7f4ff0d86a115402a2"
+    },
+    {
+      "path": "/games/andromedas-edge/recall-reference.mjs",
+      "blob": "1be7e227dafbb0919b11b94bbc6f36e8f2fcb3da",
+      "key": "1be7e227dafbb0919b11b94bbc6f36e8"
+    },
+    {
+      "path": "/games/andromedas-edge/recall-return-practice.mjs",
+      "blob": "da394916e5535d82713ed87cf776429fdb0b0bef",
+      "key": "da394916e5535d82713ed87cf776429f"
+    },
+    {
+      "path": "/games/andromedas-edge/resource-trays.mjs",
+      "blob": "c50b9cf32ca4c1e271b1526a664d49bfbd78912e",
+      "key": "c50b9cf32ca4c1e271b1526a664d49bf"
+    },
+    {
+      "path": "/games/andromedas-edge/setup-map-guide.mjs",
+      "blob": "bb0b743440044f6ed3448f4cd77067ce17a3b380",
+      "key": "bb0b743440044f6ed3448f4cd77067ce"
+    },
+    {
+      "path": "/games/andromedas-edge/setup-progress.mjs",
+      "blob": "b8ada4184ae29aec923987c59d52becc2d9915b8",
+      "key": "b8ada4184ae29aec923987c59d52becc"
+    },
+    {
+      "path": "/games/andromedas-edge/setup-reference.mjs",
+      "blob": "c550b7dfe65fa3704472574e30985b4290cb53d6",
+      "key": "c550b7dfe65fa3704472574e30985b42"
+    },
+    {
+      "path": "/games/andromedas-edge/setup-region-deck.mjs",
+      "blob": "5820ef26dd8607f788c3421f609c5f54a7f4c863",
+      "key": "5820ef26dd8607f788c3421f609c5f54"
+    },
+    {
+      "path": "/games/andromedas-edge/ship-reference.mjs",
+      "blob": "527fedebb4cb3ebf132ddac5a65ec6806d601ef6",
+      "key": "527fedebb4cb3ebf132ddac5a65ec680"
+    },
+    {
+      "path": "/games/andromedas-edge/source-reference-appendix.mjs",
+      "blob": "e01260ea249511a42ae4a08b70369d2adbfcdf8b",
+      "key": "e01260ea249511a42ae4a08b70369d2a"
+    },
+    {
+      "path": "/games/andromedas-edge/source-reference-base.mjs",
+      "blob": "d19304cae4f84cf22b537ce55c559f20a4057ac8",
+      "key": "d19304cae4f84cf22b537ce55c559f20"
+    },
+    {
+      "path": "/games/andromedas-edge/source-reference-extra.mjs",
+      "blob": "059140954c61264f9aaf581e8579e9e51fe6fe75",
+      "key": "059140954c61264f9aaf581e8579e9e5"
+    },
+    {
+      "path": "/games/andromedas-edge/source-reference-icons.mjs",
+      "blob": "cfc42328d8563446e0d7721b672bf1b0e4b4f6f1",
+      "key": "cfc42328d8563446e0d7721b672bf1b0"
+    },
+    {
+      "path": "/games/andromedas-edge/source-reference-loader.mjs",
+      "blob": "f02b45c3947df5074956874677018ab35a8dc7b6",
+      "key": "f02b45c3947df5074956874677018ab3"
+    },
+    {
+      "path": "/games/andromedas-edge/source-reference-meta.mjs",
+      "blob": "c14158d160731af183bdd73e74028135da203d2e",
+      "key": "c14158d160731af183bdd73e74028135"
+    },
+    {
+      "path": "/games/andromedas-edge/surface-detail.mjs",
+      "blob": "63d5d1625834a60dfd4b0605eb46f024360fcdc0",
+      "key": "63d5d1625834a60dfd4b0605eb46f024"
+    },
+    {
+      "path": "/games/andromedas-edge/table-checkpoint.mjs",
+      "blob": "d0cc9da2fd436455fc31d1b638062479824977e5",
+      "key": "d0cc9da2fd436455fc31d1b638062479"
+    },
+    {
+      "path": "/games/andromedas-edge/table-search.mjs",
+      "blob": "e37936464c49459163e30e15e79efde1a3eeb1cc",
+      "key": "e37936464c49459163e30e15e79efde1"
+    },
+    {
+      "path": "/games/andromedas-edge/track-event-practice.mjs",
+      "blob": "5be01a9b2606d3a923d6823e2a3b73d32d2a68e7",
+      "key": "5be01a9b2606d3a923d6823e2a3b73d3"
+    },
+    {
+      "path": "/games/andromedas-edge/world-package.mjs",
+      "blob": "89bddedaf69e90b01afebf3a7157f48344e64a2a",
+      "key": "89bddedaf69e90b01afebf3a7157f483"
+    },
+    {
+      "path": "/index.html",
+      "blob": "2f1ba28b564e9b1c00bb484046c59d828c7f064c",
+      "key": "2f1ba28b564e9b1c00bb484046c59d82"
+    },
+    {
+      "path": "/research-index.html",
+      "blob": "78174673d7446fb3af198217acea89d756fb206d",
+      "key": "78174673d7446fb3af198217acea89d7"
+    },
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "02af2d330d7b7c7ac6770b4e41d8306f43238a67",
+      "key": "02af2d330d7b7c7ac6770b4e41d8306f"
+    },
+    {
+      "path": "/games/andromedas-edge/mobile-fixed-cue.mjs",
+      "blob": "61ec0389c00de81688c049a06e9c07feadc14f49",
+      "key": "61ec0389c00de81688c049a06e9c07fe"
+    },
+    {
+      "path": "/games/andromedas-edge/game-action-ui.mjs",
+      "blob": "8039611ba3b88751654761cdfa1295187080b8f0",
+      "key": "8039611ba3b88751654761cdfa129518"
+    }
+  ],
+  "verification": "320x568 and 390x844 preview: computed alpha .5 for guide, selection, playback and result; white text; catalog alpha .85; same 4992/4608 CSS pixel button areas; moon completed, camera unchanged, 88 assets, zero errors. Production 390x844 main root confirmed .5 alpha, white text, 88 assets, 31 actions. Existing rules source v0946 unchanged.",
+  "limitations": "All other scenes not individually retested; physical phone contrast and installed app refresh not measured; main retains single pinned source proxy. Layout and world assets unchanged."
+}
