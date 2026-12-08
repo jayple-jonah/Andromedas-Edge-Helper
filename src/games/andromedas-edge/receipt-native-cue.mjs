@@ -1,0 +1,58 @@
+/* AE receipt-native presentation. Original receipts, timings and world state are read-only. */
+import {boundedScale,planNearCue,protectedRoute} from './mobile-fixed-cue.mjs';
+const valid=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
+const rect=r=>valid(r)&&Number.isFinite(r.w)&&Number.isFinite(r.h)&&r.w>0&&r.h>0;
+const pad=(r,n)=>({x:r.x-n,y:r.y-n,w:r.w+2*n,h:r.h+2*n});
+const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+const within=(a,b)=>b.x>=a.x&&b.y>=a.y&&b.x+b.w<=a.x+a.w&&b.y+b.h<=a.y+a.h;
+const end=l=>l.delay+l.duration;
+export function receiptSceneFrame(receipt,frame,items=[]){
+ const legs=receipt?.legs??[];if(!legs.length||legs.some(l=>!valid(l.from)||!valid(l.to)||!Number.isFinite(l.delay)||!Number.isFinite(l.duration)||l.duration<0))return null;
+ const byId=new Map(items.map(r=>[r.id,r])),points=[];
+ for(const l of legs){const r=byId.get(l.id),w=Math.max(30,r?.w||0),h=Math.max(30,r?.h||0);for(const p of [l.from,l.to])points.push({x:p.x-w/2,y:p.y-h/2},{x:p.x+w/2,y:p.y+h/2})}
+ // Existing frame functions encode non-moving related modules, targets and
+ // printed results. Include their full extent, but never follow them in play.
+ const times=[0,...legs.flatMap(l=>[l.delay,end(l)]),receipt.end].filter(Number.isFinite).sort((a,b)=>a-b);
+ for(const t of [...times,...times.slice(1).map((t,i)=>(t+times[i])/2)]){const f=frame?.(t);if(rect(f))points.push({x:f.x,y:f.y},{x:f.x+f.w,y:f.y+f.h})}
+ const x=Math.min(...points.map(p=>p.x)),y=Math.min(...points.map(p=>p.y)),right=Math.max(...points.map(p=>p.x)),bottom=Math.max(...points.map(p=>p.y));
+ const mx=Math.max(85,(right-x)*.12),my=Math.max(90,(bottom-y)*.15);return {x:x-mx,y:y-my,w:right-x+mx*2,h:bottom-y+my*2};
+}
+const moduleNames={reactor:'주 반응로',treasury:'재무부',shipwright:'조선공',oxygen:'산소 분출구',architect:'설계자',customs:'세관'};
+const resources={energy:'에너지',ice:'얼음',credit:'크레딧',titanium:'티타늄',nanocarbon:'나노카본'};
+function resource(l){const a=l.from?.asset??l.to?.asset??l.asset??l.id;return Object.keys(resources).find(k=>a===k||a.startsWith('resource-'+k))||null}
+export function receiptActionLabel(kind,r,l,count,arrived){
+ const k=l.kind, res=resource(l),rn=res?resources[res]:'자원',n=count>1?' '+count+'개':'';
+ if(kind==='launch'){if(l.id===r.shipId)return arrived?'발사 완료':'함선 발사';if(l.id.startsWith('raider-'))return arrived?'공습 도착':'약탈자 공습';if(l.caption)return l.caption;return res?rn+n+(arrived?' 획득':' 이동'):'이동 확인'}
+ if(kind==='recall'){if(k==='activate')return moduleNames[l.module]??'모듈 배치';if(k==='energy'||k==='credit'||k==='ice')return (resources[k]??rn)+' '+(arrived?'+':'')+count+'개';if(k==='repair')return arrived?'수리 완료':'과학선 수리';if(k==='ship')return arrived?'설계자 배치':'과학선 배치';if(k==='energy-use')return '세관 에너지 1개';if(k==='pay')return '크레딧 1개 지불';if(l.id===r.energyId)return '사용 에너지 반환';if(l.id==='damage-1')return '방패 피해 제거';return '함선 '+count+'기 '+(arrived?'복귀':'회수')}
+ if(kind==='free-bonus')return rn+' '+count+'개 '+(arrived?'획득':'선택');
+ if(kind==='free-development')return k==='pay'?'자원 '+count+'개 지불':k==='repair'?'함선 '+count+'기 수리':rn+' '+count+'개 획득';
+ if(kind==='free-discard')return rn+' '+count+'개 '+(arrived?'획득':'보상');
+ if(kind==='construction')return k==='mount'?'시설 결합':'자원 '+count+'개 지불';
+ if(kind==='battle-damage')return k==='scrap'?'함선 '+count+'기 폐기':k==='shield'?'방패 피해':k==='raider-return'?'약탈자 복귀':'피해 처리';
+ return '이동 확인';
+}
+function groupKey(kind,r,l){if(kind==='recall'&&l.module)return l.module+'|'+l.kind;if(kind==='launch')return l.id===r.shipId?'ship':l.caption??l.id;if(kind==='recall'&&!l.kind)return l.id===r.energyId?'energy':l.id==='damage-1'?'damage':'ship';return (l.kind??'')+'|'+(resource(l)??'')}
+export function receiptGroups(kind,r){const out=new Map();for(const l of r.legs){const key=[l.delay,end(l),groupKey(kind,r,l)].join('|');if(!out.has(key))out.set(key,{key,delay:l.delay,end:end(l),legs:[]});out.get(key).legs.push(l)}return [...out.values()].sort((a,b)=>a.delay-b.delay)}
+export function receiptCuePhase(groups,t){const active=groups.filter(g=>t>=g.delay&&t<g.end);if(active.length)return {mode:'move',groups:active};const done=groups.filter(g=>g.end<=t),next=groups.filter(g=>g.delay>t);if(done.length){const last=Math.max(...done.map(g=>g.end));if(!next.length||t-last<600)return {mode:'arrival',groups:done.filter(g=>g.end>=last-250)}}if(next.length){const first=next[0].delay;return {mode:'prepare',groups:next.filter(g=>g.delay===first)}}return {mode:'arrival',groups:done}}
+export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()=>[],reduced=()=>false,cameraKey=()=>''}){
+ const groups=receiptGroups(kind,receipt);let cache=null;
+ const project=(view,camera,row,ratio)=>{const b=view.screenBounds(row,camera);return {x:b.x/ratio,y:b.y/ratio,w:b.w/ratio,h:b.h/ratio}};
+ const color=l=>l.module==='reactor'||l.kind==='energy'?'#a7ed9a':l.module==='treasury'||l.kind==='credit'?'#f4d27c':l.kind==='pay'||l.kind==='scrap'||l.kind==='shield'?'#ffd092':'#a4ffe0';
+ function decorate(items,state){if(!cache||reduced()||state.complete)return items;const phase=receiptCuePhase(groups,state.time);if(phase.mode==='move')return items;const selected=new Map(phase.groups.flatMap(g=>g.legs.map(l=>[l.id,{l,g}])));return items.map(row=>{const q=selected.get(row.id);if(!q||row.projection!=='sprite')return row;const cap=cache.scales.get(row.id)??1,t=phase.mode==='prepare'?Math.max(0,Math.min(1,1-(q.g.delay-state.time)/700)):Math.max(0,Math.min(1,(state.time-q.g.end)/700)),pulse=Math.sin(Math.PI*t)**2;return {...row,presentationScale:1+(cap-1)*pulse,presentationGlow:color(q.l)}})}
+ function draw({ctx,view,camera,items,state,canvas,cssRatio=1}){
+  if(state.complete){cache=null;return}const ratio=cssRatio,cr=canvas.getBoundingClientRect(),safe={x:8,y:8,w:cr.width-16,h:cr.height-16},phase=receiptCuePhase(groups,state.time),key=cameraKey()+'|'+phase.mode+'|'+phase.groups.map(g=>g.key).join(',')+'|'+cr.width+'|'+cr.height;
+  const visible=items.filter(r=>r.visible!==false&&r.pickVisibility!=='hidden'&&(r.opacity??1)>0),byId=new Map(visible.map(r=>[r.id,r])),active=new Set(phase.groups.flatMap(g=>g.legs.map(l=>l.id)));
+  const bounds=visible.map(row=>({row,b:project(view,camera,row,ratio)})).filter(o=>rect(o.b)&&hit(safe,o.b));
+  if(cache?.key!==key){const hud=obstacles().filter(Boolean).map(r=>({x:r.left-cr.left,y:r.top-cr.top,w:r.width,h:r.height})).filter(rect),ink=printed().filter(rect).map(r=>({...r,x:r.x-cr.left,y:r.y-cr.top})),other=bounds.filter(o=>!active.has(o.row.id)&&o.row.projection==='sprite').map(o=>o.b),scales=new Map();
+   for(const {row,b} of bounds.filter(o=>active.has(o.row.id)))scales.set(row.id,boundedScale(b,safe,[...hud,...other,...bounds.filter(o=>active.has(o.row.id)&&o.row.id!==row.id).map(o=>o.b)],2.5));
+   cache={key,hud,ink,other,scales,labels:[]};ctx.save();ctx.font='600 14px system-ui,sans-serif';
+   if(phase.mode!=='move')for(const g of phase.groups){const targets=g.legs.map(l=>bounds.find(o=>o.row.id===l.id)).filter(Boolean);if(!targets.length)continue;const guard=targets.map(o=>{const cap=scales.get(o.row.id)??1,b=o.b;return pad({x:b.x-b.w*(cap-1)/2,y:b.y-b.h*(cap-1)/2,w:b.w*cap,h:b.h*cap},3)});const text=receiptActionLabel(kind,receipt,g.legs[0],g.legs.length,phase.mode==='arrival');const lines=[text],words=text.split(' ');const sizes=[lines,...(words.length>1?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')].filter(Boolean).length>1?[[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]]:[]:[])].map(lines=>({lines,w:Math.ceil(Math.max(...lines.map(t=>ctx.measureText(t).width)))+14,h:lines.length*20+10}));
+    const target=guard[0];const p=planNearCue({safe,target,sizes,obstacles:[...hud,...ink,...other,...guard,...bounds.filter(o=>active.has(o.row.id)&&!targets.includes(o)).map(o=>o.b),...cache.labels]});if(p)cache.labels.push({...p,color:color(g.legs[0])});
+   }ctx.restore();
+  }
+  ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);for(const g of phase.groups)for(const l of g.legs){const o=bounds.find(o=>o.row.id===l.id);if(!o||!within(safe,o.b))continue;const b=o.b;ctx.strokeStyle=color(l);ctx.lineWidth=1.5;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,Math.max(6,b.w/2+3),Math.max(5,b.h/2+3),0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}
+  for(const p of cache.labels){if(p.link){ctx.beginPath();ctx.strokeStyle=p.color;ctx.lineWidth=1;ctx.moveTo(p.link.start.x,p.link.start.y);ctx.lineTo(p.link.end.x,p.link.end.y);ctx.stroke()}ctx.beginPath();ctx.roundRect(p.x,p.y,p.w,p.h,6);ctx.fillStyle='rgba(7,9,10,.50)';ctx.strokeStyle=p.color;ctx.lineWidth=1;ctx.fill();ctx.stroke();ctx.font='600 14px system-ui,sans-serif';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=2.5;for(const [i,t] of p.lines.entries()){ctx.strokeText(t,p.x+7,p.y+15+i*20);ctx.fillText(t,p.x+7,p.y+15+i*20)}}
+  ctx.restore();canvas.dataset.nativeReceiptPhase=phase.mode;canvas.dataset.nativeReceiptLabels=cache.labels.map(p=>p.lines.join(' ')).join('|');
+ }
+ return {decorate,draw,clear(){cache=null}};
+}
