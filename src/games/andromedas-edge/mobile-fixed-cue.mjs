@@ -103,7 +103,7 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
    const sizes=[{w:Math.ceil(Math.max(...full.map(t=>ctx.measureText(t).width))+inset),h:full.length*lineH+10,variant:'full'}];
    if(full.length>1)sizes.push({w:Math.ceil(ctx.measureText(label).width+inset),h:lineH+10,variant:'short'});
    const labelKey=f.phase+'|'+full.join('|');if(c.labelPlanKey!==labelKey||(placement&&overlap(placement,pad(current,6)))){placement=label?chooseCuePanel({safe:c.safe,target,sizes,obstacles:blocked,previous:compactLabels?null:placement}):null;if(compactLabels&&placement&&sizes.length>1){const gap=p=>Math.hypot(Math.max(target.x-p.x-p.w,p.x-target.x-target.w,0),Math.max(target.y-p.y-p.h,p.y-target.y-target.h,0));const short=chooseCuePanel({safe:c.safe,target,sizes:[sizes[1]],obstacles:blocked});if(short&&gap(placement)>gap(short)+24)placement=short}c.labelPlanKey=labelKey}
-   if(inside&&f.phase==='beam'&&!reduced())paintBeam(origin,{x:point.x+rect.left,y:point.y+rect.top},f.beamProgress,rect);
+   if(inside&&f.phase==='beam'&&!reduced()){const from=compactLabels&&placement?.link?{x:placement.link.end.x+rect.left,y:placement.link.end.y+rect.top}:origin;if(from)paintBeam(from,{x:point.x+rect.left,y:point.y+rect.top},f.beamProgress,rect)}
    else if(inside&&f.phase==='result'&&placement&&!reduced()&&state.time<moveEnd+fixedCueTiming.arrival+650){
     const t=(state.time-moveEnd-fixedCueTiming.arrival)/650;paintBeam({x:dest.x+rect.left,y:dest.y+rect.top},{x:placement.x+placement.w/2+rect.left,y:placement.y+placement.h/2+rect.top},t,rect,1-t*.45);
    }else clearBeam();
