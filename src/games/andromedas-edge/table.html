@@ -186,8 +186,8 @@ try{
   const obstacles=[rect(document.querySelector('.tools')),rect($('book-toggle')),rect(hand.classList.contains('open')?hand:$('hand-toggle'))];
   const bounds=ids.map(anchorBounds).filter(Boolean);
   const target=bounds.length?{x:Math.min(...bounds.map(r=>r.x)),y:Math.min(...bounds.map(r=>r.y)),w:Math.max(...bounds.map(r=>r.x+r.w))-Math.min(...bounds.map(r=>r.x)),h:Math.max(...bounds.map(r=>r.y+r.h))-Math.min(...bounds.map(r=>r.y))}:{x:p.x-5,y:p.y-5,w:10,h:10};
-  context.classList.remove('edge-fallback');context.style.maxWidth=safe.w+'px';context.style.maxHeight=Math.max(56,Math.min(safe.h,H*.46,300))+'px';
-  const plan=()=>chooseCuePanel({safe,target,sizes:[{w:context.offsetWidth,h:context.offsetHeight}],obstacles:[...obstacles,{x:p.x-7,y:p.y-7,w:14,h:14}],previous:previousPlacement});
+  context.classList.remove('edge-fallback');context.style.maxWidth=safe.w+'px';context.style.maxHeight=Math.max(56,Math.min(safe.h,H*.29,208))+'px';
+  const relatedSurfaces=[projectAreaRect(areas.station),projectAreaRect(areas.board)].filter(validRect).filter(a=>p.x>=a.x&&p.x<=a.x+a.w&&p.y>=a.y&&p.y<=a.y+a.h),plan=()=>{const args={safe,target,sizes:[{w:context.offsetWidth,h:context.offsetHeight}],obstacles:[...obstacles,{x:p.x-7,y:p.y-7,w:14,h:14}],previous:previousPlacement};return chooseCuePanel({...args,obstacles:[...args.obstacles,...relatedSurfaces]})||chooseCuePanel(args)};
   let placed=plan();
   if(!placed&&!lens.hidden){lens.hidden=true;placed=plan()}
   // A very large target can occupy the usable viewport. Do not promise an impossible non-overlap.
@@ -1192,7 +1192,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   if(!heights.length)heights.push(Math.min(max,Math.max(44,originalHeight)));
   const sizes=[...new Set(heights)].map(h=>({w:width,h,variant:'near'})),hud=localHUD(el),prior=el.dataset.relatedPosition==='safe'?screenRect(el):null;
   let chosen=null,best=Infinity;
-  for(const size of sizes){const candidate=chooseCuePanel({safe,target,sizes:[size],obstacles:[...hud,...obstacles,...soft],previous:prior})||chooseCuePanel({safe,target,sizes:[size],obstacles:[...hud,...obstacles],previous:prior});if(!candidate)continue;const cx=target.x+target.w/2,cy=target.y+target.h/2,d=Math.hypot(Math.max(candidate.x-cx,0,cx-candidate.x-candidate.w),Math.max(candidate.y-cy,0,cy-candidate.y-candidate.h))+(sizes[0].h-size.h)*.30;if(d<best){best=d;chosen=candidate}}
+  for(const extras of [soft,[]]){for(const size of sizes){const candidate=chooseCuePanel({safe,target,sizes:[size],obstacles:[...hud,...obstacles,...extras],previous:prior});if(!candidate)continue;const cx=target.x+target.w/2,cy=target.y+target.h/2,d=Math.hypot(Math.max(candidate.x-cx,0,cx-candidate.x-candidate.w),Math.max(candidate.y-cy,0,cy-candidate.y-candidate.h))+(sizes[0].h-size.h)*.18;if(d<best){best=d;chosen=candidate}}if(chosen)break}
   // If all protected regions fill the screen, keep a compact, explicitly marked
   // reference window near the target; never silently put a large window in a corner.
   let limited=false;
@@ -1206,7 +1206,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  const urgent=/실패|오류|가려|조절|불가|부족|다시 시도|확인하세요/.test(text);status.dataset.urgent=String(urgent);
  const next=parent??document.querySelector('main');if(next&&status.parentElement!==next)next.append(status);status.dataset.localStatus=String(!!parent);
  };
- function scheduleRelatedPanels(){if(relatedRAF)return;relatedRAF=requestAnimationFrame(()=>{relatedRAF=0;if(!ui)return;localStatusSync();const line=$('related-window-link');line.setAttribute('hidden','');
+ function scheduleRelatedPanels(){if(relatedRAF)return;relatedRAF=requestAnimationFrame(()=>{relatedRAF=0;if(!ui)return;localStatusSync();const line=$('related-window-link');if(!flowPanel.classList.contains('mobile-cue-playing'))line.setAttribute('hidden','');
   if(!flowPanel.hidden){if(!flowPanel.classList.contains('mobile-cue-playing')){const g=localTarget();positionRelatedPanel(flowPanel,g.target,{obstacles:g.obstacles,soft:g.soft,link:true})}}
   if(!setupPanel.hidden){const rs=(setupFocus??[]).map(projectAreaRect).filter(validRect),target=rectUnion(rs)??screenRect($('book-toggle'));positionRelatedPanel(setupPanel,target,{link:true,limit:300})}
   const raider=$('raider-card-panel');if(!raider.hidden&&raiderAnchor){const target=anchorBounds(raiderAnchor);positionRelatedPanel(raider,target,{link:true,limit:300})}else if(raider.hidden){raiderAnchor=null;clearRelatedPanel(raider)}
@@ -1221,13 +1221,13 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   const hud=moonCueHUD().map(r=>({x:r.left-rect.left,y:r.top-rect.top,w:r.width,h:r.height})),r=flowPanel.getBoundingClientRect(),previous={x:r.left-rect.left,y:r.top-rect.top};
   const board=projectAreaRect(areas.board),p=chooseCuePanel({safe,target:route,sizes:[{w:r.width,h:r.height,variant:'controls'}],obstacles:[...hud,...near,...(board?[board]:[])]})||chooseCuePanel({safe,target:route,sizes:[{w:r.width,h:r.height,variant:'controls'}],obstacles:[...hud,...near],previous});
   s.cueBlocked=!p;if(!p){resetMoonControls();return false}
-  flowPanel.style.left=p.x+'px';flowPanel.style.top=p.y+'px';flowPanel.style.right='auto';flowPanel.dataset.relatedPosition='safe';return true;
+  flowPanel.style.left=p.x+'px';flowPanel.style.top=p.y+'px';flowPanel.style.right='auto';flowPanel.dataset.relatedPosition='safe';const svg=$('related-window-link'),line=svg.firstElementChild;svg.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);for(const [k,v] of Object.entries({x1:p.link.start.x,y1:p.link.start.y,x2:p.link.end.x,y2:p.link.end.y}))line.setAttribute(k,String(v));svg.removeAttribute('hidden');return true;
  }
  function toggleMoonPlayback(s){if(ui.presentationState()?.playing)ui.pausePresentation();else if(s.cueBlocked)say('시연 경로와 조작 버튼이 함께 보이도록 직접 화면을 조절하세요.');else ui.playPresentation()}
  function playFixedMoon(s,receipt,origin){
   const legs=fixedCueLegs(receipt.legs),leg=legs[0],moveEnd=Math.max(...legs.map(l=>l.delay+l.duration));
   if(!moonSceneVisible(leg.from,leg.to)){s.stage='view-needed';say('출발지와 도착지가 함께 보이도록 직접 화면을 조절한 뒤 재생하세요.');return false}
-  const cue=createMobileFixedCue({origin,leg,moveEnd,departureLabel:'획득한 위성 · 장착 준비',moveLabel:'위성 이동',arrivalLabel:'전술 작전 · 장착 완료',relatedLabel:'패배 시 카드 1장 또는 위성 보상',obstacles:()=>[...moonCueHUD(),flowPanel.getBoundingClientRect()],cameraKey:()=>{const p=ui.getCameraPose();return [p.x,p.y,p.zoomCss].join(',')},reduced:()=>matchMedia('(prefers-reduced-motion: reduce)').matches,placeControls:g=>positionMoonControls(s,g),onBlocked:()=>{s.cueBlocked=true;queueMicrotask(()=>{if(launchSession===s&&s.stage==='playing'&&s.cueBlocked){ui.pausePresentation();say('시연 경로 또는 조작 버튼이 가려집니다. 두 위치가 보이도록 직접 화면을 조절하세요.')}})},resetControls:resetMoonControls,protectedSurfaceIds:['station-surface']});
+  const cue=createMobileFixedCue({origin,leg,moveEnd,departureLabel:'획득한 위성 · 장착 준비',moveLabel:'위성 이동',arrivalLabel:'전술 작전 · 장착 완료',relatedLabel:'패배 시 카드 1장 또는 위성 보상',obstacles:()=>[...moonCueHUD(),flowPanel.getBoundingClientRect()],cameraKey:()=>{const p=ui.getCameraPose();return [p.x,p.y,p.zoomCss].join(',')},reduced:()=>matchMedia('(prefers-reduced-motion: reduce)').matches,placeControls:g=>positionMoonControls(s,g),onBlocked:()=>{s.cueBlocked=true;queueMicrotask(()=>{if(launchSession===s&&s.stage==='playing'&&s.cueBlocked){ui.pausePresentation();say('시연 경로 또는 조작 버튼이 가려집니다. 두 위치가 보이도록 직접 화면을 조절하세요.')}})},resetControls:resetMoonControls,protectedSurfaceIds:['station-surface','board-surface']});
   s.cueOrigin=origin;s.cueBlocked=false;s.stage='playing';flowPanel.classList.add('mobile-cue-playing');const fixedPose=ui.getCameraPose(),canvas=$('table');canvas.dataset.fixedCueCameraChanged='false';
   const ok=ui.presentMoves(legs,()=>{if(launchSession===s){s.stage='result';ui.draw();renderFreeReference();say('전술 작전 슬롯 장착 이동 완료 · 보상 미적용')}},{fixedCamera:true,cue,endHold:mobileCueHold,onProgress:clock=>{if(launchSession!==s)return;s.clock=clock;const pose=ui.getCameraPose();if(['x','y','zoomCss'].some(k=>Math.abs(pose[k]-fixedPose[k])>1e-7))canvas.dataset.fixedCueCameraChanged='true';const button=$('moon-cue-pause');if(button&&button.textContent!==(clock.playing?'일시정지':'재생'))button.textContent=clock.playing?'일시정지':'재생';const stage=$('moon-cue-stage'),label=s.cueBlocked?'구도 조절':({beam:'위성 강조',departure:'장착 준비',move:'위성 이동',arrival:'슬롯 강조',result:'장착 결과',done:'완료'})[cue.frame(clock).phase];if(stage&&stage.textContent!==label)stage.textContent=label;}});
   if(!ok){cue.clear();s.stage='view-needed';flowPanel.classList.remove('mobile-cue-playing');say('시연 재생 실패 · 다시 시도하세요.')}return ok;
