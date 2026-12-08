@@ -19,6 +19,13 @@ for(const [kind,r] of cases){r.end=Math.max(...r.legs.map(l=>l.delay+l.duration)
  for(const t of [...new Set([0,...r.legs.flatMap(l=>[l.delay-1,l.delay+1,l.delay+l.duration]),r.end])].sort((a,b)=>a-b)){const items=r.legs.map(l=>{const u=Math.max(0,Math.min(1,(t-l.delay)/l.duration));return {id:l.id,projection:'sprite',w:16,h:16,x:l.from.x+(l.to.x-l.from.x)*u,y:l.from.y+(l.to.y-l.from.y)*u}}),state={time:t,complete:t===r.end};trace.length=0;cue.draw({ctx,view,camera:{},items,state,canvas,cssRatio:ratio});const phase=N.receiptCuePhase(groups,t),d=cue.decorate(items,state);ok(d.every((p,i)=>p.x===items[i].x&&p.y===items[i].y&&p.w===items[i].w&&(p.presentationScale??1)<=2.5),'visual only');ok(phase.mode!=='move'||trace.length===0,'movement labels suppressed');for(let i=0;i<trace.length;i++){const q=trace[i];ok(q.x>=8&&q.y>=8&&q.x+q.w<=w-8&&q.y+q.h<=h-8,'bounds');ok(!ov(q,ink)&&!ov(q,{x:0,y:0,w,h:45}),'HUD/print');ok(!trace.slice(0,i).some(p=>ov(p,q)),'parallel labels');} }cue.clear();}
  ok(JSON.stringify(r)===frozen,'receipt immutable');
 }
+// Actual launch receipt shape: jump cost precedes ship departure; a later energy reward is not a payment.
+const cost={id:'resource-energy-1',from:{asset:'energy'},delay:600,duration:1250},ship={id:'transport-1',delay:2350,duration:1500},gain={...cost,delay:5100},jump={shipId:ship.id,verdict:{energyCost:1},legs:[cost,ship,gain]};
+ok(N.receiptActionLabel('launch',jump,cost,1,false)==='에너지 1개 지불','jump cost departure');
+ok(N.receiptActionLabel('launch',jump,cost,1,true)==='에너지 1개 지불 완료','jump cost arrival');
+ok(N.receiptActionLabel('launch',jump,gain,1,true)==='에너지 1개 획득','post-launch energy reward');
+ok(N.receiptActionLabel('free-development',{}, {...cost,kind:'pay'},2,true)==='에너지 2개 지불 완료','development cost');
+ok(N.receiptActionLabel('construction',{}, {...cost,kind:'mount'},1,true)==='시설 결합 완료','construction arrival');
 ok(labels>0,'labels rendered');ok(N.receiptSceneFrame({legs:[]})===null,'empty receipt');return {checks,labels,scenarios:cases.length,viewports:8};
 };
 console.log(JSON.stringify(run()));
