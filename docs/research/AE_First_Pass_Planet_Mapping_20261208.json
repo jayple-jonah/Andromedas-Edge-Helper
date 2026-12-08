@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-08",
+  "scope": "두 행성 1차 베이크 실제 게임판 매핑",
+  "parent": "a8c304add6efcf71ff1e3e450bbfd8a69832c521",
+  "priorTableBlob": "d1f0845cb5e6eaa6c1e3247cd5d20968eb631cdb",
+  "assetIds": [
+    "planet-supremacy",
+    "planet-commerce"
+  ],
+  "base": [
+    540,
+    420
+  ],
+  "detail": [
+    1080,
+    840
+  ],
+  "budget": "same base decoded sizes; existing detail planner caps at 1024 and retains 8 MiB envelope",
+  "checks": {
+    "sourceReplacement": "pass",
+    "regionIdentity": "unchanged",
+    "pbr65Override": "none in source data",
+    "existingRuntimeBrowser": "not executed",
+    "deploy": "not executed"
+  },
+  "warning": "두 행성 소스 매핑만 반영. 나머지 일괄 생산 자산은 독립 HTML 제작판이며 기존 운영 보드 상태·규칙 변경 없음."
+}
