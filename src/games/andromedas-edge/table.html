@@ -187,7 +187,7 @@ try{
   const bounds=ids.map(anchorBounds).filter(Boolean);
   const target=bounds.length?{x:Math.min(...bounds.map(r=>r.x)),y:Math.min(...bounds.map(r=>r.y)),w:Math.max(...bounds.map(r=>r.x+r.w))-Math.min(...bounds.map(r=>r.x)),h:Math.max(...bounds.map(r=>r.y+r.h))-Math.min(...bounds.map(r=>r.y))}:{x:p.x-5,y:p.y-5,w:10,h:10};
   context.classList.remove('edge-fallback');context.style.maxWidth=safe.w+'px';context.style.maxHeight=Math.max(56,Math.min(safe.h,H*.29,208))+'px';
-  const relatedSurfaces=[projectAreaRect(areas.station),projectAreaRect(areas.board)].filter(validRect).filter(a=>p.x>=a.x&&p.x<=a.x+a.w&&p.y>=a.y&&p.y<=a.y+a.h),plan=()=>{const args={safe,target,sizes:[{w:context.offsetWidth,h:context.offsetHeight}],obstacles:[...obstacles,{x:p.x-7,y:p.y-7,w:14,h:14}],previous:previousPlacement};return chooseCuePanel({...args,obstacles:[...args.obstacles,...relatedSurfaces]})||chooseCuePanel(args)};
+  const relatedSurfaces=[projectAreaRect(areas.station),projectAreaRect(areas.board)].filter(validRect),plan=()=>{const w=context.offsetWidth,h=context.offsetHeight,args={safe,target,sizes:[{w,h}],obstacles:[...obstacles,{x:p.x-7,y:p.y-7,w:14,h:14}],previous:previousPlacement};const sizes=[...new Set([h,Math.min(h,156),Math.min(h,116)])].filter(n=>n>=44).map(h=>({w,h}));const pos=chooseCuePanel({...args,sizes,obstacles:[...args.obstacles,...relatedSurfaces]})||chooseCuePanel({...args,sizes});if(pos)context.style.maxHeight=pos.h+'px';return pos};
   let placed=plan();
   if(!placed&&!lens.hidden){lens.hidden=true;placed=plan()}
   // A very large target can occupy the usable viewport. Do not promise an impossible non-overlap.
@@ -231,6 +231,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   if(!actions.length)return;
   const group=answerNode('div',undefined,'context-action-list');group.append(answerNode('strong','관련 행동'));
   for(const [title,fn] of actions)group.append(flowButton(title,fn));
+  if(host.childNodes.length){const detail=answerNode('details'),summary=answerNode('summary','규칙·세부 설명');detail.append(summary,...Array.from(host.childNodes));host.append(detail);detail.addEventListener('toggle',()=>{if(!context.hidden)reflowSelection()})}
   host.prepend(group);host.hidden=false;
  }
  function directMoonAction(button){
@@ -1193,7 +1194,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   if(!heights.length)heights.push(Math.min(max,Math.max(44,originalHeight)));
   const sizes=[...new Set(heights)].map(h=>({w:width,h,variant:'near'})),hud=localHUD(el),prior=el.dataset.relatedPosition==='safe'?screenRect(el):null;
   const key=JSON.stringify([safe,target,obstacles,soft,hud,sizes].map(v=>Array.isArray(v)?v.map(r=>[r.x,r.y,r.w,r.h].map(n=>Math.round(n??0))):[v.x,v.y,v.w,v.h].map(n=>Math.round(n??0)))),cached=relatedLayoutCache.get(el);
-  if(cached?.key===key&&el.dataset.relatedPosition){if(link&&cached.chosen.link)showRelatedLink(cached.chosen.link);return !cached.limited}
+  if(cached?.key===key&&el.dataset.relatedPosition){if(link&&cached.chosen.link)showRelatedLink(cached.chosen.link);if(cached.limited&&(el===flowPanel||el===reactorGuide)&&ui.presentationState()?.playing)queueMicrotask(()=>{if(ui.presentationState()?.playing&&el.dataset.relatedPosition==='limited')ui.pausePresentation()});return !cached.limited}
   let chosen=null,best=Infinity;
   for(const extras of [soft,[]]){for(const size of sizes){const candidate=chooseCuePanel({safe,target,sizes:[size],obstacles:[...hud,...obstacles,...extras],previous:prior});if(!candidate)continue;const cx=target.x+target.w/2,cy=target.y+target.h/2,d=Math.hypot(Math.max(candidate.x-cx,0,cx-candidate.x-candidate.w),Math.max(candidate.y-cy,0,cy-candidate.y-candidate.h))+(sizes[0].h-size.h)*.18;if(d<best){best=d;chosen=candidate}}if(chosen)break}
   // If all protected regions fill the screen, keep a compact, explicitly marked
