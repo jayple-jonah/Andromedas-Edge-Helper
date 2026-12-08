@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-08",
+  "scope": "AE 구성물 제작 12: 동맹 기지 오데사 필드",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "43dd6711dc04cd45a0fbf2d6504a990f90a51a87",
+    "regionMasterBlob": "dbd68380ef106689a4b6ea99c7abfc478b9b5455",
+    "profile": "tile/vector-print"
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/base-odessa-v2.svg",
+    "blob": "b6c495da2e107b1be580e9b3119361a382519ff7",
+    "commit": "e2d431d37ff68ccfa59892a395269bcddff3509b",
+    "bytes": 34474
+  },
+  "source": {
+    "document": "AE_rulebook_main_final_part1.pdf",
+    "page": 10,
+    "xref": 1209,
+    "resolution": [
+      282,
+      211
+    ],
+    "verifiedRule": "이벤트 표식을 한 칸 전진시키고, 중앙 게임판에서 상업 또는 문명 모듈 1개 또는 2개를 구매한다.",
+    "limitations": "원본 그림 해상도 및 실물 사진 부족. 기존 한글 인쇄층의 심볼 표현은 변경하지 않음. 영문 원본의 구매 아이콘과 한국어 설명판 표현이 다르므로 정확한 인쇄 재현 자체는 미완료."
+  },
+  "changes": [
+    "보라색 성운과 육각 기지 도면",
+    "은백색 비대칭 금속 곡면 구조의 면 분리 및 깊이",
+    "중앙 흰색 에너지 분출과 떠 있는 청색 결정",
+    "좌측 황색, 우측 청색의 발광 결정",
+    "전면 다층 외곽과 v2 금속 세부 경계·반사 추가"
+  ],
+  "evidence": {
+    "localXmlValid": true,
+    "uniqueIds": 14,
+    "resolvedReferences": 78,
+    "exactExistingPrint": true,
+    "printBytes": 8561,
+    "localRemoteGitBlobMatch": true,
+    "chromiumPageErrors": [],
+    "v1": {
+      "baseBytes": 159600,
+      "detailBytes": 485526
+    },
+    "v2": {
+      "base": {
+        "size": [
+          540,
+          420
+        ],
+        "webpBytes": 160606,
+        "webpSHA256": "a40c63f16096b28c445271f16daf1f0e7fb54c7fb3ab3a865e6958ef5d763be2",
+        "pngSHA256": "81e6bec1632b958d2aeb10f9fc6f83e6504504b420c0e04b75fc0e706fa5343d",
+        "exactRGBA": true
+      },
+      "detail": {
+        "size": [
+          1080,
+          840
+        ],
+        "webpBytes": 491296,
+        "webpSHA256": "d9fedf616d921453e13eb0d4620c29e1b7e37dc586f0066c9bac3b5c7f979bf4",
+        "pngSHA256": "05d75ec4da472b61a06f7a546a05d8c7798a82e7c4406d284716b53973177d98",
+        "exactRGBA": true
+      },
+      "small": {
+        "size": [
+          180,
+          140
+        ],
+        "pngSHA256": "33444485336e883aa6a2e2b4515f13f4d46230320cd59e73f9cd7a3b6a5929ff"
+      }
+    },
+    "comparisonSHA256": "7033291b1294c89656191706fdfc8575568c0f82a1e808b1764add66449eae7e",
+    "bakeScript": "scripts/bake-ae-odessa-v2.py",
+    "binaryStatus": "local only"
+  },
+  "gates": {
+    "sourceTrace": "observed macro geometry; fine details approximated",
+    "silhouette": "candidate",
+    "structure": "candidate",
+    "material": "candidate: original more complex curved surfaces and fine detail",
+    "printing": "exact existing print preserved; standalone visual checked; official rule checked",
+    "readability": "standalone 540 and 180 widths checked; small lower rule text limited",
+    "placement": "not run",
+    "runtimeRegression": "not run",
+    "performanceOnDevice": "not run",
+    "centralCLI": "not run; local GitHub DNS blocked; connector works",
+    "production": "not deployed"
+  },
+  "remaining": [
+    "원본 대비 금속 곡면·문양 디테일 추가 정밀화와 소형 규칙 표시 최종 점검",
+    "게임판 연결·성능·회귀 검수 및 바이너리 등록",
+    "다음 동맹 기지 후보 확인 후 이어서 제작"
+  ],
+  "note": "v2 추가 디테일 때문에 무손실 파일 용량 v1 대비 증가 (기본 0.63%, 확대 1.19%); 품질 우선. 승인 구성물 및 기존 운영 배포는 미변경. 후보 1종, 최종 합격 0종."
+}
