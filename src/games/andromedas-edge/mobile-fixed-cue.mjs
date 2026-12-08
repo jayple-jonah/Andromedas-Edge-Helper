@@ -11,7 +11,7 @@ const union=(a,b)=>({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.max(a.x+a.w,
 const scaleRect=(r,s)=>({x:r.x+r.w*(1-s)/2,y:r.y+r.h*(1-s)/2,w:r.w*s,h:r.h*s});
 export function boundedScale(target,safe,obstacles=[],max=2.35){
  if(!valid(target)||!valid(safe)||target.w<=0||target.h<=0||!contains(safe,target))return 1;
- const limit=Math.max(1,Math.min(max,Math.max(1,44/Math.max(target.w,target.h))));
+ const limit=Math.max(1,Math.min(max,Math.max(1,(max>2.35?56:44)/Math.max(target.w,target.h))));
  // Baseline overlaps (e.g. a piece seated on its printed slot) must not grow.
  if(obstacles.some(o=>valid(o)&&overlap(target,o)))return 1;
  let lo=1,hi=limit;
@@ -46,7 +46,7 @@ export function mobileCueFrame(time,moveEnd,reduced=false){
  if(time>=moveEnd+fixedCueTiming.arrival&&time<moveEnd+mobileCueHold)return {...f,phase:'result',complete:false,scale:1,strength:0};
  return f;
 }
-export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabel,arrivalLabel,relatedLabel,color='#d7b4ff',obstacles=()=>[],cameraKey=()=>'',reduced=()=>false,placeControls=()=>true,onBlocked=()=>{},resetControls=()=>{},protectedSurfaceIds=[]}){
+export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabel,arrivalLabel,relatedLabel,color='#d7b4ff',obstacles=()=>[],cameraKey=()=>'',reduced=()=>false,placeControls=()=>true,onBlocked=()=>{},resetControls=()=>{},protectedSurfaceIds=[],compactLabels=false}){
  if(!leg?.id||!leg.from||!leg.to||!Number.isFinite(moveEnd))throw Error('invalid mobile cue');
  let cache=null,placement=null,last=null,beam=null;
  const clearBeam=()=>{beam?.remove();beam=null};
@@ -67,7 +67,7 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
    const route=protectedRoute(samples),start=samples[0],end=samples[32];
    const near=items.filter(r=>r.id!==leg.id&&r.visible!==false&&r.pickVisibility!=='hidden'&&r.projection==='sprite').map(r=>project(view,camera,r,ratio)).filter(r=>valid(r)&&overlap(pad(route,65),r));
    const surfaces=items.filter(r=>protectedSurfaceIds.includes(r.id)).map(r=>project(view,camera,r,ratio)).filter(valid);
-   const controlRoute=protectedRoute([route,scaleRect(start,boundedScale(start,safe,near)),scaleRect(end,boundedScale(end,safe,near))]);
+   const controlRoute=protectedRoute([route,scaleRect(start,boundedScale(start,safe,near,compactLabels?3:2.35)),scaleRect(end,boundedScale(end,safe,near,compactLabels?3:2.35))]);
    cache={key,safe,route,start,end,near,surfaces,controlRoute,controlsReady:contains(safe,route)&&placeControls({safe,route:controlRoute,near:[...near,...surfaces],rect})};placement=null;
    if(!cache.controlsReady)onBlocked();
   }
@@ -89,7 +89,7 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
    return items.map(r=>r.id===leg.id&&r.projection==='sprite'?{...r,presentationScale:1+(cap-1)*f.strength,presentationGlow:color}:r)},
   draw(args){const {ctx,view,camera,items,state,canvas}=args,f=frame(state);if(f.complete){clear();return}
    const g=geometry(args);if(!g){clearBeam();return}const {cache:c,rect,row,ratio}=g;if(!c.controlsReady){clearBeam();return}
-   if(last!==f.phase||!c.hud){c.hud=hudRects(rect);c.startScale=boundedScale(c.start,c.safe,[...c.hud,...c.near]);c.endScale=boundedScale(c.end,c.safe,[...c.hud,...c.near]);placement=null;last=f.phase}
+   if(last!==f.phase||!c.hud){c.hud=hudRects(rect);c.startScale=boundedScale(c.start,c.safe,[...c.hud,...c.near],compactLabels?3:2.35);c.endScale=boundedScale(c.end,c.safe,[...c.hud,...c.near],compactLabels?3:2.35);placement=null;last=f.phase}
    const current=project(view,camera,row,ratio);if(!valid(current))return;
    const start=pad(scaleRect(c.start,c.startScale),4),end=pad(scaleRect(c.end,c.endScale),4),target=f.phase==='arrival'||f.phase==='result'?end:start;
    const point={x:current.x+current.w/2,y:current.y+current.h/2};
@@ -98,18 +98,20 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
    const blocked=[c.route,start,end,pad(current,6),...c.near,...c.hud,...c.surfaces];
    const label=!inside?'화면 밖 · 위치 직접 확인':f.phase==='beam'||f.phase==='departure'?departureLabel:f.phase==='move'?moveLabel:arrivalLabel;
    ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);ctx.font='600 14px system-ui,sans-serif';
-   const full=f.phase==='result'&&inside&&relatedLabel?[label,relatedLabel]:[label];
-   const sizes=[{w:Math.ceil(Math.max(...full.map(t=>ctx.measureText(t).width))+22),h:full.length*20+12,variant:'full'}];
-   if(full.length>1)sizes.push({w:Math.ceil(ctx.measureText(label).width+22),h:32,variant:'short'});
-   const labelKey=f.phase+'|'+full.join('|');if(c.labelPlanKey!==labelKey||(placement&&overlap(placement,pad(current,6)))){placement=chooseCuePanel({safe:c.safe,target,sizes,obstacles:blocked,previous:placement});c.labelPlanKey=labelKey}
+   const full=f.phase==='result'&&inside&&relatedLabel?[label,...(compactLabels&&relatedLabel==='패배 시 카드 1장 또는 위성 보상'?['패배 시','카드 1장','또는 위성 보상']:[relatedLabel])]:[label];
+   const inset=compactLabels?14:22,lineH=compactLabels?18:20;
+   const sizes=[{w:Math.ceil(Math.max(...full.map(t=>ctx.measureText(t).width))+inset),h:full.length*lineH+10,variant:'full'}];
+   if(full.length>1)sizes.push({w:Math.ceil(ctx.measureText(label).width+inset),h:lineH+10,variant:'short'});
+   const labelKey=f.phase+'|'+full.join('|');if(c.labelPlanKey!==labelKey||(placement&&overlap(placement,pad(current,6)))){placement=label?chooseCuePanel({safe:c.safe,target,sizes,obstacles:blocked,previous:compactLabels?null:placement}):null;if(compactLabels&&placement&&sizes.length>1){const gap=p=>Math.hypot(Math.max(target.x-p.x-p.w,p.x-target.x-target.w,0),Math.max(target.y-p.y-p.h,p.y-target.y-target.h,0));const short=chooseCuePanel({safe:c.safe,target,sizes:[sizes[1]],obstacles:blocked});if(short&&gap(placement)>gap(short)+24)placement=short}c.labelPlanKey=labelKey}
    if(inside&&f.phase==='beam'&&!reduced())paintBeam(origin,{x:point.x+rect.left,y:point.y+rect.top},f.beamProgress,rect);
    else if(inside&&f.phase==='result'&&placement&&!reduced()&&state.time<moveEnd+fixedCueTiming.arrival+650){
     const t=(state.time-moveEnd-fixedCueTiming.arrival)/650;paintBeam({x:dest.x+rect.left,y:dest.y+rect.top},{x:placement.x+placement.w/2+rect.left,y:placement.y+placement.h/2+rect.top},t,rect,1-t*.45);
    }else clearBeam();
    if(inside&&(f.phase==='departure'||f.phase==='arrival')){const p=f.phase==='arrival'?dest:point;ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.globalAlpha=.28+.65*f.strength;ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(7,(f.phase==='arrival'?end.w:current.w)/2),Math.max(5,(f.phase==='arrival'?end.h:current.h)/2),0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
    if(placement){const {x,y,w,h,variant}=placement,lines=variant==='full'?full:[label];
+    if(compactLabels&&placement.link){const {start:a,end:b}=placement.link;ctx.strokeStyle=color;ctx.lineWidth=1;ctx.globalAlpha=.78;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.globalAlpha=1}
     ctx.fillStyle='rgba(7,9,10,0.5)';ctx.strokeStyle=color;ctx.lineWidth=1;ctx.shadowColor=color;ctx.shadowBlur=4;ctx.beginPath();ctx.roundRect(x,y,w,h,7);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-    ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.shadowColor='#000';ctx.shadowBlur=2;ctx.lineWidth=2.5;ctx.strokeStyle='rgba(0,0,0,.85)';for(let i=0;i<lines.length;i++){ctx.strokeText?.(lines[i],x+11,y+16+i*20);ctx.fillText(lines[i],x+11,y+16+i*20)}ctx.shadowBlur=0;
+    ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.shadowColor='#000';ctx.shadowBlur=2;ctx.lineWidth=2.5;ctx.strokeStyle='rgba(0,0,0,.85)';for(let i=0;i<lines.length;i++){ctx.strokeText?.(lines[i],x+inset/2,y+5+lineH/2+i*lineH);ctx.fillText(lines[i],x+inset/2,y+5+lineH/2+i*lineH)}ctx.shadowBlur=0;
    }
    ctx.restore();
   }};
