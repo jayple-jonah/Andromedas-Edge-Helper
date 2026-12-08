@@ -1,0 +1,23 @@
+import * as M from '../src/games/andromedas-edge/mobile-fixed-cue.mjs';
+import * as V from '../src/engine/perspective-board-view.mjs';
+import * as S from '../src/games/andromedas-edge/art/physical-scale.mjs';
+import * as G from '../src/games/andromedas-edge/art/moon-scale.mjs';
+import * as P from '../src/games/andromedas-edge/printed-reference.mjs';
+// Exact calibrated board projections; mocked Canvas text metrics and HUD, not real browser acceptance.
+const run=()=>{
+const cases=[];let checks=0;function ok(v,m){checks++;if(!v)throw Error(m)}
+const ov=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+for(const [w,h] of [[320,568],[360,740],[360,800],[390,844],[844,390],[1280,900]])for(const ratio of [1,2]){
+ const view=V.createPerspectiveBoardView({width:w*ratio,height:h*ratio,elevation:65,minZoom:.05,maxZoom:3*ratio}),a={...S.stationOrigin,w:S.stationWorldSize[0],h:S.stationWorldSize[1]},portrait=h>=w,fr=portrait?{x:a.x-a.w*.20,y:a.y-a.h*.06,w:a.w*.94,h:a.h*1.14}:{x:a.x-a.w*.18,y:a.y-a.h*.14,w:a.w*1.22,h:a.h*1.30},cam={x:fr.x+fr.w/2,y:fr.y+fr.h/2,z:view.fitZoom(fr)};
+ const from=S.stationPoint(191,308),to=S.stationPoint(93,394),row={id:'moon',projection:'sprite',...G.moonSampleWorld(),...from};const project=p=>{const q=view.screen(cam,p);return{x:q.x/ratio,y:q.y/ratio}};const bounds=(x,y,w,h)=>{const pts=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(([x,y])=>project(S.stationPoint(x,y)));return {x:Math.min(...pts.map(p=>p.x))-2,y:Math.min(...pts.map(p=>p.y))-2,w:Math.max(...pts.map(p=>p.x))-Math.min(...pts.map(p=>p.x))+4,h:Math.max(...pts.map(p=>p.y))-Math.min(...pts.map(p=>p.y))+4}};
+ const guards=P.printedReferences.filter(r=>r.asset!=='tactical-moon').map(r=>P.printedScreenBounds(r,project));for(const z of [[48,234,90,43],[72,298,42,42],[66,366,54,56],[164,281,54,54],[218,296,54,54],[229,348,54,54],[185,386,54,54],[184,354,41,18],[675,282,88,166],[164,452,602,157],[400,258,96,20]])guards.push(bounds(...z));
+ const hud=[{left:0,top:0,width:w,height:64},{left:0,top:h-46,width:44,height:46},{left:w-44,top:h-46,width:44,height:46},{left:w-108,top:h-110,width:100,height:48}];const canvas={width:w*ratio,height:h*ratio,dataset:{},getBoundingClientRect:()=>({left:0,top:0,width:w,height:h})};
+ const trace=[],texts=[];let rect=null;const ctx={save(){},restore(){},setTransform(){},beginPath(){},ellipse(){},stroke(){},fill(){},moveTo(){},lineTo(){},roundRect(x,y,w,h){rect={x,y,w,h}},fillText(t,x,y){texts.push({t,x,y,rect})},strokeText(){},measureText(s){return {width:[...s].reduce((n,k)=>n+(/[0-9 ]/.test(k)?7:14),0),actualBoundingBoxLeft:0,actualBoundingBoxRight:[...s].length*14}}};
+ const cue=M.createMobileFixedCue({origin:{x:20,y:20},leg:{id:'moon',from,to},moveEnd:2200,departureLabel:'장착 준비',moveLabel:'',arrivalLabel:'장착 완료',relatedLabel:'패배 시 카드 1장 또는 위성 보상',compactLabels:true,localLabelObstacles:()=>guards,obstacles:()=>hud,cameraKey:()=>JSON.stringify(cam),placeControls:()=>true});
+ for(const [phase,t] of [['beam',0],['departure',1000],['move',1700],['arrival',2600],['result',3500],['result2',5500]]){const pos=phase==='move'?{x:(from.x+to.x)/2,y:(from.y+to.y)/2}:phase==='arrival'||phase.startsWith('result')?to:from;const items=[{...row,...pos}];texts.length=0;cue.draw({ctx,view,camera:cam,items,state:{time:t},canvas,cssRatio:ratio});const p=canvas.dataset.moonCueGap;trace.push({phase,gap:p,text:texts.map(t=>t.t)});ok(phase==='move'?texts.length===0:texts.length>0,'phase visibility '+phase+' '+w+'x'+h);for(const t of texts){ok(!guards.some(g=>ov(g,t.rect)),'printed ink overlap');ok(!hud.some(g=>ov({x:g.left,y:g.top,w:g.width,h:g.height},t.rect)),'HUD overlap');ok(t.rect.x>=8&&t.rect.y>=8&&t.rect.x+t.rect.w<=w-8&&t.rect.y+t.rect.h<=h-8,'viewport');ok(Number(p)<=32&&Number(p)>=6,'distance');ok(t.x>=t.rect.x&&t.y>=t.rect.y&&t.y<t.rect.y+t.rect.h,'text contained')}}
+ const result=trace.filter(t=>t.phase.startsWith('result')).flatMap(t=>t.text).join(' ');ok(result.includes('패배 시')&&result.includes('카드 1장')&&result.includes('위성 보상')&&result.includes('또는'),'complete reward meaning');ok(cue.frame({time:2200+M.moonCueHold}).complete,'end');cases.push({w,h,ratio,trace});
+}
+const safe={x:0,y:0,w:320,h:568},target={x:140,y:260,w:30,h:30},sizes=[{w:84,h:30,lines:['장착 완료']}];ok(M.planNearCue({safe,target,sizes,obstacles:[safe]})===null,'no unsafe fallback');for(let i=0;i<100;i++){const target={x:20+(i*37)%250,y:50+(i*61)%440,w:20,h:20},p=M.planNearCue({safe,target,sizes,obstacles:[]});ok(p&&p.gap<=32&&p.gap>=6,'proximity sweep');ok(!ov(p,target),'target overlap')}
+return {checks,cases};
+};
+console.log(JSON.stringify(run(),null,2));
