@@ -66,9 +66,10 @@ export function planNearCue({safe,target,sizes,obstacles=[],preferred=['left','r
 }
 export const mobileCueRead=2500;
 export const mobileCueHold=fixedCueTiming.arrival+mobileCueRead;
-export function mobileCueFrame(time,moveEnd,reduced=false){
+export const moonCueRead=4000,moonCueHold=fixedCueTiming.arrival+moonCueRead;
+export function mobileCueFrame(time,moveEnd,reduced=false,read=mobileCueRead){
  const f=fixedCueFrame(time,moveEnd,reduced);
- if(time>=moveEnd+fixedCueTiming.arrival&&time<moveEnd+mobileCueHold)return {...f,phase:'result',complete:false,scale:1,strength:0};
+ if(time>=moveEnd+fixedCueTiming.arrival&&time<moveEnd+fixedCueTiming.arrival+read)return {...f,phase:'result',complete:false,scale:1,strength:0};
  return f;
 }
 export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabel,arrivalLabel,relatedLabel,color='#d7b4ff',obstacles=()=>[],cameraKey=()=>'',reduced=()=>false,placeControls=()=>true,onBlocked=()=>{},resetControls=()=>{},protectedSurfaceIds=[],compactLabels=false,localLabelObstacles=null}){
@@ -76,7 +77,7 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
  let cache=null,placement=null,last=null,beam=null;
  const clearBeam=()=>{beam?.remove();beam=null};
  function clear(){clearBeam();cache=null;placement=null;last=null;resetControls()}
- const frame=s=>mobileCueFrame(s.time,moveEnd,reduced());
+ const frame=s=>mobileCueFrame(s.time,moveEnd,reduced(),compactLabels?moonCueRead:mobileCueRead);
  function project(view,camera,row,ratio){const b=view.screenBounds(row,camera);return {x:b.x/ratio,y:b.y/ratio,w:b.w/ratio,h:b.h/ratio}}
  function geometry({view,camera,items,canvas,cssRatio}){
   const ratio=cssRatio||1,rect=canvas.getBoundingClientRect(),safe={x:8,y:8,w:Math.max(0,rect.width-16),h:Math.max(0,rect.height-16)},row=items.find(r=>r.id===leg.id);
@@ -105,7 +106,7 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
   if(typeof document==='undefined')return;
   const ns='http://www.w3.org/2000/svg',node=tag=>document.createElementNS(ns,tag);
   if(!beam){beam=node('svg');beam.setAttribute('aria-hidden','true');beam.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000';for(const tag of ['path','path','circle'])beam.append(node(tag));document.body.append(beam)}
-  beam.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);const k=u*u*(3-2*u),x=a.x+(b.x-a.x)*k,y=a.y+(b.y-a.y)*k,d='M '+a.x+' '+a.y+' Q '+((a.x+x)/2)+' '+((a.y+y)/2-12)+' '+x+' '+y;
+  beam.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);const k=u*u*(3-2*u),x=a.x+(b.x-a.x)*k,y=a.y+(b.y-a.y)*k,d=compactLabels?'M '+a.x+' '+a.y+' L '+x+' '+y:'M '+a.x+' '+a.y+' Q '+((a.x+x)/2)+' '+((a.y+y)/2-12)+' '+x+' '+y;
   for(const [el,w,o] of [[beam.children[0],7,.18],[beam.children[1],1.5,.85]]){el.setAttribute('d',d);el.setAttribute('fill','none');el.setAttribute('stroke',w===7?color:'#fff');el.setAttribute('stroke-width',w);el.setAttribute('opacity',o*opacity);el.setAttribute('stroke-linecap','round')}
   const head=beam.children[2];head.setAttribute('cx',x);head.setAttribute('cy',y);head.setAttribute('r',3);head.setAttribute('fill',color);head.setAttribute('opacity',opacity);
  }
@@ -131,22 +132,25 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
    const makeSize=(lines,variant)=>({w:Math.ceil(Math.max(...lines.map(t=>{const m=ctx.measureText(t);return Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))}))+inset),h:lines.length*lineH+10,variant,lines});
    const sizes=[makeSize(full,'full')];
    if(compactLabels&&!isRule&&label.includes(' '))sizes.push(makeSize(label.split(' '),'wrapped'));
-   if(isRule){sizes.push(makeSize(['패배 시','카드 1장 또는','위성 보상'],'wrapped'));sizes.push(makeSize(['패배 시','보상 선택'],'short'))}
+   if(isRule){sizes.push(makeSize(['패배 시','카드 1장 또는','위성 보상'],'wrapped'));sizes.push(makeSize(['패배 시','카드 1장','또는','위성 보상'],'narrow'))}
    else if(full.length>1)sizes.push(makeSize([label],'short'));
-   const labelKey=f.phase+'|'+full.join('|');
+   const rulePart=isRule&&state.time>=moveEnd+fixedCueTiming.arrival+moonCueRead/2?1:0;
+   const labelKey=f.phase+'|'+full.join('|')+'|'+rulePart;
    if(c.labelPlanKey!==labelKey||(placement&&overlap(placement,pad(current,6)))){
     if(compactLabels){
      // Only the stationary active object needs the enlarged guard. The swept
      // route is protected during movement, when labels are deliberately absent.
      const stationary=[start,end,pad(current,6),...c.near,...c.hud],specific=c.localGuards??c.surfaces;
-     placement=label&&inside?planNearCue({safe:c.safe,target,sizes,obstacles:[...stationary,...specific]}):null;
+     const nearArgs={safe:c.safe,target,obstacles:[...stationary,...specific]};
+     placement=label&&inside?planNearCue({...nearArgs,sizes}):null;
+     if(isRule&&!placement){const parts=[['패배 시','카드 1장'],['또는','위성 보상']],both=parts.map(lines=>makeSize(lines,'split')),size={w:Math.max(...both.map(s=>s.w)),h:Math.max(...both.map(s=>s.h)),variant:'split',lines:parts[rulePart]};placement=planNearCue({...nearArgs,sizes:[size]})}
      canvas.dataset.moonCueGap=placement?String(Math.round(placement.gap)):'none';canvas.dataset.moonCuePhase=f.phase;canvas.dataset.moonCueScale=String(Math.max(c.startScale,c.endScale).toFixed(2));canvas.dataset.moonCueText=placement?.lines?.join(' / ')??'';
     }else placement=label?chooseCuePanel({safe:c.safe,target,sizes,obstacles:blocked,previous:placement}):null;
     c.labelPlanKey=labelKey;
    }
-   if(inside&&f.phase==='beam'&&!reduced()){const from=compactLabels?(placement?.link?{x:placement.link.end.x+rect.left,y:placement.link.end.y+rect.top}:null):origin;if(from)paintBeam(from,{x:point.x+rect.left,y:point.y+rect.top},f.beamProgress,rect)}
-   else if(inside&&f.phase==='result'&&placement&&!reduced()&&state.time<moveEnd+fixedCueTiming.arrival+650){
-    const t=(state.time-moveEnd-fixedCueTiming.arrival)/650;paintBeam({x:dest.x+rect.left,y:dest.y+rect.top},{x:placement.x+placement.w/2+rect.left,y:placement.y+placement.h/2+rect.top},t,rect,1-t*.45);
+   if(inside&&f.phase==='beam'&&!reduced()){const from=compactLabels?(placement?.link?{x:placement.link.end.x+rect.left,y:placement.link.end.y+rect.top}:null):origin;if(from){const to=compactLabels?placement.link.start:point;paintBeam(from,{x:to.x+rect.left,y:to.y+rect.top},f.beamProgress,rect)}else clearBeam()}
+   else if(inside&&f.phase==='result'&&placement&&!reduced()&&state.time<moveEnd+fixedCueTiming.arrival+650&&(!compactLabels||placement.link)){
+    const t=(state.time-moveEnd-fixedCueTiming.arrival)/650,from=compactLabels?placement.link.start:dest,to=compactLabels?placement.link.end:{x:placement.x+placement.w/2,y:placement.y+placement.h/2};paintBeam({x:from.x+rect.left,y:from.y+rect.top},{x:to.x+rect.left,y:to.y+rect.top},t,rect,1-t*.45);
    }else clearBeam();
    if(inside&&(f.phase==='departure'||f.phase==='arrival')){const p=f.phase==='arrival'?dest:point;ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.globalAlpha=.28+.65*f.strength;ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(7,(f.phase==='arrival'?end.w:current.w)/2),Math.max(5,(f.phase==='arrival'?end.h:current.h)/2),0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
    if(placement){const {x,y,w,h,variant}=placement,lines=placement.lines??(variant==='full'?full:[label]);
