@@ -26,6 +26,34 @@ ok(N.receiptActionLabel('launch',jump,cost,1,true)==='에너지 1개 지불 완�
 ok(N.receiptActionLabel('launch',jump,gain,1,true)==='에너지 1개 획득','post-launch energy reward');
 ok(N.receiptActionLabel('free-development',{}, {...cost,kind:'pay'},2,true)==='에너지 2개 지불 완료','development cost');
 ok(N.receiptActionLabel('construction',{}, {...cost,kind:'mount'},1,true)==='시설 결합 완료','construction arrival');
+// Stationary reference effects: exact authored boundaries, not physical card/track movements.
+const effect={id:'resource-energy',kind:'gain',delay:1100,duration:1500,from:{asset:'energy',x:150,y:150},to:{asset:'energy',x:180,y:180}};
+const construction={legs:[effect],referenceBenefits:true,shipId:'ship',facilityId:'facility',effectEnd:5400,leadersPaid:2,card:1,track:'상업',progress:1,score:4};
+const refCases=[
+ ['recall',{chapter:'architect',legs:[effect]},2599,null],
+ ['recall',{chapter:'architect',legs:[effect]},2600,'전술 카드 뽑기'],
+ ['recall',{chapter:'architect',legs:[effect]},5400,'예시 전술 카드 +1'],
+ ['recall',{chapter:'customs',legs:[effect]},5750,'예시 상업 진보 +1|도착 칸 보너스 확인'],
+ ['recall',{chapter:'oxygen',legs:[effect]},3500,'예시 승점 +1'],
+ ['free-development',{legs:[effect],flipAt:3150},3149,null],
+ ['free-development',{legs:[effect],flipAt:3150},3150,'예시 카드 사용 완료|전투 주사위 보너스 유지'],
+ ['construction',construction,2600,'지도자 2명 배정|참고 수량'],
+ ['construction',construction,5400,'수송선 영구 배정|일반 회수·재건조 제외'],
+ ['construction',construction,6300,'예시 개발 카드 +1|예시 상업 진보 +1|예시 승점 +4'],
+ ['launch',{legs:[effect],partial:true,shipId:'ship',activation:{kind:'moon'}},2600,'맨 위 위성 1개|실물 확인'],
+ ['free-bonus',{legs:[effect],remaining:2},2600,'미선택·불가 자원|2개 유지']
+];
+for(const [k,r,t,want] of refCases)ok((N.receiptReferenceCue(k,r,t)?.lines.join('|')??null)===want,'stationary reference '+k+' '+t);
+ok(N.receiptReferenceCue('recall',{chapter:'customs',legs:[{...effect,id:'customs-energy',kind:'energy-use'},{...effect,id:'credit-pay',kind:'pay'}]},5750).id==='customs-energy','customs effect stays at customs energy, not payment supply');
+{
+ const control={left:110,top:650,width:152,height:48},canvas={dataset:{},getBoundingClientRect:()=>({left:0,top:0,width:390,height:844})},view={screenBounds:row=>({x:row.x-8,y:row.y-8,w:16,h:16})},items=[{id:effect.id,x:180,y:180,w:16,h:16,projection:'sprite'}],boxes=[];
+ const ctx={save(){},restore(){},setTransform(){},beginPath(){},ellipse(){},stroke(){},fill(){},moveTo(){},lineTo(){},roundRect(x,y,w,h){boxes.push({x,y,w,h})},strokeText(){},fillText(){},measureText:t=>({width:[...t].length*10})};
+ const cue=N.createReceiptNativeCue({kind:'free-development',receipt:{legs:[effect],flipAt:3150,end:6000},obstacles:()=>[control],referenceTarget:()=>control});
+ const draw=t=>cue.draw({ctx,canvas,view,camera:{},items,state:{time:t,complete:false}});
+ draw(1500);ok(canvas.dataset.nativeReceiptReference==='','no reference during movement');
+ boxes.length=0;draw(3500);ok(canvas.dataset.nativeReceiptReferenceShown==='true'&&canvas.dataset.nativeReceiptLabels.includes('예시 카드 사용 완료'),'neutral compact summary near controls');
+ ok(boxes.every(b=>!ov(b,{x:control.left,y:control.top,w:control.width,h:control.height})),'summary does not cover controls');
+}
 ok(labels>0,'labels rendered');ok(N.receiptSceneFrame({legs:[]})===null,'empty receipt');return {checks,labels,scenarios:cases.length,viewports:8};
 };
 console.log(JSON.stringify(run()));
