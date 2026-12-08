@@ -1,0 +1,24 @@
+import * as N from '../src/games/andromedas-edge/receipt-native-cue.mjs';
+// Synthetic receipt coordinates and mocked Canvas/HUD; not live browser validation.
+const run=()=>{
+let checks=0;const ok=(v,m)=>{checks++;if(!v)throw Error(m)},leg=(id,kind,delay,duration,from,to,extra={})=>({id,kind,delay,duration,from,to,...extra}),pt=(x,y,asset)=>({x,y,asset}),cases=[
+ ['launch',{shipId:'transport-1',legs:[leg('transport-1',null,700,1000,pt(90,340),pt(120,160)),leg('resource-ice','gain',2400,800,pt(260,150,'ice'),pt(90,340,'ice'))]}],
+ ['recall',{legs:[leg('transport-1','activate',800,1000,pt(75,170),pt(140,340),{module:'shipwright'}),leg('cruiser','activate',800,1000,pt(240,170),pt(240,340),{module:'reactor'}),leg('resource-energy','energy',2400,800,pt(250,250,'energy'),pt(230,380,'energy'),{module:'reactor'})]}],
+ ['recall',{energyId:'resource-energy',legs:[leg('fighter',null,700,1000,pt(100,160),pt(100,350)),leg('transport-1',null,700,1000,pt(180,160),pt(180,350)),leg('damage-1',null,1900,400,pt(200,350),pt(250,350)),leg('resource-energy',null,2500,800,pt(100,350),pt(250,250))]}],
+ ['free-bonus',{legs:[leg('resource-ice','gain',700,1000,pt(90,160,'ice'),pt(90,350,'ice')),leg('resource-ice-2','gain',700,1000,pt(230,160,'ice'),pt(230,350,'ice'))]}],
+ ['free-development',{legs:[leg('resource-credit','pay',700,1000,pt(100,350,'credit'),pt(240,250,'credit')),leg('resource-energy','gain',2500,800,pt(230,250,'energy'),pt(110,350,'energy'))]}],
+ ['free-discard',{legs:[leg('resource-credit','gain',700,1000,pt(220,220,'credit'),pt(110,350,'credit'))]}],
+ ['construction',{legs:[leg('resource-ice','pay',700,1000,pt(100,350,'ice'),pt(230,250,'ice')),leg('development-factory','mount',2400,1000,pt(250,350),pt(130,160))]}],
+ ['battle-damage',{legs:[leg('transport-1','scrap',700,1000,pt(100,160),pt(220,250)),leg('damage-1','shield',2400,800,pt(210,250),pt(100,350)),leg('raider-1','raider-return',3600,800,pt(130,180),pt(220,350))]}]
+ ];let labels=0;const ov=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+for(const [kind,r] of cases){r.end=Math.max(...r.legs.map(l=>l.delay+l.duration))+1200;const frozen=JSON.stringify(r),frame=N.receiptSceneFrame(r,()=>({x:60,y:120,w:230,h:280}));ok(frame&&r.legs.every(l=>[l.from,l.to].every(p=>p.x>=frame.x&&p.y>=frame.y&&p.x<=frame.x+frame.w&&p.y<=frame.y+frame.h)),'frame endpoints');
+ const groups=N.receiptGroups(kind,r);ok(groups.flatMap(g=>g.legs).length===r.legs.length,'no dropped legs');
+ for(const [w,h] of [[320,568],[390,844],[844,390],[1280,900]])for(const ratio of [1,2]){const scale=Math.min(w/320,h/568),x0=(w-320*scale)/2,y0=(h-568*scale)/2,project=p=>({x:(x0+p.x*scale),y:(y0+p.y*scale)}),view={screenBounds(row){const p=project(row);return {x:(p.x-8)*ratio,y:(p.y-8)*ratio,w:16*ratio,h:16*ratio}}},canvas={dataset:{},getBoundingClientRect:()=>({left:0,top:0,width:w,height:h})},hud={left:0,top:0,width:w,height:45},ink={x:w-45,y:65,w:35,h:50},trace=[];let last;
+ const ctx={save(){},restore(){},setTransform(){},beginPath(){},ellipse(){},stroke(){},fill(){},moveTo(){},lineTo(){},roundRect(x,y,w,h){last={x,y,w,h};trace.push(last)},strokeText(){},fillText(t,x,y){labels++;ok(last&&x>=last.x&&y>=last.y&&y<last.y+last.h,'text inside')},measureText:t=>({width:[...t].length*11})};
+ const cue=N.createReceiptNativeCue({kind,receipt:r,cameraKey:()=>kind,obstacles:()=>[hud],printed:()=>[ink]});
+ for(const t of [...new Set([0,...r.legs.flatMap(l=>[l.delay-1,l.delay+1,l.delay+l.duration]),r.end])].sort((a,b)=>a-b)){const items=r.legs.map(l=>{const u=Math.max(0,Math.min(1,(t-l.delay)/l.duration));return {id:l.id,projection:'sprite',w:16,h:16,x:l.from.x+(l.to.x-l.from.x)*u,y:l.from.y+(l.to.y-l.from.y)*u}}),state={time:t,complete:t===r.end};trace.length=0;cue.draw({ctx,view,camera:{},items,state,canvas,cssRatio:ratio});const phase=N.receiptCuePhase(groups,t),d=cue.decorate(items,state);ok(d.every((p,i)=>p.x===items[i].x&&p.y===items[i].y&&p.w===items[i].w&&(p.presentationScale??1)<=2.5),'visual only');ok(phase.mode!=='move'||trace.length===0,'movement labels suppressed');for(let i=0;i<trace.length;i++){const q=trace[i];ok(q.x>=8&&q.y>=8&&q.x+q.w<=w-8&&q.y+q.h<=h-8,'bounds');ok(!ov(q,ink)&&!ov(q,{x:0,y:0,w,h:45}),'HUD/print');ok(!trace.slice(0,i).some(p=>ov(p,q)),'parallel labels');} }cue.clear();}
+ ok(JSON.stringify(r)===frozen,'receipt immutable');
+}
+ok(labels>0,'labels rendered');ok(N.receiptSceneFrame({legs:[]})===null,'empty receipt');return {checks,labels,scenarios:cases.length,viewports:8};
+};
+console.log(JSON.stringify(run()));
