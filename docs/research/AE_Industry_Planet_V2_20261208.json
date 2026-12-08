@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-08",
+  "scope": "AE 구성물 제작 다음 순서: 산업 행성",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "3c9759a6d5174b55dc652e78dd49c680db845818",
+    "centralHead": "bba2b9452c9605ee7fd60f85c7987ad000abb317",
+    "guideVersion": "1.8",
+    "profile": "tile/vector-print",
+    "sourceRegionBlob": "dbd68380ef106689a4b6ea99c7abfc478b9b5455"
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/planet-industry-v2.svg",
+    "blob": "186b9730c8396eb446eb88cce3bcadebc90f225f",
+    "commit": "895e43d500cd01258d65dac6f2f3e495e779a47f"
+  },
+  "source": {
+    "reference": "AE_rulebook_main_final_part1.pdf p.4–5 xref 358",
+    "access": "direct",
+    "frame": [
+      174,
+      132
+    ],
+    "limitations": "작은 공식 인쇄 이미지에서 직접 관찰한 큰 구조. 개별 건물 개수·미세 지형·실측 및 실물 사진 미확보."
+  },
+  "changedFeatures": [
+    "청색 대기와 세로 광선, 왼쪽 달, 흰 수평선",
+    "황금빛 산업군과 굽은 암반 계곡·지표 층·국소 광원",
+    "v1 실제 렌더의 균일한 도로형 계곡 및 지나치게 규칙적인 산업 구조를 v2에서 불규칙한 지형·층·입체면으로 보정",
+    "한글 명칭·티타늄 비용 3·공장·지도자 2·티타늄 보상 기존 인쇄층 바이트 그대로"
+  ],
+  "traceMarkers": [
+    "vertical-atmospheric-streaks",
+    "sky-stars",
+    "left-moon",
+    "bright-horizon",
+    "industrial-ridges",
+    "winding-dark-valley",
+    "gold-industrial-clusters",
+    "surface-ridges",
+    "irregular-foreground-structures",
+    "industrial-dust",
+    "golden-light-shafts",
+    "foreground-shadow"
+  ],
+  "technologies": "G01/G02/G07 SVG 정면 마스터와 정적 다중 해상도 손실 없는 WebP; 기존 runtime 변경 없음",
+  "evidence": {
+    "standaloneBrowser": "Chromium DPR 1, local reconstructed source git hash-object equals GitHub blob, zero page errors",
+    "base": {
+      "size": [
+        540,
+        420
+      ],
+      "pngSHA256": "bdca53b466d6a0799e27d9160784eafeff9496badb10ff97a25b5ed6af4a09f0",
+      "webpBytes": 166780,
+      "webpSHA256": "03f524f57b187ef58c395e772996023269d57788fbd34b3884747ed5097c92d1",
+      "exactRGBA": true,
+      "decodedBytes": 907200
+    },
+    "detail": {
+      "size": [
+        1080,
+        840
+      ],
+      "pngSHA256": "66855ef012b11166211065a907d36d81ccce1c0f8ff7541870263cbed9eb643c",
+      "webpBytes": 570856,
+      "webpSHA256": "78d14692f8f1bcefe7888ef9d2b9a03bd29e728b2b06de62e5095f8d00d571ce",
+      "exactRGBA": true,
+      "decodedBytes": 3628800
+    },
+    "small": {
+      "size": [
+        180,
+        140
+      ],
+      "pngSHA256": "379cc897c545028354261bd2bf3797fa7e565c3a354af684dab640666cb56bd3"
+    },
+    "comparison": "industry-comparison.jpg (local authorized source comparison; source image not uploaded to public repository)",
+    "bakeScript": "scripts/bake-ae-industry-v2.py",
+    "binaryStatus": "local only"
+  },
+  "checks": {
+    "xml": "pass",
+    "uniqueIds": "pass (22)",
+    "resolvedReferences": "pass",
+    "printBytePreserved": "pass",
+    "localSVGBlobMatch": "pass",
+    "standaloneBrowser": "pass",
+    "losslessRGBA": "pass",
+    "silhouette": "candidate",
+    "structure": "candidate: fine details not directly ascertainable",
+    "material": "candidate: original terrain more complex and contrast remains different",
+    "printing": "existing code preserved; major icons visually compared",
+    "readability": "standalone at 180×140 and 540×420 visually checked",
+    "placement": "not-run",
+    "rules": "not-run comprehensive",
+    "regression": "not-run in-app",
+    "centralCLI": "not-run, connector-only access; same central HEAD as preceding work; local DNS failed",
+    "deviceReview": "pending",
+    "deploy": "not executed"
+  },
+  "remaining": [
+    "실물 세부 지형 대조와 시각 최종 품질 게이트",
+    "베이크 바이너리 GitHub 등록·실제 게임판 65도 연결·확대 성능/입력 회귀",
+    "다음 과학 행성"
+  ],
+  "note": "최종 합격 0; 후보 1종. 문명 행성 후보 및 이전 승인 디자인/운영 유지."
+}
