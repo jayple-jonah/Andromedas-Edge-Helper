@@ -218,7 +218,7 @@ try{
   activeAnchor={p,ids};return true
  }
  function reflowSelection(){
-  if(nativeSelection){layoutNativeSelection();return}
+  if(nativeSelection){if(!layoutNativeSelection()){const s=nativeSelection;clearNativeSelection();context.hidden=false;positionMenu(s.p,s.id?[s.id]:[])}return}
   if(!ui||(!anchorSuspended&&context.hidden)||!activeAnchor)return;
   if(anchorSuspended)context.hidden=false;
   const ids=activeAnchor.ids.filter(id=>anchorBounds(id));if(!ids.length)return;
@@ -1256,7 +1256,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  function openNativeDetails(){const s=nativeSelection;if(!s)return;const {id,p}=s;clearNativeSelection();context.hidden=false;positionMenu(p,id?[id]:[]);refreshLesson()}
  function renderNativeSelection(){const s=nativeSelection;if(!s)return;nativeCluster.replaceChildren();const buttons=s.expanded?s.originals:s.originals.slice(0,3);
   for(const original of buttons){const title=original.textContent.trim(),style=shortAction(title);nativeCluster.append(actionButton({id:nativeId(title),...style,title,disabled:original.disabled,run:button=>invokeNative(original,button)}))}
-  if(s.originals.length>3&&!s.expanded)nativeCluster.append(actionButton({id:'more',label:'더보기',icon:'more',run:()=>{s.expanded=true;renderNativeSelection();layoutNativeSelection()}}));
+  if(s.originals.length>3&&!s.expanded)nativeCluster.append(actionButton({id:'more',label:'더보기',icon:'more',run:()=>{s.expanded=true;renderNativeSelection();if(!layoutNativeSelection())openNativeDetails()}}));
   nativeCluster.append(actionButton({id:'detail',label:'정보',icon:'info',title:s.name+' 규칙·세부 정보',run:openNativeDetails}));
  }
  function layoutNativeSelection(){const s=nativeSelection;if(!s||!ui)return false;const t=s.id?anchorBounds(s.id):s.override;if(!validRect(t))return false;const safe=practiceSafeRect();if(t.x+t.w<safe.x||t.x>safe.x+safe.w||t.y+t.h<safe.y||t.y>safe.y+safe.h){nativeRoot.hidden=true;nativeMark.setAttribute('hidden','');return true}
@@ -1268,7 +1268,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  function mountGameHUD(){
   for(const group of flowGroups){const section=answerNode('details'),summary=answerNode('summary',group.title);section.append(summary);for(const scene of group.items){nativeRegistry.register({id:scene.id,label:scene.title,run:button=>runScene(scene.id,button)});const b=flowButton(scene.title,()=>nativeRegistry.run(scene.id,b));b.className='directory-row';b.dataset.actionId=scene.id;const playable=scene.example||launchPracticeInfo(scene.id)||['recall-activate','recall-return','recall-cleanup','free-slot','free-bonus','free-token','free-abandon','free-leader','free-tactics','free-faction','launch-battle'].includes(scene.id);b.append(answerNode('small',playable?'예시':'규칙'));section.append(b)}$('game-action-directory').append(section)}
   const defs=[['prepare','준비','guide',()=>functions.get('prepare')?.run()],['flow','행동','flow',()=>functions.get('flow')?.run()],['station','함대','fleet',()=>functions.get('station')?.run()],['supply','보급','supply',()=>functions.get('supply')?.run()],['cards','도감','card',b=>functions.get('cards')?.run(b)]];
-  for(const [id,label,icon,run] of defs){const b=actionButton({id:'guide-'+id,label,icon,title:label+' 안내',run});guideRail.append(b)}
+  for(const [id,label,icon,run] of defs){const b=actionButton({id:'guide-'+id,label,icon,title:label+' 안내',run});b.dataset.function=id;guideRail.append(b)}
  }
  function renderNativePlayback(s){nativeControls.replaceChildren();nativePlayback=s;guideRail.hidden=true;nativeControls.hidden=false;flowPanel.classList.add('native-playback');const playing=s.stage==='playing',paused=s.clock&&!s.clock.playing;
   if(playing)nativeControls.append(actionButton({id:'native-pause',label:paused?'재생':'정지',icon:paused?'play':'pause',title:'일시정지 또는 재생',run:()=>toggleMoonPlayback(s)}));
