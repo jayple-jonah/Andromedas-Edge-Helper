@@ -113,7 +113,7 @@ trigger.onclick=openCatalog;$('hubCloseCatalog').onclick=()=>dialog.close();$('h
 import {makePhysicalTable} from './physical-table.mjs';
 import {tokenFacesFor} from './art/reward-token-catalog.mjs';
 import {moonReferences,moonReference} from './art/moon-reference-catalog.mjs';
-import {lessonLayout,regionWorldSize} from './art/physical-scale.mjs';
+import {lessonLayout,regionWorldSize,stationPoint} from './art/physical-scale.mjs';
 import {getRaider} from './raider-catalog.mjs';
 import {preparePhysicalArt} from './physical-art.mjs';
 import {mountBoardTable} from '../../engine/board-table.mjs';
@@ -146,7 +146,7 @@ import {inspectBattleOccurrence,inspectEscalation,createBattlePhases} from './ba
 import {raiderStrikeRules,inspectRaiderException,planRaiderStrike,selectRaiderStrike,strikeBattleGate} from './raider-strike.mjs';
 import {constructionPlanets,constructionInfo,createConstructionPractice,constructionStage,constructionFrame} from './development-construction-practice.mjs';
 import {getComponentReference,findQuickQuestion} from './component-reference.mjs';
-import {getPrintedReference,printedInfo,hitPrintedReference,printedScreenBounds} from './printed-reference.mjs';
+import {printedReferences,getPrintedReference,printedInfo,hitPrintedReference,printedScreenBounds} from './printed-reference.mjs';
 import {createSetupProgress} from './setup-progress.mjs';
 import {buildSetupMap,moonPlacementSummary} from './setup-map-guide.mjs';
 import {baseSetupReference,setupSource,setupStepMetadata} from './setup-reference.mjs';
@@ -1285,7 +1285,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  }
  function syncNativePlayback(s,clock){if(nativePlayback!==s)return;const b=nativeControls.querySelector('[data-action-id="native-pause"]');if(!b)return;const label=clock.playing?'정지':'재생';if(b.lastElementChild?.textContent!==label){b.lastElementChild.textContent=label;b.firstElementChild.replaceWith(actionGlyph(clock.playing?'pause':'play'))}}
  // One deterministic scene cut before the clock starts. Fit the whole station with a left-side annotation lane.
- function prepareMoonScene(s){const a=areas.station,w=innerWidth,h=innerHeight,portrait=h>=w;const frame=portrait?{x:a.x-a.w*.26,y:a.y-a.h*.10,w:a.w*1.30,h:a.h*1.22}:{x:a.x-a.w*.22,y:a.y-a.h*.15,w:a.w*1.26,h:a.h*1.30};ui.cancelInput();ui.focus(frame);s.fixedPose=ui.getCameraPose();s.fixedViewport={w,h};return s.fixedPose}
+ function prepareMoonScene(s){const a=areas.station,w=innerWidth,h=innerHeight,portrait=h>=w;const frame=portrait?{x:a.x-a.w*.20,y:a.y-a.h*.06,w:a.w*.94,h:a.h*1.14}:{x:a.x-a.w*.18,y:a.y-a.h*.14,w:a.w*1.22,h:a.h*1.30};ui.cancelInput();ui.focus(frame);s.fixedPose=ui.getCameraPose();s.fixedViewport={w,h};return s.fixedPose}
  function installMoonCameraLock(){const canvas=$('table'),touches=new Map();let multi=false;const locked=()=>nativePlayback?.kind==='free-reference'&&nativePlayback.practice.info().physical&&['playing','result'].includes(nativePlayback.stage);
   const block=e=>{e.preventDefault();e.stopImmediatePropagation()};
   canvas.addEventListener('pointerdown',e=>{if(!locked())return;if(!touches.size)multi=false;touches.set(e.pointerId,{x:e.clientX,y:e.clientY,moved:false});if(touches.size>1)multi=true;try{canvas.setPointerCapture(e.pointerId)}catch{}block(e)},true);
@@ -1293,12 +1293,13 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   const finish=e=>{const p=touches.get(e.pointerId);if(!locked()&&!p)return;touches.delete(e.pointerId);if(p&&!multi&&!p.moved&&e.type==='pointerup'&&nativePlayback?.stage==='playing')toggleMoonPlayback(nativePlayback);if(!touches.size)multi=false;block(e)};
   canvas.addEventListener('pointerup',finish,true);canvas.addEventListener('pointercancel',finish,true);canvas.addEventListener('wheel',e=>{if(locked())block(e)},{capture:true,passive:false});
  }
+ function moonLabelObstacles(){const printed=printedReferences.map(r=>printedScreenBounds(r,p=>ui.screenPoint(p)));const zones=[[158,270,122,190],[675,282,88,166],[164,452,602,157]];for(const [x,y,w,h] of zones){const pts=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(([x,y])=>worldPointRect(stationPoint(x,y),3));printed.push(rectUnion(pts))}return [...printed,projectAreaRect(areas.board)].filter(validRect)}
  function moonSceneVisible(from,to){const canvas=$('table').getBoundingClientRect(),a=ui.screenPoint(from),b=ui.screenPoint(to),inside=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=16&&p.x<=canvas.width-16&&p.y>=16&&p.y<=canvas.height-16;return inside(a)&&inside(b)}
  function moonCueHUD(){return [document.querySelector('header'),document.querySelector('.tools'),$('book-toggle'),$('hand-toggle'),$('status'),guideRail].filter(el=>el&&!el.hidden&&!flowPanel.contains(el)&&el.dataset.localStatus!=='true'&&el.getClientRects().length).map(el=>el.getBoundingClientRect())}
  function resetMoonControls(){clearRelatedPanel(flowPanel);scheduleRelatedPanels()}
  function positionMoonControls(s,{safe,route,near,rect}){
   const hud=moonCueHUD().map(r=>({x:r.left-rect.left,y:r.top-rect.top,w:r.width,h:r.height})),r=nativeControls.getBoundingClientRect(),previous=nativeControlsRect?{x:nativeControlsRect.x-rect.left,y:nativeControlsRect.y-rect.top}:null;
-  const board=projectAreaRect(areas.board),p=chooseCuePanel({safe,target:route,sizes:[{w:r.width,h:r.height,variant:'controls'}],obstacles:[...hud,...near,...(board?[board]:[])]})||chooseCuePanel({safe,target:route,sizes:[{w:r.width,h:r.height,variant:'controls'}],obstacles:[...hud,...near],previous});
+  const board=projectAreaRect(areas.board),station=projectAreaRect(areas.station),lane={x:safe.x,y:safe.y,w:Math.max(0,route.x-safe.x-4),h:safe.h};const p=chooseCuePanel({safe,target:route,sizes:[{w:r.width,h:r.height,variant:'controls'}],obstacles:[...hud,...near,...[board,station,lane].filter(validRect)]})||chooseCuePanel({safe,target:route,sizes:[{w:r.width,h:r.height,variant:'controls'}],obstacles:[...hud,...near],previous});
   s.cueBlocked=!p;if(!p){resetMoonControls();return false}
   nativeControls.style.left=p.x+'px';nativeControls.style.top=p.y+'px';nativeControlsRect=screenRect(nativeControls);const svg=$('related-window-link'),line=svg.firstElementChild;svg.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);for(const [k,v] of Object.entries({x1:p.link.start.x,y1:p.link.start.y,x2:p.link.end.x,y2:p.link.end.y}))line.setAttribute(k,String(v));svg.removeAttribute('hidden');return true;
  }
@@ -1306,7 +1307,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  function playFixedMoon(s,receipt,origin){
   const legs=fixedCueLegs(receipt.legs),leg=legs[0],moveEnd=Math.max(...legs.map(l=>l.delay+l.duration));
   if(!s.fixedPose||s.fixedViewport.w!==innerWidth||s.fixedViewport.h!==innerHeight)prepareMoonScene(s);else ui.restoreCamera(s.fixedPose);if(!moonSceneVisible(leg.from,leg.to)){s.stage='view-needed';say('고정 시연 구도를 준비하지 못했습니다. 다시 시도하세요.');return false}
-  const cue=createMobileFixedCue({origin,leg,moveEnd,departureLabel:'장착 준비',moveLabel:'',arrivalLabel:'장착 완료',relatedLabel:'패배 시 카드 1장 또는 위성 보상',compactLabels:true,obstacles:()=>[...moonCueHUD(),nativeControls.getBoundingClientRect()],cameraKey:()=>{const p=ui.getCameraPose();return [p.x,p.y,p.zoomCss].join(',')},reduced:()=>matchMedia('(prefers-reduced-motion: reduce)').matches,placeControls:g=>positionMoonControls(s,g),onBlocked:()=>{s.cueBlocked=true;queueMicrotask(()=>{if(launchSession===s&&s.stage==='playing'&&s.cueBlocked){ui.pausePresentation();say('고정 시연 구도를 준비하지 못했습니다. 재생을 눌러 다시 시도하세요.')}})},resetControls:resetMoonControls,protectedSurfaceIds:['station-surface','board-surface']});
+  const cue=createMobileFixedCue({origin,leg,moveEnd,departureLabel:'장착 준비',moveLabel:'',arrivalLabel:'장착 완료',relatedLabel:'패배 시 카드 1장 또는 위성 보상',compactLabels:true,localLabelObstacles:moonLabelObstacles,obstacles:()=>[...moonCueHUD(),nativeControls.getBoundingClientRect()],cameraKey:()=>{const p=ui.getCameraPose();return [p.x,p.y,p.zoomCss].join(',')},reduced:()=>matchMedia('(prefers-reduced-motion: reduce)').matches,placeControls:g=>positionMoonControls(s,g),onBlocked:()=>{s.cueBlocked=true;queueMicrotask(()=>{if(launchSession===s&&s.stage==='playing'&&s.cueBlocked){ui.pausePresentation();say('고정 시연 구도를 준비하지 못했습니다. 재생을 눌러 다시 시도하세요.')}})},resetControls:resetMoonControls,protectedSurfaceIds:['station-surface','board-surface']});
   s.cueOrigin=origin;s.cueBlocked=false;s.stage='playing';flowPanel.classList.add('mobile-cue-playing');renderNativePlayback(s);const fixedPose=ui.getCameraPose(),canvas=$('table');canvas.dataset.fixedCueCameraChanged='false';canvas.dataset.moonFixedPose=JSON.stringify([fixedPose.x,fixedPose.y,fixedPose.zoomCss]);
   const ok=ui.presentMoves(legs,()=>{if(launchSession===s){s.stage='result';ui.draw();renderFreeReference();say('전술 작전 슬롯 장착 이동 완료 · 보상 미적용')}},{fixedCamera:true,cue,endHold:mobileCueHold,onProgress:clock=>{if(launchSession!==s)return;s.clock=clock;syncNativePlayback(s,clock);const pose=ui.getCameraPose();if(['x','y','zoomCss'].some(k=>Math.abs(pose[k]-fixedPose[k])>1e-7))canvas.dataset.fixedCueCameraChanged='true';const button=$('moon-cue-pause');if(button&&button.textContent!==(clock.playing?'일시정지':'재생'))button.textContent=clock.playing?'일시정지':'재생';const stage=$('moon-cue-stage'),label=s.cueBlocked?'구도 조절':({beam:'위성 강조',departure:'장착 준비',move:'위성 이동',arrival:'슬롯 강조',result:'장착 결과',done:'완료'})[cue.frame(clock).phase];if(stage&&stage.textContent!==label)stage.textContent=label;}});
   if(!ok){cue.clear();s.stage='view-needed';flowPanel.classList.remove('mobile-cue-playing');say('시연 재생 실패 · 다시 시도하세요.')}return ok;
