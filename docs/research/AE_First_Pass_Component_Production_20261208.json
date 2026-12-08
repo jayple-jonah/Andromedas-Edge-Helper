@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-08",
+  "sourceHead": "eb041868441e930e212838e1be99950a314a2f0c",
+  "centralHead": "bba2b9452c9605ee7fd60f85c7987ad000abb317",
+  "scope": "사용자 요청에 따른 빠른 1차 구성물 생산. 미확인 원본은 임시 모형, 개별 규칙 및 실물 합격 미주장.",
+  "counts": {
+    "groups": 69,
+    "cardReferenceRows": 209,
+    "generatedSymbols": 252,
+    "deckTemplates": 20,
+    "stationVariants": 4,
+    "shipColorVariants": 4,
+    "markerVariants": 1
+  },
+  "verification": {
+    "inventoryCoverage": true,
+    "uniqueSymbols": true,
+    "sourceCardText": "existing evaluated source only; not printed face verification",
+    "physicalFidelity": "pending",
+    "browser": "not run",
+    "runtime": "gallery only; planet override prepared separately",
+    "deploy": "not executed"
+  },
+  "missing": "미확인 개별 카드 및 토큰 앞면·수량 대조, 확장 고유 외형, 실물/게임판 검수. 69개 분류 등록은 개별 실물 전체 제작 완료와 다름."
+}
