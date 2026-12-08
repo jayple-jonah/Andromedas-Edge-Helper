@@ -19,14 +19,23 @@ export function boundedScale(target,safe,obstacles=[],max=2.35){
  return lo;
 }
 export function protectedRoute(bounds){const a=bounds.filter(valid);return a.length?pad(a.reduce(union),6):null}
+// Enumerate obstacle-edge positions as well as the shared eight directions.
+ // This finds empty space beside the action instead of jumping to a corner.
 export function chooseCuePanel({safe,target,sizes,obstacles=[],previous}){
  if(!valid(target)||!valid(safe))return null;
- for(const size of sizes){if(!size||!Number.isFinite(size.w)||!Number.isFinite(size.h))continue;
-  // Keep a previous safe panel to prevent jumping as the piece moves.
-  const prior=previous&&{x:previous.x,y:previous.y,w:size.w,h:size.h};
-  if(prior&&contains(safe,prior)&&![target,...obstacles].some(o=>valid(o)&&overlap(prior,o)))return {...prior,variant:size.variant};
-  const r=planAnchorPanel({safe,target,size,obstacles,gap:10});
-  if(r)return {...r,variant:size.variant};
+ const cx=target.x+target.w/2,cy=target.y+target.h/2;
+ const guards=[target,...obstacles.filter(valid)].filter(r=>overlap(r,safe));
+ for(const size of sizes){if(!size||!Number.isFinite(size.w)||!Number.isFinite(size.h)||size.w<=0||size.h<=0||size.w>safe.w||size.h>safe.h)continue;
+  const {w,h}=size,clamp=(n,l,u)=>Math.max(l,Math.min(u,n)),xs=new Set(),ys=new Set();
+  const pushX=x=>xs.add(clamp(x,safe.x,safe.x+safe.w-w)),pushY=y=>ys.add(clamp(y,safe.y,safe.y+safe.h-h));
+  [cx-w/2,target.x-w-8,target.x+target.w+8,safe.x,safe.x+safe.w-w].forEach(pushX);
+  [cy-h/2,target.y-h-8,target.y+target.h+8,safe.y,safe.y+safe.h-h].forEach(pushY);
+  for(const g of guards){pushX(g.x-w-4);pushX(g.x+g.w+4);pushY(g.y-h-4);pushY(g.y+g.h+4)}
+  if(previous){pushX(previous.x);pushY(previous.y)}
+  const cost=r=>Math.hypot(clamp(cx,r.x,r.x+w)-cx,clamp(cy,r.y,r.y+h)-cy)+Math.hypot(r.x+w/2-cx,r.y+h/2-cy)*.06+(previous?Math.hypot(r.x-previous.x,r.y-previous.y)*.10:0);
+  let best=planAnchorPanel({safe,target,size,obstacles,previous,gap:8}),bestCost=best?cost(best):Infinity;
+  for(const x of xs)for(const y of ys){const r={x,y,w,h};if(guards.some(o=>overlap(r,o)))continue;const n=cost(r);if(n<bestCost){best=r;bestCost=n}}
+  if(best)return {...best,variant:size.variant};
  }
  return null;
 }
@@ -99,8 +108,8 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
    }else clearBeam();
    if(inside&&(f.phase==='departure'||f.phase==='arrival')){const p=f.phase==='arrival'?dest:point;ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.globalAlpha=.28+.65*f.strength;ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(7,(f.phase==='arrival'?end.w:current.w)/2),Math.max(5,(f.phase==='arrival'?end.h:current.h)/2),0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
    if(placement){const {x,y,w,h,variant}=placement,lines=variant==='full'?full:[label];
-    ctx.fillStyle='#07090a';ctx.strokeStyle=color;ctx.lineWidth=1;ctx.shadowColor=color;ctx.shadowBlur=4;ctx.beginPath();ctx.roundRect(x,y,w,h,7);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-    ctx.fillStyle='#fff';ctx.textBaseline='middle';for(let i=0;i<lines.length;i++)ctx.fillText(lines[i],x+11,y+16+i*20);
+    ctx.fillStyle='rgba(7,9,10,0.2)';ctx.strokeStyle=color;ctx.lineWidth=1;ctx.shadowColor=color;ctx.shadowBlur=4;ctx.beginPath();ctx.roundRect(x,y,w,h,7);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+    ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.shadowColor='#000';ctx.shadowBlur=2;ctx.lineWidth=2.5;ctx.strokeStyle='rgba(0,0,0,.85)';for(let i=0;i<lines.length;i++){ctx.strokeText?.(lines[i],x+11,y+16+i*20);ctx.fillText(lines[i],x+11,y+16+i*20)}ctx.shadowBlur=0;
    }
    ctx.restore();
   }};
