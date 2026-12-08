@@ -188,7 +188,7 @@ try{
  // Lease the existing representative moon artwork without adding a fake moon to
  // the user's normal world; only the isolated lesson contains the sample.
  const moonLessonAssets=markerPreview?null:makePhysicalTable({moonPreview:true,moonFace,moonPractice:true}).assets;
- const assets=moonLessonAssets?{...baseTable.assets,...moonLessonAssets}:baseTable.assets;
+ const assets=moonLessonAssets?{...moonLessonAssets,...baseTable.assets}:baseTable.assets;
  if(moonLessonAssets){const baseIds=world.assetIds;world.assetIds=()=>[...new Set([...baseIds(),...Object.keys(moonLessonAssets).filter(id=>!Object.hasOwn(baseTable.assets,id))])];}
  $('marker-preview').hidden=false;$('marker-preview').textContent='진보 트랙·승점 표식';
  if(markerPreview)document.title='안드로메다 엣지 · 진보·승점 표식 검수';

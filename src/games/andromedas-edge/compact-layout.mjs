@@ -4,7 +4,7 @@ import {mmToWorld,regionWorldSize,stationWorldSize} from './art/physical-scale.m
 import {shipReliefDisplaySize,miniatureWorldGeometry} from './art/miniature-scale.mjs';
 // All-in storage example, not a rules-validated setup or a known shuffled deck.
 export const compactResourceArea=Object.freeze({x:980,y:807,w:350,h:158});
-export const compactAreas=Object.freeze({'card-supply':{x:1780,y:920,w:1116,h:326},'escalation-supply':{x:1780,y:1250,w:1116,h:326},'genesis-supply':{x:1780,y:1580,w:1116,h:316},'moon-supply':{x:1360,y:1534,w:380,h:362},'player-reserve':{x:0,y:1595,w:948,h:300}});
+export const compactAreas=Object.freeze({'card-supply':{x:1780,y:920,w:1116,h:350},'escalation-supply':{x:1780,y:1275,w:1116,h:350},'genesis-supply':{x:1780,y:1630,w:1116,h:350},'moon-supply':{x:1360,y:1534,w:380,h:362},'player-reserve':{x:0,y:1595,w:948,h:300}});
 export const compactStackId=id=>id.startsWith('compact-')||resourceTrays.some(t=>t.id===id)||id==='damage-stack'||id==='mechaphage-stack';
 const colors=['purple','blue','green','yellow','white'],ko=['보라','파랑','초록','노랑','흰색'];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -23,16 +23,16 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  const removeSurface=id=>{const i=surfaces.findIndex(p=>p.id===id);if(i>=0)surfaces.splice(i,1)};
  const rack=(id,a,title,items,accent)=>{
   const body='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+a.w+' '+a.h+'"><rect x="1" y="1" width="'+(a.w-2)+'" height="'+(a.h-2)+'" rx="8" fill="#18242d" stroke="'+accent+'" stroke-width="2"/><rect x="8" y="6" width="'+(a.w-16)+'" height="22" rx="4" fill="'+accent+'" opacity=".35"/><g font-family="sans-serif" text-anchor="middle" fill="#f7f4e9"><text x="'+a.w/2+'" y="21" font-size="13" font-weight="700">'+esc(title)+'</text>'+items.map(l=>'<text x="'+(l.x-a.x)+'" y="'+(l.y-a.y)+'" font-size="10">'+esc(l.text)+'</text>').join('')+'</g></svg>';
-  register(id,{url:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(body),width:Math.round(a.w*.8),height:Math.round(a.h*.8),master:id,label:title});
+  register(id,{url:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(body),width:Math.round(a.w*.70),height:Math.round(a.h*.70),master:id,label:title});
   anchors[id]={x:a.x+a.w/2,y:a.y+a.h/2};surfaces.push({id,asset:id,anchor:id,w:a.w,h:a.h,z:0,selectable:false});
  };
  for(const [i,t] of resourceTrays.entries()){
-  removeSurface(t.id);const x=1015+i*70,y=853,rows=pieces.filter(p=>p.asset===t.asset&&p.containerId===t.id);
+  removeSurface(t.id);const x=1015+i*70,y=864,rows=pieces.filter(p=>p.asset===t.asset&&p.containerId===t.id);
   addStack({id:t.id,asset:t.asset,label:t.label,x,y,w:53,h:42,count:rows.length,projection:'sprite'},{existing:rows});
   areas[t.asset+'-supply']={x:x-35,y:y-35,w:70,h:70};
  }
  for(const [id,asset,label,x] of [['damage-stack','damage-marker','피해 표식',1035],['mechaphage-stack','mechaphage-token','메카파지',1115]]){
-  const rows=pieces.filter(p=>p.asset===asset);addStack({id,asset,label,x,y:927,w:48,h:42,count:rows.length},{existing:rows});
+  const rows=pieces.filter(p=>p.asset===asset);addStack({id,asset,label,x,y:934,w:48,h:42,count:rows.length},{existing:rows});
  }
  rack('compact-resource-rack',compactResourceArea,'공용 자원 · 토큰',labels.splice(0),'#9a8963');
  areas.common={x:980,y:745,w:350,h:450};
@@ -51,7 +51,7 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  function deckGroup(area,defs,title,accent){
   const start=labels.length;
   defs.forEach(([id,label,count,discardOf],i)=>{
-   const asset='compact-card-'+(discardOf||id),x=area.x+62+i%9*124,y=area.y+100+Math.floor(i/9)*154;
+   const asset='compact-card-'+(discardOf||id),x=area.x+62+i%9*124,y=area.y+111+Math.floor(i/9)*163;
    if(!discardOf)newArt(asset,'batch-first-pass.svg','back-'+backSymbol(id),88,123,label+' · 임시 뒷면');
    addStack({id:'compact-deck-'+id,asset,label,count,x,y,w:cardW,h:cardH,discard:!!discardOf,draw:{x:x+12,y:y+cardH/2+12},rule:'B02-10'},{back:!discardOf});
   });rack('compact-'+title,area,title,labels.splice(start),accent);
@@ -62,7 +62,7 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  // Remaining expansion pieces in separate labelled reserve strip; these are temporary
  // shapes and quantities from the existing inventory, not verified production faces.
  const extra=[['e-nethervoid','네더보이드',1,'e-nethervoid'],['e-moon','고대 성운 위성',6,'e-moon'],['e-unity-conn','지휘권',1,'e-unity-conn'],['e-probe','탐사선',1,'e-probe'],['e-upgrades','유니티 업그레이드',5,'e-upgrades'],['g-star','오염된 별',2,'g-star'],['g-shrine','신전',6,'g-shrine'],['g-swamp','우주 늪',1,'g-swamp'],['g-lock','지배 잠금',5,'g-lock'],['g-raider','신규 약탈자',2,'g-raider']];
- const expand={x:1780,y:1906,w:1116,h:170};const start=labels.length;
+ const expand={x:1780,y:1985,w:1116,h:170};const start=labels.length;
  extra.forEach(([id,label,count,symbol],i)=>{const a='compact-'+id;newArt(a,'batch-first-pass.svg',symbol,96,86,label+' · 임시');addStack({id:a+'-stack',asset:a,label,count,x:expand.x+56+i*111,y:expand.y+100,w:83,h:74,edgeShape:'rect'})});
  rack('compact-expansion-pieces',expand,'에스컬레이션  /  제네시스 전용 기물',labels.splice(start),'#a68b69');
  areas['expansion-pieces']=expand;
@@ -82,15 +82,15 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  }
  const unity='compact-unity-station';newArt(unity,'batch-first-pass.svg','e-unity-station',260,179,'유니티 정거장 · 임시 보관용');anchors[unity]={x:1525,y:1840};surfaces.push({id:unity,asset:unity,anchor:unity,w:205,h:141,z:1,selectable:false});
  for(const k of ['track','vp']){const a='compact-'+k+'-white';newArt(a,'track-marker-white-first-pass.svg',k+'-white',48,48,'흰색 '+(k==='track'?'진보':'승점')+' 표식');addStack({id:a+'-stack',asset:a,label:k==='track'?'흰색 진보':'흰색 승점',count:k==='track'?5:1,x:k==='track'?1420:1630,y:1775,w:24,h:24,projection:'sprite'})}
- for(const [i,c] of colors.entries()){const a='compact-gen-leader-'+c;newArt(a,'leader-masters.svg','leader-'+c,48,72,'제네시스 추가 '+ko[i]+' 지도자');addStack({id:a+'-stack',asset:a,label:ko[i]+' 추가',count:1,x:1850+i*85,y:2115,w:19,h:28,projection:'sprite'})}
+ for(const [i,c] of colors.entries()){const a='compact-gen-leader-'+c;newArt(a,'leader-masters.svg','leader-'+c,48,72,'제네시스 추가 '+ko[i]+' 지도자');addStack({id:a+'-stack',asset:a,label:ko[i]+' 추가',count:1,x:1850+i*85,y:2213,w:19,h:28,projection:'sprite'})}
  rack('compact-player-rack',pr,'추가 플레이어 · 정거장 축소 보관 / 함선 실물 비율',labels.splice(pstart).filter(l=>l.y<1900&&l.x<948),'#738596');
- rack('compact-gen-leader-rack',{x:1780,y:2085,w:450,h:72},'제네시스 추가 지도자',[],'#a68b69');
+ rack('compact-gen-leader-rack',{x:1780,y:2160,w:450,h:80},'제네시스 추가 지도자',[],'#a68b69');
  Object.assign(areas,compactAreas);
  // All geometry/source details of existing assets remain; normal-size tile
  // caches use a smaller raster only in the compact workspace to preserve the
  // global 32 MiB base texture budget. The SVG/detail bakes remain available.
  for(const [id,a] of Object.entries(assets))if(/^(planet-|base-|quasar-|vortex-)/.test(id)&&a.width>=540){const w=360;assets[id]={...a,width:w,height:Math.round(a.height*w/a.width)}}
- return {stacks,byId,bounds:{w:2920,h:2170}};
+ return {stacks,byId,bounds:{w:2920,h:2250}};
 }
 export function compactStackInfo(world,id){
  const d=world.compactStackDefs?.get(id);if(!d)return null;
