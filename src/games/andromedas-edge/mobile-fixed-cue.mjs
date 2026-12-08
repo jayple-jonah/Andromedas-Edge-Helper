@@ -35,7 +35,7 @@ export function chooseCuePanel({safe,target,sizes,obstacles=[],previous}){
   const cost=r=>Math.hypot(clamp(cx,r.x,r.x+w)-cx,clamp(cy,r.y,r.y+h)-cy)+Math.hypot(r.x+w/2-cx,r.y+h/2-cy)*.06+(previous?Math.hypot(r.x-previous.x,r.y-previous.y)*.10:0);
   let best=planAnchorPanel({safe,target,size,obstacles,previous,gap:8}),bestCost=best?cost(best):Infinity;
   for(const x of xs)for(const y of ys){const r={x,y,w,h};if(guards.some(o=>overlap(r,o)))continue;const n=cost(r);if(n<bestCost){best=r;bestCost=n}}
-  if(best)return {...best,variant:size.variant};
+  if(best){const end={x:clamp(cx,best.x,best.x+w),y:clamp(cy,best.y,best.y+h)},start={x:clamp(end.x,target.x,target.x+target.w),y:clamp(end.y,target.y,target.y+target.h)};return {...best,variant:size.variant,link:{start,end}}}
  }
  return null;
 }
@@ -101,7 +101,7 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
    const full=f.phase==='result'&&inside&&relatedLabel?[label,relatedLabel]:[label];
    const sizes=[{w:Math.ceil(Math.max(...full.map(t=>ctx.measureText(t).width))+22),h:full.length*20+12,variant:'full'}];
    if(full.length>1)sizes.push({w:Math.ceil(ctx.measureText(label).width+22),h:32,variant:'short'});
-   placement=chooseCuePanel({safe:c.safe,target,sizes,obstacles:blocked,previous:placement});
+   const labelKey=f.phase+'|'+full.join('|');if(c.labelPlanKey!==labelKey||(placement&&overlap(placement,pad(current,6)))){placement=chooseCuePanel({safe:c.safe,target,sizes,obstacles:blocked,previous:placement});c.labelPlanKey=labelKey}
    if(inside&&f.phase==='beam'&&!reduced())paintBeam(origin,{x:point.x+rect.left,y:point.y+rect.top},f.beamProgress,rect);
    else if(inside&&f.phase==='result'&&placement&&!reduced()&&state.time<moveEnd+fixedCueTiming.arrival+650){
     const t=(state.time-moveEnd-fixedCueTiming.arrival)/650;paintBeam({x:dest.x+rect.left,y:dest.y+rect.top},{x:placement.x+placement.w/2+rect.left,y:placement.y+placement.h/2+rect.top},t,rect,1-t*.45);
