@@ -34,30 +34,30 @@ export function receiptActionLabel(kind,r,l,count,arrived){
 // Non-moving effects use the same authoritative stage boundaries as the practice modules.
  // Reference-only counts must never be presented as a physical token movement.
 export function receiptReferenceCue(kind,r,t){
- const legs=r.legs??[],last=legs.at(-1),target=last?.id, cue=(id,lines)=>id?{id,lines}:null;
+ const legs=r.legs??[],last=legs.at(-1),target=last?.id, cue=(id,lines)=>({id:id??null,lines});
  if(kind==='launch'&&r.partial&&t>=Math.max(0,...legs.map(end))){
   if(r.activation?.kind==='moon')return cue(r.shipId,['맨 위 위성 1개','실물 확인']);
   if(r.sceneId==='launch-nebula')return cue(r.shipId,['남은 위성 획득','이벤트 덱 2장 확인','실물 확인']);
   if(r.activation?.kind==='monolith')return cue(r.shipId,['전술 카드 3장','실물 확인']);
  }
  if(kind==='recall'){
-  if(r.chapter==='oxygen'&&t>=3500)return cue(r.city?.id??target,['예시 승점 +1']);
+  if(r.chapter==='oxygen'&&t>=3500)return cue(r.city?.id??(r.city?'city-1':null),['예시 승점 +1']);
   if(r.chapter==='architect'&&t>=2600)return cue(target,t>=5400?['예시 전술 카드 +1']:['전술 카드 뽑기']);
-  if(r.chapter==='customs'&&t>=4850)return cue(target,t>=5750?['예시 상업 진보 +1','도착 칸 보너스 확인']:['상업 트랙 1칸 전진']);
+  if(r.chapter==='customs'&&t>=4850)return cue(legs.find(l=>l.kind==='energy-use')?.id,t>=5750?['예시 상업 진보 +1','도착 칸 보너스 확인']:['상업 트랙 1칸 전진']);
  }
- if(kind==='free-development'&&Number.isFinite(r.flipAt)&&t>=r.flipAt)return cue(target,['개발 카드 사용 완료','전투 주사위 보너스 유지']);
+ if(kind==='free-development'&&Number.isFinite(r.flipAt)&&t>=r.flipAt)return cue(null,['예시 카드 사용 완료','전투 주사위 보너스 유지']);
  if(kind==='construction'&&r.referenceBenefits){
   if(t>=6300)return cue(r.facilityId,['예시 개발 카드 +'+r.card,'예시 '+r.track+' 진보 +'+r.progress,'예시 승점 +'+r.score]);
   if(t>=r.effectEnd)return cue(r.facilityId,['수송선 영구 배정','일반 회수·재건조 제외']);
   if(t>=2600&&t<3800)return cue(r.shipId,['지도자 '+r.leadersPaid+'명 배정','참고 수량']);
  }
- if(kind==='free-bonus'&&Number.isFinite(r.remaining)&&t>=Math.max(0,...legs.map(end)))return cue(target,['미선택·불가 자원',r.remaining+'개 유지']);
+ if(kind==='free-bonus'&&Number.isFinite(r.remaining)&&t>=Math.max(0,...legs.map(end)))return cue(null,['미선택·불가 자원',r.remaining+'개 유지']);
  return null;
 }
 function groupKey(kind,r,l){if(kind==='recall'&&l.module)return l.module+'|'+l.kind;if(kind==='launch')return l.id===r.shipId?'ship':l.caption??l.id;if(kind==='recall'&&!l.kind)return l.id===r.energyId?'energy':l.id==='damage-1'?'damage':'ship';return (l.kind??'')+'|'+(resource(l)??'')}
 export function receiptGroups(kind,r){const out=new Map();for(const l of r.legs){const key=[l.delay,end(l),groupKey(kind,r,l)].join('|');if(!out.has(key))out.set(key,{key,delay:l.delay,end:end(l),legs:[]});out.get(key).legs.push(l)}return [...out.values()].sort((a,b)=>a.delay-b.delay)}
 export function receiptCuePhase(groups,t){const active=groups.filter(g=>t>=g.delay&&t<g.end);if(active.length)return {mode:'move',groups:active};const done=groups.filter(g=>g.end<=t),next=groups.filter(g=>g.delay>t);if(done.length){const last=Math.max(...done.map(g=>g.end));if(!next.length||t-last<600)return {mode:'arrival',groups:done.filter(g=>g.end>=last-250)}}if(next.length){const first=next[0].delay;return {mode:'prepare',groups:next.filter(g=>g.delay===first)}}return {mode:'arrival',groups:done}}
-export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()=>[],reduced=()=>false,cameraKey=()=>''}){
+export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()=>[],referenceTarget=()=>null,reduced=()=>false,cameraKey=()=>''}){
  const groups=receiptGroups(kind,receipt);let cache=null;
  const project=(view,camera,row,ratio)=>{const b=view.screenBounds(row,camera);return {x:b.x/ratio,y:b.y/ratio,w:b.w/ratio,h:b.h/ratio}};
  const color=l=>l.module==='reactor'||l.kind==='energy'?'#a7ed9a':l.module==='treasury'||l.kind==='credit'?'#f4d27c':l.kind==='pay'||l.kind==='scrap'||l.kind==='shield'?'#ffd092':'#a4ffe0';
@@ -72,7 +72,15 @@ export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()
    if(phase.mode!=='move')for(const g of phase.groups){const targets=g.legs.map(l=>bounds.find(o=>o.row.id===l.id)).filter(Boolean);if(!targets.length)continue;const guard=targets.map(o=>{const cap=scales.get(o.row.id)??1,b=o.b;return pad({x:b.x-b.w*(cap-1)/2,y:b.y-b.h*(cap-1)/2,w:b.w*cap,h:b.h*cap},3)});const text=receiptActionLabel(kind,receipt,g.legs[0],g.legs.length,phase.mode==='arrival'),words=text.split(' '),variants=[[text]];if(words.length>1)for(let i=1;i<words.length;i++)variants.push([words.slice(0,i).join(' '),words.slice(i).join(' ')]);const sizes=variants.map(lines=>({lines,w:Math.ceil(Math.max(...lines.map(t=>{const m=ctx.measureText(t);return Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))})))+14,h:lines.length*20+10}));
     const otherActive=bounds.filter(o=>active.has(o.row.id)&&!targets.includes(o)).map(o=>{const b=o.b,s=scales.get(o.row.id)??1;return pad({x:b.x-b.w*(s-1)/2,y:b.y-b.h*(s-1)/2,w:b.w*s,h:b.h*s},3)});const obstacles=[...hud,...ink,...other,...guard,...otherActive,...cache.labels];const p=guard.map(target=>planNearCue({safe,target,sizes,obstacles})).filter(Boolean).sort((a,b)=>Number(!a.link)-Number(!b.link)||a.score-b.score)[0];if(p)cache.labels.push({...p,color:color(g.legs[0])});
    }
-   if(reference){const o=bounds.find(o=>o.row.id===reference.id);if(o){const b=o.b,cap=scales.get(o.row.id)??1,target=pad({x:b.x-b.w*(cap-1)/2,y:b.y-b.h*(cap-1)/2,w:b.w*cap,h:b.h*cap},3),guards=bounds.filter(p=>p!==o&&p.row.projection==='sprite').map(p=>{const b=p.b,c=scales.get(p.row.id)??1;return pad({x:b.x-b.w*(c-1)/2,y:b.y-b.h*(c-1)/2,w:b.w*c,h:b.h*c},3)}),lines=reference.lines,size={lines,w:Math.ceil(Math.max(...lines.map(t=>{const m=ctx.measureText(t);return Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))})))+14,h:lines.length*20+10};const p=planNearCue({safe,target,sizes:[size],obstacles:[...hud,...ink,...guards,target,...cache.labels]});if(p){cache.labels.push({...p,color:'#d7b4ff'});cache.referenceShown=true}}}
+   if(reference){
+    const guard=o=>{const b=o.b,c=scales.get(o.row.id)??1;return pad({x:b.x-b.w*(c-1)/2,y:b.y-b.h*(c-1)/2,w:b.w*c,h:b.h*c},3)};
+    const o=bounds.find(o=>o.row.id===reference.id),guards=bounds.filter(p=>p.row.projection==='sprite').map(guard),lines=reference.lines;
+    const size={lines,w:Math.ceil(Math.max(...lines.map(t=>{const m=ctx.measureText(t);return Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))})))+14,h:lines.length*20+10};
+    const avoid=[...hud,...ink,...guards,...cache.labels];
+    let p=o?planNearCue({safe,target:guard(o),sizes:[size],obstacles:avoid}):null;
+    if(!p){const r=referenceTarget(),target=r?{x:r.left-cr.left,y:r.top-cr.top,w:r.width,h:r.height}:null;if(rect(target)){p=planNearCue({safe,target,sizes:[size],obstacles:avoid});if(p)p={...p,link:null}}}
+    if(p){cache.labels.push({...p,color:'#d7b4ff'});cache.referenceShown=true}
+   }
    ctx.restore();
   }
   ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);for(const g of phase.groups)for(const l of g.legs){const o=bounds.find(o=>o.row.id===l.id);if(!o||!within(safe,o.b))continue;const b=o.b;ctx.strokeStyle=color(l);ctx.lineWidth=1.5;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,Math.max(6,b.w/2+3),Math.max(5,b.h/2+3),0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}
