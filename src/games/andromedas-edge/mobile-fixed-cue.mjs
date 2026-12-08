@@ -37,7 +37,7 @@ export function mobileCueFrame(time,moveEnd,reduced=false){
  if(time>=moveEnd+fixedCueTiming.arrival&&time<moveEnd+mobileCueHold)return {...f,phase:'result',complete:false,scale:1,strength:0};
  return f;
 }
-export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabel,arrivalLabel,relatedLabel,color='#d7b4ff',obstacles=()=>[],cameraKey=()=>'',reduced=()=>false,placeControls=()=>true,onBlocked=()=>{},resetControls=()=>{}}){
+export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabel,arrivalLabel,relatedLabel,color='#d7b4ff',obstacles=()=>[],cameraKey=()=>'',reduced=()=>false,placeControls=()=>true,onBlocked=()=>{},resetControls=()=>{},protectedSurfaceIds=[]}){
  if(!leg?.id||!leg.from||!leg.to||!Number.isFinite(moveEnd))throw Error('invalid mobile cue');
  let cache=null,placement=null,last=null,beam=null;
  const clearBeam=()=>{beam?.remove();beam=null};
@@ -57,8 +57,9 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
    if(samples.some(r=>!valid(r)))return null;
    const route=protectedRoute(samples),start=samples[0],end=samples[32];
    const near=items.filter(r=>r.id!==leg.id&&r.visible!==false&&r.pickVisibility!=='hidden'&&r.projection==='sprite').map(r=>project(view,camera,r,ratio)).filter(r=>valid(r)&&overlap(pad(route,65),r));
+   const surfaces=items.filter(r=>protectedSurfaceIds.includes(r.id)).map(r=>project(view,camera,r,ratio)).filter(valid);
    const controlRoute=protectedRoute([route,scaleRect(start,boundedScale(start,safe,near)),scaleRect(end,boundedScale(end,safe,near))]);
-   cache={key,safe,route,start,end,near,controlRoute,controlsReady:contains(safe,route)&&placeControls({safe,route:controlRoute,near,rect})};placement=null;
+   cache={key,safe,route,start,end,near,surfaces,controlRoute,controlsReady:contains(safe,route)&&placeControls({safe,route:controlRoute,near:[...near,...surfaces],rect})};placement=null;
    if(!cache.controlsReady)onBlocked();
   }
   // UI rectangles are measured once per phase/viewport or explicit invalidation.
@@ -85,7 +86,7 @@ export function createMobileFixedCue({origin,leg,moveEnd,departureLabel,moveLabe
    const point={x:current.x+current.w/2,y:current.y+current.h/2};
    const dest={x:c.end.x+c.end.w/2,y:c.end.y+c.end.h/2};
    const inside=contains(c.safe,current)&&contains(c.safe,c.route);
-   const blocked=[c.route,start,end,pad(current,6),...c.near,...c.hud];
+   const blocked=[c.route,start,end,pad(current,6),...c.near,...c.hud,...c.surfaces];
    const label=!inside?'화면 밖 · 위치 직접 확인':f.phase==='beam'||f.phase==='departure'?departureLabel:f.phase==='move'?moveLabel:arrivalLabel;
    ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);ctx.font='600 14px system-ui,sans-serif';
    const full=f.phase==='result'&&inside&&relatedLabel?[label,relatedLabel]:[label];
