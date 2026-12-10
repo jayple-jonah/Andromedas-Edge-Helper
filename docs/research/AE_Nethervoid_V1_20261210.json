@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-10",
+  "scope": "Escalation Nethervoid independent region SVG; reverse of Genesis Cosmic Swamp",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "bbc0ac66c127ba7326999dd07570cbb7fb017cbd",
+    "centralHead": "604b5ebc49d844c23049ff35d6370c9dd3f30f59",
+    "profile": "tile/vector-print"
+  },
+  "source": {
+    "document": "AE_rulebook_escalation_final.pdf",
+    "artPage": 2,
+    "xref": 103,
+    "pixels": [
+      453,
+      382
+    ],
+    "rulesPage": 5,
+    "access": "direct extracted original and rendered pages 2 and 5 inspected",
+    "rewards": [
+      "3 energy",
+      "2 tactics cards",
+      "2 credits",
+      "advance 1 space on any progress track",
+      "gain a ship upgrade",
+      "gain an available module of your choice"
+    ],
+    "action": "Roll battle dice for launched ship and choose one result. Not a battle. Energy and dice/targeting adjustment effects permitted.",
+    "setup": "p4 specific board space; Shadows of the Void and Void Drake used as set. Cosmic Swamp reverse association from Genesis p3 and p12."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/nethervoid-v1.svg",
+    "blob": "a46bcfcb4ede71dcac27429ae7d515453d403350",
+    "bytes": 59990,
+    "commit": "a4d98a6b860284556d8400ba63bcdc0493635415"
+  },
+  "generator": {
+    "path": "scripts/build-ae-nethervoid-v1.mjs",
+    "commit": "b01a0530c95488af8f0dd557f66b581b0dd0a6f2"
+  },
+  "bake": {
+    "path": "scripts/bake-ae-nethervoid-v1.py",
+    "commit": "4ef0b0b837c2f580a7a144d86f2fb23956844bf5",
+    "notes": "Equivalent local renderer used; repo bake script not separately executed."
+  },
+  "changes": [
+    "Purple/blue layered geometric rift with white diamond core, black horizontal fracture, cyan upper beams, fine grid and stars; refined after first side-by-side comparison.",
+    "Six arched die and reward groups in original order, counts 3 energy, 2 tactics, 2 credits; hand-drawn progress, upgrade and module symbols.",
+    "Hand-drawn Korean title stroke paths, no font dependency; bottom Nethervoid mark approximate.",
+    "Normalized 360x280 common hex matching Cosmic Swamp artwork."
+  ],
+  "checks": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": 17,
+    "resolvedReferences": 51,
+    "embeddedRasterImages": 0,
+    "chromiumPageErrors": [],
+    "dicePips": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rewardBboxes": [
+      [
+        32,
+        181,
+        49,
+        25
+      ],
+      [
+        99,
+        198,
+        20,
+        24
+      ],
+      [
+        136,
+        206,
+        40,
+        24
+      ],
+      [
+        187,
+        208,
+        34,
+        20
+      ],
+      [
+        242,
+        196,
+        25,
+        21
+      ],
+      [
+        293,
+        181,
+        22,
+        20
+      ]
+    ],
+    "renders": {
+      "detail": {
+        "size": [
+          1080,
+          840
+        ],
+        "webpBytes": 489498,
+        "exactRGBA": true
+      },
+      "base": {
+        "size": [
+          540,
+          420
+        ],
+        "webpBytes": 156058,
+        "exactRGBA": true
+      },
+      "small": {
+        "size": [
+          180,
+          140
+        ],
+        "webpBytes": 27672,
+        "exactRGBA": true
+      }
+    },
+    "visual": "Original, first and final base comparison directly inspected. Detail and small generated and lossless checked, not individually visually opened. Fine original grid depth and icon contours remain approximate; original aspect normalized to common tile shape. Comparison shown in conversation, not embedded in SVG."
+  },
+  "gates": {
+    "print": "candidate; exact micro-contours not certified",
+    "placement": "not run",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "next": "Genesis Shrine corrupted/restored faces, direct source verification first; also recheck Quasar 2 source values.",
+  "policy": "SVG code only; no image generation. Source and actual browser screenshot only for comparison."
+}
