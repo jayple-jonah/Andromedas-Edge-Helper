@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-10",
+  "scope": "Genesis Ceti Alpha corrupted/restored pair",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "55061dac42dfe23cd216b5c4f02217fe3ce394bc",
+    "centralHead": "01082a0b9c6a4a1c2c692c0c6db17d4227904d40",
+    "skillBlob": "4a200e0e9052e8675cc78ff38e2908116e12bf25",
+    "guideBlob": "765132fbfd348b59003d13ac3b6028158b6b663f",
+    "profilesBlob": "eb779721b28794d27e050443491593afc474a52f",
+    "profile": "tile/vector-print"
+  },
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "printedPage": 9,
+    "images": [
+      {
+        "face": "corrupted",
+        "xref": 772,
+        "mask": 771,
+        "pixels": [
+          302,
+          238
+        ]
+      },
+      {
+        "face": "restored",
+        "xref": 774,
+        "mask": 773,
+        "pixels": [
+          302,
+          229
+        ]
+      }
+    ],
+    "access": "direct embedded images with alpha mask and page 9 inspected; page 10 scoring example inspected",
+    "rules": {
+      "corrupted": "-2 VP for each adjacent own development",
+      "restored": "5 VP for each adjacent own development",
+      "dice": [
+        4,
+        5,
+        6
+      ],
+      "setup": "right star starts with 2 markers solo/2 player, 4 otherwise",
+      "action": "spend 1 energy, advance on any progress track, remove 1 damage marker; other repair actions cannot remove star markers",
+      "restoration": "each player damages one ship within range 1 if possible; active player moves all components to adjacent regions; flip. No entry or traversal afterward; new raiders may still begin there."
+    },
+    "limitations": "Source is low-resolution. Existing 360x280 hex normalized shape retained; official image aspect and top notch not duplicated. Korean title font is live text with Korean fallback, not outlined. Fine symbol paths and textures are approximate, not exact print tracing. Sia full two-sided art not directly available; p10 restored 4 VP confirmed, not produced in this batch."
+  },
+  "assets": [
+    {
+      "face": "corrupted",
+      "path": "src/games/andromedas-edge/art/ceti-alpha-corrupted-v1.svg",
+      "blob": "24ae6b0ed11f973dfc0a7c92be2848e804955312",
+      "commit": "bb90010c16da186343e6c79af87c94be3d457ddf",
+      "bytes": 49031,
+      "ids": 19,
+      "refs": 228,
+      "webpBytes": {
+        "small": 26202,
+        "base": 148656,
+        "detail": 441874
+      }
+    },
+    {
+      "face": "restored",
+      "path": "src/games/andromedas-edge/art/ceti-alpha-restored-v1.svg",
+      "blob": "c6d48cca63eeabaa5a9d4ce5fc4a3b021b0b6f80",
+      "commit": "a9643901ecee8608ddd97949eab7b51f828c15fa",
+      "bytes": 43100,
+      "ids": 19,
+      "refs": 219,
+      "webpBytes": {
+        "small": 25884,
+        "base": 146720,
+        "detail": 466122
+      }
+    }
+  ],
+  "generator": {
+    "path": "scripts/build-ae-ceti-alpha-v1.mjs",
+    "commit": "7e5fa70d8b41f6a781fe8c1a8b5e2938aa3c7773"
+  },
+  "bake": {
+    "path": "scripts/bake-ae-ceti-alpha-v1.py",
+    "commit": "1cc2f941f1c880be22d07d9291bae6b0c0d75bb9",
+    "notes": "Local equivalent renderer ran on exact SVG bytes, repo script itself not yet executed."
+  },
+  "checks": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": true,
+    "resolvedRefs": true,
+    "embeddedRasterImages": 0,
+    "chromiumPageErrors": [],
+    "sizes": [
+      [
+        180,
+        140
+      ],
+      [
+        540,
+        420
+      ],
+      [
+        1080,
+        840
+      ]
+    ],
+    "losslessRGBA": true,
+    "visual": "Original and final base renders compared in local side-by-side PNG; both final small renders directly inspected. Large renders created but not separately opened. Orb halo softened, corruption paths blurred, left slot label inset. Core ray density/texture remain approximate and tiny labels may be difficult at small scale.",
+    "comparison": "Local original-vs-browser-render composite shown to user before registration; not embedded in SVG or repository."
+  },
+  "gates": {
+    "material": "candidate",
+    "print": "main values and symbols compared; final production art not independently checked",
+    "runtime": "not changed",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "next": "Obtain complete Sia original before production or proceed to an independently documented shrine or Cosmic Swamp without inventing unseen print.",
+  "policy": "No image generation. Hand-authored SVG code; extracted original and actual browser capture composed solely for comparison."
+}
