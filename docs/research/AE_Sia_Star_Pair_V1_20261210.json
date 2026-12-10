@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-10",
+  "scope": "Genesis Sia corrupted/restored pair",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "b7c54bf33cdff82d739b60a0a0c0281f0bf1e3d6",
+    "centralHead": "47870f0e5486adcceb9ad65e4f92ddd29f7911ec",
+    "profile": "tile/vector-print",
+    "previousGeneratorBlob": "6923d0af7b90daf63379e7d92c663cbd1e596597"
+  },
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "faces": [
+      {
+        "face": "corrupted",
+        "printedPage": 3,
+        "xref": 125,
+        "mask": 124,
+        "pixels": [
+          192,
+          152
+        ]
+      },
+      {
+        "face": "restored",
+        "printedPage": 11,
+        "xref": 1037,
+        "mask": 1036,
+        "pixels": [
+          227,
+          179
+        ]
+      }
+    ],
+    "rules": "p9–10: left star starts with 3 damage markers; spend energy 1, advance any track, remove one damage marker; restoration shockwave/damage and movement prohibition; Sia restored 4 VP per adjacent own development. Both faces show dice 1/2/3; corrupted red −2 mark and setup 1. Source red −2 glyph low-resolution; verify against physical final print.",
+    "access": "direct embedded images with alpha masks; p9–11 text read"
+  },
+  "changes": [
+    "Sia-specific red/pink corrupted core and yellow/green restored star palette",
+    "3 damage markers; setup 1; dice 1/2/3; −2 and +4 score glyphs",
+    "124 radiation paths per face; expanded inner white halo and softer stellar core",
+    "shared Ceti Alpha vector geometry adapted, no raster image embedded"
+  ],
+  "assets": [
+    {
+      "face": "corrupted",
+      "path": "src/games/andromedas-edge/art/sia-corrupted-v1.svg",
+      "blob": "14c7f6c802a4742a078bb38b305de0bf1760d2ff",
+      "commit": "6a5adf678033e7d08691f6e76cd1ae496dd86c44",
+      "bytes": 59774,
+      "ids": 19,
+      "refs": 316,
+      "webpBytes": {
+        "small": 25434,
+        "base": 142366,
+        "detail": 433232
+      }
+    },
+    {
+      "face": "restored",
+      "path": "src/games/andromedas-edge/art/sia-restored-v1.svg",
+      "blob": "f40b40b8ba2ee877033059940dd1c82f0347f61e",
+      "commit": "37585412cdea8631ef8f105436dd13c5f782dd9a",
+      "bytes": 54143,
+      "ids": 19,
+      "refs": 308,
+      "webpBytes": {
+        "small": 25660,
+        "base": 147382,
+        "detail": 458894
+      }
+    }
+  ],
+  "generator": {
+    "path": "scripts/build-ae-sia-v1.mjs",
+    "commit": "b7898e0114d5a2f999139fa7c1a12e43e303039"
+  },
+  "bake": {
+    "path": "scripts/bake-ae-sia-v1.py",
+    "commit": "403269c1addd3714a2934de06f80b15cc3ed2dd0",
+    "notes": "Equivalent local renderer executed; registered script not separately run."
+  },
+  "checks": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": true,
+    "resolvedRefs": true,
+    "embeddedRasterImages": 0,
+    "chromiumPageErrors": [],
+    "sizes": [
+      [
+        180,
+        140
+      ],
+      [
+        540,
+        420
+      ],
+      [
+        1080,
+        840
+      ]
+    ],
+    "losslessRGBA": true,
+    "visual": "Final base comparison opened and inspected, all main symbols visible; other sizes rendered and lossless verified, not separately visually inspected. Original alpha/crop has upper notch, candidate uses normalized common region hex; original star rays and print fine contours still approximate. Korean title remains font-dependent. Comparison made using actual PDF originals and Chromium captures, shown before registration."
+  },
+  "gates": {
+    "print": "candidate; low-resolution source",
+    "placement": "not run",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "next": "Cosmic Swamp xref121 p3; newly found Quasar 2 direct graphic xref117 p3 warrants targeted print-number recheck against previous campaign-era candidate; do not infer unclear number.",
+  "policy": "SVG only. No image generation. Original/actual SVG browser capture comparison only."
+}
