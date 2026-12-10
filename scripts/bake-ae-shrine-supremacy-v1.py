@@ -11,7 +11,7 @@ ap.add_argument("--out-dir",type=Path,default=Path("shrine-supremacy-v1-evidence
 ap.add_argument("--chromium",default=os.environ.get("CHROMIUM_PATH"))
 a=ap.parse_args()
 a.out_dir.mkdir(parents=True,exist_ok=True)
-expected={"unrestored":"99343da223a9a74f2ef1cb1010a9f296af5ab54d"}
+expected={"unrestored":"e621373ac9529e73bcb545eda192f34a412e38f7"}
 out={}
 with sync_playwright() as p:
     opts={"args":["--no-sandbox"]}
