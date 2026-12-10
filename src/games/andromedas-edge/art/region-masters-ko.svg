@@ -2446,7 +2446,7 @@
           <path d="M-6-6H6L9 1 0 7-9 1Z" fill="#f1f5ef"/>
         </g>
         <g>
-          <path d="M180 22l9 6v10l-9 6-9-6V28Z" fill="#f7ce6c" stroke="#fff1bd" stroke-width="0.7" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M180 22L191 41H169Z" fill="#f7ce6c" stroke="#fff1bd" stroke-width="0.7" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M180 28v6m0 3v.7" fill="none" stroke="#312014" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
         <g>
