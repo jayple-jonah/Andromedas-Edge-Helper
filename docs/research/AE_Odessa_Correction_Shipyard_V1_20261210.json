@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-10",
+  "status": "candidate",
+  "source": {
+    "document": "AE_rulebook_main_final_part1.pdf",
+    "page": 10,
+    "xref": 1210,
+    "resolution": [
+      282,
+      211
+    ],
+    "directObservation": [
+      "violet vertical nebula",
+      "central raised silver hangar",
+      "paired angular gantries",
+      "horizontal layered platform",
+      "central light and dark ship silhouette",
+      "white ship and crossed repair tool icons"
+    ],
+    "rule": "Either pay the resource cost to build one new ship and place it in the Launch Bay, or perform one repair action."
+  },
+  "odessaCorrection": {
+    "candidatePath": "src/games/andromedas-edge/art/base-odessa-v2.svg",
+    "commit": "f42d049112e3ba33bc0a2b05db9b401418482bf5",
+    "previousBlob": "b6c495da2e107b1be580e9b3119361a382519ff7",
+    "currentBlob": "56db5851941fd9fae7c7f62946650b96e1a84082",
+    "change": "only warning polygon path corrected from hexagon to triangle; all other source bytes unchanged",
+    "masterFix": {
+      "commit_sha": "df427667fe7a2e9dcb7bbdd87cf3bec458fd1ab1",
+      "content_sha": "217b1ab3f82bd465aa75b04b8131c11ac9fcab6f"
+    },
+    "oldRenderEvidence": "historical only; rebake required after correction",
+    "scriptCommit": "4db4634e54d7b97213e8de5b68181041e0736091"
+  },
+  "shipyard": {
+    "path": "src/games/andromedas-edge/art/base-shipyard-v1.svg",
+    "commit": "a758fa5e62cba0ce272d03e6cad7d20d4eb6c253",
+    "blob": "f4ab75d8db91b11c8f4ef73e3167c50eb590082f",
+    "bytes": 47046,
+    "uniqueIds": 13,
+    "resolvedReferences": 89,
+    "existingPrintExact": true,
+    "addedActionIcons": "drawn white ship arrow and crossed repair tools below existing Korean rule label; approximate icon contours and relocated to fit translated layout",
+    "bakeScript": "scripts/bake-ae-shipyard-v1.py",
+    "bakeCommit": "dcdbd9f893138d98f3f97b9a2ca18ce759ce186d"
+  },
+  "gates": {
+    "sourceComparison": "source image and official rule directly inspected; macro structure traced",
+    "codeReferences": "pass",
+    "printPreservation": "pass",
+    "localBrowser": "not run; local GitHub DNS failed and transfer could not be verified",
+    "webp": "not run",
+    "visualAcceptance": "pending",
+    "runtimeIntegration": "not performed",
+    "devicePerformance": "not run",
+    "deployment": "not requested or verified"
+  },
+  "limitations": [
+    "shipyard fine structural details approximated from 282x211 source",
+    "original left faint third outline not independently interpreted; existing two icons preserved",
+    "Korean lower text omits placement in Launch Bay; full rule verified separately, not modified in this art task",
+    "no valid actual render or WebP size claims"
+  ],
+  "next": "base-development after current candidate visual verification"
+}
