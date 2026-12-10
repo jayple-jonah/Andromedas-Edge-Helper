@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-10",
+  "scope": "Genesis 혁신 기지 독립 SVG",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "76527b8abc6b5c6ced1e0d31f20236000bc537a1",
+    "centralHead": "744141254e22ad28e15518232b43c8d1f1c81958",
+    "profile": "tile/vector-print",
+    "guideBlobPreviouslyVerified": "765132fbfd348b59003d13ac3b6028158b6b663f",
+    "catalog": "first-pass-components.json; no independent Innovation Hub found; no matching commit"
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/base-innovation-v2.svg",
+    "bytes": 21268,
+    "blob": "41475877d1cbc2d766b4a0c7806614a963bad786",
+    "commit": "56a352247745dd52c87995c7946ad081de30cea4",
+    "priorV2Commit": "66beaa6b3c57e383b51b1387f4911e08df349f42"
+  },
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "printedPage": 8,
+    "xref": 677,
+    "frame": [
+      309,
+      244
+    ],
+    "access": "direct PDF embedded graphic and page rendered/inspected",
+    "additional": "p.4 Exotech Cards artwork directly inspected for card glyph",
+    "setup": "Optional replacement for Shipyard, not an additional base; each player places 1 leader. Shipyard references redirect to Innovation Hub when selected.",
+    "rule": [
+      "Draw 1 exotech card.",
+      "Spend 1 resource of any kind to perform 2 repairs.",
+      "Spend 1 credit and 1 resource of any kind to gain 1 upgrade."
+    ],
+    "choice": "Choose exactly one action on launch.",
+    "limits": "Official graphic is low resolution; full printed physical specimen not available. Korean label 혁신 기지 is working translation."
+  },
+  "trace": [
+    {
+      "marker": "roof-and-gold-windows",
+      "observation": "silver angular upper canopy and paired gold illuminated slots",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison"
+    },
+    {
+      "marker": "central-keystone",
+      "observation": "gray central pentagonal crest with vertical amber light",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison"
+    },
+    {
+      "marker": "central-portal",
+      "observation": "bright white central opening and layered silver frame",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison"
+    },
+    {
+      "marker": "layered-platform",
+      "observation": "horizontal gray platform and dark recess",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison"
+    },
+    {
+      "marker": "korean-title",
+      "observation": "font glyphs converted to SVG paths",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison"
+    },
+    {
+      "marker": "alliance-markings",
+      "observation": "left three outlines with decreasing opacity",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison"
+    },
+    {
+      "marker": "exotech-card",
+      "observation": "purple card, white octagonal glyph, purple interior and central circle; refined against page 4",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison"
+    },
+    {
+      "marker": "repair-twice",
+      "observation": "white question-mark gear, arrow, two crossed tool glyphs",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison"
+    },
+    {
+      "marker": "upgrade-once",
+      "observation": "credit diamond and question-mark gear, arrow and gray upgrade tile with curved arrow",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison"
+    },
+    {
+      "marker": "technical-frame",
+      "observation": "thin gray inset border and lower technical linework",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison"
+    }
+  ],
+  "changes": [
+    "v1 to v2 upper canopy bevels, platform facets and central light improved; lower decorative line segments reduced to improve icon clarity",
+    "v2 final exotech card glyph refined against p.4; all remaining SVG bytes preserved for this local patch",
+    "all art and symbols authored as vector; no bitmap insert, no image generation"
+  ],
+  "evidence": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": 16,
+    "resolvedRefs": 36,
+    "embeddedRasterImages": 0,
+    "chromiumErrors": [],
+    "repairSymbolUses": 2,
+    "anyResourceSymbolUses": 2,
+    "v1": {
+      "detailBytes": 277140,
+      "baseBytes": 104314,
+      "smallBytes": 21852
+    },
+    "v2": {
+      "detail": {
+        "size": [
+          1080,
+          840
+        ],
+        "webpBytes": 289632,
+        "exactRGBA": true,
+        "pngSHA256": "7ce129e36cdb608ed846d30a5f71c7d75caf6a12d6d9695008245bb665fc7a57",
+        "webpSHA256": "c0b7901978c26a9d206a13213d2cc65e4ebcfaca80c468e7dd2fc52c835ee1e6"
+      },
+      "base": {
+        "size": [
+          540,
+          420
+        ],
+        "webpBytes": 109212,
+        "exactRGBA": true,
+        "pngSHA256": "ea6c686273f525615383a52d4d77c5e830aaae539782bb6fc65c422ff5706d63",
+        "webpSHA256": "184a68393eea40da5c633ff0e6306134032afe91f2b413a2118092374b0052cf"
+      },
+      "small": {
+        "size": [
+          180,
+          140
+        ],
+        "webpBytes": 22478,
+        "exactRGBA": true,
+        "pngSHA256": "d7a60742d29fd911cd5cdb42e19eba29587274574f2efcc4470896a91b68a780",
+        "webpSHA256": "42a544561073600136163f1dae9296024b781cdfe92f75b1bb20c33389d93c87"
+      }
+    },
+    "visual": "v1 base, initial v2 base/detail/small, final v2 base/small directly inspected; final v2 detail rendered and lossless verified but not re-opened after isolated glyph patch. All action groups visible and contained; fine material facets and glyph contours approximate, smallest size internal details limited.",
+    "bakeScript": "scripts/bake-ae-innovation-v2.py",
+    "bakeCommit": "bdbd742d04e8648714e548af02ef0da287b29ba1",
+    "binaryStatus": "local only"
+  },
+  "gates": {
+    "silhouette": "candidate",
+    "structure": "candidate",
+    "material": "candidate",
+    "printing": "three action meanings and quantities source-checked; exact original contours not certified",
+    "readability": "standalone checked",
+    "placement": "not run",
+    "runtimeRules": "not modified or tested",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "next": "Genesis corrupted stars: identify both named sides and print-specific restoration points before independent paired SVG production. Then Shrines and Cosmic Swamp/Nethervoid. Do not treat re-release Vortex/Quasar as additional unique tiles without comparison.",
+  "policy": "SVG only; source graphic and browser screenshots used solely for inspection."
+}
