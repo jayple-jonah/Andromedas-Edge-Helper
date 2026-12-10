@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-11",
+  "scope": "User-requested distinction of commerce and supremacy unrestored shrine central art",
+  "status": "registered candidate",
+  "basis": {
+    "aeHead": "708092c486cdaa7eba5d27bf618a3a6909c90316",
+    "source": "AE_Genesis_Rulebook_sm.pdf p11 xref1021 (commerce), p10 xref799 (supremacy); original embedded graphics directly reopened and compared at equal scale."
+  },
+  "changes": {
+    "commerce": "Rounded broken ring halves, luminous circular aperture, distinct long lower fragments.",
+    "supremacy": "Bent upper horns and detached smaller fragments, central pale fractured opening.",
+    "preserved": "Common asteroid scene, outer geometry, all rule symbols including identical six-triangle shockwave; commerce restored face unchanged."
+  },
+  "assets": [
+    {
+      "kind": "commerce",
+      "blob": "a8522deafc68783d99db56f988cb36e2dc0f694a",
+      "commit": "cf34af5309c444ff89ceeb1422741afcbd2ddf3d",
+      "bytes": 98276,
+      "ids": 13,
+      "refs": 27,
+      "webpBytes": [
+        18404,
+        88310,
+        252196
+      ],
+      "diffBounds": [
+        [
+          55,
+          25,
+          117,
+          72
+        ],
+        [
+          166,
+          76,
+          350,
+          213
+        ],
+        [
+          333,
+          152,
+          699,
+          425
+        ]
+      ]
+    },
+    {
+      "kind": "supremacy",
+      "blob": "e621373ac9529e73bcb545eda192f34a412e38f7",
+      "commit": "3b51f3622251af5578653755956d0534827dce30",
+      "bytes": 97944,
+      "ids": 10,
+      "refs": 28,
+      "webpBytes": [
+        18668,
+        89942,
+        256472
+      ],
+      "diffBounds": [
+        [
+          55,
+          28,
+          117,
+          72
+        ],
+        [
+          166,
+          84,
+          350,
+          213
+        ],
+        [
+          333,
+          168,
+          699,
+          425
+        ]
+      ]
+    }
+  ],
+  "qa": {
+    "sizes": [
+      [
+        180,
+        120
+      ],
+      [
+        540,
+        360
+      ],
+      [
+        1080,
+        720
+      ]
+    ],
+    "xml": true,
+    "resolvedRefs": true,
+    "embeddedRasterImages": 0,
+    "chromiumErrors": [],
+    "losslessRGBA": true,
+    "onlyCentralGroupChanged": true,
+    "lowerPrintPixelsExact": true,
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "visual": "Both original-vs-actual 540x360 comparisons opened, initial and final. Smaller and larger renders generated and pixel verified, not individually visually inspected.",
+    "comparison": "Local original and actual Chromium capture only; no image generation."
+  },
+  "generator": {
+    "commit": "9633cfaa490b49f42a6075fb904238e96138cab2",
+    "commerceRestoredExact": true
+  },
+  "bakeCommits": [
+    "72fcb07f05029dc7a153097b7c772c59b7531ede",
+    "e300cefe43a61564a8735d32ce44bbc86c55774f"
+  ],
+  "limitations": "Central silhouettes and light manually approximated from low-resolution original. Surrounding asteroid textures deliberately unchanged. No runtime integration or deployment. Future shrine variants must compare individual central ruin art rather than blindly recoloring."
+}
