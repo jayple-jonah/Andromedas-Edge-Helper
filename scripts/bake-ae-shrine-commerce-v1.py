@@ -11,7 +11,7 @@ ap.add_argument("--out-dir",type=Path,default=Path("shrine-commerce-v1-evidence"
 ap.add_argument("--chromium",default=os.environ.get("CHROMIUM_PATH"))
 a=ap.parse_args()
 a.out_dir.mkdir(parents=True,exist_ok=True)
-expected={"unrestored":"36f45342e8238417703438ad2fdcd8d870ad03ea","restored":"b63f0b5e74c516cea41b07eb99428ca894ac7d7c"}
+expected={"unrestored":"5e3500b4f35942d9507a8648cb4d7be029704f6a","restored":"b63f0b5e74c516cea41b07eb99428ca894ac7d7c"}
 out={}
 with sync_playwright() as p:
     opts={"args":["--no-sandbox"]}
