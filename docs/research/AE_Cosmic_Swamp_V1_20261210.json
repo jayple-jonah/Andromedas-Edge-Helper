@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-10",
+  "scope": "Genesis Cosmic Swamp independent SVG master",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "9e50e768acf1e37e570c0bd142e9273c85ef28c3",
+    "centralHead": "5fbe9d6a6627ec65a0938e693f53dcb0d300bcc5",
+    "profile": "tile/vector-print",
+    "inventory": "first-pass-components.json g-swamp only unverified placeholder"
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/cosmic-swamp-v1.svg",
+    "blob": "301d0268242698cbce1ed8ea82ff7c2f5e88b6cb",
+    "commit": "c9b1a1e9b8ada7b41d9e53c7fd8bb56fa0edaf97",
+    "bytes": 30839
+  },
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "printedPage": 12,
+    "xref": 1172,
+    "mask": 1171,
+    "pixels": [
+      288,
+      227
+    ],
+    "access": "direct embedded image and page 12 render inspected; page 3 components xref121 inspected",
+    "rules": {
+      "setup": "Place in Nethervoid space; reverse is Nethervoid. Cosmic Frog optional.",
+      "action": "Roll battle dice for launching ship; not a battle. Additional dice from energy and adjacent developments and roll-modifying abilities permitted. Choose one rolled result, not necessarily highest.",
+      "rewards": {
+        "1": "Flip 1 development card face up",
+        "2": "Draw 2 exotech cards",
+        "3": "Claim 1 nebula moon",
+        "4": "Select and gain 1 discovery token from box",
+        "5": "Select and gain 1 faction upgrade from box",
+        "6": "Select and gain 1 supremacy token from box"
+      }
+    },
+    "limitations": "288x227 source image. Final physical print not inspected. Reward glyphs hand-drawn approximations, not exact paths; existing normalized 360x280 region geometry used."
+  },
+  "changes": [
+    "Hand-drawn curved irregular red, pink, amber and teal nebula paths with locally layered light, dark core and ring.",
+    "First render thick luminous bands corrected with finer branches, reduced opacity and softened broad glow.",
+    "Korean title outlined in vector glyphs, no external font dependency.",
+    "Six separate dice-reward groups in source order and arched positions, pip counts exactly 1 through 6."
+  ],
+  "checks": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": 23,
+    "resolvedReferences": 201,
+    "embeddedRasterImages": 0,
+    "chromiumPageErrors": [],
+    "dicePips": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rewardBboxes": [
+      [
+        44.9,
+        189.5,
+        19.1,
+        22.5
+      ],
+      [
+        98.3,
+        207.4,
+        21.4,
+        25.2
+      ],
+      [
+        144.7,
+        213.7,
+        24.6,
+        24.6
+      ],
+      [
+        191,
+        214,
+        26,
+        26
+      ],
+      [
+        242,
+        207,
+        22,
+        21
+      ],
+      [
+        291,
+        189,
+        28,
+        28
+      ]
+    ],
+    "renders": {
+      "detail": {
+        "size": [
+          1080,
+          840
+        ],
+        "webpBytes": 527556,
+        "exactRGBA": true
+      },
+      "base": {
+        "size": [
+          540,
+          420
+        ],
+        "webpBytes": 173672,
+        "exactRGBA": true
+      },
+      "small": {
+        "size": [
+          180,
+          140
+        ],
+        "webpBytes": 30240,
+        "exactRGBA": true
+      }
+    },
+    "visual": "Source vs first and final 540x420 comparison and final 180x140 actual renderer output directly inspected. All six reward groups visible; fine token detail difficult at smallest size. Original nebula is substantially more complex with darker and sharper streaks; vector candidate still approximate. Detail render generated and lossless checked but not separately opened.",
+    "comparison": "Local comparison of extracted source and actual Chromium capture shown to user; no source raster embedded or added to repo.",
+    "bakeScript": {
+      "path": "scripts/bake-ae-cosmic-swamp-v1.py",
+      "commit": "7bc708d205b9fd5b15848661936b5b6a3c665648",
+      "notes": "Equivalent local renderer executed; registered script not separately run. Registered script makes small PNG, base/detail WebP; local validation also produced small WebP."
+    }
+  },
+  "gates": {
+    "material": "candidate",
+    "printing": "reward meanings and order verified against rulebook, contour approximations",
+    "placement": "not run",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "next": "Nethervoid reverse side; inspect final Escalation rulebook original and existing inventory before independent SVG. Also track Quasar 2 source discrepancy for targeted recheck.",
+  "policy": "SVG only; no image generation, no original bitmap in art. Source and screenshots only used for visual QA."
+}
