@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-10",
+  "scope": "퀘이사 2 누락 독립 SVG 제작",
+  "status": "candidate-source-limited",
+  "basis": {
+    "aeHead": "7c28ce336082bc61335c2741c78d0f9eb598f86d",
+    "centralHead": "e91a6dfa49575867e0868602722341f12527ebe0",
+    "profile": "tile/vector-print",
+    "guideBlob": "765132fbfd348b59003d13ac3b6028158b6b663f",
+    "quasar1Blob": "a80c9d29fa53056eabad7b93018391a7dbe94b46"
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/quasar-2-v2.svg",
+    "commit": "883ed11fdf907c305b6a843fe711e8077c9d921a",
+    "blob": "b83044d2a25094f3d921f47765790fd89cc9c299",
+    "bytes": 35432
+  },
+  "source": {
+    "rulebook": "AE_rulebook_main_final_part2.pdf printed p.26, PDF p.13, direct text and Quasar 1 xref1526 previously extracted and directly inspected",
+    "publisherReference": "https://gamefound.com/en/projects/cardboard-alchemy/andromedas-edge/products/details/31003",
+    "publisherGraphic": "https://imgcdn.gamefound.com/richtextimage/richtext/af5e67ba-54cd-45be-8ec7-17595368182b.png",
+    "publisherGraphicAccess": "direct web image result viewed: QUASAR 2 title, 4/5/6 dice, 1 VP and no-entry X on earlier art, gold horizontal disc, teal sides, vertical gold/tan nebula; campaign-era, not verified final printing",
+    "rule": "기본판 특수지역 2개 선택, 퀘이사는 함선 발사 및 통과 불가, 약탈자도 Voyage 여부와 무관하게 통과 불가, 거리 우회, 게임 종료 자기 인접 개발시설당 인쇄 승점. 약탈자 무작위 성운 배치는 주사위에 대응하는 특수 지역으로 대체.",
+    "certainty": {
+      "dice": "observed on publisher campaign graphic",
+      "vp": "1 observed on publisher campaign graphic; final retail not independently confirmed",
+      "setupMarker": "2 inferred from paired special-region setup and name; final Quasar 2 marker not directly observed",
+      "noEntry": "final rulebook Quasar 1 slash symbol shared for rule consistency; campaign Quasar 2 red X differs",
+      "art": "shared Quasar disk observed in both references; fine nebula approximated"
+    },
+    "limitation": "지정 최종 기본판 룰북 26쪽에는 퀘이사 1만 그림으로 제시. 실물 퀘이사 2 사진 다운로드/DNS 접근 실패. 공개 펀딩 자료는 보조 근거로만 사용. 최종판 심볼과 수치의 직접 대조 필요."
+  },
+  "changes": [
+    "공통 퀘이사 1의 SVG 지형, 제목의 한글 글리프, 진입 금지 표시 및 인쇄 프레임 재사용",
+    "제목 숫자 2, 주사위 4/5/6, 분홍 별 숫자 1, 배치 번호 2 독립 벡터 경로",
+    "수직 광선 95개와 불규칙한 성운 굴곡, 결정론적 노이즈 시드 변경"
+  ],
+  "evidence": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": 17,
+    "resolvedReferences": 60,
+    "embeddedRasterImages": 0,
+    "chromiumErrors": [],
+    "dicePips": [
+      4,
+      5,
+      6
+    ],
+    "v2": {
+      "detail": {
+        "size": [
+          1080,
+          840
+        ],
+        "webpBytes": 458612,
+        "exactRGBA": true,
+        "pngSHA256": "c0c5c3db7aba5b44743dd1896fd415da0adb5efd32e3db98125c7616c125bdc8",
+        "webpSHA256": "86806f05b21ab16cdf414cfaf86fa42bbf5a799b388b60bdccb71531aef99732"
+      },
+      "base": {
+        "size": [
+          540,
+          420
+        ],
+        "webpBytes": 148570,
+        "exactRGBA": true,
+        "pngSHA256": "40df6422a183e67b4608e9d4e50b626d2dc672fe11b485f02756d7196474ac27",
+        "webpSHA256": "9a8aa68f1d7e4c71eb71b92ae7a9f5f83b7127d54838adae5c910c2681c3e68f"
+      },
+      "small": {
+        "size": [
+          180,
+          140
+        ],
+        "webpBytes": 25890,
+        "exactRGBA": true,
+        "pngSHA256": "e0b041dd504034d9fd42205bf50d4b7c71da362a622f580979bcea9914964464",
+        "webpSHA256": "d3b2e52b1dd14b7ad2614901f5b82aa5049759e2d0fde48dffae0be01612f85a"
+      }
+    },
+    "scoreSymbolBBox": [
+      280.96,
+      116.16,
+      68.08,
+      49.68
+    ],
+    "visual": "3 해상도 직접 열람. 모든 주요 심볼과 숫자가 서로 가리지 않고 육각 외곽 안에 들어옴. 소형에서 세부 선은 제한.",
+    "bakeScript": "scripts/bake-ae-quasar-2-v2.py",
+    "bakeCommit": "c90637086238680acb7f3c9af62a4cb5474b80d2",
+    "binaryStatus": "local only"
+  },
+  "gates": {
+    "silhouette": "candidate",
+    "structure": "candidate",
+    "material": "candidate",
+    "printing": "campaign values checked; final retail Quasar 2 not verified",
+    "readability": "standalone 3 sizes visually checked",
+    "placement": "not run",
+    "rules": "base rulebook checked; runtime unchanged",
+    "regression": "not run",
+    "centralCLI": "not run",
+    "deployment": "not performed"
+  },
+  "next": "기본판 특수 지역 4종 독립 SVG 후보 확보. 현행 regionCatalog에는 quasar-2 누락; 최종 실물 검수와 통합 시 추가. 다음 구성물은 확장 지역/모듈 후보 현황 확인 후 미제작부터 진행.",
+  "policy": "No image generation; manual SVG only; source image used for comparison; screenshots are QA."
+}
