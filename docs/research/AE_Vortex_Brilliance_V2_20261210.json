@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-10",
+  "scope": "광휘의 보텍스 독립 지역 타일 SVG 제작",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "87b1b47294bea8bd3674e77d94c3dfb576bbbf3e",
+    "centralHead": "01764ab32ed32e8573e583f06e501fd77b6dbd43",
+    "skillBlob": "4a200e0e9052e8675cc78ff38e2908116e12bf25",
+    "guideBlob": "765132fbfd348b59003d13ac3b6028158b6b663f",
+    "profilesBlob": "eb779721b28794d27e050443491593afc474a52f",
+    "performanceBlob": "716657a2b99e3505ffd8d601d9c73412c1ce93bf",
+    "profile": "tile/vector-print",
+    "regionMasterBlob": "217b1ab3f82bd465aa75b04b8131c11ac9fcab6f"
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/vortex-brilliance-v2.svg",
+    "blob": "02d1253add37e69a746820f0ae6d26271d8391ab",
+    "commit": "3a1a3d5d5a85e719ac3d49454dd55028056174bc",
+    "bytes": 65016
+  },
+  "source": {
+    "document": "AE_rulebook_main_final_part2.pdf",
+    "printedPage": 26,
+    "pdfPage": 13,
+    "xref": 1525,
+    "frame": [
+      281,
+      214
+    ],
+    "access": "direct",
+    "rule": "발사 시 보상 획득. 자기 차례 시작 시 해당 보텍스에 함선이 하나 이상 있으면 보상 한 번 획득; 추가 함선으로 증가하지 않음. 여러 보텍스에 함선이 있으면 각각 보상. 게임 종료 시 인접한 자기 개발시설 하나마다 인쇄된 승점 획득. 원본 타일은 3점, 크레딧 1개, 약탈자 배치 주사위 1/2/3, 배치 번호 1.",
+    "sourceLimit": "공식 인쇄 281×214 이미지, 실제 사진/실측 없음"
+  },
+  "discrepancy": {
+    "existing": "region-masters-ko.svg의 vortex-brilliance 승점 숫자 1",
+    "official": 3,
+    "newCandidate": 3,
+    "scope": "신규 SVG에서 수정; 기존 통합 master/규칙 엔진 및 운영은 미변경. 통합 시 기존 인쇄·규칙 데이터 일치 검수 필요."
+  },
+  "trace": [
+    {
+      "marker": "amber-perimeter-clouds",
+      "observation": "외곽의 적갈색·황금빛 성운",
+      "certainty": "approximate",
+      "review": "standalone visual comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "dark-central-well",
+      "observation": "중앙 어두운 보랏빛 원반",
+      "certainty": "approximate",
+      "review": "standalone visual comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "asymmetric-turquoise-plumes",
+      "observation": "좌우 비대칭 청록 물질 흐름",
+      "certainty": "approximate",
+      "review": "standalone visual comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "warm-horizontal-core",
+      "observation": "중앙의 작은 암색 핵과 수평 황금 광선",
+      "certainty": "approximate",
+      "review": "standalone visual comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "horizontal-streams",
+      "observation": "수평으로 흐르는 가는 선",
+      "certainty": "approximate",
+      "review": "standalone visual comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "copper-frame",
+      "observation": "오른쪽이 오목한 인쇄 테두리",
+      "certainty": "approximate",
+      "review": "standalone visual comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "korean-title",
+      "observation": "한글 제목 기존 글리프 경로 재사용, 원본 위치에 맞춰 확대",
+      "certainty": "approximate",
+      "review": "standalone visual comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "dice-1-2-3",
+      "observation": "흰 주사위 1/2/3 및 구분선",
+      "certainty": "approximate",
+      "review": "standalone visual comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "adjacent-development-vp",
+      "observation": "육각 외곽과 분홍 별, 인접 개발시설 3점",
+      "certainty": "approximate",
+      "review": "standalone visual comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "yellow-reward",
+      "observation": "노란 크레딧 심볼 및 보상칸",
+      "certainty": "approximate",
+      "review": "standalone visual comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "setup-marker-1",
+      "observation": "하단 원형 날개 배치 번호 1",
+      "certainty": "approximate",
+      "review": "standalone visual comparison; exact micro-contour not certified"
+    }
+  ],
+  "changes": [
+    "v1의 지나치게 가는 원형 띠를 v2에서 불규칙한 청록 플룸과 별 밀도로 보강",
+    "원본의 3 승점과 크레딧 심볼 반영",
+    "정면 SVG, 비트맵 삽입 없이 제작"
+  ],
+  "evidence": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": 18,
+    "resolvedReferences": 48,
+    "embeddedRasterImages": 0,
+    "chromiumErrors": [],
+    "v1": {
+      "baseBytes": 178372,
+      "detailBytes": 617562,
+      "smallBytes": 29586
+    },
+    "v2": {
+      "base": {
+        "size": [
+          540,
+          420
+        ],
+        "webpBytes": 181280,
+        "exactRGBA": true,
+        "pngSHA256": "da294b55f77c5909934f4fbe993badfb2bd9097b359eb2de5ad4f32ca4fbd12a",
+        "webpSHA256": "c13d68ecf4a55a9c7034ed58768e3dd3cf25bd5ba614ee79538ff5e077593eb8"
+      },
+      "detail": {
+        "size": [
+          1080,
+          840
+        ],
+        "webpBytes": 628006,
+        "exactRGBA": true,
+        "pngSHA256": "3a64b8cdd8aab05941f64ca6032fa8d86dcf6bf166c7fe69a8fa8596a195b18c",
+        "webpSHA256": "61923fce14617ef1530b830f51871a750525cbff8660970f596efd994666c805"
+      },
+      "small": {
+        "size": [
+          180,
+          140
+        ],
+        "webpBytes": 29190,
+        "exactRGBA": true,
+        "pngSHA256": "5ebe59034a4fdbc8fd3bfe54049e7ae7ea47344047f024c79e79e7c98732cd4b",
+        "webpSHA256": "f443f182e22e62a99824e9bd36a1e09e5e23f473251e6059facd6881ac5ba72a"
+      }
+    },
+    "scoreSymbolBBox": [
+      286.07,
+      115.97,
+      65.86,
+      48.06
+    ],
+    "visual": "원본, v1 기본, v2 기본·상세·소형 직접 열람. 주사위·승점·보상·배치 번호 전체 표시, 잘림이나 서로 겹침 없음. 원본보다 성운이 단순하며 외곽 미세 질감은 근사. 소형에서 주사위 눈과 3점은 확인되나 세부 문양은 제한.",
+    "bakeScript": "scripts/bake-ae-vortex-brilliance-v2.py",
+    "bakeCommit": "e3586ac35c2b16d7d6905797bd9af997769c377d",
+    "binaryStatus": "local only"
+  },
+  "gates": {
+    "silhouette": "candidate",
+    "structure": "candidate",
+    "material": "candidate",
+    "printing": "source number 3 corrected in candidate; other symbols compared",
+    "readability": "standalone visually checked",
+    "placement": "not run",
+    "rules": "rulebook read, runtime not modified or tested",
+    "regression": "not run",
+    "centralCLI": "not run; local GitHub DNS failed; connector content and exact SVG blob verified",
+    "deployment": "not performed"
+  },
+  "next": "vortex-power (힘의 보텍스); check second Quasar variant in source inventory",
+  "policy": "No image generation; SVG code only; original used for inspection and browser captures for QA."
+}
