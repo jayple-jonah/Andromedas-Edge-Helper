@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-11",
+  "scope": "User correction: identical six outward triangles surrounding shockwave hexagon on commerce and supremacy shrine unrestored faces",
+  "status": "registered; standalone visual verification complete",
+  "source": "User supplied 43x36 px shockwave symbol; enlarged and inspected directly. Genesis official source p10 xref799 and p11 xref1021 previously extracted, original comparison opened. No use of prior generated comparison graphics.",
+  "geometry": {
+    "definition": "wave",
+    "sameDefinition": true,
+    "trianglePath": "M0-4.8V4.8L5.4 0Z",
+    "anglesDegrees": [
+      -116.565051,
+      -63.434949,
+      0,
+      63.434949,
+      116.565051,
+      180
+    ],
+    "placement": "one identical triangle per hex edge midpoint, displaced outward along edge normal; not at vertices; bases parallel to respective edges",
+    "caveat": "low-resolution original constrains micro-contour precision; existing hexagon and interior waves retained."
+  },
+  "assets": [
+    {
+      "kind": "commerce",
+      "path": "src/games/andromedas-edge/art/shrine-commerce-unrestored-v1.svg",
+      "before": "36f45342e8238417703438ad2fdcd8d870ad03ea",
+      "after": "5e3500b4f35942d9507a8648cb4d7be029704f6a",
+      "commit": "4a9d7f4fa4745779c7b774fd27645423bc4e3e35",
+      "webpBytes": [
+        18220,
+        86622,
+        246946
+      ]
+    },
+    {
+      "kind": "supremacy",
+      "path": "src/games/andromedas-edge/art/shrine-supremacy-unrestored-v1.svg",
+      "before": "1006bd772d59b84c7352058cf9d22459a2464824",
+      "after": "99343da223a9a74f2ef1cb1010a9f296af5ab54d",
+      "commit": "27337e34fee4654e1f690c3dbb351cce956f6426",
+      "webpBytes": [
+        18366,
+        87674,
+        249548
+      ]
+    }
+  ],
+  "qa": {
+    "remoteReadbackExact": true,
+    "localRemoteHashMatch": true,
+    "onlyWaveDefinitionChanged": true,
+    "xmlAndRefs": true,
+    "triangleCount": 6,
+    "congruentPath": true,
+    "visualComparison": "actual Chromium detail icon crops opened side by side with user's original; same appearance for both tiles",
+    "dimensions": [
+      [
+        180,
+        120
+      ],
+      [
+        540,
+        360
+      ],
+      [
+        1080,
+        720
+      ]
+    ],
+    "pixelDiffBoundsBothFaces": [
+      [
+        86,
+        97,
+        107,
+        114
+      ],
+      [
+        257,
+        292,
+        322,
+        341
+      ],
+      [
+        515,
+        585,
+        643,
+        681
+      ]
+    ],
+    "outsideBoundsUnchanged": true,
+    "losslessRGBA": true,
+    "chromiumErrors": [],
+    "restoredGeneratorOutputExactUnchanged": true
+  },
+  "generator": {
+    "path": "scripts/build-ae-shrine-commerce-v1.mjs",
+    "commit": "fc0a003cecce4d1924b0f60789e74b9c8155479d",
+    "future": "reuse exact corrected wave definition for all unrestored shrine tiles; preserve restored assets"
+  },
+  "bakeCommits": [
+    "5a0c1d01f5e8d0d4f2776bd527ca3b732ce39aaa",
+    "b821c9cc14675c5c683c386ce62443f7d1173021"
+  ],
+  "limitations": "Runtime integration/deployment not performed. Previous image generation response was contrary to user's instructions and not used for this code correction.",
+  "policy": "SVG only. Source and genuine browser captures for QA, no generated image in this correction."
+}
