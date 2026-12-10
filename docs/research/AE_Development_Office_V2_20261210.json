@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-10",
+  "scope": "개발 사무소 타일 신규 제작 (SVG only)",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "3c8005dacf50d732994939dded66bc73aef833c4",
+    "centralHead": "a6c0597620c407d6c4b10d5412b9931eb5350ae7",
+    "regionMasterBlob": "217b1ab3f82bd465aa75b04b8131c11ac9fcab6f",
+    "guideBlob": "765132fbfd348b59003d13ac3b6028158b6b663f",
+    "profilesBlob": "eb779721b28794d27e050443491593afc474a52f",
+    "profile": "tile/vector-print"
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/base-development-v2.svg",
+    "blob": "ad87066597867a0f8013100bc8db0c161319b0af",
+    "bytes": 32018,
+    "commit": "6b4c48dfd03c2d3dee2d4f4a7888d361c97c91dc"
+  },
+  "source": {
+    "document": "AE_rulebook_main_final_part1.pdf",
+    "page": 10,
+    "xref": 1211,
+    "frame": [
+      282,
+      211
+    ],
+    "access": "direct",
+    "rule": "Pay the resource and leader costs to build a development on an undeveloped planet where you have a transport.",
+    "limits": "저해상도 공식 컬러 이미지. 실제 인쇄 실측 및 실물 사진 미확보."
+  },
+  "changes": [
+    "보라색 반구형 지붕과 은백색 첨탑, 백색 광원",
+    "좌우 금속 지지 구조와 유리색 사선 창",
+    "좌측 원형·마름모 외곽 표시 직접 관찰에 따라 윤곽 재제작; 희미한 세 번째 표식은 인쇄 시각 재현만 하며 게임 규칙 수치 해석이나 상태 데이터 변경 없음",
+    "하단 개발시설 3형상 조합 심볼을 직접 관찰한 윤곽·내부 선을 수동 SVG로 구현",
+    "v2: 심볼 선형 크기 23.9% 증가, 하단 한국어 설명판 9 SVG 단위 상향; 원래 한글 글자 패스와 문구 그대로",
+    "금속 측면 베벨 및 그림자·대기 흐름 보정"
+  ],
+  "evidence": {
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": 16,
+    "resolvedRefs": 76,
+    "embeddedRasterImages": 0,
+    "chromiumErrors": [],
+    "v1": {
+      "baseBytes": 128982,
+      "detailBytes": 380802,
+      "smallBytes": 23966
+    },
+    "v2": {
+      "base": {
+        "size": [
+          540,
+          420
+        ],
+        "webpBytes": 134742,
+        "pngSHA256": "6b4184f194f719701b28c1299308e8872d23b11251820153bf5af9686a463971",
+        "webpSHA256": "36a6217578191c8229111e580a98521d4f6fa456aeea32452032b26ae9b3cf37",
+        "exactRGBA": true
+      },
+      "detail": {
+        "size": [
+          1080,
+          840
+        ],
+        "webpBytes": 396928,
+        "pngSHA256": "db9adf6c87b78364eaad617d262625c7e3d87027e5ab346b2df0a9cb28a17224",
+        "webpSHA256": "eaea75cea3b12887eee7303b5f0e9e3dfeff9d655ca7cef0bf06ef1c13b5b382",
+        "exactRGBA": true
+      },
+      "small": {
+        "size": [
+          180,
+          140
+        ],
+        "webpBytes": 25150,
+        "pngSHA256": "b2897716df39adabc9e9ff268b88742016a20260e3b234c7b5ac82164b6f15b2",
+        "webpSHA256": "45bdf847785308d90dddc97f515308c0f4ea1d09af52e7777bdb551026b12645",
+        "exactRGBA": true
+      }
+    },
+    "symbolBBox": [
+      167.9241,
+      232.7295,
+      24.4449,
+      23.8659
+    ],
+    "rulePlaqueBottom": 229,
+    "visualObservation": "실제 v1/v2 540×420, v2 1080×840 및 180×140 직접 열람: 개발 심볼 전체 보이며 설명판과 외곽 잘림 없음. 원본보다 금속 표면과 성운 단순; 작은 해상도에서 심볼 내부 선 판독 제한.",
+    "bakeScript": "scripts/bake-ae-development-v2.py",
+    "bakeCommit": "04749be05ae1f3965ca90be9a3faf8c75d0136ca",
+    "webpStatus": "local only"
+  },
+  "gates": {
+    "silhouette": "candidate",
+    "structure": "candidate",
+    "material": "candidate",
+    "printing": "Korean wording preserved; source rule checked; symbol geometry approximation",
+    "readability": "standalone checked, small detail limited",
+    "placement": "not run",
+    "rules": "specific activation rule checked, comprehensive runtime not run",
+    "regression": "not run",
+    "centralCLI": "not run: local GitHub DNS blocked; connector files read and exact asset recovered",
+    "deployment": "not performed"
+  },
+  "next": "Check region inventory for remaining alliance bases, then optional regions. Do not count candidate as final acceptance.",
+  "policy": "No image generation; original inspected, manual SVG, actual render QA only."
+}
