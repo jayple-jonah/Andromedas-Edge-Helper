@@ -16,7 +16,7 @@ srcpath=a.asset_dir/"base-odessa-v2.svg"
 data=srcpath.read_bytes()
 # Git blob header includes one literal NUL.
 blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()
-expected="b6c495da2e107b1be580e9b3119361a382519ff7"
+expected="56db5851941fd9fae7c7f62946650b96e1a84082"
 if blob!=expected: raise SystemExit("Unexpected source blob: "+blob)
 out={"sourceBlob":blob,"renders":{}}
 with sync_playwright() as p:
