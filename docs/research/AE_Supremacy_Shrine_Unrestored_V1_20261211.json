@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-11",
+  "scope": "Genesis supremacy shrine unrestored face",
+  "status": "candidate; reverse source missing",
+  "basis": {
+    "aeHead": "c180d6efe5d99cc7f1fc13d71a198419569670b8",
+    "centralHead": "39ec717bcd3a1c3c6dafe2ad781b4946d275de2d",
+    "profileBlob": "eb779721b28794d27e050443491593afc474a52f",
+    "sharedGeneratorBlob": "5db74a4a5a6589afad2a40294b2f2870ce27fb09",
+    "sharedGenerator": "scripts/build-ae-shrine-commerce-v1.mjs",
+    "profile": "tile/vector-print"
+  },
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "printedPage": 10,
+    "xref": 799,
+    "mask": 798,
+    "pixels": [
+      256,
+      188
+    ],
+    "additional": "p3 xref131 shows same red shrine; all six unrestored thumbnails xref127/129/131/133/135/137 inspected; p11 xref1043 commerce restored only",
+    "rules": "Pay depicted 3 energy, each player damages one of their ships within range 1 if any, active player moves all components to adjacent regions, advance depicted supremacy track 1 and place a leader on the same numbered space, flip. No end-game bonus before restoration. Restored face's printed score and specific art not established.",
+    "limitations": "Unrestored source directly inspected. Other restored shrine faces not available in supplied rules images; no inferred score or recolored reverse produced."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/shrine-supremacy-unrestored-v1.svg",
+    "blob": "1006bd772d59b84c7352058cf9d22459a2464824",
+    "commit": "2be723e2c098cc79238d57a1967cb099abee495e",
+    "bytes": 95961
+  },
+  "changes": [
+    "Shared commerce unrestored backdrop and normalized trapezoid preserved byte-for-byte in scene. Unused defs removed.",
+    "Three energy lightning glyphs; red supremacy track glyph refined from connected shape to three separate pointed blades; same leader, damage, shockwave and flip groups.",
+    "No title printed because source has none."
+  ],
+  "evidence": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": 10,
+    "resolvedReferences": 26,
+    "embeddedRasterImages": 0,
+    "energyUses": 3,
+    "chromiumPageErrors": [],
+    "renders": {
+      "base": {
+        "size": [
+          540,
+          360
+        ],
+        "webpBytes": 87186,
+        "exactRGBA": true
+      },
+      "detail": {
+        "size": [
+          1080,
+          720
+        ],
+        "webpBytes": 248148,
+        "exactRGBA": true
+      },
+      "small": {
+        "size": [
+          180,
+          120
+        ],
+        "webpBytes": 18252,
+        "exactRGBA": true
+      }
+    },
+    "visual": "Final 540×360 source-versus-render comparison and 180×120 actual render directly opened. Detail rendered and lossless verified, not separately opened. Original more natural irregular rock and fine glyph contours; normalized aspect and common vector scene preserved, approximate appearance.",
+    "comparison": "Original extracted raster plus actual Chromium screenshot only, no raster inside SVG",
+    "bake": {
+      "path": "scripts/bake-ae-shrine-supremacy-v1.py",
+      "commit": "259da86916cca3838bb113db02184cc847c90e12",
+      "notes": "Equivalent local renderer actually executed, registered bake not separately executed."
+    }
+  },
+  "gates": {
+    "print": "candidate; front quantities confirmed, exact micro-contours approximate",
+    "material": "candidate",
+    "reverse": "not produced; source missing",
+    "placement": "not run",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "progress": "Commerce pair 2 faces + supremacy unrestored 1 face = 3 of 12 candidate faces, 1 of 6 paired types.",
+  "next": "Continue independently verified unrestored shrine faces; seek final reverse source before pairing. Do not invent restored scores.",
+  "policy": "No image generation; SVG only."
+}
