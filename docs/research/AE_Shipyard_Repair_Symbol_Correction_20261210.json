@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-10",
+  "scope": "조선소 수리 심볼 잘림 수정",
+  "asset": "src/games/andromedas-edge/art/base-shipyard-v1.svg",
+  "previousBlob": "f4ab75d8db91b11c8f4ef73e3167c50eb590082f",
+  "finalBlob": "0bccaa4439d386a03c817cf4a51198da433b6183",
+  "finalAssetCommit": "d721dfebe6d185a558aea62297ab3fc9dcac5a00",
+  "bakeScriptCommit": "40f3d69dfa417814396b65fff1119b3b8d3d46ae",
+  "source": "Official rulebook part 1 p.10 xref 1210; crossed hammer and open-ended wrench",
+  "changes": "Replaced only repair-symbol paths and transform; both ring-shaped handles and tool heads fully visible; moved inward under plaque. Other tile artwork, print, and build glyph retained.",
+  "checks": {
+    "remoteReadbackExact": true,
+    "repairOnlyChange": true,
+    "chromium": "isolated actual repair SVG paths plus existing tile clip, plaque and border geometry rendered and visually inspected; not a full tile render",
+    "repairBounds": {
+      "x": 184.18,
+      "y": 238.86,
+      "width": 17.64,
+      "height": 17.46
+    },
+    "clipping": "none in isolated render",
+    "remaining": "Original build icon approaches inner decorative border; unchanged by request. Full SVG browser render, rebake, game runtime and deployment not verified."
+  }
+}
