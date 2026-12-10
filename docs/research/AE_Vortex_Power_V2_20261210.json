@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-10",
+  "scope": "힘의 보텍스 독립 지역 타일 SVG 제작",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "97e2b53b8c6b0928fbdab174beeb1d658642fdab",
+    "centralHead": "9fd26bcd76950bcc2a989bfd1fc5561aa32af63a",
+    "skillBlob": "4a200e0e9052e8675cc78ff38e2908116e12bf25",
+    "guideBlob": "765132fbfd348b59003d13ac3b6028158b6b663f",
+    "profilesBlob": "eb779721b28794d27e050443491593afc474a52f",
+    "performanceBlob": "716657a2b99e3505ffd8d601d9c73412c1ce93bf",
+    "profile": "tile/vector-print",
+    "regionMasterBlob": "217b1ab3f82bd465aa75b04b8131c11ac9fcab6f"
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/vortex-power-v2.svg",
+    "blob": "08df113a3a5a001babf3840f43c16bcc38f9ec93",
+    "commit": "06b355561c9f08533c0ab90ca7bae2e8be1c1fb8",
+    "bytes": 69704
+  },
+  "source": {
+    "document": "AE_rulebook_main_final_part2.pdf",
+    "printedPage": 26,
+    "pdfPage": 13,
+    "xref": 1527,
+    "frame": [
+      281,
+      214
+    ],
+    "access": "direct",
+    "rule": "보텍스 발사 시 인쇄 보상 획득. 자기 차례 시작 시 함선이 하나 이상 있으면 보상 한 번 획득. 추가 함선 수에 비례하지 않음. 여러 보텍스 점유 시 각각 획득. 게임 종료 시 인접한 자기 개발시설 하나마다 표시 승점. 힘의 보텍스 인쇄: 보상 승점 1점과 에너지 1개, 인접 개발시설당 1점, 주사위 4/5/6, 배치 번호 2.",
+    "sourceLimit": "공식 인쇄 281×214; 실물 사진 및 실측 미확보."
+  },
+  "trace": [
+    {
+      "marker": "teal-perimeter-clouds",
+      "observation": "청록색 외곽의 비대칭 성운",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "golden-matter-clouds",
+      "observation": "중앙 양옆의 황금빛 성운",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "vertical-matter-filaments",
+      "observation": "외곽 수직 빛줄기",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "blue-circular-well",
+      "observation": "암청색 원반과 불규칙한 외곽",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "well-violet-dust",
+      "observation": "중앙의 보랏빛 미세 성운",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "asymmetric-cyan-rim",
+      "observation": "좌우 청록색 물질 흐름",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "gold-dust-filaments",
+      "observation": "황금빛 물질의 불규칙 경계",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "horizontal-gold-streams",
+      "observation": "수평 가는 물질 흐름",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "blue-horizontal-core",
+      "observation": "중앙 검푸른 핵과 푸른 수평 광선",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "teal-inset-frame",
+      "observation": "우측 오목한 내부 인쇄선",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "korean-title",
+      "observation": "기존 한글 제목의 5개 글자 패스 보존",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "dice-4-5-6",
+      "observation": "흰 주사위 눈 4/5/6과 구분선",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "adjacent-development-vp",
+      "observation": "우측 육각형과 여섯 삼각형, 분홍 별과 숫자 1",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "vp-energy-reward",
+      "observation": "하단 분홍 승점 1 별과 독립 녹색 번개",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    },
+    {
+      "marker": "setup-marker-2",
+      "observation": "원형 날개 번호 2",
+      "certainty": "approximate",
+      "review": "source and actual standalone render comparison; exact micro-contour not certified"
+    }
+  ],
+  "changes": [
+    "원본의 청록 외곽·금빛 물질층·푸른 수평 광선과 암청색 중심부 독립 제작",
+    "기존 통합 SVG의 무번호 보상 별과 사각 에너지 토큰 모양을 원본의 숫자 1 별 및 독립 번개로 신규 후보에서 수정",
+    "v1의 평평한 암색 영역을 v2에서 보랏빛 미세 성운과 금빛 물질 경계로 보강, 테두리 밝기 낮춤",
+    "기존 광휘의 보텍스 공통 주사위·승점 외곽·배치 표식의 벡터 기술 재사용, 원본 수치와 색상에 맞게 독립 구성"
+  ],
+  "evidence": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": 20,
+    "resolvedReferences": 58,
+    "embeddedRasterImages": 0,
+    "chromiumErrors": [],
+    "titlePathsPreserved": true,
+    "dicePips": [
+      4,
+      5,
+      6
+    ],
+    "v1": {
+      "baseBytes": 184476,
+      "detailBytes": 617816,
+      "smallBytes": 30330
+    },
+    "v2": {
+      "base": {
+        "size": [
+          540,
+          420
+        ],
+        "webpBytes": 187324,
+        "exactRGBA": true,
+        "pngSHA256": "b0021a6a9d842c2bcad220516496a5a63eebaaeb913b7e53731e598afed839ea",
+        "webpSHA256": "fcf3f74b5423c6aad1233f7a1693fc59bf9bd9912223aa89eb565dff3d7cbb3b"
+      },
+      "detail": {
+        "size": [
+          1080,
+          840
+        ],
+        "webpBytes": 637452,
+        "exactRGBA": true,
+        "pngSHA256": "865b81683b8e7d18d3c19e71f1ec8bb44a140948fc7b4979199255310e206132",
+        "webpSHA256": "4fbc59dd6d07c5eae6063034fca5e1bc66bd83cde30533b88f3262522dde6202"
+      },
+      "small": {
+        "size": [
+          180,
+          140
+        ],
+        "webpBytes": 29644,
+        "exactRGBA": true,
+        "pngSHA256": "9644a7a5d9a1ebf28a052925219688c9d0a857c33578499e483f1f90a5a5dd90",
+        "webpSHA256": "965f8bc1eadf5e4641fd2a5a20dbbf408ad76429761a35220c0041b0bfda7a05"
+      }
+    },
+    "scoreSymbolBBox": [
+      286.07,
+      115.97,
+      65.86,
+      48.06
+    ],
+    "visual": "원본 직접 열람, 공식 PDF 26쪽 렌더 확인, v1 기본 및 v2 기본/상세/소형 직접 열람. 게임 심볼 및 한글 제목 서로 가리지 않으며 잘림 없음. 하단 번개 끝은 원본처럼 보상칸 테두리를 조금 넘지만 육각 절단 외곽 안에 전부 표시. 원본 성운의 미세한 밀도와 형태는 근사.",
+    "bakeScript": "scripts/bake-ae-vortex-power-v2.py",
+    "bakeCommit": "332c85c49822133540441e5e8b391d802fd1a70a",
+    "binaryStatus": "local only"
+  },
+  "gates": {
+    "silhouette": "candidate",
+    "structure": "candidate",
+    "material": "candidate",
+    "printing": "standalone source numbers and symbols checked; title glyph paths unchanged",
+    "readability": "standalone checked; actual board sizes not verified",
+    "placement": "not run",
+    "rules": "printed rule and rulebook checked; runtime unchanged",
+    "regression": "not run",
+    "centralCLI": "not run; connector content read, exact blob match",
+    "deployment": "not performed"
+  },
+  "next": "공식 규칙서 26쪽의 두 번째 퀘이사 타일 존재 확인; 현행 regionCatalog는 퀘이사 1과 두 보텍스만 포함. 퀘이사 2 전체 독립 원본 및 규칙 수치 확보 후 제작; 미확보 상태에서 임의 생성 금지.",
+  "policy": "No image generation; manually authored SVG only, source images for direct comparison, screenshots for QA only."
+}
