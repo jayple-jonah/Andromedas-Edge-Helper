@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-11",
+  "status": "production deployed and browser startup verified; individual visual acceptance pending",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "871dc760-deca-4cc0-94cf-3610e84096e5",
+  "previousDeployment": "d786ff21-3acf-4f23-bd37-649ee067e8f5",
+  "sourceCommit": "708092c486cdaa7eba5d27bf618a3a6909c90316",
+  "entryCommit": "ed47b89d4e03e9415afd4b07c7582c385d522699",
+  "physicalDeployment": "1bc24b11-4ba4-4876-8fa9-0798a65495a8",
+  "physicalRelease": "https://1bc24b11.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "48644549f971b2ca873f1ff8ae1cb2ee5cdbebfd",
+      "key": "48644549f971b2ca873f1ff8ae1cb2ee"
+    },
+    {
+      "path": "/games/andromedas-edge/receipt-native-cue.mjs",
+      "blob": "603f95e8250455ddabb66cf3dd15d744d08b147c",
+      "key": "603f95e8250455ddabb66cf3dd15d744"
+    },
+    {
+      "path": "/games/andromedas-edge/compact-layout.mjs",
+      "blob": "c31ef8ada0d0f1f1b87fe581a78bd7cdf5ff5a1d",
+      "key": "c31ef8ada0d0f1f1b87fe581a78bd7cd"
+    }
+  ],
+  "verification": {
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "spaceportSelectionMockChecks": 5,
+    "htmlSyntax": "passed",
+    "canonical": "success",
+    "previewBrowser": "88/88 assets, zero failed, perspective 65 degrees",
+    "productionBrowser": "root opens physical table; 88/88 assets zero failed; new payment, bonus and receipt module references present; existing manifest linked",
+    "legacy": "/rules.html#B08-01 rendered existing rule document and registration"
+  },
+  "limitations": "Physical preview uses pinned previous asset set plus three source files, preserving separate component research candidates in GitHub without promoting them. Still uses existing single immutable physical-origin proxy. No real-device or individual playback interaction/screenshot acceptance in this turn. Production deploy status initially returned 404 on detail request; list and canonical confirmed success. Asset hash index required upsert-hashes after upload before manifest verification.",
+  "next": "Convert construction and battle choices into direct on-board interactions and test real mobile/desktop scenarios, including overlap/readability, replay and exit."
+}
