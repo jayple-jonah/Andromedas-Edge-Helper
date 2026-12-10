@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-10",
+  "scope": "Genesis commerce shrine unrestored/restored half-region pair",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "d24257129b558afac57463ab4cf579ed05643d43",
+    "centralHead": "702e87adfc9a2347eab13d1565f389c10f6b65cc",
+    "profileBlob": "eb779721b28794d27e050443491593afc474a52f",
+    "profile": "tile/vector-print",
+    "inventory": "g-shrine existing unverified generic first-pass only; 6 physical half-region tiles"
+  },
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "printedPage": 11,
+    "unrestored": {
+      "xref": 1021,
+      "mask": 1020,
+      "pixels": [
+        294,
+        200
+      ],
+      "alphaBounds": [
+        19,
+        21,
+        274,
+        189
+      ]
+    },
+    "restored": {
+      "xref": 1043,
+      "mask": 1042,
+      "pixels": [
+        265,
+        217
+      ],
+      "alphaBounds": [
+        15,
+        14,
+        249,
+        169
+      ]
+    },
+    "additional": "p3 six shrine faces, p10 steps, p11 commerce example and restored scoring. All directly viewed.",
+    "rules": "Spend depicted resources (credit and question-mark resource glyph; printed example pays credit and titanium), each player damages one own ship within range 1 if possible; active player moves all components off shrine to adjacent regions; advance commerce track one space and place a leader on same numbered space; flip. Restored shrine forbids entry and traversal including raiders; no raider strike or battle on restoration. Restored commerce shrine shown as 3 VP per adjacent own development. Unrestored no end-game bonus.",
+    "limits": "Source images are low resolution; restored commerce face identification supported by page 11 example and yellow art; not physical final-print inspection."
+  },
+  "assets": [
+    {
+      "face": "unrestored",
+      "path": "src/games/andromedas-edge/art/shrine-commerce-unrestored-v1.svg",
+      "blob": "36f45342e8238417703438ad2fdcd8d870ad03ea",
+      "commit": "66dbf75dbf36b2529c65adc8775746741521b8cb",
+      "bytes": 96479,
+      "ids": 13,
+      "refs": 24,
+      "webpBytes": {
+        "small": 18078,
+        "base": 86280,
+        "detail": 245908
+      }
+    },
+    {
+      "face": "restored",
+      "path": "src/games/andromedas-edge/art/shrine-commerce-restored-v1.svg",
+      "blob": "b63f0b5e74c516cea41b07eb99428ca894ac7d7c",
+      "commit": "23c9593f3a2a2f470165c16b7a2bf550d0ac6931",
+      "bytes": 12132,
+      "ids": 13,
+      "refs": 12,
+      "webpBytes": {
+        "small": 21642,
+        "base": 111134,
+        "detail": 335530
+      }
+    }
+  ],
+  "generator": {
+    "path": "scripts/build-ae-shrine-commerce-v1.mjs",
+    "commit": "e6a96fb46c24e851c81325b3b5c6637940fcc67d"
+  },
+  "bake": {
+    "path": "scripts/bake-ae-shrine-commerce-v1.py",
+    "commit": "f196125023c493f8d0625613cc37c9852f620cae",
+    "notes": "Equivalent local renderer actually executed; registered bake not separately executed."
+  },
+  "changes": [
+    "Half-region trapezoid 360×240, no full hex geometry; no printed title added because original has none.",
+    "Unrestored pale asteroid field and broken shrine, rounded manually constructed irregular asteroid contours and fine vector flecks, dark lower rock.",
+    "Restored gold-light concentric shrine, segmented rings, angular metal supports, bevel facets and gold illumination.",
+    "Directly drawn cost, flip, damage, shockwave, commerce progress and leader icons, restored prohibition and 3 VP glyph. First visual comparison improved jagged rock edges and flat shrine detail."
+  ],
+  "checks": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": true,
+    "resolvedRefs": true,
+    "embeddedRasterImages": 0,
+    "chromiumPageErrors": [],
+    "losslessRGBA": true,
+    "sizes": [
+      [
+        180,
+        120
+      ],
+      [
+        540,
+        360
+      ],
+      [
+        1080,
+        720
+      ]
+    ],
+    "visual": "Original xrefs and final base comparison opened; final unrestored small opened; other sizes rendered and lossless validated, not individually visually opened. Original irregular rock contours, lighting, architectural silhouette and symbol micro-contours approximate. Source alpha bbox normalized to common 3:2 aspect; exact physical fit/scale not measured.",
+    "comparison": "Actual browser capture and source images composed solely for local comparison; no raster embedded in asset."
+  },
+  "gates": {
+    "print": "candidate",
+    "material": "candidate; fine original textures remain simplified",
+    "placement": "not run; half-region footprint runtime not integrated",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "next": "Five other shrine types: verify individual unrestored and restored source art and printed scoring separately; do not assign unseen restored scores or colors by assumption.",
+  "policy": "SVG only. No image generation; source and browser capture only for visual QA."
+}
