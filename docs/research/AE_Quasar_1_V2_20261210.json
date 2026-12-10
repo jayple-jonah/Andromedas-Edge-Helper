@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-10",
+  "scope": "특수 지역 퀘이사 1 신규 독립 SVG",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "264ec4863c38240647d7d4933796e51bcb7aa980",
+    "centralHead": "95d36d76d16beb79a7f37aae870e1b2f0912cab7",
+    "skillBlob": "4a200e0e9052e8675cc78ff38e2908116e12bf25",
+    "guideBlob": "765132fbfd348b59003d13ac3b6028158b6b663f",
+    "profile": "tile/vector-print",
+    "regionMasterBlob": "217b1ab3f82bd465aa75b04b8131c11ac9fcab6f",
+    "existingIndependent": [
+      "monolith-v2.svg",
+      "trade-hub-v3.svg",
+      "maximus-v3.svg"
+    ]
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/quasar-1-v2.svg",
+    "blob": "a80c9d29fa53056eabad7b93018391a7dbe94b46",
+    "commit": "951685d424823c75c2ceeb29d38b08093fb16cbf",
+    "bytes": 26298
+  },
+  "source": {
+    "document": "AE_rulebook_main_final_part2.pdf",
+    "printedPage": 26,
+    "pdfPage": 13,
+    "xref": 1526,
+    "frame": [
+      281,
+      214
+    ],
+    "access": "direct",
+    "rule": "함선 발사 금지; 플레이어 함선과 약탈자는 Voyage 능력이 있더라도 통과 불가. 이동 거리 계산은 우회. 게임 종료 시 인접 개발시설 하나마다 인쇄된 2점. 주사위 1/2/3은 약탈자 배치 결과, 하단 1은 특수 지역 배치 번호."
+  },
+  "changes": [
+    "청록색 좌우 배경, 황갈색 성운, 수직 광선, 크림색 비대칭 발광 원반과 중앙 보라색 핵을 직접 벡터 제작",
+    "한글 제목 기존 글리프 패스 보존",
+    "진입 금지 빨간 화살표와 우상향 금지선, 주사위 1·2·3의 우상/좌하 방향과 구분선, 인접 개발시설당 2점의 별 및 여섯 바깥쪽 삼각형, 하단 배치 번호 1의 원형 날개 심볼을 독립적으로 원본 대조 제작",
+    "v1의 성운 경계가 딱딱한 결함을 v2에서 곡선·국소 흐림·아래쪽 빛 흐름으로 완화"
+  ],
+  "evidence": {
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": 17,
+    "resolvedRefs": 49,
+    "embeddedRasterImages": 0,
+    "chromiumErrors": [],
+    "v1": {
+      "baseBytes": 140884,
+      "detailBytes": 436464
+    },
+    "v2": {
+      "base": {
+        "size": [
+          540,
+          420
+        ],
+        "webpBytes": 144146,
+        "exactRGBA": true,
+        "pngSHA256": "131ac4c1fe001fb011bdfb2fc26955f8acc776af787dfb8da758c2045f7c4130",
+        "webpSHA256": "4c18dce339a8fd174ecb4f83795cd8d5e75f487034b917896c1eb0bc28c581ec"
+      },
+      "detail": {
+        "size": [
+          1080,
+          840
+        ],
+        "webpBytes": 442236,
+        "exactRGBA": true,
+        "pngSHA256": "0dea53d8628f7399b7ae899fa19bddc54fd13d0589c0156734fdc89729dfd399",
+        "webpSHA256": "ee13eace4e58f7b395604f2737f90319b074f7957c756f5d4105e252bca6e56b"
+      },
+      "small": {
+        "size": [
+          180,
+          140
+        ],
+        "webpBytes": 25774,
+        "exactRGBA": true,
+        "pngSHA256": "ce1d9b03680d128d85f13950f1d999794a5ab188e592198a1e093250690cb253",
+        "webpSHA256": "abb741a9809ccfb258fdc292a5a11343284efcf0720573fa9832df85f46da40d"
+      }
+    },
+    "scoreSymbolBBox": [
+      280.96,
+      116.16,
+      68.08,
+      49.68
+    ],
+    "observation": "원본과 v1 540×420, 최종 v2 540×420, 1080×840, 중간 v2 180×140 직접 열람. 최종 180×140 파일도 생성 및 무손실 확인. 규칙 심볼과 글자가 서로 가리지 않으며 외곽 절단 없음. 원본의 미세 광학 질감 및 성운 복잡도는 근사.",
+    "bakeScript": "scripts/bake-ae-quasar-v2.py",
+    "bakeCommit": "61551efaa9b6f43ab8dcd171ee8ccf331c7744db",
+    "binaryStatus": "local only"
+  },
+  "gates": {
+    "silhouette": "candidate",
+    "structure": "candidate",
+    "material": "candidate; low resolution original",
+    "printing": "major symbols visually checked; no exact silhouette claim",
+    "readability": "standalone checked; actual board sizes not verified",
+    "placement": "not run",
+    "rules": "printed values checked; runtime unchanged",
+    "regression": "not run",
+    "centralCLI": "not run; local github DNS blocked, connector source and exact asset blob confirmed",
+    "deployment": "not performed"
+  },
+  "next": "vortex-brilliance after candidate review; verify missing Quasar variant and optional-region inventory before calling complete",
+  "policy": "No image generation. Manual SVG code only; source images and browser captures for QA."
+}
