@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10",
+  "scope": "조선소 수리 심볼 원본 윤곽 대조 재제작 및 SVG 전용 제작 지침 재확정",
+  "asset": "src/games/andromedas-edge/art/base-shipyard-v1.svg",
+  "previousBlob": "0bccaa4439d386a03c817cf4a51198da433b6183",
+  "blob": "07f7d15be262386d9cb7193ceb70eef6a4a68f83",
+  "commit": "81de8ae8ade47e211ed1a381bb309f6e8b748070",
+  "source": "official rulebook part1 p10 xref1210, original tile repair icon enlarged for observation",
+  "changes": [
+    "manually redrew the curved hammer head, tapered diagonal handles, open wrench jaw and two ring holes as SVG paths",
+    "moved glyph within safe area; all other artwork and print byte-preserved"
+  ],
+  "verification": {
+    "remoteReadback": true,
+    "onlyRepairGroupChanged": true,
+    "isolatedChromium": {
+      "x": 183.2303,
+      "y": 238.8381,
+      "w": 17.3497,
+      "h": 17.6825,
+      "conservativeInnerEdgeMargin": 1.6689,
+      "visual": "both heads and ring holes visible in isolated render with existing plaque and border geometry"
+    },
+    "limitations": "low-resolution original contour approximation; full tile render, actual game placement and deployment not verified; adjacent build symbol unchanged by request"
+  },
+  "bakeScriptCommit": "ed7d130400689cb6d59c341a578adebc95f24302",
+  "policy": "No generated images; manual SVG/HTML/CSS only; source images for comparison only; rendering captures for QA only."
+}
