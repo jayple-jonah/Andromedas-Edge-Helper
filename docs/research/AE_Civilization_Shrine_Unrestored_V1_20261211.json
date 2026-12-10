@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-11",
+  "scope": "Genesis civilization shrine unrestored half-region",
+  "status": "candidate; reverse source missing",
+  "basis": {
+    "aeHead": "dfaeebceb6102abeff38a564fe36f28dab81449d",
+    "centralHead": "39ec717bcd3a1c3c6dafe2ad781b4946d275de2d",
+    "profile": "tile/vector-print",
+    "baseBlob": "e621373ac9529e73bcb545eda192f34a412e38f7",
+    "commonSymbolSource": "AE_Shrine_Shockwave_Symbol_Fix_20261211.json"
+  },
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "printedPage": 3,
+    "xref": 127,
+    "mask": 126,
+    "pixels": [
+      147,
+      112
+    ],
+    "alphaBounds": [
+      9,
+      10,
+      137,
+      96
+    ],
+    "additional": "Genesis p10 shrine launch steps; base rulebook printed p2 resource Ice and p19 blue Civilization Track icon directly rendered and examined",
+    "rules": "Pay 2 ice; each player damages one of their ships within range 1, if any; active player moves components from shrine to adjacent regions; advance civilization progress track one space and enshrine a leader on the same numbered space; flip. No end-game bonus before restoration.",
+    "limitations": "Small official thumbnail only; reverse artwork and exact printed restored score not verified. Do not invent reverse."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/shrine-civilization-unrestored-v1.svg",
+    "blob": "ef181296b6ab6064a5cc7dd0494c23a35b891268",
+    "commit": "e9227c969ed24484923da96d022bbc29e95cbc8e",
+    "bytes": 97738
+  },
+  "changes": [
+    "Reuse common half-region trapezoid and asteroid backdrop; distinct diagonal broken civilization shrine architecture, broad left ruin, layered pale gaps and lower fragments; refined after original-to-render comparison.",
+    "Draw two ice resource glyphs with faceted ice shape; blue civilization track with three figures, retaining common leader and flip.",
+    "Use exact prior six-triangle shockwave definition without changes."
+  ],
+  "checks": {
+    "xml": true,
+    "uniqueIds": 9,
+    "resolvedReferences": 27,
+    "embeddedRasterImages": 0,
+    "iceUses": 2,
+    "triangleCount": 6,
+    "sharedWaveExactWithCommerceAndSupremacy": true,
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "chromiumPageErrors": [],
+    "renders": {
+      "small": {
+        "size": [
+          180,
+          120
+        ],
+        "webpBytes": 18716,
+        "exactRGBA": true
+      },
+      "base": {
+        "size": [
+          540,
+          360
+        ],
+        "webpBytes": 90162,
+        "exactRGBA": true
+      },
+      "detail": {
+        "size": [
+          1080,
+          720
+        ],
+        "webpBytes": 258986,
+        "exactRGBA": true
+      }
+    },
+    "visual": "Final 540x360 source comparison plus 180x120 and 1080x720 actual browser captures directly inspected. Low-resolution original limits fine contours; source comparison normalized to common tile geometry.",
+    "comparison": "Local original and actual Chromium screenshot combined; no generated image and no source raster inside SVG."
+  },
+  "bake": {
+    "path": "scripts/bake-ae-shrine-civilization-v1.py",
+    "commit": "1e795c7f1695c3cee55780ec6a6209dff50e2b9e",
+    "notes": "Equivalent local renderer actually executed; registered script not separately run."
+  },
+  "gates": {
+    "print": "candidate; source values checked",
+    "placement": "not run",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "progress": "4 of 12 shrine candidate faces (commerce pair, supremacy and civilization unrestored).",
+  "next": "Industry shrine (xref129 Genesis p3), science shrine (xref133), and multitrack shrine (xref137), each separately compare central artwork and exact print. Reverse source confirmation needed."
+}
