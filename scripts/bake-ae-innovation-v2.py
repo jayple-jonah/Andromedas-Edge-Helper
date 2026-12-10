@@ -16,7 +16,7 @@ srcpath=a.asset_dir/"base-innovation-v2.svg"
 data=srcpath.read_bytes()
 # Git blob header includes one literal NUL.
 blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest()
-expected="05e480c6955b14b14408633198c538dff91cd02e"
+expected="41475877d1cbc2d766b4a0c7806614a963bad786"
 if blob!=expected: raise SystemExit("Unexpected source blob: "+blob)
 out={"sourceBlob":blob,"renders":{}}
 with sync_playwright() as p:
