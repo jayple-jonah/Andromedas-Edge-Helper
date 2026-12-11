@@ -54,6 +54,16 @@ ok(N.receiptReferenceCue('recall',{chapter:'customs',legs:[{...effect,id:'custom
  boxes.length=0;draw(3500);ok(canvas.dataset.nativeReceiptReferenceShown==='true'&&canvas.dataset.nativeReceiptLabels.includes('예시 카드 사용 완료'),'neutral compact summary near controls');
  ok(boxes.every(b=>!ov(b,{x:control.left,y:control.top,w:control.width,h:control.height})),'summary does not cover controls');
 }
+// Shared receipt emphasis: simultaneous enlarged pieces cannot collide.
+{
+ const safe={x:0,y:0,w:320,h:568},a={x:100,y:100,w:16,h:16},b={x:131,y:100,w:16,h:16},scales=N.receiptJointScales([{id:'a',b:a},{id:'b',b:b}],safe);
+ ok(scales.get('a')>1,'first piece can enlarge');ok(8*(scales.get('a')+scales.get('b'))<=31,'joint enlargement does not collide');
+ const tail=N.receiptMotionTail({x:10,y:108},a,safe);
+ ok(tail&&tail.length<=30&&tail.head.x<a.x,'short trail behind silhouette');
+ ok(N.receiptMotionTail({x:10,y:108},a,safe,[{x:75,y:100,w:10,h:16}])===null,'protected piece blocks trail');
+ ok(N.receiptMotionTail({x:108,y:108},a,safe)===null,'no trail at rest');
+ ok(N.receiptMotionTail({x:0,y:108},{x:5,y:100,w:16,h:16},safe)===null,'edge clipping prevents overflow');
+}
 ok(labels>0,'labels rendered');ok(N.receiptSceneFrame({legs:[]})===null,'empty receipt');return {checks,labels,scenarios:cases.length,viewports:8};
 };
 console.log(JSON.stringify(run()));
