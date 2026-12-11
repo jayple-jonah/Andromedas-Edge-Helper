@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-11",
+  "status": "production deployed and browser startup verified; individual interaction and visual acceptance pending",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "7e586c1e-5564-4c37-ae8f-d2a2d816b94a",
+  "previousDeployment": "9aaed9fa-2970-41af-bb4b-00f5a0503d7e",
+  "sourceCommit": "0d85954fa1f76f5305bc32825e26fb947203b785",
+  "entryCommit": "f7a5c0806829d7dc40b99c218dc28d776b83724f",
+  "physicalDeployment": "ce7ed70a-b6ab-4250-8806-71e0078f4757",
+  "physicalRelease": "https://ce7ed70a.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "459855552c5f6906a70be301a4915d60c6639ae9",
+      "key": "459855552c5f6906a70be301a4915d60"
+    }
+  ],
+  "changes": [
+    "direct target hit for damage marker, occupying fighter or highlighted reference location",
+    "compact three-case selection, local amber/red status and zero-move zero-reward counts",
+    "hypothetical comparison distinct from actual example state",
+    "local panel targets actual blocked module rather than map source; target bounds protected",
+    "long rule evidence collapsed; label checks viewport and HUD/panel overlap"
+  ],
+  "verification": {
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "hitAndLabelMockChecks": 7,
+    "syntax": "passed",
+    "canonical": "success",
+    "previewBrowser": "88/88 assets, zero failed",
+    "productionBrowser": "root opens game board, 88/88 assets, zero failed, new blocked recall source and previous tactical code present, manifest linked"
+  },
+  "limitations": "Actual target taps and mobile screenshots not verified in browser. Some module tiles and required input moons are reference coordinates only; no movement or reward added. Existing pinned assets preserved and unrelated research not promoted. Existing immutable physical-origin proxy retained.",
+  "next": "Improve standalone reactor playback using fixed scene and local cause-effect cues, then test actual interactions."
+}
