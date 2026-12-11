@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-11",
+  "status": "production deployed, online startup verified; interactive visual acceptance pending",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "dc4b0a05-1312-4723-9e69-2cff6170f50c",
+  "previousDeployment": "871dc760-deca-4cc0-94cf-3610e84096e5",
+  "sourceCommit": "c408db34a72ea37dbc01acc63b21043e94dbdfd4",
+  "entryCommit": "9200437f4c3168e97a50cf9099b9078696e7d15c",
+  "physicalDeployment": "37d7fd28-c85e-40c3-9fae-66da625e0065",
+  "physicalRelease": "https://37d7fd28.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlay": "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "6767990aef759878fb1c3c3be9dc8316967ed518",
+      "key": "6767990aef759878fb1c3c3be9dc8316"
+    },
+    {
+      "path": "/games/andromedas-edge/development-construction-practice.mjs",
+      "blob": "ba60423f3675d5fb0a8e69c0ad0f122e310ad259",
+      "key": "ba60423f3675d5fb0a8e69c0ad0f122e"
+    }
+  ],
+  "verification": {
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "readyStateMockChecks": 6,
+    "syntax": "passed",
+    "canonical": "success",
+    "previewBrowser": "88/88 assets, 0 failed",
+    "productionBrowser": "root opens physical table, 88/88 assets, 0 failed, construction and previous payment/bonus code present, manifest linked"
+  },
+  "limitations": "No individual construction interaction screenshot or actual phone validation. Leader/card/progress/points remain reference quantities, not actual piece transactions. Existing immutable physical preview assets retained; unrelated component research not promoted.",
+  "next": "Battle condition selection, step-based compact UI, browser interaction and mobile screenshot acceptance."
+}
