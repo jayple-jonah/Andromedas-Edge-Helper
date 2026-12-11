@@ -64,6 +64,17 @@ ok(N.receiptReferenceCue('recall',{chapter:'customs',legs:[{...effect,id:'custom
  ok(N.receiptMotionTail({x:108,y:108},a,safe)===null,'no trail at rest');
  ok(N.receiptMotionTail({x:0,y:108},{x:5,y:100,w:16,h:16},safe)===null,'edge clipping prevents overflow');
 }
+// Explicitly attributed module causes: do not manufacture links from timing.
+{
+ const make=(id,module,kind,delay,duration)=>({id,module,kind,delay,duration,from:{x:100,y:100},to:{x:150,y:200}}),
+  a=make('cruiser','reactor','activate',1100,1550),b=make('fighter','treasury','activate',1100,1550),c=make('transport-1','shipwright','activate',1100,1550),e=make('energy-1','reactor','energy',4000,1450),e2={...e,id:'energy-2'},cr=make('credit-1','treasury','credit',4000,1450),repair=make('science','shipwright','repair',4000,1250),unlinked=make('other',undefined,'credit',4000,1450);
+ const r={legs:[a,b,c,e,e2,cr,repair,unlinked]};
+ ok(N.receiptCauseLinks('recall',r,2649).length===0,'no reward cause before activation');
+ const cs=N.receiptCauseLinks('recall',r,2650);ok(cs.length===3,'all three real activations');ok(cs[0].effects.join(',')==='energy-1,energy-2','two energy tokens belong to reactor');ok(cs[1].effects.join(',')==='credit-1','treasury only its own credit');ok(cs[2].effects.join(',')==='science','shipwright only repair');
+ ok(new Set(cs.map(x=>x.color)).size===3,'distinct module colors');ok([a,e,e2].every(l=>N.receiptCueColor('recall',r,l)===cs[0].color),'reactor consistent color');ok([b,cr].every(l=>N.receiptCueColor('recall',r,l)===cs[1].color),'treasury consistent color');ok([c,repair].every(l=>N.receiptCueColor('recall',r,l)===cs[2].color),'shipwright consistent color');
+ ok(N.receiptCauseLinks('recall',r,4000).length===3,'cause persists through concurrent moves');ok(N.receiptCauseLinks('recall',r,6151).length===0,'cause ends after arrival hold');ok(!N.receiptCauseLinks('free-development',r,4000).length,'unrelated action no attribution');
+ const rr={shipId:a.id,legs:[{...a,kind:'ship'},e,e2]};ok(N.receiptCauseLinks('reactor',rr,4000)[0].effects.length===2,'standalone reactor matched');ok(N.receiptCueColor('reactor',rr,{...e,kind:'pay'})!==cs[0].color,'payments not reward-colored');
+}
 ok(labels>0,'labels rendered');ok(N.receiptSceneFrame({legs:[]})===null,'empty receipt');return {checks,labels,scenarios:cases.length,viewports:8};
 };
 console.log(JSON.stringify(run()));
