@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-11",
+  "scope": "Escalation ancient nebula moon tactics/nanocarbon face and common pink reverse",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "6ff9bea340ff32d8bc6676bfff7fa4b3d02dc854",
+    "centralHead": "43c986f5631e2dcfc3234dd8d50a54c7e90aeef5",
+    "profile": "token/vector-symbol",
+    "previousGeneratorBlob": "e79d63dd27566ff9e22b05de10d482cdb9c56968",
+    "previousBlankBlob": "d952d0b79657460472be273e70819fb43b7a04b8"
+  },
+  "source": {
+    "document": "AE_rulebook_escalation_final.pdf",
+    "printedPages": [
+      2,
+      5
+    ],
+    "images": [
+      {
+        "kind": "tactics-carbon",
+        "xref": 75,
+        "mask": 74,
+        "pixels": [
+          87,
+          87
+        ]
+      },
+      {
+        "kind": "back",
+        "xref": 77,
+        "mask": 76,
+        "pixels": [
+          87,
+          87
+        ]
+      }
+    ],
+    "access": "Direct PDF page text reopened and embedded images extracted with alpha masks; both original images visually enlarged and compared; p2 components show card/nanocarbon, pink back and previously produced relic credit.",
+    "interpretation": "One orange tactics card overlapping one dark nanocarbon glyph on the front; reward count inferred from visible individual glyphs, not separately described in rulebook text. Pink common reverse confirmed by p5.",
+    "limitations": "Only four distinct ancient front faces established by supplied source: three relic faces plus card/nanocarbon. Two remaining front faces not located; no invented replacements. Physical token size and final retail print not independently verified."
+  },
+  "assets": [
+    {
+      "kind": "tactics-carbon",
+      "sha": "e9f023028729ca8d6e6f730b5a0695d4722f1db1",
+      "commit": "b279c3e1c1bd10c59c991b957331530a8bf4cab8",
+      "bytes": 27619,
+      "ids": 8,
+      "refs": 75,
+      "webp": [
+        8390,
+        42016,
+        120218
+      ],
+      "xref": 75,
+      "path": "src/games/andromedas-edge/art/ancient-moon-tactics-carbon-v1.svg"
+    },
+    {
+      "kind": "back",
+      "sha": "33bec9b94ce8b08633cd4ead6544d504b3744193",
+      "commit": "21936633a0828f6ecb36d67a9282117dacb07f24",
+      "bytes": 27252,
+      "ids": 6,
+      "refs": 77,
+      "webp": [
+        9260,
+        52684,
+        156082
+      ],
+      "xref": 77,
+      "path": "src/games/andromedas-edge/art/ancient-moon-back-v1.svg"
+    }
+  ],
+  "changes": [
+    "Shared existing circular SVG geometry and same prior card/nanocarbon path definitions, no alteration to already registered faces.",
+    "Rose/purple perimeter palette, 110 irregular vector strata, deeper reddish basin and separate dark lower crater area for back.",
+    "No relic badge on either newly produced face."
+  ],
+  "generator": {
+    "path": "scripts/build-ae-ancient-moon-extra-v1.mjs",
+    "commit": "a950c5b949ad60a88dc62e341328310ad89cc407",
+    "inputs": "Existing blank relic SVG and exact tactics/nanocarbon group definitions from multitrack and science shrine SVGs."
+  },
+  "bake": {
+    "path": "scripts/bake-ae-ancient-moon-extra-v1.py",
+    "commit": "ba82885fd36c2400dac334f6ffd39e39783540dd",
+    "notes": "Equivalent local renderer ran on exact SVG bytes; repository script not separately run."
+  },
+  "checks": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": true,
+    "resolvedRefs": true,
+    "embeddedRasterImages": 0,
+    "chromiumPageErrors": [],
+    "sizes": [
+      [
+        80,
+        80
+      ],
+      [
+        240,
+        240
+      ],
+      [
+        480,
+        480
+      ]
+    ],
+    "losslessRGBA": true,
+    "visual": "First and final 240x240 original-vs-actual Chromium comparison opened. Detail and small sizes rendered and pixel-checked, not separately visually opened. Existing shared glyphs simplified relative to p2 original: nanocarbon more concentric and tactics internal geometry different; fine planetary texture remains approximate.",
+    "comparison": "Only PDF original and actual browser captures, no generated image."
+  },
+  "gates": {
+    "printing": "candidate",
+    "placement": "not run",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "progress": "4 of 6 distinct ancient front faces + common reverse registered; two fronts pending source. Five shrine restored faces also source-limited.",
+  "next": "Find complete source for remaining ancient faces; otherwise proceed to directly documented relic module types such as Elemental Orb and Sol Bringer's Shrine (Escalation p5 xref503 and 505)."
+}
