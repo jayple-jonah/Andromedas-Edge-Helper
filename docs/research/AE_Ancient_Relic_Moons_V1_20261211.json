@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-11",
+  "scope": "Escalation ancient nebula moon relic-bearing faces (3 of 6 tokens)",
+  "status": "candidate",
+  "basis": {
+    "aeHead": "4746954ba4246b37f7118ae44129469542bb9004",
+    "centralHead": "1181f297b940fb8afb6d191418c96f28c9e0020f",
+    "skillBlob": "4a200e0e9052e8675cc78ff38e2908116e12bf25",
+    "guideBlob": "765132fbfd348b59003d13ac3b6028158b6b663f",
+    "profileBlob": "eb779721b28794d27e050443491593afc474a52f",
+    "profile": "token/vector-symbol"
+  },
+  "source": {
+    "document": "AE_rulebook_escalation_final.pdf",
+    "printedPage": 5,
+    "images": [
+      {
+        "face": "credit",
+        "xref": 507,
+        "mask": 506,
+        "pixels": [
+          128,
+          128
+        ],
+        "alphaBounds": [
+          16,
+          16,
+          112,
+          112
+        ]
+      },
+      {
+        "face": "blank",
+        "xref": 509,
+        "mask": 508,
+        "pixels": [
+          128,
+          128
+        ],
+        "alphaBounds": [
+          16,
+          16,
+          112,
+          112
+        ]
+      },
+      {
+        "face": "repair",
+        "xref": 511,
+        "mask": 510,
+        "pixels": [
+          128,
+          128
+        ],
+        "alphaBounds": [
+          16,
+          16,
+          112,
+          112
+        ]
+      }
+    ],
+    "access": "Direct PDF page and embedded source images inspected; masks resized to image dimensions for extraction.",
+    "rules": "Choose ancient six alone or mix with base orphaned six. When mixed, two moons per nebula; only one claimed per launch. Three ancient moons and all relic modules have relic icons. Endgame relic count 1–5 gives 2/5/9/14/20 VP. Distinct credit, slash-circle, repair printed faces; slash meaning not separately defined in inspected expansion text.",
+    "limitations": "Other three ancient moon faces and pink reverse not produced in this batch; physical dimensions and final actual print not independently verified."
+  },
+  "assets": [
+    {
+      "kind": "credit",
+      "sha": "e786e05f35b7ad36a52884a871a0d334175b508d",
+      "commit": "0ca3c703c5add0a24013334c2cafa5232a9716de",
+      "bytes": 16000,
+      "ids": 7,
+      "refs": 73,
+      "webp": [
+        8656,
+        43604,
+        126566
+      ],
+      "xref": 507,
+      "path": "src/games/andromedas-edge/art/ancient-moon-credit-v1.svg"
+    },
+    {
+      "kind": "blank",
+      "sha": "d952d0b79657460472be273e70819fb43b7a04b8",
+      "commit": "10631b69ec94a0259bde3b7c16dec0bc7dd8bfdd",
+      "bytes": 15859,
+      "ids": 6,
+      "refs": 72,
+      "webp": [
+        8506,
+        44330,
+        128128
+      ],
+      "xref": 509,
+      "path": "src/games/andromedas-edge/art/ancient-moon-blank-v1.svg"
+    },
+    {
+      "kind": "repair",
+      "sha": "41c705d89a4cf07369f6b7da05091c14709124b6",
+      "commit": "ad7782c843550670f8ac0b5dd13b185e693d830b",
+      "bytes": 16414,
+      "ids": 7,
+      "refs": 73,
+      "webp": [
+        8618,
+        45378,
+        131040
+      ],
+      "xref": 511,
+      "path": "src/games/andromedas-edge/art/ancient-moon-repair-v1.svg"
+    }
+  ],
+  "changes": [
+    "Common manually drawn pink rocky circular ground, reddish basin, layered crater and ridge vectors, deterministic seed; surface adjusted following first comparison.",
+    "Shared relic badge, existing commerce shrine credit path reused with source-proportional scale and outer outline, shipyard repair path pair reused with dark outline. Slashed circle separately drawn.",
+    "No source raster embedded, no image generation."
+  ],
+  "generator": {
+    "path": "scripts/build-ae-ancient-moons-v1.mjs",
+    "commit": "048bf4ce128db08a997847dd821460441b693cef"
+  },
+  "bake": {
+    "path": "scripts/bake-ae-ancient-moons-v1.py",
+    "commit": "569daa8d89654f1478899b1754a1ee5075c3c2be",
+    "notes": "Equivalent local renderer executed; repository bake script itself not separately run."
+  },
+  "checks": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": true,
+    "resolvedRefs": true,
+    "embeddedRasterImages": 0,
+    "chromiumPageErrors": [],
+    "sizes": [
+      [
+        80,
+        80
+      ],
+      [
+        240,
+        240
+      ],
+      [
+        480,
+        480
+      ]
+    ],
+    "losslessRGBA": true,
+    "visual": "Official direct extracted images, first and final 240x240 comparisons, final 80x80 renders opened. 480x480 rendered and lossless verified, not separately opened. Source texture and micro-contours approximate; credit central ring stretched by scaling and surface more simplified than print."
+  },
+  "gates": {
+    "print": "candidate",
+    "placement": "not run",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "pending": "Five other shrine restored faces still lack full source art and score. Continue remaining ancient moon faces or other verified expansion tokens; no inferred scores.",
+  "policy": "SVG code only. Original and actual browser capture combined solely for QA."
+}
