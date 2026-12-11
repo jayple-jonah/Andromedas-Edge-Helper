@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-11",
+  "status": "production deployed and browser startup verified; individual visual and interaction acceptance pending",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "9aaed9fa-2970-41af-bb4b-00f5a0503d7e",
+  "previousDeployment": "d90d05e5-d4ac-43f7-87a8-9063ad877c27",
+  "sourceCommit": "4a640a2e11ceaf7fe337c976fac4150e9c16d0c9",
+  "entryCommit": "4d9bfab938d68c7d9cf468edefce159c4ff9178d",
+  "physicalDeployment": "53c17e34-0625-4787-ad21-5132607e6832",
+  "physicalRelease": "https://53c17e34.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "652dc3397af77dc9bdc5eba3c5aa652b66332f88",
+      "key": "652dc3397af77dc9bdc5eba3c5aa652b"
+    },
+    {
+      "path": "/games/andromedas-edge/receipt-native-cue.mjs",
+      "blob": "758b84e17db81d6faea038526d3656d71cecb790",
+      "key": "758b84e17db81d6faea038526d3656d7"
+    }
+  ],
+  "changes": [
+    "compact tactical selection and damage stage indicators",
+    "credit reward uses fixed camera, existing pause and detail controls",
+    "prevent duplicate tactical processing and stale completion callbacks",
+    "damage preview and surviving cruiser reference",
+    "do not resume fixed playback by tapping while in details"
+  ],
+  "verification": {
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "existingReceiptMockChecks": 2735,
+    "newCueChecks": 2,
+    "newTacticalStateMockChecks": 13,
+    "syntax": "passed",
+    "canonical": "success",
+    "previewBrowser": "88/88 assets, zero failed",
+    "productionBrowser": "root opens game board, 88/88 assets, zero failed, tactical and previous battle source present, manifest linked"
+  },
+  "limitations": "Individual tactical/damage interactions and actual mobile screenshot not verified. Cards, progress, opposing ships and raider card remain reference-only/unlinked as stated in existing practice. No unrelated artwork research promoted. Existing immutable physical source proxy architecture retained.",
+  "next": "Actual interaction and mobile visual verification, blocked recall and reactor sequence conversion."
+}
