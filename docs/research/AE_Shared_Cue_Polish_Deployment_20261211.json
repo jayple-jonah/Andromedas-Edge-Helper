@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-11",
+  "status": "production deployed; geometry regression verified; live visual acceptance pending",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "8aada72e-ebb7-4798-83d4-e714c7ba11e1",
+  "previousDeployment": "39debde8-66a6-4753-a02e-531848e02d48",
+  "sourceCommit": "6ff9bea340ff32d8bc6676bfff7fa4b3d02dc854",
+  "entryCommit": "16a2fb0fd84c46c8a1ec64fcca7e3c36d343367e",
+  "physicalDeployment": "7079b42e-3251-4ec1-aa23-72b94203f4eb",
+  "physicalRelease": "https://7079b42e.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Fixed_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Controls_Deployment_20261211.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/receipt-native-cue.mjs",
+      "blob": "3bfa28ecbd32c5c0151f3a5eed5a9bba84c73777",
+      "key": "3bfa28ecbd32c5c0151f3a5eed5a9bba"
+    }
+  ],
+  "changes": [
+    "joint enlargement uses previously enlarged bounds as additional obstacles",
+    "short 30 CSS-pixel maximum motion tail behind current moving silhouette; suppressed on protected HUD or piece overlap, at rest, or reduced motion",
+    "no new movement, camera, rules or receipt changes",
+    "six new persistent regression assertions"
+  ],
+  "verification": {
+    "mockChecks": 2741,
+    "labels": 416,
+    "scenarios": 8,
+    "viewportProfiles": 8,
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "previewDeployment": "success",
+    "productionCanonical": "success"
+  },
+  "limitations": "Browser Rendering previously rate limited; no new live interaction, screenshot or actual device visual verification this turn. Common motion tail quality and performance still require browser acceptance. Shared source and tests executed in mocked JS harness, not full engine. Previous pinned artwork and legacy rules preserved; unrelated research candidates not promoted.",
+  "next": "Actual mobile/desktop screenshot and interaction acceptance; assess trail visibility and label/scale placement with real projected pieces."
+}
