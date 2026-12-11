@@ -6,6 +6,23 @@ const pad=(r,n)=>({x:r.x-n,y:r.y-n,w:r.w+2*n,h:r.h+2*n});
 const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const within=(a,b)=>b.x>=a.x&&b.y>=a.y&&b.x+b.w<=a.x+a.w&&b.y+b.h<=a.y+a.h;
 const end=l=>l.delay+l.duration;
+// Allocate enlargement against the previously enlarged silhouettes, not just
+// their original dimensions. The original positions are never changed.
+export function receiptJointScales(rows,safe,obstacles=[],max=2.5){
+ const scales=new Map(),allocated=[];
+ for(const {id,b} of rows){const guard=[...obstacles,...rows.filter(o=>o.id!==id).map(o=>o.b),...allocated];const cap=boundedScale(b,safe,guard,max);scales.set(id,cap);allocated.push(pad({x:b.x-b.w*(cap-1)/2,y:b.y-b.h*(cap-1)/2,w:b.w*cap,h:b.h*cap},3))}
+ return scales
+}
+// Short light tail behind the actual moving silhouette. No invented route
+// or free-moving labels; skip when it would cross a protected rectangle.
+export function receiptMotionTail(origin,current,safe,obstacles=[],limit=30){
+ if(!valid(origin)||!rect(current)||!rect(safe))return null;
+ const c={x:current.x+current.w/2,y:current.y+current.h/2},dx=c.x-origin.x,dy=c.y-origin.y,d=Math.hypot(dx,dy);
+ if(d<9)return null;const ux=dx/d,uy=dy/d,edge=Math.min(Math.abs(ux)>1e-6?current.w/2/Math.abs(ux):Infinity,Math.abs(uy)>1e-6?current.h/2/Math.abs(uy):Infinity)+3;
+ const length=Math.min(limit,d-edge);if(length<5)return null;
+ const head={x:c.x-ux*edge,y:c.y-uy*edge},tail={x:head.x-ux*length,y:head.y-uy*length},box=pad({x:Math.min(head.x,tail.x),y:Math.min(head.y,tail.y),w:Math.abs(head.x-tail.x),h:Math.abs(head.y-tail.y)},3);
+ if(!within(safe,box)||obstacles.some(o=>rect(o)&&hit(box,o)))return null;return {head,tail,length}
+}
 export function receiptSceneFrame(receipt,frame,items=[]){
  const legs=receipt?.legs??[];if(!legs.length||legs.some(l=>!valid(l.from)||!valid(l.to)||!Number.isFinite(l.delay)||!Number.isFinite(l.duration)||l.duration<0))return null;
  const byId=new Map(items.map(r=>[r.id,r])),points=[];
@@ -71,8 +88,7 @@ export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()
   const ratio=cssRatio,cr=canvas.getBoundingClientRect(),safe={x:8,y:8,w:cr.width-16,h:cr.height-16},phase=phaseAt(state.time),reference=phase.mode==='move'?null:receiptReferenceCue(kind,receipt,state.time),key=cameraKey()+'|'+phase.mode+'|'+phase.groups.map(g=>g.key).join(',')+'|'+(reference?reference.id+reference.lines.join('|'):'')+'|'+cr.width+'|'+cr.height+'|'+ratio+'|'+!!state.complete;
   const visible=items.filter(r=>r.visible!==false&&r.pickVisibility!=='hidden'&&(r.opacity??1)>0),active=new Set(phase.groups.flatMap(g=>g.legs.map(l=>l.id)));
   const bounds=(cache?.key!==key?visible:visible.filter(row=>active.has(row.id))).map(row=>({row,b:project(view,camera,row,ratio)})).filter(o=>rect(o.b)&&hit(safe,o.b));
-  if(cache?.key!==key){const hud=obstacles().filter(Boolean).map(r=>({x:r.left-cr.left,y:r.top-cr.top,w:r.width,h:r.height})).filter(rect),ink=printed().filter(rect).map(r=>({...r,x:r.x-cr.left,y:r.y-cr.top})),other=bounds.filter(o=>!active.has(o.row.id)&&o.row.projection==='sprite').map(o=>o.b),scales=new Map();
-   for(const {row,b} of bounds.filter(o=>active.has(o.row.id)))scales.set(row.id,boundedScale(b,safe,[...hud,...other,...bounds.filter(o=>active.has(o.row.id)&&o.row.id!==row.id).map(o=>o.b)],2.5));
+  if(cache?.key!==key){const hud=obstacles().filter(Boolean).map(r=>({x:r.left-cr.left,y:r.top-cr.top,w:r.width,h:r.height})).filter(rect),ink=printed().filter(rect).map(r=>({...r,x:r.x-cr.left,y:r.y-cr.top})),other=bounds.filter(o=>!active.has(o.row.id)&&o.row.projection==='sprite').map(o=>o.b),scales=receiptJointScales(bounds.filter(o=>active.has(o.row.id)).map(o=>({id:o.row.id,b:o.b})),safe,[...hud,...other]);
    cache={key,hud,ink,other,scales,labels:[],referenceShown:false};ctx.save();ctx.font='600 14px system-ui,sans-serif';
    if(phase.mode!=='move')for(const g of phase.groups){const targets=g.legs.map(l=>bounds.find(o=>o.row.id===l.id)).filter(Boolean);if(!targets.length)continue;const guard=targets.map(o=>{const cap=scales.get(o.row.id)??1,b=o.b;return pad({x:b.x-b.w*(cap-1)/2,y:b.y-b.h*(cap-1)/2,w:b.w*cap,h:b.h*cap},3)});const text=receiptActionLabel(kind,receipt,g.legs[0],g.legs.length,phase.mode==='arrival'),words=text.split(' '),variants=[[text]];if(words.length>1)for(let i=1;i<words.length;i++)variants.push([words.slice(0,i).join(' '),words.slice(i).join(' ')]);const sizes=variants.map(lines=>({lines,w:Math.ceil(Math.max(...lines.map(t=>{const m=ctx.measureText(t);return Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))})))+14,h:lines.length*20+10}));
     const otherActive=bounds.filter(o=>active.has(o.row.id)&&!targets.includes(o)).map(o=>{const b=o.b,s=scales.get(o.row.id)??1;return pad({x:b.x-b.w*(s-1)/2,y:b.y-b.h*(s-1)/2,w:b.w*s,h:b.h*s},3)});const obstacles=[...hud,...ink,...other,...guard,...otherActive,...cache.labels];const p=guard.map(target=>planNearCue({safe,target,sizes,obstacles})).filter(Boolean).sort((a,b)=>Number(!a.link)-Number(!b.link)||a.score-b.score)[0];if(p)cache.labels.push({...p,color:color(g.legs[0])});
@@ -88,9 +104,9 @@ export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()
    }
    ctx.restore();
   }
-  ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);for(const g of phase.groups)for(const l of g.legs){const o=bounds.find(o=>o.row.id===l.id);if(!o||!within(safe,o.b))continue;const b=o.b;ctx.strokeStyle=color(l);ctx.lineWidth=1.5;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,Math.max(6,b.w/2+3),Math.max(5,b.h/2+3),0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}
+  ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);let tails=0;if(phase.mode==='move'&&!reduced())for(const g of phase.groups)for(const l of g.legs){const o=bounds.find(o=>o.row.id===l.id);if(!o)continue;const start=project(view,camera,{...o.row,...l.from,lift:0},ratio),origin={x:start.x+start.w/2,y:start.y+start.h/2};const tail=receiptMotionTail(origin,o.b,safe,[...cache.hud,...cache.other,...bounds.filter(p=>p.row.id!==l.id).map(p=>p.b)]);if(!tail)continue;tails++;ctx.lineCap='round';for(const [width,alpha] of [[5,.16],[2,.55]]){ctx.beginPath();ctx.moveTo(tail.tail.x,tail.tail.y);ctx.lineTo(tail.head.x,tail.head.y);ctx.lineWidth=width;ctx.strokeStyle=color(l);ctx.globalAlpha=alpha;ctx.stroke()}ctx.globalAlpha=1}for(const g of phase.groups)for(const l of g.legs){const o=bounds.find(o=>o.row.id===l.id);if(!o||!within(safe,o.b))continue;const b=o.b;ctx.strokeStyle=color(l);ctx.lineWidth=1.5;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,Math.max(6,b.w/2+3),Math.max(5,b.h/2+3),0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}
   for(const p of cache.labels){if(p.link){ctx.beginPath();ctx.strokeStyle=p.color;ctx.lineWidth=1;ctx.moveTo(p.link.start.x,p.link.start.y);ctx.lineTo(p.link.end.x,p.link.end.y);ctx.stroke()}ctx.beginPath();ctx.roundRect(p.x,p.y,p.w,p.h,6);ctx.fillStyle='rgba(7,9,10,.50)';ctx.strokeStyle=p.color;ctx.lineWidth=1;ctx.fill();ctx.stroke();ctx.font='600 14px system-ui,sans-serif';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=2.5;for(const [i,t] of p.lines.entries()){ctx.strokeText(t,p.x+7,p.y+15+i*20);ctx.fillText(t,p.x+7,p.y+15+i*20)}}
-  ctx.restore();canvas.dataset.nativeReceiptPhase=phase.mode;canvas.dataset.nativeReceiptLabels=cache.labels.map(p=>p.lines.join(' ')).join('|');canvas.dataset.nativeReceiptReference=reference?.lines.join(' / ')??'';canvas.dataset.nativeReceiptReferenceShown=String(cache.referenceShown);
+  ctx.restore();canvas.dataset.nativeReceiptTails=String(tails);canvas.dataset.nativeReceiptPhase=phase.mode;canvas.dataset.nativeReceiptLabels=cache.labels.map(p=>p.lines.join(' ')).join('|');canvas.dataset.nativeReceiptReference=reference?.lines.join(' / ')??'';canvas.dataset.nativeReceiptReferenceShown=String(cache.referenceShown);
  }
  return {decorate,draw,clear(){cache=null}};
 }
