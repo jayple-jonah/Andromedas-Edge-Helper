@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-11",
+  "scope": "Genesis science shrine unrestored face",
+  "status": "candidate; reverse source missing",
+  "basis": {
+    "aeHead": "5c2aa7742a15a5d60f9aecde1722b779db0cbb38",
+    "centralHead": "2b9c2c4c85bb4da6c7be7431b999e57905193e9f",
+    "profile": "tile/vector-print",
+    "profileBlob": "eb779721b28794d27e050443491593afc474a52f",
+    "baseBlob": "613226476d52d2ae6cf65c69fba9b5f10f535ff6",
+    "sharedShockwave": "AE_Shrine_Shockwave_Symbol_Fix_20261211.json"
+  },
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "printedPage": 3,
+    "xref": 133,
+    "mask": 132,
+    "pixels": [
+      147,
+      112
+    ],
+    "alphaBounds": [
+      9,
+      10,
+      137,
+      96
+    ],
+    "additional": "Genesis printed p10 launch steps read directly. Base rulebook p2 resource nanocarbon and p19 science flask directly inspected from previously extracted page renders.",
+    "rule": "Pay depicted 2 nanocarbon; each player damages one own ship within range 1 if any; active player moves all components to adjacent regions; advance science track one space and enshrine leader on same numbered space; flip.",
+    "limitations": "Low-resolution front source; reverse artwork and printed score not established."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/shrine-science-unrestored-v1.svg",
+    "blob": "6aa987bc05ff6e625f916e4bd146ae876705b882",
+    "commit": "1d44cb588db46bec10c55efa549591afd1f41137",
+    "bytes": 97924
+  },
+  "changes": [
+    "Distinct science central ruin with diamond-shaped upper fragment, luminous circular aperture, split supports and detached lower fragments.",
+    "Two gray layered nanocarbon glyphs, green science track diamond and flask with liquid and bubbles.",
+    "Exact shockwave path reused; common asteroid field, half-region geometry and remaining shared print preserved."
+  ],
+  "checks": {
+    "xml": true,
+    "uniqueIds": 9,
+    "resolvedReferences": 27,
+    "embeddedRasterImages": 0,
+    "nanocarbonUses": 2,
+    "sharedWaveExact": true,
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "chromiumPageErrors": [],
+    "renders": {
+      "base": {
+        "size": [
+          540,
+          360
+        ],
+        "webpBytes": 89588,
+        "exactRGBA": true
+      },
+      "detail": {
+        "size": [
+          1080,
+          720
+        ],
+        "webpBytes": 256560,
+        "exactRGBA": true
+      },
+      "small": {
+        "size": [
+          180,
+          120
+        ],
+        "webpBytes": 18456,
+        "exactRGBA": true
+      }
+    },
+    "visual": "Source zoom, final base comparison, small and detail renders directly inspected. Fine ruined structure and resource glyph contours approximate. Source normalized to common tile shape.",
+    "comparison": "Local PDF original and actual Chromium capture composed for QA; no image generation."
+  },
+  "bake": {
+    "path": "scripts/bake-ae-shrine-science-v1.py",
+    "commit": "f880aaff4f00ba13da4053624fd43ce62c392a10",
+    "notes": "Equivalent local QA renderer executed; registered bake script not separately executed."
+  },
+  "gates": {
+    "printing": "candidate",
+    "placement": "not run",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "progress": "6 of 12 shrine candidate faces: commerce pair, supremacy, civilization, industry, science unrestored.",
+  "next": "Multitrack shrine xref137; separately verify cost, track choice print and central ruin; seek restored face originals."
+}
