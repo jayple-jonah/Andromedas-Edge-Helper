@@ -66,7 +66,7 @@ export function createConstructionPractice(world,id){
   const legs=effects.map(x=>Object.freeze({id:x.id,kind:x.kind,delay:x.delay,duration:x.duration,from:Object.freeze({...before[x.id]}),to:Object.freeze({...result.state[x.id]})}));
   done=true;receipt=Object.freeze({id,shipId,facilityId,legs:Object.freeze(legs),effectEnd:5400,end:10300,leadersPaid:p.leaders,leadersRemaining:selectedLeaders-p.leaders,score:developmentImmediateScore([p.leaders,...scoreCounts]),progress:1,card:1,track:p.track,referenceBenefits:true});return {ok:true,receipt};
  }
- return {info:()=>({...p,title:p.facilityName+' 건설',assumption:'개발 행동 획득 · 자기 수송선 1기 배치 · 다른 자기 함선 1기 남음 (독립 예시)',targetPoint:target}),inspect,activate,setLeaders,setScore,leaders:()=>selectedLeaders,scores:()=>[...scoreCounts],receipt:()=>receipt,retry:prepare,isPermanentlyAssigned:id=>done&&id===shipId};
+ return {info:()=>({...p,title:p.facilityName+' 건설',assumption:'개발 행동 획득 · 자기 수송선 1기 배치 · 다른 자기 함선 1기 남음 (독립 예시)',targetPoint:target}),inspect,activate,setLeaders,setScore,leaders:()=>selectedLeaders,scores:()=>[...scoreCounts],preview:()=>({required:p.leaders,available:selectedLeaders,score:developmentImmediateScore([p.leaders,...scoreCounts]),costIds:payments.map(x=>x.id),shipId,facilityId}),receipt:()=>receipt,retry:prepare,isPermanentlyAssigned:id=>done&&id===shipId};
 }
 export function constructionStage(r,t){
  const paid=r.legs.filter(l=>l.kind==='pay'&&t>=l.delay+l.duration).length,assigned=t>=r.effectEnd,benefits=t>=6300,leaderPaid=t>=2600?r.leadersPaid:0;
