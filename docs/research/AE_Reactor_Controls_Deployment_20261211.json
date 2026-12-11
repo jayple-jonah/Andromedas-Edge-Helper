@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-11",
+  "status": "production deployed; source and state mock verification completed; live browser verification blocked by rate limit",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "39debde8-66a6-4753-a02e-531848e02d48",
+  "previousDeployment": "fc30f885-ac5f-4bef-ac37-af815f837b99",
+  "sourceCommit": "421cf2886f8d39f86e65abe561f1f599591b51bd",
+  "entryCommit": "7eee13d7a6b009c4424a7c0b12668179b12e01ea",
+  "physicalDeployment": "175b3b71-b0c1-4600-b91e-2bd420568db9",
+  "physicalRelease": "https://175b3b71.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Fixed_UI_Deployment_20261211.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "cb9548faa4ec01115fc57b409463da7af3998fa2",
+      "key": "cb9548faa4ec01115fc57b409463da7a"
+    }
+  ],
+  "changes": [
+    "compact reactor guide: optional timing and reference controls collapsed",
+    "pause playback on opening details or other menu; restore fixed frame on guide return",
+    "block navigation and disable fit/back during fixed presentation",
+    "refit on visual viewport resize/scroll without automatic resume",
+    "include guide bounds and visibility in receipt label layout cache key"
+  ],
+  "verification": {
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "sourceStateMockChecks": 8,
+    "syntax": "passed",
+    "previewDeployment": "success",
+    "productionCanonical": "success",
+    "browser": "HTTP 429 before interaction test; Cloudflare instructed not to retry for 82386 seconds at response time. Local runtime could not resolve public host. No post-change browser or screenshot acceptance."
+  },
+  "limitations": "Production update was explicitly requested. Scope limited to reactor controls and navigation guard; prior immutable assets and rule logic preserved. Actual mobile pause/replay/exit and visual placement still unverified; prior release rollback reference retained.",
+  "next": "Test 320/390 desktop/mobile actual interaction and screenshot once browser access returns; fix any layout issues before claiming acceptance."
+}
