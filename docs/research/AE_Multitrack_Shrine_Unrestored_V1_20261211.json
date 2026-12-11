@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-11",
+  "scope": "Genesis multitrack shrine unrestored face",
+  "status": "candidate; reverse source missing",
+  "basis": {
+    "aeHead": "a88851fde9189c4618ea8a843cb5b677f2b7d163",
+    "centralHead": "39aa06d9f59ebece436872563332f2b67bfd44d7",
+    "profile": "tile/vector-print",
+    "profileBlob": "eb779721b28794d27e050443491593afc474a52f",
+    "baseBlob": "6aa987bc05ff6e625f916e4bd146ae876705b882",
+    "sharedShockwave": "AE_Shrine_Shockwave_Symbol_Fix_20261211.json"
+  },
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "printedPage": 3,
+    "xref": 137,
+    "mask": 136,
+    "pixels": [
+      147,
+      112
+    ],
+    "alphaBounds": [
+      9,
+      10,
+      137,
+      96
+    ],
+    "additional": "Genesis p10 steps and Unity track-choice rule, p11 single leader per track and scoring text directly read. Existing Nethervoid tactics glyph used for consistent card design.",
+    "rule": "Depicted cost interpreted as three tactics cards from orange card symbols. Each player damages one own ship within range 1 if possible; active player moves all components off shrine to adjacent regions; choose depicted progress track option, advance one space and enshrine leader on same numbered space; flip. No second leader on same progress track.",
+    "limitations": "Front official thumbnail low resolution; small internal card glyph contour and exact multi-color track print approximate. Reverse artwork and printed score not established. Card cost interpreted visually, not individually restated in rulebook text."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/shrine-multitrack-unrestored-v1.svg",
+    "blob": "cab5f2bd9ba2f7b947fe02f0d6a6fc46e6a55cb2",
+    "commit": "ec0bae7e30681ed30ba79dbade5d6bbc38d47e4a",
+    "bytes": 97786
+  },
+  "changes": [
+    "Distinct tall split spires, pale central aperture and irregular lower broken supports.",
+    "Three orange tactics cards using identical existing Nethervoid glyph, staggered and slightly overlapped after first comparison.",
+    "Five color track choice diamond, multicolor leader band; shared shockwave and remaining common print/asteroid background unchanged."
+  ],
+  "checks": {
+    "xml": true,
+    "uniqueIds": 10,
+    "resolvedReferences": 29,
+    "embeddedRasterImages": 0,
+    "tacticsUses": 3,
+    "sharedTacticsGlyphExact": true,
+    "sharedWaveExact": true,
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "chromiumPageErrors": [],
+    "renders": {
+      "base": {
+        "size": [
+          540,
+          360
+        ],
+        "webpBytes": 89022,
+        "exactRGBA": true
+      },
+      "detail": {
+        "size": [
+          1080,
+          720
+        ],
+        "webpBytes": 255890,
+        "exactRGBA": true
+      },
+      "small": {
+        "size": [
+          180,
+          120
+        ],
+        "webpBytes": 18538,
+        "exactRGBA": true
+      }
+    },
+    "visual": "Source zoom and final comparison, small and detail Chromium renders opened. Main icons visible, no clipping. Fine structure, print and surface approximate. Source normalized to common tile shape.",
+    "comparison": "Original PDF extracted image and actual browser capture composed for QA; no generated imagery."
+  },
+  "bake": {
+    "path": "scripts/bake-ae-shrine-multitrack-v1.py",
+    "commit": "6cbb00b778adb6810cac15ee259ade68514bee7d",
+    "notes": "Equivalent local QA renderer executed; registered bake script not separately executed."
+  },
+  "gates": {
+    "print": "candidate, low-resolution source",
+    "placement": "not run",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "progress": "7 of 12 shrine candidate faces, all 6 unrestored faces and commerce restored face. Remaining 5 restored source art/values not established.",
+  "next": "Seek official or actual physical references for five remaining restored shrine faces; if unavailable continue separately source-confirmed components, do not fabricate scores."
+}
