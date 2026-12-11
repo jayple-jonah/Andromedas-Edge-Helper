@@ -28,6 +28,7 @@ export function receiptActionLabel(kind,r,l,count,arrived){
  if(kind==='free-development')return k==='pay'?rn+' '+count+'개 '+(arrived?'지불 완료':'지불'):k==='repair'?'함선 '+count+'기 '+(arrived?'수리 완료':'수리'):rn+' '+count+'개 '+(arrived?'획득':'이동');
  if(kind==='free-discard')return rn+' '+count+'개 '+(arrived?'획득':'보상');
  if(kind==='construction')return k==='mount'?(arrived?'시설 결합 완료':'시설 결합'):rn+' '+count+'개 '+(arrived?'지불 완료':'지불');
+ if(kind==='reactor')return l.id===r.shipId?(arrived?'주 반응로 배치 완료':'중순양함 배치'):rn+' '+count+'개 '+(arrived?'획득':'공급처 → 정거장');
  if(kind==='battle-tactical')return '크레딧 '+count+'개 '+(arrived?'획득':'전술 보상');
  if(kind==='battle-damage')return k==='scrap'?'함선 '+count+'기 '+(arrived?'폐기 완료':'폐기'):k==='shield'?(arrived?'방패 피해 적용':'방패 피해 표시'):k==='raider-return'?(arrived?'약탈자 복귀 완료':'약탈자 복귀'):'피해 처리';
  return '이동 확인';
@@ -52,6 +53,7 @@ export function receiptReferenceCue(kind,r,t){
   if(t>=r.effectEnd)return cue(r.facilityId,['수송선 영구 배정','일반 회수·재건조 제외']);
   if(t>=2600&&t<3800)return cue(r.shipId,['지도자 '+r.leadersPaid+'명 배정','참고 수량']);
  }
+ if(kind==='reactor'&&r.timing){if(t>=r.timing.energyEnd)return cue(r.shipId,['주 반응로 활성화 완료','에너지 2개 획득']);if(t>=r.timing.reactorEnd&&t<r.timing.energyStart)return cue(legs[1]?.id,['공급처 에너지 2개']);if(t>=r.timing.shipEnd&&t<r.timing.reactorEnd)return cue(r.shipId,['주 반응로 활성화','에너지 2개'])}
  if(kind==='battle-damage'){if(t>=r.effectEnd)return cue('cruiser',['중순양함 지역 유지','즉시 재전투 없음']);if(t>=4200&&t<4300)return cue('cruiser',['방패 사용 · 생존'])}
  if(kind==='free-bonus'&&Number.isFinite(r.remaining)&&t>=Math.max(0,...legs.map(end)))return cue(null,['미선택·불가 자원',r.remaining+'개 유지']);
  return null;
