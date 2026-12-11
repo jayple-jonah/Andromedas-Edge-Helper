@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-11",
+  "status": "production deployed, online startup verified; individual battle interaction visual acceptance pending",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "d90d05e5-d4ac-43f7-87a8-9063ad877c27",
+  "previousDeployment": "dc4b0a05-1312-4723-9e69-2cff6170f50c",
+  "sourceCommit": "5c2aa7742a15a5d60f9aecde1722b779db0cbb38",
+  "entryCommit": "d8e5d94845c28cfeb1a6d9947c9b8bacf5fbd276",
+  "physicalDeployment": "8764865f-81f6-462c-8325-0d037de31156",
+  "physicalRelease": "https://8764865f.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "66824ca4704f8c55fdbacbce16126f337832ed8c",
+      "key": "66824ca4704f8c55fdbacbce16126f33"
+    }
+  ],
+  "changes": [
+    "one participant editor visible at a time; all participant states retained",
+    "compact dice result faces and reroll marking",
+    "manual dice recording, card extras and tie comparison retained in expandable panels",
+    "existing battle calculation and transaction functions unchanged"
+  ],
+  "verification": {
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "participantStateMockChecks": 8,
+    "syntax": "passed",
+    "canonical": "success",
+    "previewBrowser": "88/88 assets, 0 failed",
+    "productionBrowser": "root opens game board, 88/88 assets, 0 failed, new battle and earlier construction code present, manifest linked"
+  },
+  "limitations": "No individual battle interactions or actual mobile screenshots verified this turn. Dice faces are compact numeric result tiles, not physical face art. Separate tactical and damage sequence improvements remain pending. No unrelated artwork research promoted; existing immutable physical source architecture retained.",
+  "next": "Connect battle tactical action and damage sequence, reduce remaining long condition inputs, verify actual interactions and mobile layout."
+}
