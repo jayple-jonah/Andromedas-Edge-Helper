@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-11",
+  "scope": "Genesis industry shrine unrestored face",
+  "status": "candidate; reverse source missing",
+  "basis": {
+    "aeHead": "4a65f364c275345b5e22ee26872f9be1f1dce482",
+    "centralHead": "589f0c2f82200d3af5d7b02aad2e7a85fdf32c2e",
+    "profile": "tile/vector-print",
+    "baseBlob": "ef181296b6ab6064a5cc7dd0494c23a35b891268",
+    "sharedShockwave": "AE_Shrine_Shockwave_Symbol_Fix_20261211.json"
+  },
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "printedPage": 3,
+    "xref": 129,
+    "mask": 128,
+    "pixels": [
+      147,
+      112
+    ],
+    "alphaBounds": [
+      8,
+      10,
+      137,
+      96
+    ],
+    "additional": "Genesis printed p10 launch steps read directly. Base rulebook p2 resource titanium and p19 industry track three gears directly inspected from extracted page renders.",
+    "rule": "Pay depicted 2 titanium, each player damages one of their ships within range 1 if any, active player moves all components off shrine to adjacent regions, advance industry track 1 space and place leader on same numbered space, flip. No end-game shrine bonus before restoration.",
+    "limitations": "Low-resolution front source; restored face not established, no inferred score or reverse."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/shrine-industry-unrestored-v1.svg",
+    "blob": "613226476d52d2ae6cf65c69fba9b5f10f535ff6",
+    "commit": "f436acba2074fa882e69e66967bd86e7fe2a7d46",
+    "bytes": 98446
+  },
+  "changes": [
+    "Distinct industry central ruin with slender upright columns, detached central arch fragments and pale gaps.",
+    "Two orange-rimmed silver titanium glyphs, orange track diamond and three dark gears with open center holes.",
+    "Exact wave definition reused from civilization; common asteroid field, half-region geometry and remaining shared print preserved."
+  ],
+  "checks": {
+    "xml": true,
+    "uniqueIds": 9,
+    "resolvedReferences": 26,
+    "embeddedRasterImages": 0,
+    "titaniumUses": 2,
+    "sharedWaveExact": true,
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "chromiumPageErrors": [],
+    "renders": {
+      "base": {
+        "size": [
+          540,
+          360
+        ],
+        "webpBytes": 91224,
+        "exactRGBA": true
+      },
+      "detail": {
+        "size": [
+          1080,
+          720
+        ],
+        "webpBytes": 260384,
+        "exactRGBA": true
+      },
+      "small": {
+        "size": [
+          180,
+          120
+        ],
+        "webpBytes": 18922,
+        "exactRGBA": true
+      }
+    },
+    "visual": "Source zoom, final base comparison, small and detail renders directly inspected. Fine ruined structure contours and resource glyphs approximated from source; original more irregular and complex. Source normalized to common tile shape.",
+    "comparison": "Local original extracted from PDF and actual Chromium capture composed for QA, no image generation."
+  },
+  "bake": {
+    "path": "scripts/bake-ae-shrine-industry-v1.py",
+    "commit": "90868f44c19e0926c733f72eb08e2c12e234335a",
+    "notes": "Equivalent local QA renderer executed; registered bake script not separately executed."
+  },
+  "gates": {
+    "printing": "candidate",
+    "placement": "not run",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "progress": "5 of 12 shrine candidate faces: commerce pair; supremacy, civilization and industry unrestored.",
+  "next": "Science shrine xref133, then multitrack shrine xref137; verify restored faces independently."
+}
