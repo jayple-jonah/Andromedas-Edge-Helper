@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-11",
+  "status": "production deployed; mocked causal attribution and geometry regressions passed; visual acceptance pending",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "ccf51aa3-0ab5-4e75-9d3b-1e98081775f2",
+  "previousDeployment": "8aada72e-ebb7-4798-83d4-e714c7ba11e1",
+  "sourceCommit": "a59f89d45955ec31d93d650a0ac493306cef7eb9",
+  "entryCommit": "c422512141c7c84c67d1c9714449618ed7606f4c",
+  "physicalDeployment": "1557eabd-80b0-4d82-9cb4-3ca10350a780",
+  "physicalRelease": "https://1557eabd.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Fixed_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Controls_Deployment_20261211.json",
+    "docs/research/AE_Shared_Cue_Polish_Deployment_20261211.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/receipt-native-cue.mjs",
+      "blob": "3831bd5d8f53eb9decf41ee6f44711417bb149f3",
+      "key": "3831bd5d8f53eb9decf41ee6f4471141"
+    }
+  ],
+  "changes": [
+    "explicit receipt module attribution for three core modules and standalone reactor",
+    "consistent green reactor, gold treasury and blue shipwright colors",
+    "source ship stays highlighted through its actual reward movement and arrival hold",
+    "prepare cue tries module name plus reward label with compact fallback",
+    "no fabricated movement, causation by proximity, rule or timing changes"
+  ],
+  "verification": {
+    "mockChecks": 2755,
+    "newAssertions": 14,
+    "labels": 416,
+    "scenarios": 8,
+    "viewportProfiles": 8,
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "previewDeployment": "success",
+    "productionCanonical": "success"
+  },
+  "limitations": "Browser Rendering rate-limit window from previous work not yet elapsed; no new browser interaction or screenshot acceptance. Source rings and colors establish visual association, not a new literal beam trajectory. Extra recall chapters and reference-only effects retain prior presentation. Prior approved pinned assets and other parallel research preserved.",
+  "next": "Verify actual mobile/desktop visual contrast and layout; refine source-to-reward light transfer only when source and destination are explicitly identified and protected."
+}
