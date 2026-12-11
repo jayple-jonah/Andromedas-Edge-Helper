@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-11",
+  "status": "production deployed; actual mobile browser activation and reward completion verified on immutable preview",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "fc30f885-ac5f-4bef-ac37-af815f837b99",
+  "previousDeployment": "7e586c1e-5564-4c37-ae8f-d2a2d816b94a",
+  "sourceCommit": "27eee4dcbd7f7e6e432ac23904a0f246935e101b",
+  "entryCommit": "9b7fccc04c33b98c6027c59568b2fda45a75c54a",
+  "physicalDeployment": "fcdcc146-5adc-491f-bf50-d73c614d4235",
+  "physicalRelease": "https://fcdcc146.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "7681dce74ebb2bc538c3e4ace363273e15c1dc71",
+      "key": "7681dce74ebb2bc538c3e4ace363273e"
+    },
+    {
+      "path": "/games/andromedas-edge/receipt-native-cue.mjs",
+      "blob": "a29fc65365282013040f6a7f27c5d164242ce060",
+      "key": "a29fc65365282013040f6a7f27c5d164"
+    }
+  ],
+  "changes": [
+    "fixed camera based on actual receipt endpoints",
+    "direct ship activation, canvas tap pause/resume, viewport refit",
+    "reactor-specific activation and supply labels",
+    "combine staggered arrivals at completion into energy 2 aggregate label",
+    "hide redundant location buttons while fixed playback is active"
+  ],
+  "verification": {
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "existingReceiptMockChecks": 2735,
+    "newCueChecks": 5,
+    "newReactorStateMockChecks": 6,
+    "syntax": "passed",
+    "mobile390x844": {
+      "method": "actual browser scripted clicks on existing reactor entry and activation button; wait for authored playback",
+      "initialPreview": "storage +2 but only 1-energy label fit; corrected before promotion",
+      "finalPreview": "공급처 48개 · 보관 공간 +2개; 에너지 +2 획득; canvas label 에너지 2개 획득; source button hidden; assets 88/88"
+    },
+    "canonical": "success",
+    "productionBrowser": "root opens game board, 88/88 assets, zero failed, fixed reactor and previous recall source present, manifest linked"
+  },
+  "limitations": "Mobile browser DOM and canvas label telemetry verified, not visual screenshot or actual phone. Direct ship touch, central pause, rotation and all individual stage label placement not yet verified in browser. Fixed frame may reduce component size on small viewport. Existing pinned artwork retained; no separate research candidates promoted. Existing immutable physical-origin proxy retained.",
+  "next": "Verify central touch/pause/resize and mobile screenshot placement; extend direct board-first behavior to remaining reference scenes."
+}
