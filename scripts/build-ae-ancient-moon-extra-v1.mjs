@@ -1,0 +1,15 @@
+export function build(base,kind,tactics,nanocarbon){
+ if(!['tactics-carbon','back'].includes(kind))throw Error('unknown variant');
+ let s=base;
+ const rep=(a,b)=>{if(!s.includes(a))throw Error('missing '+a);s=s.replace(a,b)};
+ rep('무효과 표시 유물 위성',kind==='back'?'고대 성운 위성 공통 뒷면':'전술 카드·나노카본 위성');
+ for(const [a,b] of [['#ed99a7','#f28db8'],['#c45970','#c74287'],['#914339','#8e3627'],['#9b426b','#922b9d'],['#622e4d','#531c70'],['#ad5b41','#b74d22'],['#9e4938','#91341f'],['#512934','#321b26'],['#a95876','#b54794'],['#e894a7','#ee8acb'],['#f1a2b5','#f6a2d5'],['#d98eaa','#e386c8']])rep(a,b);
+ let seed=75; const r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),f=n=>n.toFixed(2);let strata="";for(let i=0;i<110;i++){const a=r()*Math.PI*2,rr=34+r()*13,x=50+Math.cos(a)*rr,y=50+Math.sin(a)*rr,len=1.8+r()*6,dx=-Math.sin(a)*len,dy=Math.cos(a)*len;strata+=`<path d="M${f(x)} ${f(y)}q${f(dx*.3+(r()-.5)*3)} ${f(dy*.45+(r()-.5)*3)} ${f(dx)} ${f(dy)}" stroke="${i%4===0?'#ffd3e0':i%4===1?'#65204e':'#f166b6'}" stroke-width="${f(.35+r()*1.25)}" opacity="${f(.28+r()*.43)}"/>`;}
+ const ridge=`<g data-trace="source-p2-ridges" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 45Q11 24 25 17T47 9Q58 7 71 17T88 32M11 59Q9 37 20 29T39 16L49 17M53 12Q69 12 78 27T90 47M14 68Q18 79 29 83T47 91M57 93Q78 87 88 73" stroke="#ec84c3" stroke-width="1.7" opacity=".46"/><path d="M17 43L20 35 27 30 32 23 41 22 47 16 58 18 65 23 70 21 78 31 84 43M15 70L20 67 25 76 31 76 39 85M72 83L76 75 83 74 86 65" stroke="#ffbddb" stroke-width=".9" opacity=".5"/><path d="M8 80Q26 96 49 94T90 76" stroke="#ad39c8" stroke-width="4.5" opacity=".7" filter="url(#blur)"/>${strata}</g>`;
+ rep('<g data-trace="relic"',ridge+'<g data-trace="relic"');
+ const end= s.indexOf('<g data-trace="relic"');
+ if(end<0)throw Error('relic');
+ s=s.slice(0,end)+(kind==='back'?`<g data-trace="back-crater"><path d="M20 44Q26 23 42 20Q55 13 69 24Q80 34 73 45Q65 53 56 52L42 56 30 53Z" fill="#8a311b" opacity=".89" filter="url(#blur)"/><path d="M27 32Q36 17 49 18T70 29Q77 39 66 44Q58 47 51 41Q45 35 34 39" fill="none" stroke="#ff8bb9" stroke-width="2.5" opacity=".79" filter="url(#blur)"/><path d="M29 46Q33 53 45 51T60 54Q65 54 72 47L68 60Q61 61 55 59L48 61 39 57 32 56Z" fill="#d82b87" opacity=".86" filter="url(#blur)"/><path d="M31 51Q38 58 48 55L56 58 65 54" fill="none" stroke="#ff92cf" stroke-width="2.2" opacity=".86"/><path d="M20 67Q33 61 45 66L57 64Q66 62 77 69L73 82 57 90 43 84 30 85Z" fill="#211716" opacity=".89" filter="url(#blur)"/><path d="M18 33L23 27 30 24M68 20L78 29 81 36M11 56L18 57 21 63M79 67L84 61 90 62" fill="none" stroke="#f28fc1" stroke-width="1.8" opacity=".65"/></g>`:`<g data-trace="tactics-carbon-reward" stroke-linejoin="round"><rect x="20" y="17" width="34" height="51" rx="4" fill="#2d1723" stroke="#43242b" stroke-width="3"/><use href="#tactics" transform="translate(37 42.5) scale(2.65)"/><g transform="translate(60 61) scale(1.43)" paint-order="stroke fill" stroke="#271a24" stroke-width="2.4"><use href="#nanocarbon"/></g></g>`)+ '</g></svg>';
+ if(kind==='tactics-carbon')rep('</defs>',tactics+nanocarbon+'</defs>');
+ return s;
+}
