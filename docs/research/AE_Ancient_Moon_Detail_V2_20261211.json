@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-11",
+  "scope": "User-requested detailed SVG refinement of ancient tactics/carbon moon and common reverse",
+  "status": "candidate",
+  "baseHead": "c92f11e6e6b2d012db57b6a67f11f15c93b60075",
+  "source": {
+    "document": "AE_rulebook_escalation_final.pdf",
+    "page": 2,
+    "faces": [
+      {
+        "kind": "tactics-carbon",
+        "xref": 75
+      },
+      {
+        "kind": "back",
+        "xref": 77
+      }
+    ],
+    "access": "Previously directly extracted 87x87 source images, reopened and inspected enlarged in this pass."
+  },
+  "changes": [
+    "Redrew tactics card white diamond/circuit-shaped print instead of simple geometric icon.",
+    "Redrew nanocarbon as asymmetric stone with angular gray-green facets and dark fractured bands, not concentric polygons.",
+    "Redrew reverse irregular pink ridges, red-brown crater, pink glowing fissure and dark lower rock area; seeded SVG strata, grit, gradients and procedural SVG filters. Three visual passes.",
+    "Kept existing v1 files and other components unchanged."
+  ],
+  "assets": [
+    {
+      "kind": "tactics-carbon",
+      "path": "src/games/andromedas-edge/art/ancient-moon-tactics-carbon-v2.svg",
+      "blob": "e8fc71a0dc64b7e0874c529f98c57f204019c456",
+      "commit": "26a2480cbbe40b3d667a315b2c116626ef079f1e",
+      "bytes": 50480,
+      "ids": 11,
+      "refs": 16,
+      "renders": {
+        "small": {
+          "size": [
+            80,
+            80
+          ],
+          "bytes": 9408,
+          "sha256": "183910f008b79b6433e3b1c5d264b909254043a3d900e27e3492676d10d0250b"
+        },
+        "base": {
+          "size": [
+            240,
+            240
+          ],
+          "bytes": 49170,
+          "sha256": "a68f5fe7bac67d2b09060631dc27b92370e0225e9d78922a355b6e57626ad5f2"
+        },
+        "detail": {
+          "size": [
+            480,
+            480
+          ],
+          "bytes": 142516,
+          "sha256": "52edf4f0228585e5a1bf2f0275b5079dda4e827f550f6deb8d4185182428d3e9"
+        }
+      }
+    },
+    {
+      "kind": "back",
+      "path": "src/games/andromedas-edge/art/ancient-moon-back-v2.svg",
+      "blob": "c71b171e026cb2c69b802938c2ad3d7958624e89",
+      "commit": "2d98497d3ebcd48bfa98cbd70f17d0816533ac78",
+      "bytes": 49998,
+      "ids": 11,
+      "refs": 23,
+      "renders": {
+        "small": {
+          "size": [
+            80,
+            80
+          ],
+          "bytes": 10704,
+          "sha256": "aa89beb17a52bd1067aa84cdf8664554dbb2fbd5f10de040c59d2e175c1941ce"
+        },
+        "base": {
+          "size": [
+            240,
+            240
+          ],
+          "bytes": 59828,
+          "sha256": "b035b2f90ff989f0326b81413b746c8d38486aad771f546b59bf33174cde644a"
+        },
+        "detail": {
+          "size": [
+            480,
+            480
+          ],
+          "bytes": 192776,
+          "sha256": "efa8cdda2bd78a5f60285e40947460b534d44969f980fe18fb369c2b7cb4bc43"
+        }
+      }
+    }
+  ],
+  "generator": {
+    "path": "scripts/build-ae-ancient-moon-extra-v2.mjs",
+    "commit": "1a6eb5178007ca780b23cfe7f220d6ddd68b43a9"
+  },
+  "bake": {
+    "path": "scripts/bake-ae-ancient-moon-extra-v2.py",
+    "commit": "857405d7be1f92e7b6c6289ef03b3a044b13c2fc",
+    "executedLocally": true,
+    "files": 6,
+    "format": "lossless WebP",
+    "allRGBAExact": true,
+    "binaryStatus": "Actual 6 baked files and SVG masters, builder, script and manifest packaged in local downloadable ZIP; binaries not uploaded to repository."
+  },
+  "checks": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": true,
+    "resolvedRefs": true,
+    "embeddedRasterImages": 0,
+    "chromiumPageErrors": [],
+    "visual": "Final original-to-base comparison, both final 480px and 80px renders directly inspected. Source is low resolution; fine symbol contour and terrain approximation remain. New card/stone paths local to these SVGs, not propagated to prior glyphs."
+  },
+  "gates": {
+    "print": "candidate",
+    "placement": "not run",
+    "runtime": "unchanged",
+    "regression": "not run",
+    "deployment": "not performed"
+  },
+  "policy": "SVG code only. No image generation. PDF originals and genuine SVG screenshots used for comparison only."
+}
