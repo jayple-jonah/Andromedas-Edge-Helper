@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-12",
+  "scope": "Ancient nebula moon reverse v3, user requested source-based redraw",
+  "status": "candidate",
+  "baseHead": "3dc77a44288eda38a5da8b3831d5a5cd7652f0d4",
+  "source": {
+    "document": "AE_rulebook_escalation_final.pdf",
+    "printedPage": 2,
+    "xref": 77,
+    "mask": 76,
+    "pixels": [
+      87,
+      87
+    ],
+    "alphaBounds": [
+      11,
+      11,
+      76,
+      77
+    ],
+    "access": "Original directly re-extracted and enlarged from supplied PDF. Lab webp paths were reachable in previous browser check, but local binary retrieval failed with DNS error; lab images not directly visually inspected for this revision.",
+    "limitations": "Low-resolution original, not a physical high-resolution photo."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/ancient-moon-back-v3.svg",
+    "commit": "2780f9214c4e72c0ce5ecdb8e71369e3ca32b189",
+    "blob": "16cbdf5f55f5c4add0bcc17c7f5e65019eeb7c0d",
+    "bytes": 8083,
+    "priorBlob": "c71b171e026cb2c69b802938c2ad3d7958624e89"
+  },
+  "changes": [
+    "Hand-authored layered irregular ridge and crater paths, warm red-brown upper basin, magenta fracture, dark lower terrain and purple rim.",
+    "Multiple successive browser comparison passes; adjust noise, light and dark contrast, soften edges, add vector filter-based granular texture. No raster embedded. Prior v2 and front preserved."
+  ],
+  "checks": {
+    "remoteReadbackExact": true,
+    "localRemoteBlobMatch": true,
+    "xml": true,
+    "uniqueIds": 13,
+    "resolvedRefs": 19,
+    "embeddedRasterImages": 0,
+    "chromiumPageErrors": [],
+    "visual": "Direct original, v2 and v3 browser detail comparison opened, v3 80px render opened. Base rendered and lossless checked. Fine original irregular geology still approximated.",
+    "renders": {
+      "small": {
+        "size": [
+          80,
+          80
+        ],
+        "bytes": 11864,
+        "sha256": "5fc5f5a9e9d2303ed36724b2ec2665345362d657fb127b9a23033e93c2baa073"
+      },
+      "base": {
+        "size": [
+          240,
+          240
+        ],
+        "bytes": 70868,
+        "sha256": "0577ca4a2e5f53caafc778beb15e2d1f10eaa51ca6de98779e8ef42432c2beab"
+      },
+      "detail": {
+        "size": [
+          480,
+          480
+        ],
+        "bytes": 220208,
+        "sha256": "ea6c5666257860dca7418d0ab21cf19b7b2c01c51282c312f5c7bbf4a51a8f8a"
+      }
+    },
+    "allRGBAExact": true
+  },
+  "bake": {
+    "path": "scripts/bake-ae-ancient-moon-back-v3.py",
+    "commit": "20c0a522c4afde8944e08c028899c8c9627f2183",
+    "notes": "Equivalent local renderer actually executed; repository script not separately executed. Local WebP binaries packaged; not committed."
+  },
+  "gates": {
+    "placement": "not run",
+    "runtime": "unchanged",
+    "deployment": "not performed"
+  },
+  "policy": "SVG code only; no image generation. Original and actual SVG browser captures used solely for comparison."
+}
