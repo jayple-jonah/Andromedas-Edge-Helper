@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-12",
+  "status": "production canonical successful; actual mobile preview playback telemetry verified",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "368a5b14-c2a0-49ee-ab0c-66087a2d0bd8",
+  "previousDeployment": "ccf51aa3-0ab5-4e75-9d3b-1e98081775f2",
+  "sourceCommit": "587fffe26978495e9d1c297e18cc9abc8f0001eb",
+  "entryCommit": "610c47aa02f9c3c56bb7f26f01c84dd58838cf7e",
+  "physicalDeployment": "097a1b55-52bb-4b4f-982f-7522d8f66884",
+  "physicalRelease": "https://097a1b55.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Fixed_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Controls_Deployment_20261211.json",
+    "docs/research/AE_Shared_Cue_Polish_Deployment_20261211.json",
+    "docs/research/AE_Module_Cause_UI_Deployment_20261211.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/receipt-native-cue.mjs",
+      "blob": "75767cf0b532b018d4e3f6846de1022816c4e65d",
+      "key": "75767cf0b532b018d4e3f6846de10228"
+    }
+  ],
+  "changes": [
+    "700ms pre-reward causal pulse only for explicitly attributed receipt sources",
+    "up to 44 CSS pixel moving light segment; obstacle clipping; reduced motion suppresses",
+    "one pulse per module during simultaneous reward grouping; no rule or transaction changes"
+  ],
+  "verification": {
+    "mockChecks": 2765,
+    "newAssertions": 10,
+    "labels": 416,
+    "scenarios": 8,
+    "viewportProfiles": 8,
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "previewDeployment": "success",
+    "productionCanonical": "success",
+    "mobilePreview": {
+      "viewport": "390x844",
+      "method": "scripted entry and activation button clicks; actual browser sampling",
+      "samples": 135,
+      "maxRenderedTransferSegments": 1,
+      "result": "공급처 48개 · 보관 공간 +2개",
+      "finalLabel": "에너지 2개 획득",
+      "assets": "88/88; 0 failures"
+    }
+  },
+  "limitations": "Canvas telemetry, not screenshot or physical-device visual acceptance. Core three-module concurrent scene not live-tested this turn. Pulse can be fully occluded on crowded layouts. No unrelated artwork promoted. Production deployment status verified, browser playback verified on its immutable physical preview.",
+  "next": "Actual browser multi-module playback, narrow landscape and pause/seek verification; inspect screenshot aesthetics when available."
+}
