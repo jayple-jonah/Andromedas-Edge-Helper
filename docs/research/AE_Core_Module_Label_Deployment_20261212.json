@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-12",
+  "status": "production canonical successful; actual mobile preview core module playback verified",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "ae68c31f-f4ee-45f2-add7-248c36befbd4",
+  "previousDeployment": "368a5b14-c2a0-49ee-ab0c-66087a2d0bd8",
+  "sourceCommit": "0cddb3766887ed736d6d03f71b9c3e5124f174c2",
+  "entryCommit": "7176c3a99cccc5bc25e3e5d93d0fed1586d74c9f",
+  "physicalDeployment": "561aacf2-c734-471b-a9f8-f8ca113243ff",
+  "physicalRelease": "https://561aacf2.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Fixed_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Controls_Deployment_20261211.json",
+    "docs/research/AE_Shared_Cue_Polish_Deployment_20261211.json",
+    "docs/research/AE_Module_Cause_UI_Deployment_20261211.json",
+    "docs/research/AE_Module_Transfer_UI_Deployment_20261212.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/receipt-native-cue.mjs",
+      "blob": "26ebd664cb3860d67a52ffa9ec6f4f64cc760330",
+      "key": "26ebd664cb3860d67a52ffa9ec6f4f64"
+    }
+  ],
+  "changes": [
+    "fallback unlinked module labels near controls only when safe local placement unavailable",
+    "explicit label omission and fallback telemetry",
+    "light transfer collision guards retain all unrelated pieces by identity and account for enlarged silhouettes"
+  ],
+  "verification": {
+    "mockChecks": 2765,
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "productionCanonical": "success",
+    "baselineProductionBrowser": {
+      "viewport": "390x844",
+      "samples": 102,
+      "initialLabels": "주 반응로|재무부 (조선공 missing)",
+      "counts": "배치 3/3 · 에너지 +2 · 크레딧 +1 · 수리 1/1",
+      "cameraChanged": false
+    },
+    "finalPreviewBrowser": {
+      "viewport": "390x844",
+      "samples": 106,
+      "labels": [
+        "주 반응로|재무부|조선공",
+        "주 반응로 에너지 2개|재무부 크레딧 1개|과학선 수리",
+        "에너지 +2개|크레딧 +1개|수리 완료"
+      ],
+      "omitted": [],
+      "maxTransferSegments": 2,
+      "maxCauseRings": 3,
+      "counts": "배치 3/3 · 에너지 +2 · 크레딧 +1 · 수리 1/1",
+      "cameraChanged": false,
+      "assets": "88/88; zero failed"
+    }
+  },
+  "limitations": "Browser DOM/canvas telemetry verified, not screenshot or physical-phone acceptance. Fallback labels can appear near controls rather than the component. Max transfer segments is not a per-module coverage guarantee. Other viewports and actual pause/seek remain unverified. No unrelated artwork promoted.",
+  "next": "Actual narrow and landscape playback plus pause/seek and screenshot inspection; prioritize any uncovered label/gesture problems."
+}
