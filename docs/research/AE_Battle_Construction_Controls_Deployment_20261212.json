@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-12",
+  "status": "production canonical successful; actual narrow browser battle damage and city construction playback verified on immutable preview",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "0844e218-695c-4637-a1d0-f104c6a167af",
+  "previousDeployment": "eb8e063e-259c-451f-80c3-27cf0ba71b63",
+  "sourceCommit": "cc29b24d1d96dc15257a86f4ea99f246a1c2ea36",
+  "entryCommit": "755ffb079f935465aec4ac7fbd134d4c234b9317",
+  "physicalDeployment": "ab105763-6ffa-4086-b72a-eb5ed352b001",
+  "physicalRelease": "https://ab105763.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Fixed_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Controls_Deployment_20261211.json",
+    "docs/research/AE_Shared_Cue_Polish_Deployment_20261211.json",
+    "docs/research/AE_Module_Cause_UI_Deployment_20261211.json",
+    "docs/research/AE_Module_Transfer_UI_Deployment_20261212.json",
+    "docs/research/AE_Core_Module_Label_Deployment_20261212.json",
+    "docs/research/AE_Recall_Detail_Controls_Deployment_20261212.json",
+    "docs/research/AE_Launch_Detail_Controls_Deployment_20261212.json",
+    "docs/research/AE_Free_Action_Controls_Deployment_20261212.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "e1cc104fccdca3db0e0a2822866cdcd8ccf4a292",
+      "key": "e1cc104fccdca3db0e0a2822866cdcd8"
+    }
+  ],
+  "changes": [
+    "reuse compact receipt controls for battle damage and construction",
+    "battle damage stage boundaries and explicit construction reference benefit stage at 6300ms",
+    "preserve pause, scrub, scene return and replay; reset battle to tactical choice and construction to target",
+    "collapse construction conditions and rules; keep existing reference-only qualifications"
+  ],
+  "verification": {
+    "syntax": "passed",
+    "stageMockChecks": 13,
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "productionCanonical": "success",
+    "baselineBattle": {
+      "viewport": "320x568",
+      "detailScroll": 507,
+      "completedLabel": "재생"
+    },
+    "finalPreview": {
+      "viewport": "320x568",
+      "battle": {
+        "detailScroll": 420,
+        "steps": [
+          1000,
+          2500,
+          2700,
+          4200,
+          4300,
+          5800
+        ],
+        "end": 10000,
+        "result": "폐기 2/2 · 방패 1/1 · 약탈자 복귀 1/1",
+        "return": true,
+        "replay": true
+      },
+      "cityConstruction": {
+        "detailScroll": 387,
+        "steps": [
+          1100,
+          2600,
+          3800,
+          5400,
+          6300
+        ],
+        "end": 10300,
+        "result": "지불 4/4 · 지도자 3 · 영구 배정 1 · 예시 카드 1 · 문명 +1 · 예시 승점 +3",
+        "return": true,
+        "replay": true
+      },
+      "cameraChanged": false,
+      "assets": "88/88; zero failed"
+    }
+  },
+  "limitations": "Scripted actual browser on preview, not physical device or screenshot. Battle pass branch and city construction live-tested; tactical credit/card branches and other construction types not individually retested. Both card-use and construction choice buttons can carry identical facility names; first automated construction selection chose card reference, then correct second choice verified. Detail panels still scroll on narrow screens. Existing rules and unrelated artwork preserved.",
+  "next": "Clarify duplicate facility action labels in development selection, compact reference-only/zero movement outcomes and verify other variants."
+}
