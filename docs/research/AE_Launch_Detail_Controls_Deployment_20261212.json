@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-12",
+  "status": "production canonical successful; narrow mobile browser launch next-step, seek-end, return and replay verified",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "44d7c5a8-e5eb-4111-848f-276e2d260b54",
+  "previousDeployment": "47dc30e8-d5d9-459d-ba95-638a7ee87028",
+  "sourceCommit": "7f10169860933e8135d5ec80ea856d7075c52d02",
+  "entryCommit": "98c929a18964436c765f3aa9d5076d117027b721",
+  "physicalDeployment": "c9e3e279-0460-43b9-b4ad-38abc5270aa1",
+  "physicalRelease": "https://c9e3e279.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Fixed_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Controls_Deployment_20261211.json",
+    "docs/research/AE_Shared_Cue_Polish_Deployment_20261211.json",
+    "docs/research/AE_Module_Cause_UI_Deployment_20261211.json",
+    "docs/research/AE_Module_Transfer_UI_Deployment_20261212.json",
+    "docs/research/AE_Core_Module_Label_Deployment_20261212.json",
+    "docs/research/AE_Recall_Detail_Controls_Deployment_20261212.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "6fc55d8d92ec736a342760f10464c0af969949a9",
+      "key": "6fc55d8d92ec736a342760f10464c0af"
+    }
+  ],
+  "changes": [
+    "compact launch playback controls with authored receipt stage boundaries",
+    "prepare-only location navigation and collapsed rules/reset",
+    "common receipt completion restores return button after detail re-render",
+    "capture scrub value before synchronous pause redraw",
+    "reset native state and camera on launch retry; correct replay text"
+  ],
+  "verification": {
+    "syntax": "passed",
+    "stepMockChecks": 6,
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "productionCanonical": "success",
+    "baselineNarrow": {
+      "viewport": "320x568",
+      "detailScroll": 567,
+      "seekEnd": 3650,
+      "returnPresent": false
+    },
+    "firstPreview": "next step passed, scrub value overwritten by pause redraw; corrected before promotion",
+    "finalPreview": {
+      "viewport": "320x568",
+      "detailScroll": 306,
+      "detailHeight": 306,
+      "nextStep": 2150,
+      "seekEnd": 3650,
+      "completionLabel": "다시 보기",
+      "returnPresent": true,
+      "returnSuccess": true,
+      "replayTime": 350,
+      "cameraChanged": false,
+      "assets": "88/88; 0 failed"
+    }
+  },
+  "limitations": "Actual browser DOM interaction via scripted clicks; not physical device or screenshot acceptance. First launch scenario live-tested only; jump phase boundaries mocked, other launch variants and free-action/battle detail renderers still require individual browser verification. Existing artwork and rule texts preserved.",
+  "next": "Free-action bonus/development/discard and battle damage compact playback details, test actual seek completion and replay."
+}
