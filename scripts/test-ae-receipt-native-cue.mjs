@@ -75,6 +75,22 @@ ok(N.receiptReferenceCue('recall',{chapter:'customs',legs:[{...effect,id:'custom
  ok(N.receiptCauseLinks('recall',r,4000).length===3,'cause persists through concurrent moves');ok(N.receiptCauseLinks('recall',r,6151).length===0,'cause ends after arrival hold');ok(!N.receiptCauseLinks('free-development',r,4000).length,'unrelated action no attribution');
  const rr={shipId:a.id,legs:[{...a,kind:'ship'},e,e2]};ok(N.receiptCauseLinks('reactor',rr,4000)[0].effects.length===2,'standalone reactor matched');ok(N.receiptCueColor('reactor',rr,{...e,kind:'pay'})!==cs[0].color,'payments not reward-colored');
 }
+// Pre-reward causal pulse: actual attribution, fixed window, clipped light.
+{
+ const a={id:'ship',kind:'activate',module:'reactor',delay:100, duration:900},b={id:'energy-a',kind:'energy',module:'reactor',delay:2000,duration:500},c={...b,id:'energy-b'},r={legs:[a,b,c]};
+ ok(N.receiptTransferWindow('recall',r,1299).length===0,'no premature transfer');
+ const p=N.receiptTransferWindow('recall',r,1650);ok(p.length===1&&p[0].source==='ship'&&p[0].target==='energy-a'&&p[0].progress===.5,'deduplicated actual reward pulse');
+ ok(N.receiptTransferWindow('recall',r,2000).length===0,'no transfer while reward moves');
+ ok(!N.receiptTransferWindow('free-bonus',r,1650).length,'no inferred cause');
+ const safe={x:0,y:0,w:320,h:568},s={x:20,y:90,w:20,h:20},t={x:220,y:90,w:20,h:20};
+ const q=N.receiptTransferSegments(s,t,safe,[],.5);ok(q.length===1&&q[0].length<=44&&q[0].from.x>=34,'short forward pulse');
+ const obstacle={x:95,y:90,w:15,h:20},clipped=N.receiptTransferSegments(s,t,safe,[obstacle],.5);
+ ok(clipped.length>0&&clipped.every(seg=>seg.to.x<=91||seg.from.x>=114),'light clips around protected object');
+ ok(!N.receiptTransferSegments(s,t,safe,[{x:40,y:80,w:170,h:40}],.5).length,'fully occluded pulse suppressed');
+ ok(!N.receiptTransferSegments(s,{x:330,y:90,w:20,h:20},safe,[],.5).length,'offscreen target rejected');
+ ok(!N.receiptTransferSegments(s,s,safe,[],.5).length,'same position no pulse');
+ ok(!N.receiptTransferSegments(s,t,safe,[],0).length,'starts without flash');
+}
 ok(labels>0,'labels rendered');ok(N.receiptSceneFrame({legs:[]})===null,'empty receipt');return {checks,labels,scenarios:cases.length,viewports:8};
 };
 console.log(JSON.stringify(run()));
