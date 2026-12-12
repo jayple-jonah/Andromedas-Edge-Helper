@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-12",
+  "status": "production canonical successful; narrow browser free-action receipt interactions verified",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "eb8e063e-259c-451f-80c3-27cf0ba71b63",
+  "previousDeployment": "44d7c5a8-e5eb-4111-848f-276e2d260b54",
+  "sourceCommit": "99519c016655c27513217bd6ff8b3f1d681dd9bb",
+  "entryCommit": "37eef2cfbb1ab09997f477b08bcb832f8d338f7e",
+  "physicalDeployment": "82a2a8ca-8189-480d-96b9-6e93bab3dd50",
+  "physicalRelease": "https://82a2a8ca.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Fixed_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Controls_Deployment_20261211.json",
+    "docs/research/AE_Shared_Cue_Polish_Deployment_20261211.json",
+    "docs/research/AE_Module_Cause_UI_Deployment_20261211.json",
+    "docs/research/AE_Module_Transfer_UI_Deployment_20261212.json",
+    "docs/research/AE_Core_Module_Label_Deployment_20261212.json",
+    "docs/research/AE_Recall_Detail_Controls_Deployment_20261212.json",
+    "docs/research/AE_Launch_Detail_Controls_Deployment_20261212.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "246c9d34978da18e2746b5bb45a9bd64d9a698b6",
+      "key": "246c9d34978da18e2746b5bb45a9bd64"
+    }
+  ],
+  "changes": [
+    "shared playback detail controls for bonus resource, development card and discard reward",
+    "next-step boundaries derived from receipt legs, discardAt, effectEnd, flipAt and end",
+    "save scrub value before pause redraw; completion label and return preserved",
+    "collapse rule comparisons and reset actions; preserve references",
+    "zero-movement excess discard displays result without fake timeline"
+  ],
+  "verification": {
+    "syntax": "passed",
+    "stageMockChecks": 11,
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "productionCanonical": "success",
+    "baselineBonus": {
+      "viewport": "320x568",
+      "detailScroll": 500,
+      "completedLabel": "재생"
+    },
+    "finalPreview": {
+      "viewport": "320x568",
+      "bonus": {
+        "detailScroll": 352,
+        "next": 1100,
+        "end": 8500,
+        "result": "획득 3/3 · 미선택/불가 1개 유지",
+        "return": true,
+        "replay": true
+      },
+      "factory": {
+        "next": 1100,
+        "end": 7350,
+        "result": "수리 2/2 · 예시 카드 사용 완료",
+        "return": true,
+        "replay": true
+      },
+      "token": {
+        "next": 3250,
+        "end": 8700,
+        "result": "예시 버림 1/1 · 에너지 +3 · 공급처 47개",
+        "return": true,
+        "replay": true
+      },
+      "excess": {
+        "result": "미장착 5→4개; 보상 없음",
+        "noTimeline": true,
+        "detailHeight": 114,
+        "scroll": 239
+      },
+      "cameraChanged": false,
+      "assets": "88/88; 0 failed"
+    }
+  },
+  "limitations": "Scripted real browser interactions on immutable preview, not physical-device or screenshot visual review. Factory card tested; spaceport, obelisk and ordinary satellite reward variants not individually live-tested. Excess no-movement outcome still uses a small scrollable result panel (114px visible, 239px content). Unrelated artwork and existing rules preserved.",
+  "next": "Battle and construction receipt controls; improve compact zero-movement result placement and verify remaining free-action variants."
+}
