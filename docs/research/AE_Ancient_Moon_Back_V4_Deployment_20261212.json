@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-12",
+  "scope": "Ancient nebula moon reverse v4 visual refinement and production inspection page",
+  "status": "production inspection page deployed; art candidate",
+  "source": {
+    "document": "AE_rulebook_escalation_final.pdf",
+    "page": 2,
+    "xref": 77,
+    "reference": "Official source previously extracted and directly compared again; previous hand/vector-trace candidate refined by contour simplification and smooth color transitions",
+    "limitations": "Low resolution original; microtexture approximate"
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/ancient-moon-back-v4.svg",
+    "blob": "bf2a734394616c31c817429051e2ae7ed3e467aa",
+    "bytes": 32509,
+    "commit": "48c98d1b1b22b0f6967eff1b4ac34990328d4015",
+    "previousLocalVectorBytes": 182749
+  },
+  "checks": {
+    "xml": true,
+    "ids": 7,
+    "refs": 11,
+    "embeddedRasterImages": 0,
+    "remoteExact": true,
+    "losslessRGBA": true,
+    "chromiumPageErrors": [],
+    "renders": {
+      "small": {
+        "size": [
+          80,
+          80
+        ],
+        "bytes": 11000,
+        "sha256": "cd1098f26e65182dd2e9140ef0aae9e251193f7624dce469b1412ae7fe1a3ce7"
+      },
+      "base": {
+        "size": [
+          240,
+          240
+        ],
+        "bytes": 54300,
+        "sha256": "f0e8f2bd49a29053240edd1fb2f4c77b54bdb3bb3c064f80aa2621d423bbf04f"
+      },
+      "detail": {
+        "size": [
+          480,
+          480
+        ],
+        "bytes": 163652,
+        "sha256": "0139450015301a05752dece34c5a306bf929add7da8a84c0f1f8db938a9239f1"
+      }
+    },
+    "visual": "Original, preceding vector and final actual Chromium SVG render compared; source shape and tones close but some texture detail approximate."
+  },
+  "bake": {
+    "script": "scripts/bake-ae-ancient-moon-back-v4.py",
+    "commit": "6a8799feaf6a9a183bb737cf6e79f2f991dc246f",
+    "notes": "Equivalent local renderer executed. WebP files generated locally; not deployed, viewer displays SVG directly."
+  },
+  "deployment": {
+    "production": "https://andromedas-edge-helper.pages.dev/games/andromedas-edge/ancient-moon-view.html",
+    "preview": "d1e0f52b-4167-4e00-ba48-9e8e49e690f2",
+    "productionId": "e8cc3421-c8b8-427d-a981-006d780cb6fc",
+    "previousProduction": "0844e218-695c-4637-a1d0-f104c6a167af",
+    "entryCommit": "59a4179056c2fc9da65f2ae0c051ab8452107b9f",
+    "viewerCommit": "7c9d310d6bf917234eb4a0aba0be281e3b2722f8",
+    "canonicalSuccess": true,
+    "assetsMissing": 0,
+    "productionHtmlAndLinkVerified": true,
+    "physicalOriginPreserved": "https://ab105763.bgh-lab.pages.dev",
+    "legacyServicePreserved": "andromedas-edge-helper-source-v0946",
+    "limitations": "Automated live browser click/visual QA not executed due external browser tool wallet balance; live SVG image link present but standalone SVG content extraction unsupported. No actual moon inventory/state integration; isolated viewer only. Existing game state, art and rules not changed."
+  },
+  "policy": "SVG code and actual render only, no image generation."
+}
