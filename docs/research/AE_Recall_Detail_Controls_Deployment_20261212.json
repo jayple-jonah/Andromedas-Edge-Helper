@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-12",
+  "status": "production canonical successful; narrow viewport browser seek-to-end, return and replay verified on immutable preview",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "47dc30e8-d5d9-459d-ba95-638a7ee87028",
+  "previousDeployment": "ae68c31f-f4ee-45f2-add7-248c36befbd4",
+  "sourceCommit": "dfc20287292d718b419a401e3a7a291ca5c40fc4",
+  "entryCommit": "6279b5682b33955d10a7fdb1cd4c48567103e036",
+  "physicalDeployment": "acd0cb54-722f-4548-a3cf-1e7e3e811800",
+  "physicalRelease": "https://acd0cb54.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Fixed_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Controls_Deployment_20261211.json",
+    "docs/research/AE_Shared_Cue_Polish_Deployment_20261211.json",
+    "docs/research/AE_Module_Cause_UI_Deployment_20261211.json",
+    "docs/research/AE_Module_Transfer_UI_Deployment_20261212.json",
+    "docs/research/AE_Core_Module_Label_Deployment_20261212.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "b57ee0181c5b3c4606a748b36aa5ba09ade3996a",
+      "key": "b57ee0181c5b3c4606a748b36aa5ba09"
+    }
+  ],
+  "changes": [
+    "restore return-to-scene after details re-render on timeline completion",
+    "compact receipt details with collapsed chapter navigation, reset and rule references; primary playback controls paired",
+    "larger safe paused detail panel; preserve fixed board view on return",
+    "next step pauses; completed action button correctly replays; clear native state on reset"
+  ],
+  "verification": {
+    "syntax": "passed",
+    "manifestFiles": 198,
+    "missingHashes": 0,
+    "productionCanonical": "success",
+    "baselineLandscape": {
+      "viewport": "844x390",
+      "centralPointerPause": "1350ms remained unchanged for 600ms",
+      "resume": "2000ms",
+      "detailSeek": "4000ms",
+      "return": "4000ms; native controls visible"
+    },
+    "baselineNarrow": {
+      "viewport": "320x568",
+      "detailScroll": 883,
+      "detailHeight": 114,
+      "seekEndReturn": "missing"
+    },
+    "finalPreviewNarrow": {
+      "viewport": "320x568",
+      "detailScroll": 360,
+      "detailHeight": 360,
+      "seekEnd": 10800,
+      "completionLabel": "다시 보기",
+      "returnPresent": true,
+      "returnSuccess": true,
+      "finalOmittedLabelsAfterReturn": "",
+      "counts": "배치 3/3 · 에너지 +2 · 크레딧 +1 · 수리 1/1",
+      "replayTime": 350,
+      "replayCounts": "배치 0/3 · 에너지 +0 · 크레딧 +0 · 수리 0/1",
+      "assets": "88/88; zero failed"
+    }
+  },
+  "limitations": "Baseline landscape interaction tested using synthetic pointer events, not physical device. Final changed build tested at narrow portrait; updated landscape and actual rotation not retested. Board labels can be suppressed while paused information panel obscures them; all final result labels returned when closing details in tested viewport. No screenshot aesthetic acceptance. Unrelated artwork not promoted.",
+  "next": "Retest updated landscape, rotation, other receipt types and detail return; extend compact details where real browser tests reveal problems."
+}
