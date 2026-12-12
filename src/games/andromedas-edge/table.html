@@ -1072,10 +1072,10 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   activeWorld=practiceWorld;launchSession={kind:'recall',chapter,practice,pose,stage:'ready',clock:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();ui.focus(chapter==='blocked'?blockedRecallFrame(practice.info()):{x:0,y:400,w:1740,h:1500});ui.draw();renderRecallReturn();say('회수 시연 · 실제 배치 보존');
  }
  function playRecallReturn(receipt){
-  const s=launchSession;if(s?.kind!=='recall'||!receipt)return;const token=++launchRun;s.stage='playing';s.clock={time:0,playing:true};renderRecallReturn();
+  const s=launchSession;if(s?.kind!=='recall'||!receipt)return;const token=++launchRun;s.stage='playing';s.clock={time:0,playing:true};renderRecallReturn();say('회수 시연 진행 중 · 실제 배치 보존');
   const end=Math.max(...receipt.legs.map(l=>l.delay+l.duration));
   const ok=presentIntuitive(s,'recall',receipt,()=>{if(launchSession!==s||token!==launchRun)return;s.stage='result';renderRecallReturn();say('회수 시연 완료')},{frame:t=>extraRecallIds.includes(s.chapter)?extraFrame(receipt,t):s.chapter==='core'?coreFrame(receipt,t):recallReturnFrame(receipt,t),endHold:receipt.end-end,onProgress:clock=>{
-   if(launchSession!==s||token!==launchRun)return;s.clock=clock;const v=recallStageAt(s,receipt,clock.time),label=$('recall-return-stage'),counts=$('recall-return-counts'),seek=$('recall-return-seek'),pause=$('recall-return-pause');if(label)label.textContent=v.text;if(counts)counts.textContent=recallReadout(s,v);if(seek)seek.value=String(Math.round(clock.time));if(pause)pause.textContent=clock.playing?'일시정지':'재생';if(s.chapter!=='return')refreshCoreMarks();
+   if(launchSession!==s||token!==launchRun)return;s.clock=clock;const v=recallStageAt(s,receipt,clock.time),label=$('recall-return-stage'),counts=$('recall-return-counts'),seek=$('recall-return-seek'),pause=$('recall-return-pause');if(label)label.textContent=v.text;if(counts)counts.textContent=recallReadout(s,v);if(seek)seek.value=String(Math.round(clock.time));if(pause)pause.textContent=clock.complete||s.stage==='result'?'다시 보기':clock.playing?'일시정지':'재생';if(s.chapter!=='return')refreshCoreMarks();
   }},()=>playRecallReturn(receipt));
   if(!ok){s.stage='result';s.clock={time:receipt.end,playing:false};renderRecallReturn();say('재생 실패 · 예시 결과 위치만 표시')}
  }
