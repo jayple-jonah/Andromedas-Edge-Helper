@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-14",
+  "status": "production canonical successful; actual mobile preview tested; post-promotion browser check rate limited",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "0bdff6ba-e161-48f8-9fb1-0fc68e678bde",
+  "previousDeployment": "e8cc3421-c8b8-427d-a981-006d780cb6fc",
+  "sourceCommit": "6fc72927067cad0d8a7f6ea70026e9d020f5a45d",
+  "entryCommit": "bc2d95fa6c4ae2b4f699e9e52eef7ba5683f35ab",
+  "physicalDeployment": "09d53a67-5493-4d20-8c8d-611324150148",
+  "physicalRelease": "https://09d53a67.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Fixed_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Controls_Deployment_20261211.json",
+    "docs/research/AE_Shared_Cue_Polish_Deployment_20261211.json",
+    "docs/research/AE_Module_Cause_UI_Deployment_20261211.json",
+    "docs/research/AE_Module_Transfer_UI_Deployment_20261212.json",
+    "docs/research/AE_Core_Module_Label_Deployment_20261212.json",
+    "docs/research/AE_Recall_Detail_Controls_Deployment_20261212.json",
+    "docs/research/AE_Launch_Detail_Controls_Deployment_20261212.json",
+    "docs/research/AE_Free_Action_Controls_Deployment_20261212.json",
+    "docs/research/AE_Battle_Construction_Controls_Deployment_20261212.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "ffb0c95c2bfd4f6b32b4a9d6414fa06a2673bd77",
+      "key": "ffb0c95c2bfd4f6b32b4a9d6414fa06a"
+    }
+  ],
+  "productionLocalAssets": [
+    {
+      "path": "/games/andromedas-edge/ancient-moon-view.html",
+      "blob": "86171d75a3bcad67177bc94bee55d43f882c57fc",
+      "key": "86171d75a3bcad67177bc94bee55d43f"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ancient-moon-back-v4.svg",
+      "blob": "bf2a734394616c31c817429051e2ae7ed3e467aa",
+      "key": "bf2a734394616c31c817429051e2ae7e"
+    }
+  ],
+  "parallelRelease": "docs/research/AE_Ancient_Moon_Back_V4_Deployment_20261212.json",
+  "changes": [
+    "separate development card abilities from construction in two named sections",
+    "explicit card and build button labels; card reference still distinguishes nonphysical examples",
+    "compact no-movement excess discard result with visible before/after and remaining excess",
+    "allow another reference example using previous result count; no fabricated playback or reward",
+    "preserve ancient moon viewer, SVG, routes and legacy rules service"
+  ],
+  "verification": {
+    "syntax": "passed",
+    "manifestFiles": 198,
+    "productionLocalAssets": 2,
+    "missingHashes": 0,
+    "productionCanonical": "success",
+    "mobilePreview": {
+      "viewport": "320x568",
+      "cards": 5,
+      "builds": 5,
+      "cityCardReference": true,
+      "cityConstructionReady": true,
+      "excessSteps": [
+        "6→5",
+        "5→4"
+      ],
+      "noTimeline": true,
+      "scrollHeight": 259,
+      "clientHeight": 259,
+      "exit": true,
+      "assets": "88/88; 0 failed"
+    }
+  },
+  "limitations": "Preview tested with scripted real browser interaction; no physical-device screenshot. Production canonical deployment succeeded but post-promotion browser content call returned HTTP 429. Ancient moon viewer local assets are included with unchanged blobs and route logic; live post-promotion browser recheck not yet completed. No actual satellite inventory mutation. Other card and construction types not individually live-tested.",
+  "next": "Verify production root and preserved ancient moon viewer; improve reference-only leader recruitment and slot replacement, and validate remaining development variants."
+}
