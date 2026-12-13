@@ -93,10 +93,15 @@
     "geometryExactAfterColorNormalization": true,
     "originalUnchanged": true,
     "embeddedRaster": false,
-    "actualVisual": "not-run",
+    "actualVisual": "Chromium render contact sheet of 7 SVGs viewed; all distinguishable, contour and lighting preserved. Mobile preview selected red and expanded successfully; orphan thumbnail initially blank; eager loading adjustment pending recheck.",
     "physicalBoard": "not-run",
     "production": "not-deployed",
-    "centralCLI": "not-run (connector environment)"
+    "centralCLI": "not-run (connector environment)",
+    "directOfficialColorComparison": "not-run; existing repository palettes only"
   },
-  "scope": "Existing inspection page and same-origin route only. No inventory, rules, or hidden reward changes. Ancient and orphaned nebula kept distinct."
+  "scope": "Existing inspection page and same-origin route only. No inventory, rules, or hidden reward changes. Ancient and orphaned nebula kept distinct.",
+  "preview": {
+    "id": "efbf7534-e5a4-47b4-9907-c1e250ff98e4",
+    "stage": "success"
+  }
 }
