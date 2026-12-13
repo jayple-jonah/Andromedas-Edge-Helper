@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-14",
+  "status": "production canonical successful; preview reference cases and production leader entry verified",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "8e8652a3-81f4-4b6b-9569-540f13a20049",
+  "previousDeployment": "a5806604-5750-473b-9d60-4ec2b499c7fd",
+  "sourceCommit": "0995e5246aa9ce2b5b1dc6a0719bb3217d149e17",
+  "entryCommit": "7a9c4949f08e778cec2b56812364403576e42c9d",
+  "physicalDeployment": "0cf628fc-c967-42b3-bb4c-09208f29d7bd",
+  "physicalRelease": "https://0cf628fc.bgh-lab.pages.dev",
+  "baseManifest": "docs/research/AE_Receipt_Native_UI_Deployment_20261208.json",
+  "previousOverlays": [
+    "docs/research/AE_Simulation_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Construction_Ready_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Compact_UI_Deployment_20261211.json",
+    "docs/research/AE_Battle_Tactical_UI_Deployment_20261211.json",
+    "docs/research/AE_Blocked_Recall_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Fixed_UI_Deployment_20261211.json",
+    "docs/research/AE_Reactor_Controls_Deployment_20261211.json",
+    "docs/research/AE_Shared_Cue_Polish_Deployment_20261211.json",
+    "docs/research/AE_Module_Cause_UI_Deployment_20261211.json",
+    "docs/research/AE_Module_Transfer_UI_Deployment_20261212.json",
+    "docs/research/AE_Core_Module_Label_Deployment_20261212.json",
+    "docs/research/AE_Recall_Detail_Controls_Deployment_20261212.json",
+    "docs/research/AE_Launch_Detail_Controls_Deployment_20261212.json",
+    "docs/research/AE_Free_Action_Controls_Deployment_20261212.json",
+    "docs/research/AE_Battle_Construction_Controls_Deployment_20261212.json",
+    "docs/research/AE_Action_Clarity_Deployment_20261214.json"
+  ],
+  "replacedFiles": [
+    {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "034b513089c225c4c003acc4635b60bfb52e93fe",
+      "key": "034b513089c225c4c003acc4635b60bf"
+    }
+  ],
+  "productionLocalAssets": [
+    {
+      "path": "/games/andromedas-edge/ancient-moon-view.html",
+      "blob": "7dd0345c57f50a605b34f4f9ce800fcdfa7a2346",
+      "key": "7dd0345c57f50a605b34f4f9ce800fcd"
+    },
+    {
+      "path": "/games/andromedas-edge/art/ancient-moon-back-v4.svg",
+      "blob": "bf2a734394616c31c817429051e2ae7ed3e467aa",
+      "key": "bf2a734394616c31c817429051e2ae7e"
+    },
+    {
+      "path": "/games/andromedas-edge/art/moon-back-v4-blue.svg",
+      "blob": "11acad00220db36458dd9b25b0d579a36295c897",
+      "key": "11acad00220db36458dd9b25b0d579a3"
+    },
+    {
+      "path": "/games/andromedas-edge/art/moon-back-v4-brown.svg",
+      "blob": "230de573bb8475801fb9ca5c9fdb35df93ad4593",
+      "key": "230de573bb8475801fb9ca5c9fdb35df"
+    },
+    {
+      "path": "/games/andromedas-edge/art/moon-back-v4-green.svg",
+      "blob": "976a87f37a17cf27309ba09296d4eb1aab90db33",
+      "key": "976a87f37a17cf27309ba09296d4eb1a"
+    },
+    {
+      "path": "/games/andromedas-edge/art/moon-back-v4-red.svg",
+      "blob": "c7626c7f618776b5c51a03c901cc2cafcf8f696e",
+      "key": "c7626c7f618776b5c51a03c901cc2caf"
+    },
+    {
+      "path": "/games/andromedas-edge/art/moon-back-v4-yellow.svg",
+      "blob": "cae5055410d7620d00b368d946e42171644e294d",
+      "key": "cae5055410d7620d00b368d946e42171"
+    },
+    {
+      "path": "/games/andromedas-edge/art/moon-back-v4-nebula.svg",
+      "blob": "4692ad4f72bf48ee0ee0e57e536f2af158faabad",
+      "key": "4692ad4f72bf48ee0ee0e57e536f2af1"
+    }
+  ],
+  "parallelReleaseCommit": "832d59fb406207d53f6886e6a6df4fee237512d8",
+  "changes": [
+    "leader numbered markers, choice grid, selection count and guarded marker hit test",
+    "compact slot selection fields and reference-only result statistics",
+    "preserve slot restrictions, replacement no reward and printed VP reference",
+    "fix physical moon replay origin DOMRect width/height",
+    "merge concurrent seven moon back viewer with unchanged SVGs"
+  ],
+  "verification": {
+    "syntax": "passed",
+    "mockChecks": 4,
+    "manifestFiles": 198,
+    "productionLocalAssets": 8,
+    "missingHashes": 0,
+    "previewFirst": {
+      "viewport": "320x568",
+      "markerPreview": true,
+      "leadersAvailable": 2,
+      "leadersBlocked": 3,
+      "markers": 5,
+      "recruited": 2,
+      "inputRepairBlocked": true,
+      "unjoinedIndustryBlocked": true,
+      "scoreReplacementStats": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "scrollHeight": 512
+    },
+    "previewFinal": {
+      "viewport": "320x568",
+      "markerPreview": true,
+      "scoreReplacementStats": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "scrollHeight": 341,
+      "clientHeight": 341,
+      "reset": true,
+      "exit": true,
+      "assets": "86/86; zero failed"
+    },
+    "production": {
+      "canonical": "success",
+      "viewport": "390x844",
+      "leaderChoices": 5,
+      "leaderCount": "선택 0 / 가능 2 · 모집 0개",
+      "viewerLink": true,
+      "assets": "88/88; zero failed"
+    }
+  },
+  "limitations": "Actual browser DOM tests via scripted UI interactions; leader board marker tapping verified only by pure hit-test, not actual device pointer. Physical tactical moon replay coordinate fix syntax-checked, not replay-tested. Reference slot final test used markerPreview mode; actual board does not gain physical leader/slot inventory. No screenshot aesthetic acceptance this turn. Seven-color viewer assets preserved; viewer link verified, its rendering not individually retested after merge.",
+  "next": "Verify actual leader marker taps and physical moon replay; refine range guide board-first conditions and progress/event track."
+}
