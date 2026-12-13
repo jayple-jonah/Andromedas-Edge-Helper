@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-14",
+  "status": "source registration; visual and production deployment gates pending",
+  "base": {
+    "path": "src/games/andromedas-edge/art/ancient-moon-back-v4.svg",
+    "blob": "bf2a734394616c31c817429051e2ae7ed3e467aa"
+  },
+  "targetHead": "1ea0799ee3aae0ecc01b5debeb643cecc2416ad8",
+  "centralHead": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "profile": "token",
+  "paletteReference": "art/moon-masters-candidate.svg (existing palette, not direct source reinspection)",
+  "variants": [
+    {
+      "id": "blue",
+      "label": "파랑",
+      "colors": [
+        "#071b32",
+        "#0c4773",
+        "#1383ba",
+        "#24b4e6",
+        "#94d9ef",
+        "#e9fbff"
+      ],
+      "path": "src/games/andromedas-edge/art/moon-back-v4-blue.svg"
+    },
+    {
+      "id": "brown",
+      "label": "갈색",
+      "colors": [
+        "#21150d",
+        "#38291e",
+        "#926234",
+        "#d8a052",
+        "#f2d09a",
+        "#fff2d1"
+      ],
+      "path": "src/games/andromedas-edge/art/moon-back-v4-brown.svg"
+    },
+    {
+      "id": "green",
+      "label": "초록",
+      "colors": [
+        "#09251c",
+        "#0b4c39",
+        "#168960",
+        "#50bc78",
+        "#a5efad",
+        "#edfff0"
+      ],
+      "path": "src/games/andromedas-edge/art/moon-back-v4-green.svg"
+    },
+    {
+      "id": "red",
+      "label": "빨강",
+      "colors": [
+        "#2a0c13",
+        "#66121b",
+        "#ae3027",
+        "#d4492d",
+        "#f1a170",
+        "#fff0d4"
+      ],
+      "path": "src/games/andromedas-edge/art/moon-back-v4-red.svg"
+    },
+    {
+      "id": "yellow",
+      "label": "노랑",
+      "colors": [
+        "#2d200b",
+        "#694d19",
+        "#b99827",
+        "#e3c83b",
+        "#fff064",
+        "#fffbd6"
+      ],
+      "path": "src/games/andromedas-edge/art/moon-back-v4-yellow.svg"
+    },
+    {
+      "id": "nebula",
+      "label": "고아 성운",
+      "colors": [
+        "#17223a",
+        "#354363",
+        "#556f83",
+        "#6d9fa0",
+        "#b8d49b",
+        "#eaf6e8"
+      ],
+      "path": "src/games/andromedas-edge/art/moon-back-v4-nebula.svg"
+    }
+  ],
+  "checks": {
+    "geometryExactAfterColorNormalization": true,
+    "originalUnchanged": true,
+    "embeddedRaster": false,
+    "actualVisual": "not-run",
+    "physicalBoard": "not-run",
+    "production": "not-deployed",
+    "centralCLI": "not-run (connector environment)"
+  },
+  "scope": "Existing inspection page and same-origin route only. No inventory, rules, or hidden reward changes. Ancient and orphaned nebula kept distinct."
+}
