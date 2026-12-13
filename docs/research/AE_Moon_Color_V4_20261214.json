@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "status": "source registration; visual and production deployment gates pending",
+  "status": "production viewer deployed and visually checked; physical board integration and individual official color comparison pending",
   "base": {
     "path": "src/games/andromedas-edge/art/ancient-moon-back-v4.svg",
     "blob": "bf2a734394616c31c817429051e2ae7ed3e467aa"
@@ -93,15 +93,25 @@
     "geometryExactAfterColorNormalization": true,
     "originalUnchanged": true,
     "embeddedRaster": false,
-    "actualVisual": "Chromium render contact sheet of 7 SVGs viewed; all distinguishable, contour and lighting preserved. Mobile preview selected red and expanded successfully; orphan thumbnail initially blank; eager loading adjustment pending recheck.",
+    "actualVisual": "7/7 Chromium rendered at 200px, visually distinguishable, contour and lighting preserved. 390px mobile preview red at expanded and orphan nebula at small; eager loading fixed initially blank thumbnail. Canonical production 390px mobile displayed all 7 thumbnails and brown at 240px.",
     "physicalBoard": "not-run",
-    "production": "not-deployed",
+    "production": "success and canonical mobile browser screenshot verified",
     "centralCLI": "not-run (connector environment)",
-    "directOfficialColorComparison": "not-run; existing repository palettes only"
+    "directOfficialColorComparison": "not-run; existing repository palettes only",
+    "assetsMissing": 0
   },
   "scope": "Existing inspection page and same-origin route only. No inventory, rules, or hidden reward changes. Ancient and orphaned nebula kept distinct.",
   "preview": {
-    "id": "efbf7534-e5a4-47b4-9907-c1e250ff98e4",
-    "stage": "success"
+    "id": "6c7141d0-edb6-4736-b7b8-4d43fc96c5b1",
+    "stage": "success; mobile checked"
+  },
+  "deployment": {
+    "id": "a5806604-5750-473b-9d60-4ec2b499c7fd",
+    "commit": "832d59fb406207d53f6886e6a6df4fee237512d8",
+    "canonical": "https://andromedas-edge-helper.pages.dev/games/andromedas-edge/ancient-moon-view.html",
+    "previous": "0bdff6ba-e161-48f8-9fb1-0fc68e678bde",
+    "physicalOrigin": "https://09d53a67.bgh-lab.pages.dev",
+    "legacy": "andromedas-edge-helper-source-v0946",
+    "scope": "Viewer, existing entry link, static SVG assets only; no actual inventory/state/board texture replacement"
   }
 }
