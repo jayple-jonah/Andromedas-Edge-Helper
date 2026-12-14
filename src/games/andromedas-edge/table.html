@@ -1698,27 +1698,37 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('예시 게임판 준비 실패');return}
   activeWorld=practiceWorld;launchSession={kind:'free-card-reference',chapter:id,practice,pose,stage:'ready',clock:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();ui.focus(areas.station);ui.draw();renderCardReference();
  }
+ // Keep numeric drafts separate from confirmed reference counts. An empty or
+ // invalid field must not silently reuse its previous value to enable a draw.
+ function syncFactionReference(s){
+  if(launchSession!==s||s.chapter!=='faction'||s.practice.receipt())return false;
+  const p=s.practice,deck=$('faction-deck-input'),discard=$('faction-discard-input'),status=$('faction-ready-status'),run=$('faction-ready-run'),counts=$('faction-ready-counts');
+  const parse=el=>el&&el.value.trim()!==''&&Number.isSafeInteger(Number(el.value))&&Number(el.value)>=0?Number(el.value):null;
+  const d=parse(deck),t=parse(discard),valid=d!==null&&t!==null&&p.configure(d,t),q=p.state(),v=valid?p.inspect():{status:'unknown',reason:'덱과 버림 더미 수량을 0 이상의 정수로 입력하세요.'};
+  if(counts)counts.textContent='손패 '+q.hand+'장 · 확인된 외교 카드 '+q.diplomacyKnown+'장 · '+(valid?'덱 '+q.deck+'장 · 버림 '+q.discard+'장':'덱·버림 수량 입력 확인');
+  if(status)status.textContent=v.reason;if(run)run.disabled=v.status!=='allowed';return v.status==='allowed'
+ }
  function renderCardReference(){
   const s=launchSession;if(s?.kind!=='free-card-reference')return;const p=s.practice,q=p.state(),tactics=s.chapter==='tactics';
   flowContent.replaceChildren();flowContent.append(flowButton('‹ 자유행동 규칙',()=>{stopLaunchPractice();renderFlow()}),answerNode('strong',tactics?'조준 컴퓨터 · 지속 카드':'조디안 전쟁광 · 세력 능력'),answerNode('small','독립 참고 예시 · 실제 카드·손패·덱 미연결'));
   if(tactics){
    flowContent.append(answerNode('p','자기 턴의 전투 외에 사용 → 조준 +1(최대 5) → 회수 마지막 단계에서 버림'));
    const loc={hand:'손패',sustain:'지속 카드 영역',discard:'버림 더미'};flowContent.append(answerNode('strong','카드 상태: '+loc[q.location]));
-   const row=answerNode('label','카드 효과 전 조준'),select=document.createElement('select');for(const n of [1,2,3,4,5]){const o=answerNode('option',String(n));o.value=String(n);select.append(o)}select.value=String(q.base);select.onchange=()=>{p.setBase(Number(select.value));renderCardReference()};row.append(select);flowContent.append(row,answerNode('p','조준 '+q.base+' → '+q.adjusted));
-   const run=flowButton('지속 카드 사용 예시',()=>{const v=p.activate();if(!v.ok)say(v.reason);renderCardReference()});run.disabled=p.inspect().status!=='allowed';flowContent.append(run);
-   if(q.location==='sustain')for(const [id,label] of [['turn-end','턴 종료 확인'],['recall-activate','회수 모듈 활성화'],['recall-return','함선 회수'],['recall-cleanup','회수 마지막 정리']])flowContent.append(flowButton(label,()=>{p.advance(id);s.lastStep=label;renderCardReference()}));
+   const row=answerNode('label','카드 효과 전 조준'),select=document.createElement('select');for(const n of [1,2,3,4,5]){const o=answerNode('option',String(n));o.value=String(n);select.append(o)}select.value=String(q.base);select.onchange=()=>{if(launchSession!==s)return;if(p.setBase(Number(select.value))){const current=p.state(),out=$('tactics-targeting-result');if(out)out.textContent='조준 '+current.base+' → '+current.adjusted}};row.append(select);const result=answerNode('p','조준 '+q.base+' → '+q.adjusted);result.id='tactics-targeting-result';result.setAttribute('role','status');flowContent.append(row,result);
+   const run=flowButton('지속 카드 사용 예시',()=>{if(launchSession!==s)return;const v=p.activate();if(!v.ok)say(v.reason);renderCardReference()});run.disabled=p.inspect().status!=='allowed';flowContent.append(run);
+   if(q.location==='sustain')for(const [id,label] of [['turn-end','턴 종료 확인'],['recall-activate','회수 모듈 활성화'],['recall-return','함선 회수'],['recall-cleanup','회수 마지막 정리']])flowContent.append(flowButton(label,()=>{if(launchSession!==s||p.state().location!=='sustain')return;if(p.advance(id)){s.lastStep=label;renderCardReference()}}));
    if(s.lastStep)flowContent.append(answerNode('small',s.lastStep+' · '+(q.location==='sustain'?'지속 효과 유지':q.location==='discard'?'카드 버림 · 조준 효과 종료':'미사용')));
    const d=answerNode('details');d.append(answerNode('summary','전술 카드 5종 사용 시점'));for(const [id,name] of Object.entries(tacticsTypes)){const copy={action:'개별 카드 지정 시점(2판 전투 중 일괄 금지 삭제)',event:'자기 턴 전투 외 · 이벤트 전진',sustain:'자기 턴 지정 시점 · 회수 정리까지 유지',diplomacy:'참가 전투 외교 단계 · 1장 한도',battle:'참가 전투 지정 시점 · 장수 제한 없음'};d.append(answerNode('p',name+' · '+copy[id]))}flowContent.append(d);
   }else{
-   flowContent.append(answerNode('p','자기 턴 1회 · 외교 카드 1장 버림 → 전술 카드 2장 뽑기'),answerNode('strong','예시 자기 턴 '+q.turn+' · '+(q.usedThisTurn?'사용 완료':'미사용')),answerNode('p','손패 '+q.hand+'장 · 확인된 외교 카드 '+q.diplomacyKnown+'장 · 덱 '+q.deck+'장 · 버림 '+q.discard+'장'));
-   if(!q.usedThisTurn&&!p.receipt()){for(const [key,label] of [['deck','예시 덱 수량'],['discard','예시 버림 더미 수량']]){const row=answerNode('label',label),input=document.createElement('input');input.type='number';input.min='0';input.step='1';input.value=String(q[key]);input.onchange=()=>{const n=Number(input.value);if(input.value!==''&&Number.isInteger(n)&&n>=0)p.configure(key==='deck'?n:q.deck,key==='discard'?n:q.discard);renderCardReference()};row.append(input);flowContent.append(row)}}
-   const v=p.inspect(),run=flowButton('외교 카드 1장 지불 · 2장 획득 예시',()=>{const a=p.activate();if(!a.ok)say(a.reason);renderCardReference()});run.disabled=v.status!=='allowed';flowContent.append(answerNode('small',v.reason),run);
-   const receipt=p.receipt();if(receipt)flowContent.append(answerNode('p','지불 '+receipt.paid+'장 → 획득 '+receipt.drawn+'장 · 손패 순증 +1'+(receipt.reshuffled?' · 덱 소진으로 버림 더미 재구성(수량 예시)':'')),flowButton('다음 자기 턴 예시',()=>{p.nextOwnTurn();renderCardReference()}));
+   const counts=answerNode('p','손패 '+q.hand+'장 · 확인된 외교 카드 '+q.diplomacyKnown+'장 · 덱 '+q.deck+'장 · 버림 '+q.discard+'장');counts.id='faction-ready-counts';flowContent.append(answerNode('p','자기 턴 1회 · 외교 카드 1장 버림 → 전술 카드 2장 뽑기'),answerNode('strong','예시 자기 턴 '+q.turn+' · '+(q.usedThisTurn?'사용 완료':'미사용')),counts);
+   if(!q.usedThisTurn&&!p.receipt()){for(const [key,label] of [['deck','예시 덱 수량'],['discard','예시 버림 더미 수량']]){const row=answerNode('label',label),input=document.createElement('input');input.type='number';input.min='0';input.step='1';input.value=String(q[key]);input.id='faction-'+key+'-input';input.oninput=()=>syncFactionReference(s);row.append(input);flowContent.append(row)}}
+   const v=p.inspect(),status=answerNode('small',v.reason),run=flowButton('외교 카드 1장 지불 · 2장 획득 예시',()=>{if(!syncFactionReference(s))return;const a=p.activate();if(!a.ok)say(a.reason);renderCardReference()});status.id='faction-ready-status';status.setAttribute('role','status');run.id='faction-ready-run';run.disabled=v.status!=='allowed';flowContent.append(status,run);if(!q.usedThisTurn&&!p.receipt())syncFactionReference(s);
+   const receipt=p.receipt();if(receipt)flowContent.append(answerNode('p','지불 '+receipt.paid+'장 → 획득 '+receipt.drawn+'장 · 손패 순증 +1'+(receipt.reshuffled?' · 덱 소진으로 버림 더미 재구성(수량 예시)':'')),flowButton('다음 자기 턴 예시',()=>{if(launchSession===s&&p.nextOwnTurn())renderCardReference()}));
    flowContent.append(answerNode('small','뽑은 카드의 정체는 확정하지 않습니다. 실제 손패 한도는 턴 종료에 별도 확인합니다.'));
   }
   const compare=answerNode('details'),result=answerNode('p');compare.append(answerNode('summary','사용 불가 조건 비교'));
   for(const [id,label] of tactics?[['other-turn','다른 플레이어 턴'],['battle','전투 중'],['event','이벤트 해결 중'],['unowned','미보유'],['used','이미 사용'],['unknown-timing','시점 미확인']]:[['other-turn','다른 플레이어 턴'],['other-faction','다른 세력'],['used','이번 턴 이미 사용'],['no-cost','외교 카드 부족'],['event','이벤트 해결 중']])compare.append(flowButton(label,()=>{const v=p.inspect(id);result.textContent=(v.status==='blocked'?'불가':'확인 필요')+' · '+v.reason}));
-  compare.append(result);flowContent.append(compare,flowButton('처음부터',()=>{p.retry();s.lastStep=null;renderCardReference()}),answerNode('small',tactics?'기본판 p.13–14 · 부록 p.25 · B09-02/B08-03':'기본판 p.14 · 부록 p.8 · B09-08'),answerNode('small','참고 상태만 변경 · 실제 카드 이동·공개·소비 및 사용자 게임판 변경 없음'));refreshFlowMark();
+  compare.append(result);flowContent.append(compare,flowButton('처음부터',()=>{if(launchSession!==s)return;p.retry();s.lastStep=null;renderCardReference()}),answerNode('small',tactics?'기본판 p.13–14 · 부록 p.25 · B09-02/B08-03':'기본판 p.14 · 부록 p.8 · B09-08'),answerNode('small','참고 상태만 변경 · 실제 카드 이동·공개·소비 및 사용자 게임판 변경 없음'));refreshFlowMark();
  }
 
  function startLaunchPractice(id){if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=makePhysicalTable().world;let practice;try{practice=createLaunchPractice(practiceWorld,id)}catch(e){say('시연 준비 실패: '+e.message);return}ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('시연 게임판 준비 실패');return}activeWorld=practiceWorld;launchSession={practice,pose,stage:'ready',clock:null,compare:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();const s=practice.info();ui.focus({x:s.targetPoint.x-140,y:s.targetPoint.y-120,w:280,h:240});ui.draw();renderLaunchPractice();say('발사 시연 · 실제 배치 보존')}
