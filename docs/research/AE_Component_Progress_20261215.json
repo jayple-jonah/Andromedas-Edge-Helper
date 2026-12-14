@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
-  "baseline": "2b84a382921069b6bd2a22af247f2ccd6955f5fc",
-  "status": "representative coverage audit; refined prototype candidate registered",
+  "baseline": "27c4a5981a68a9d188bd2363a531ea555c8fc7ee",
+  "status": "Genesis development card representative front candidate registered",
   "coverage": {
     "unit": "component category, not individual card face, color, or SVG file",
     "catalog": {
@@ -14,10 +14,10 @@
       ]
     },
     "total": 71,
-    "withRepresentativeSVG": 52,
-    "withoutRepresentativeSVG": 19,
-    "percentage": 73.2394366197183,
-    "unchangedByThisRevision": true,
+    "withRepresentativeSVG": 53,
+    "withoutRepresentativeSVG": 18,
+    "percentage": 74.64788732394366,
+    "unchangedByThisRevision": false,
     "missing": [
       "faction",
       "raider-card",
@@ -36,50 +36,143 @@
       "e-solo-event",
       "e-solo-dev",
       "g-faction",
-      "g-dev",
       "g-upgrade"
     ],
-    "limitation": "Representative presence includes provisional candidates; it is not visual acceptance, full production completeness or board integration. Those completion rates cannot be verified from the existing catalog."
+    "limitation": "Representative coverage includes incomplete front/back sets and provisional candidates. g-dev has one illustrated front candidate of 15, no verified ability interpretation. Full completion and board integration rates not established.",
+    "deltaCategories": 1
   },
   "asset": {
-    "path": "src/games/andromedas-edge/art/control-lock-yellow-candidate-v2.svg",
-    "blob": "f3279d14b31df3966668a970abeb740c4566f919",
-    "commit": "4ad0768dd65f0b239483265ea3a7a10aa875dcc7",
-    "bytes": 3246,
-    "previousVersionPreserved": true
+    "path": "src/games/andromedas-edge/art/genesis-obelisk-card-front-candidate-v1.svg",
+    "blob": "f5c45845846e99824da2d2fb6bf51584ca516fe0",
+    "commit": "bec9a3ed94cd4e44afa45069e87e8eab9d700b20",
+    "bytes": 6108
   },
   "source": {
     "document": "AE_Genesis_Rulebook_sm.pdf",
     "sha256": "04eca85138148ffd0d712d50dadde893e227cf41ba1cfbeb8b7a8cf9f06e896c",
-    "pages": [
-      3,
-      5
+    "page": 7,
+    "xref": 507,
+    "pixels": [
+      109,
+      161
     ],
-    "observation": "Prototype appearance: open collar with angular arms; yellow reference and green prototype used to inspect the shape. Exact dimensions and attachment fit remain unverified."
+    "observation": "Direct local PDF page and embedded card graphic visually inspected. Obelisk card front has red angular frame, blue sky, clouds, dark obelisk with white-orange illuminated core and dark one-time ability panel. Page text confirms 15 new cards, 3 each development type, one-time abilities. Exact pictograms/ability meanings and physical dimensions unconfirmed."
   },
   "changes": [
-    "Stepped open collar",
-    "Extruded side and inner surfaces",
-    "Approximate 65-degree ground projection",
-    "Gold-yellow bevel and restrained material shading"
+    "Direct SVG geometric illustration and frame, vector Korean title and one-time ability label",
+    "Upper and lower icon silhouettes approximate, semantic interpretation deliberately withheld",
+    "Second pass corrected title panel lettering and layered background contours"
   ],
   "checks": {
     "xmlParse": true,
+    "uniqueIds": true,
+    "resolvedHref": true,
+    "noRaster": true,
+    "noLiveText": true,
     "localRemoteBlobMatch": true,
-    "embeddedRaster": false,
-    "render528": {
-      "sha256": "73a31bf6a2bf62992a0d03da1b13229e5af4069560ae3da07be213682f67aa34",
+    "render540": {
+      "size": [
+        540,
+        798
+      ],
+      "sha256": "239d157082338aa32ad5d3fa5f023dde76cd36991e23fda45d58cc7ad11ed5d9",
       "visuallyOpened": true
     },
-    "render72": {
-      "sha256": "e1df1a5b5f61ba558fe47552cb61b0d1a916f858a137bfe9a8d1bfc8ae8cac86",
+    "render88": {
+      "size": [
+        88,
+        130
+      ],
+      "sha256": "63bbed4c23429cda2a6f555594caf1adff1eed960688249cb3764b20012027a2",
       "visuallyOpened": true
     },
+    "visual": "Recognizable main outline, frame and core; finer rock/cloud texture and icons remain approximate.",
     "boardRender": false,
-    "physicalFit": false,
-    "approval": false
+    "approval": false,
+    "centralCLI": "not run"
   },
-  "deployment": "None; previous working assets preserved.",
-  "next": "Prioritize uncovered component category with a verified official source; obtain clear Escalation references before producing unverified card designs.",
-  "policy": "Hand-authored SVG only; no image generation."
+  "deployment": "None. Existing assets and concurrent improvements preserved; no rule or deck integration.",
+  "next": "Remaining 18 representative categories; prioritize verified sources. Obtain clearer Genesis card faces and original backs before batch reproduction.",
+  "policy": "Hand-authored SVG only, no image generation.",
+  "previousRevision": {
+    "baseline": "2b84a382921069b6bd2a22af247f2ccd6955f5fc",
+    "status": "representative coverage audit; refined prototype candidate registered",
+    "asset": {
+      "path": "src/games/andromedas-edge/art/control-lock-yellow-candidate-v2.svg",
+      "blob": "f3279d14b31df3966668a970abeb740c4566f919",
+      "commit": "4ad0768dd65f0b239483265ea3a7a10aa875dcc7",
+      "bytes": 3246,
+      "previousVersionPreserved": true
+    },
+    "source": {
+      "document": "AE_Genesis_Rulebook_sm.pdf",
+      "sha256": "04eca85138148ffd0d712d50dadde893e227cf41ba1cfbeb8b7a8cf9f06e896c",
+      "pages": [
+        3,
+        5
+      ],
+      "observation": "Prototype appearance: open collar with angular arms; yellow reference and green prototype used to inspect the shape. Exact dimensions and attachment fit remain unverified."
+    },
+    "changes": [
+      "Stepped open collar",
+      "Extruded side and inner surfaces",
+      "Approximate 65-degree ground projection",
+      "Gold-yellow bevel and restrained material shading"
+    ],
+    "checks": {
+      "xmlParse": true,
+      "localRemoteBlobMatch": true,
+      "embeddedRaster": false,
+      "render528": {
+        "sha256": "73a31bf6a2bf62992a0d03da1b13229e5af4069560ae3da07be213682f67aa34",
+        "visuallyOpened": true
+      },
+      "render72": {
+        "sha256": "e1df1a5b5f61ba558fe47552cb61b0d1a916f858a137bfe9a8d1bfc8ae8cac86",
+        "visuallyOpened": true
+      },
+      "boardRender": false,
+      "physicalFit": false,
+      "approval": false
+    },
+    "coverage": {
+      "unit": "component category, not individual card face, color, or SVG file",
+      "catalog": {
+        "file": "src/games/andromedas-edge/art/first-pass-components.json",
+        "blob": "aac80f2dc056721c1a393ff8ea3ac311d8cf2a10",
+        "originalCategories": 69,
+        "additionalCategories": [
+          "g-hab",
+          "g-innovation"
+        ]
+      },
+      "total": 71,
+      "withRepresentativeSVG": 52,
+      "withoutRepresentativeSVG": 19,
+      "percentage": 73.2394366197183,
+      "unchangedByThisRevision": true,
+      "missing": [
+        "faction",
+        "raider-card",
+        "event",
+        "module",
+        "tactics",
+        "destiny",
+        "development-card",
+        "upgrade-neutral",
+        "upgrade-faction",
+        "e-unity-station",
+        "e-commander",
+        "e-action",
+        "e-conflict",
+        "e-event",
+        "e-solo-event",
+        "e-solo-dev",
+        "g-faction",
+        "g-dev",
+        "g-upgrade"
+      ],
+      "limitation": "Representative presence includes provisional candidates; it is not visual acceptance, full production completeness or board integration. Those completion rates cannot be verified from the existing catalog."
+    }
+  }
 }
