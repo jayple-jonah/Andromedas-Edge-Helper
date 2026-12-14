@@ -1049,15 +1049,18 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  }
  function finishBattleTactical(s,token){
   if(launchSession!==s||token!==launchRun)return;
-  s.tacticalAnimation=false;s.stage='ready';s.clock=null;s.nativeDetails=false;clearNativePlayback();s.nativeReceipt=null;s.nativeReplay=null;
+  ++launchRun;ui.cancelPresentation();s.tacticalAnimation=false;s.stage='ready';s.clock=null;s.nativeDetails=false;s.nativeResumePending=false;clearNativePlayback();s.nativeReceipt=null;s.nativeReplay=null;
   const p=s.practice.info().targetPoint;ui.focus({x:p.x-160,y:p.y-140,w:320,h:280});ui.draw();renderBattleDamage()
  }
  function startBattleTactical(s){
   if(launchSession!==s||s.tacticalAnimation||s.practice.tacticalDone())return;const v=s.practice.tactical();if(!v.ok){say(v.reason);return}
   if(!v.legs.length){renderBattleDamage();return}
-  const token=++launchRun,r=Object.freeze({legs:Object.freeze(v.legs.map(l=>Object.freeze({...l,kind:'credit'}))),end:2700});s.tacticalAnimation=true;s.stage='playing';s.clock={time:0,playing:true};renderBattleDamage();
-  const ok=presentIntuitive(s,'battle-tactical',r,()=>finishBattleTactical(s,token),{endHold:600,onProgress:clock=>{if(launchSession!==s||token!==launchRun)return;s.clock=clock;const a=$('battle-tactical-stage'),b=$('battle-tactical-pause');if(a)a.textContent=clock.time>=2100?'크레딧 1개 획득 완료':'크레딧 1개 → 정거장';if(b)b.textContent=clock.playing?'일시정지':'재생'}},()=>{});
-  if(!ok){finishBattleTactical(s,token);say('보상 재생 실패 · 예시 최종 배치 표시')}
+  s.tacticalReceipt=Object.freeze({legs:Object.freeze(v.legs.map(l=>Object.freeze({...l,kind:'credit',from:Object.freeze({...l.from}),to:Object.freeze({...l.to})}))),end:2700});playBattleTactical(s);
+ }
+ function playBattleTactical(s){
+  if(launchSession!==s||s.tacticalAnimation||s.practice.receipt()||!s.practice.tacticalDone()||!s.tacticalReceipt?.legs.length)return false;const r=s.tacticalReceipt,token=++launchRun;s.tacticalAnimation=true;s.stage='playing';s.clock={time:0,playing:true};renderBattleDamage();
+  const ok=presentIntuitive(s,'battle-tactical',r,()=>finishBattleTactical(s,token),{endHold:600,onProgress:clock=>{if(launchSession!==s||token!==launchRun)return;s.clock=clock;const a=$('battle-tactical-stage'),b=$('battle-tactical-pause');if(a)a.textContent=clock.time>=2100?'크레딧 1개 획득 완료':'크레딧 1개 → 정거장';if(b)b.textContent=clock.playing?'일시정지':'재생'}},()=>playBattleTactical(s));
+  if(!ok){finishBattleTactical(s,token);say('보상 재생 실패 · 다시 보기로 재생할 수 있습니다.')}return ok
  }
  function battleDamageReadyPhase(p,r,animating){return r?'damage':animating?'reward':p.tacticalDone()?'ready':'choice'}
  function renderBattleDamage(){
@@ -1068,13 +1071,13 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
    for(const [id,label,detail] of [['credit','크레딧 +1','장착 위성'],['card','전술 카드 +1','실물 확인'],['pass','패스','보상 없음']]){const b=flowButton('',()=>{p.select(id);renderBattleDamage()});b.append(answerNode('strong',label),answerNode('small',detail));b.setAttribute('aria-pressed',String(p.choice()===id));choices.append(b)}
    const run=flowButton('전술 작전 처리',()=>startBattleTactical(s));run.disabled=!p.choice();flowContent.append(choices,run)
   }else if(phase==='reward'){
-   const label=answerNode('p','크레딧 1개 → 정거장');label.id='battle-tactical-stage';const pause=flowButton(s.clock?.playing?'일시정지':'재생',()=>toggleReceiptPlayback(s));pause.id='battle-tactical-pause';flowContent.append(label,pause)
+   const label=answerNode('p','크레딧 1개 → 정거장');label.id='battle-tactical-stage';const pause=flowButton(s.clock?.playing?'일시정지':'재생',()=>toggleReceiptPlayback(s));pause.id='battle-tactical-pause';const controls=answerNode('div',undefined,'range-stage-nav');controls.append(pause,flowButton('보상 완료 보기',()=>finishBattleTactical(s,launchRun)));flowContent.append(label,controls)
   }else if(phase==='ready'){
    const label=p.choice()==='credit'?'크레딧 +1 획득':p.choice()==='card'?'예시 전술 카드 +1':'패스 완료';flowContent.append(answerNode('strong',label),answerNode('small','이번 피해 전 수리 불가'));
-   const preview=answerNode('div',undefined,'battle-damage-preview');for(const [n,t] of [['2기','폐기'],['1회','방패'],['1기','약탈자 복귀']]){const item=answerNode('div');item.append(answerNode('strong',n),answerNode('small',t));preview.append(item)}flowContent.append(preview,flowButton('함선 피해 처리',()=>{if(s.tacticalAnimation||launchSession!==s)return;const v=p.damage();if(v.ok)playBattleDamage(v.receipt);else say(v.reason)}))
-  }else appendFreeReceiptControls(s,r,'battle-damage',(r,t)=>{const v=battleDamageStage(r,t);return {...v,readout:'폐기 '+v.scrapped+'/2 · 방패 '+v.shield+'/1 · 약탈자 복귀 '+v.returned+'/1'}},playBattleDamage,()=>{p.retry();s.tacticalAnimation=false;const at=p.info().targetPoint;ui.focus({x:at.x-160,y:at.y-140,w:320,h:280});ui.draw();renderBattleDamage()},{countId:'battle-damage-count',backLabel:'‹ 전투 판정',resetLabel:'전술 선택부터'});
+   const preview=answerNode('div',undefined,'battle-damage-preview');for(const [n,t] of [['2기','폐기'],['1회','방패'],['1기','약탈자 복귀']]){const item=answerNode('div');item.append(answerNode('strong',n),answerNode('small',t));preview.append(item)}flowContent.append(preview);if(s.tacticalReceipt)flowContent.append(flowButton('보상 이동 다시 보기',()=>playBattleTactical(s)));flowContent.append(flowButton('함선 피해 처리',()=>{if(s.tacticalAnimation||launchSession!==s)return;const v=p.damage();if(v.ok){s.tacticalReceipt=null;playBattleDamage(v.receipt)}else say(v.reason)}))
+  }else appendFreeReceiptControls(s,r,'battle-damage',(r,t)=>{const v=battleDamageStage(r,t);return {...v,readout:'폐기 '+v.scrapped+'/2 · 방패 '+v.shield+'/1 · 약탈자 복귀 '+v.returned+'/1'}},playBattleDamage,()=>{p.retry();s.tacticalAnimation=false;s.tacticalReceipt=null;const at=p.info().targetPoint;ui.focus({x:at.x-160,y:at.y-140,w:320,h:280});ui.draw();renderBattleDamage()},{countId:'battle-damage-count',backLabel:'‹ 전투 판정',resetLabel:'전술 선택부터'});
   const detail=answerNode('details');detail.append(answerNode('summary','예시 전제·규칙 근거'),answerNode('small',info.assumption),answerNode('small','파란 플레이어 승리: 패권 +1 · 약탈자 인쇄 보상 (참고 안내)'),answerNode('small','약탈자 카드 실물 미연결: 소서리안은 예시 공급 위치로 복귀. 방패 아이콘 인접 위치는 후보 좌표. 실제 카드·진보·상대 함선 미연결.'),answerNode('small','기본판 p.22–24 · B15-02/07/08 · 실제 사용자 배치 변경 없음'));
-  if(!r)flowContent.append(flowButton('처음부터',()=>{launchRun++;ui.cancelPresentation();clearNativePlayback();s.nativeReceipt=null;s.nativeDetails=false;p.retry();s.clock=null;s.stage='ready';s.tacticalAnimation=false;const at=p.info().targetPoint;ui.focus({x:at.x-160,y:at.y-140,w:320,h:280});ui.draw();renderBattleDamage()}));flowContent.append(detail);refreshFlowMark()
+  if(!r)flowContent.append(flowButton('처음부터',()=>{launchRun++;ui.cancelPresentation();clearNativePlayback();s.nativeReceipt=null;s.nativeDetails=false;p.retry();s.clock=null;s.stage='ready';s.tacticalAnimation=false;s.tacticalReceipt=null;const at=p.info().targetPoint;ui.focus({x:at.x-160,y:at.y-140,w:320,h:280});ui.draw();renderBattleDamage()}));flowContent.append(detail);refreshFlowMark()
  }
 
  function startRangeGuide(ship=null){if(lesson||reactor||launchSession||rangeSession)return;rangeSession={graph:buildRangeGraph(activeWorld.snapshot()),ship:basicShips[ship]?ship:'transport',own:[],ownComplete:false,target:null,occupancy:null,basicOnly:undefined,inBay:undefined,canActivate:undefined,jump:false,energy:undefined,pick:'own',stage:'own',question:0};flowCategory='launch';flowSelected=null;ui.focus(areas.board);refreshViews();renderRangeGuide()}
