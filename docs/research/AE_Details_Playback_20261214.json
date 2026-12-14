@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-14",
+  "scope": "Receipt information fallback playback, viewport pause, and resume intent",
+  "base": "31916f00136f6ce6fbab73a5445af97039f44f27",
+  "implementation": "d2446aed0eee7c4b62b92d288be2d43d18186857",
+  "tests": [
+    "3baf477e8a60b326813c758dd9d7a55f1152cb38",
+    "b6d8537607c370542407dee98bcbb7fbdaec3bbe"
+  ],
+  "releaseCommit": "ea3641e544755f68f025bd8d4364da517c78dc6a",
+  "releaseBranch": "release/ae-details-playback-20261214",
+  "tableBlob": "d9811c8743098df0e7b4460974e196189578ae28",
+  "workerBlob": "c8e94fec44dd1690a24373014f1dfa807f448df7",
+  "changes": [
+    "Existing information panel play/pause works without floating control placement; restore fixed camera before playing",
+    "Preserve explicit pause on returning to scene; pause manual detail playback on viewport change; clear pending resume when hidden",
+    "Lock camera while details playback is active; board tap pauses",
+    "Preserve concurrent shrine integration and existing local asset routing"
+  ],
+  "verification": {
+    "method": "12 committed source-extracted tests with mocked DOM/canvas and substitute file loaders, table and worker syntax parsed; not live browser/device QA",
+    "scenarioGroupsPassed": 96,
+    "failed": 0,
+    "newGroups": 6
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "003684d2-3c0d-47ce-b329-aa1145599bb7",
+    "url": "https://003684d2.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 49,
+    "missingAfterUpload": 0,
+    "manifestBase": "docs/research/AE_Shrine_Integration_20261214.json",
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Prior Cloudflare browser rendering HTTP 429, no new live visual QA performed"
+  },
+  "next": "Direct selection ambiguity with stacked or neighboring resource sprites; actual visual validation before production."
+}
