@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-14",
+  "status": "Integrated preview deployed successfully; production remains previous verified release pending live browser/visual QA.",
+  "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+  "previewDeployment": "31f889f5-6ca5-4b99-839f-5d8a9c18298a",
+  "previewUrl": "https://31f889f5.andromedas-edge-helper.pages.dev/",
+  "releaseCommit": "f40a1a955b749e8f178ca0cf4e188b48b1dea3d6",
+  "releaseBranch": "release/ae-receipt-lifecycle-20261214",
+  "mainSourceCommits": [
+    "a42f035cc7c1e8079cebfdd48a96a63d3d6ed31c",
+    "979746a5159b34119821248980eef2e7771644a0",
+    "bbef11752bcfeff58a32f676771b4eed4663a0c0"
+  ],
+  "concurrentSource": "629f64806063c1a96f49af6c8ca2717010a638b5",
+  "assets": {
+    "count": 36,
+    "missingHashesAfterUpload": 0,
+    "uploadedFinal": 3,
+    "tableBlob": "5dd3d96ecec5d201fdaad664cd5f22276c48b6bd",
+    "worker": "2578ddc703adf5fd036ceb7bab992c9a26eda085",
+    "compactLayoutBlob": "3d42ebfd2a909f2628f05bb2d5608af987a4d213",
+    "physicalTableBlob": "5f95752ace5b5386eb4b573e7133e119b67ee55c",
+    "unityConnBlob": "d19a5ed595e003a3ed8ba2214baca6c070113641"
+  },
+  "includes": [
+    "AE_Track_Event_Playback_20261214.json",
+    "AE_Unity_Conn_V2_20261214.json"
+  ],
+  "changes": [
+    "Preserve playing/paused intent on information panel entry/return, including failed return layout",
+    "Clear receipt reference and native controls after presentation setup failure",
+    "Centralize moon reset; cancel presentation/input and clear native controls, fixed camera, viewport and cue state",
+    "Guard moon completion/progress/recovery against stale generations and sessions"
+  ],
+  "verification": {
+    "syntax": "table module body and worker parsed",
+    "scripts": [
+      "scripts/test-ae-track-leader-moon-ui.mjs",
+      "scripts/test-ae-track-event-playback.mjs",
+      "scripts/test-ae-receipt-moon-lifecycle.mjs"
+    ],
+    "execution": "All three saved scripts fetched at exact release commit; source-extracted mock harnesses run against exact source data. 18 scenarios passed.",
+    "lifecyclePassed": [
+      "resume previous playback",
+      "keep deliberate pause",
+      "retry information return",
+      "stale receipt ignored",
+      "full moon reset",
+      "stale reset/recovery ignored"
+    ],
+    "previewStage": "success",
+    "browser": "Existing Cloudflare browser quota limitation; no premature retry or paid alternative used."
+  },
+  "limitations": "No live browser or physical device verification. Concurrent Unity Conn SVG integrated as unverified candidate; source-based geometry/visual QA remains pending. Production not promoted. Initial asset check reported missing assets, exact sources supplied and rechecked; final missing count zero.",
+  "next": "Live smoke of integrated preview including shared receipt information return, moon reset/replay, track playback, white marker and Unity Conn visuals; promote only after QA and canonical concurrency check."
+}
