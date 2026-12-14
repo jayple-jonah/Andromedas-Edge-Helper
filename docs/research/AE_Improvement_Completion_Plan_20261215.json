@@ -184,8 +184,8 @@
       "parent": "E04/E05",
       "title": "준비·흐름 접근 및 재개",
       "accept": "17단계·직접 접근·회전·저장, 판본/인원/길이 분기",
-      "state": "planned",
-      "evidence": null,
+      "state": "in-progress",
+      "evidence": "docs/research/AE_Setup_Resume_Interaction_20261215.json",
       "visualVerified": false
     },
     {
@@ -250,7 +250,7 @@
     "total": 24,
     "implementationRate": 66.66666666666666,
     "verificationRate": 0,
-    "preview": "https://e5adab0a.andromedas-edge-helper.pages.dev/",
-    "latestEvidence": "docs/research/AE_Recall_Timing_Interaction_20261215.json"
+    "preview": "https://7bf4b480.andromedas-edge-helper.pages.dev/",
+    "latestEvidence": "docs/research/AE_Setup_Resume_Interaction_20261215.json"
   }
 }
