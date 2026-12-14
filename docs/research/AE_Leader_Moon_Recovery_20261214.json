@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-14",
+  "status": "source committed and preview deployed; production promotion blocked by browser verification quota",
+  "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+  "previewDeployment": "5c5bf28e-dca7-49ee-a9c5-d2c8015ef626",
+  "previewUrl": "https://5c5bf28e.andromedas-edge-helper.pages.dev",
+  "mainSourceCommit": "6fe32f16d248503be47c071a181f29bfb9a080e7",
+  "mainVerifiedBlob": "1c361e0cb0d4ab2c0dea23eef52b7ff4287d45ee",
+  "releaseCommit": "a4d05cdecb3d971cb09256e881f2630757e4e8bd",
+  "releaseBranch": "release/ae-leader-moon-recovery-20261214",
+  "baseProduction": "docs/research/AE_Range_Compact_Deployment_20261214.json",
+  "productionAssetCandidate": {
+    "count": 26,
+    "missingHashes": 0,
+    "tableBlob": "1c361e0cb0d4ab2c0dea23eef52b7ff4287d45ee",
+    "worker": "4ef80b2d306f89e2de652f7628a8ba64ff36ffe5"
+  },
+  "changes": [
+    "deterministic screen-space leader marker separation, minimum center spacing 38px, shared drawing and hit test, dashed leader lines for displaced markers",
+    "failed moon fixed framing/presentation/controls positioning restores normal panel with retry, clears stale playback and camera lock, preserves receipt"
+  ],
+  "verification": {
+    "syntax": "module body parsed with imports removed/import.meta substituted for syntax only; worker parsed",
+    "leaderMock": {
+      "count": 5,
+      "unique": true,
+      "exact": true,
+      "miss": true,
+      "invalid": true,
+      "stable": true
+    },
+    "moonRecoveryMock": {
+      "state": true,
+      "receiptPreserved": true,
+      "controlsRestored": true
+    },
+    "previewStage": "success",
+    "liveBrowser": "not run; Cloudflare browser API HTTP 429 with retry-after 85005 seconds at initial production baseline check; no premature retry",
+    "localNetwork": "DNS resolution failed for production origin"
+  },
+  "limitations": "Screen-space overlap correction based on source inspection and synthetic coincident points, not a measured visual defect on current mobile. Edge clipping/panel obstruction, actual board pointer, actual moon replay and full browser regression pending. No physical device, screenshot aesthetic acceptance, or production promotion. Approved assets/rules unchanged; prior compact range and moon tray preserved. Preview deployment success is infrastructure only.",
+  "next": "When browser is available, test 320/390/desktop marker selection and blocked markers, moon playback/pause/replay/failure recovery, existing range and tray, then promote verified current release without overwriting concurrent changes."
+}
