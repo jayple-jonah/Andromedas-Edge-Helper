@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-14",
+  "status": "Existing source-benchmarked Nethervoid SVG integrated; isolated model regression passed; integrated preview; live board review pending",
+  "mainSourceCommit": "e289ea334228e9c8fa762164d097c9ab9fd0ed6e",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "source": {
+    "document": "AE_rulebook_escalation_final.pdf",
+    "pages": [
+      2,
+      4,
+      5
+    ],
+    "xref": 103,
+    "extraction": "CMYK converted to RGB and alpha mask resized to source bounds for reference inspection",
+    "rewards": [
+      "3 energy",
+      "2 tactics cards",
+      "2 credits",
+      "advance any progress track 1",
+      "ship upgrade",
+      "available module of choice"
+    ],
+    "existingArtLedger": "docs/research/AE_Nethervoid_V1_20261210.json",
+    "existingArtBlob": "a46bcfcb4ede71dcac27429ae7d515453d403350",
+    "artSelection": "A fresh local SVG and render were produced; existing Dec10 master has finer source-benchmarked artwork and prior exact render evidence, so preserved and connected instead of replacing it.",
+    "reverse": "Cosmic Swamp reverse association recorded in existing ledger; actual flip and mutually exclusive physical tile identity not implemented here."
+  },
+  "changes": {
+    "stack": "compact-e-nethervoid-stack",
+    "count": 1,
+    "worldSize": [
+      173.57554723427694,
+      131.8140489961024
+    ],
+    "position": [
+      1891,
+      2085
+    ],
+    "shape": "hex, plane, existing standard tile edge",
+    "detailPlane": true,
+    "detailMax": 1080,
+    "rulePopup": true,
+    "checkpointMigration": "only original untouched in-stack coordinate 1836,2085 moved to new home; free moved pieces preserved",
+    "noImageGeneration": true
+  },
+  "checks": {
+    "sourceViewed": true,
+    "existingSvgPriorExactVisualEvidence": true,
+    "isolatedWorldInventory": 24,
+    "count1": true,
+    "idsPreserved": true,
+    "otherPiecesUnchanged": true,
+    "move": true,
+    "return": true,
+    "undo": true,
+    "redo": true,
+    "legacyMigrated": true,
+    "checkpoint": true,
+    "rackFits": true,
+    "sixRewards": true,
+    "noRaster": true,
+    "priorTablePreserved": true,
+    "centralCLI": "not executed in connector environment",
+    "liveBrowser": "not executed; previous Cloudflare 429 quota, actual table visual gate pending"
+  },
+  "deployment": {
+    "id": "301a7081-b985-4e2c-9d27-f72639b40964",
+    "status": "success",
+    "url": "https://301a7081.andromedas-edge-helper.pages.dev/games/andromedas-edge/table.html",
+    "environment": "preview",
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "releaseCommit": "6e720d2603d4b084042a476b1b15428ba5a38cab",
+    "releaseBranch": "release/ae-nethervoid-20261214",
+    "priorPreview": "6e7403cc-a47e-4d92-95d4-aac0c6d844a9",
+    "assetCount": 42,
+    "missingHashes": 0,
+    "worker": "c9c3a11113d7b60b6ed32a2be4467d514d3c48d3",
+    "tableBlob": "7a8f5e72b6dc30a08720de24b3003023a37df113",
+    "previewLocalAssets": [
+      {
+        "path": "/games/andromedas-edge/ancient-moon-view.html",
+        "key": "7dd0345c57f50a605b34f4f9ce800fcd"
+      },
+      {
+        "path": "/games/andromedas-edge/art/ancient-moon-back-v4.svg",
+        "key": "bf2a734394616c31c817429051e2ae7e"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-back-v4-blue.svg",
+        "key": "11acad00220db36458dd9b25b0d579a3"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-back-v4-brown.svg",
+        "key": "230de573bb8475801fb9ca5c9fdb35df"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-back-v4-green.svg",
+        "key": "976a87f37a17cf27309ba09296d4eb1a"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-back-v4-red.svg",
+        "key": "c7626c7f618776b5c51a03c901cc2caf"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-back-v4-yellow.svg",
+        "key": "cae5055410d7620d00b368d946e42171"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-back-v4-nebula.svg",
+        "key": "4692ad4f72bf48ee0ee0e57e536f2af1"
+      },
+      {
+        "path": "/games/andromedas-edge/table-checkpoint.mjs",
+        "key": "8779e97c5b33deb2ef716471bc6daba1"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-supply-tray-v1.svg",
+        "key": "593404eeee3e27e6f85ee2d9501a47e1"
+      },
+      {
+        "path": "/games/andromedas-edge/art/planet-supremacy-v6.svg",
+        "key": "b3a2b8060ae5f37345ca2e1531ca7590"
+      },
+      {
+        "path": "/games/andromedas-edge/art/planet-supremacy-v6-base.webp",
+        "key": "37948d351dc44355a9b478ce1dcb4704"
+      },
+      {
+        "path": "/games/andromedas-edge/art/planet-commerce-v4.svg",
+        "key": "56c400084880192d385c99c59f9e1137"
+      },
+      {
+        "path": "/games/andromedas-edge/art/planet-commerce-v4-base.webp",
+        "key": "e40d7c4d2ba732955bda66e47d305fc1"
+      },
+      {
+        "path": "/games/andromedas-edge/art/station-blue-first-pass.svg",
+        "key": "125b820f4c00efdfd4b10c26525da6d8"
+      },
+      {
+        "path": "/games/andromedas-edge/art/station-green-first-pass.svg",
+        "key": "bc813b0190cecb8f3354325b2da56a7c"
+      },
+      {
+        "path": "/games/andromedas-edge/art/station-yellow-first-pass.svg",
+        "key": "efdaa3c8dfc650934fcfaf64ae62e236"
+      },
+      {
+        "path": "/games/andromedas-edge/art/station-white-first-pass.svg",
+        "key": "fa1ae0a36283847c384ffea18d054296"
+      },
+      {
+        "path": "/games/andromedas-edge/art/batch-first-pass.svg",
+        "key": "0d9164a98960ae0ef4796d1b3e7da89a"
+      },
+      {
+        "path": "/games/andromedas-edge/art/ship-blue-first-pass.svg",
+        "key": "85415151c40720b276dcc103a1407fdd"
+      },
+      {
+        "path": "/games/andromedas-edge/art/ship-yellow-first-pass.svg",
+        "key": "283e225d1b403512c1a30ffb6d61d013"
+      },
+      {
+        "path": "/games/andromedas-edge/art/ship-white-first-pass.svg",
+        "key": "e30e52f44eb27b35607366e873e1852b"
+      },
+      {
+        "path": "/games/andromedas-edge/art/track-marker-white-first-pass.svg",
+        "key": "ff8a82b1556b4c709fe53b30bbe4fe8a"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-supply-tray-v2.svg",
+        "key": "95904ae45aec078979fd4f8c3a4708d0"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-disc-v1-blue.svg",
+        "key": "a17f54d634dff865f6248849fad9023d"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-disc-v1-brown.svg",
+        "key": "722793fbe22cb1c78921a73e59208eb1"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-disc-v1-green.svg",
+        "key": "04724ee1ca255f7885726a59b0c95a7b"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-disc-v1-red.svg",
+        "key": "45d387ac44af52333dfb8a9b2f5d5373"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-disc-v1-yellow.svg",
+        "key": "ac62be0627b93e8fac071da6247641e6"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-disc-v1-nebula.svg",
+        "key": "e43a6c4a3814bbdaa7766b5a21311c1e"
+      },
+      {
+        "path": "/games/andromedas-edge/art/moon-disc-v1-ancient.svg",
+        "key": "b977ebb30c3011e4a60b5b73779bfeb6"
+      },
+      {
+        "path": "/games/andromedas-edge/table.html",
+        "key": "7a8f5e72b6dc30a08720de24b3003023"
+      },
+      {
+        "path": "/games/andromedas-edge/compact-layout.mjs",
+        "key": "feb0cc585e700c10a8f9b5d089977180"
+      },
+      {
+        "path": "/games/andromedas-edge/physical-table.mjs",
+        "key": "5f95752ace5b5386eb4b573e7133e119"
+      },
+      {
+        "path": "/games/andromedas-edge/art/unity-conn-v2.svg",
+        "key": "d19a5ed595e003a3ed8ba2214baca6c0"
+      },
+      {
+        "path": "/games/andromedas-edge/art/track-marker-white-v2.svg",
+        "key": "baa112bb8a24af902c43079e269691c0"
+      },
+      {
+        "path": "/games/andromedas-edge/art/unity-probe-v2.svg",
+        "key": "a7af760197c7eddcb024a80a2361b7be"
+      },
+      {
+        "path": "/games/andromedas-edge/art/unity-upgrade-bonus-v1.svg",
+        "key": "f40b1bb9dab7ada72c0134b31336c2dc"
+      },
+      {
+        "path": "/games/andromedas-edge/art/unity-upgrade-modules-v1.svg",
+        "key": "91804b6e7039043b76f4a63f931aa32b"
+      },
+      {
+        "path": "/games/andromedas-edge/art/unity-upgrade-unknown-v1.svg",
+        "key": "b0ec9bac6fae007e75747b4da0fd34a5"
+      },
+      {
+        "path": "/games/andromedas-edge/art/nethervoid-v1.svg",
+        "key": "a46bcfcb4ede71dcac27429ae7d51545"
+      },
+      {
+        "path": "/games/andromedas-edge/receipt-native-cue.mjs",
+        "key": "e95496fc431f87ba082fff9a8cc0857e"
+      }
+    ]
+  },
+  "remaining": [
+    "Nethervoid specific board slot and automatic rule action",
+    "Cosmic Swamp shared physical identity and reverse",
+    "Genesis special components, cards and additional station refinement"
+  ]
+}
