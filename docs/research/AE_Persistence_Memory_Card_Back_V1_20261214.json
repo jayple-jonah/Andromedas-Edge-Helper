@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-14",
+  "baseline": "86bd46e597069a4f73804007eecc6d1e5559a095",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "status": "SVG candidate registered; live board visual acceptance pending",
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "printedPages": [
+      3,
+      8
+    ],
+    "inspection": "Directly opened local PDF pages at 180/200 dpi. P8 shows stack back more clearly than p3; dark teal nebula, upper/lower green organic filaments, central pink-white luminous core, lower yellow warning triangle. Foreground card partially obscures right edge. P3 inventory: 10 Persistence of Memory event cards. P8: optional replacement event deck; persistent effect ends when next event is resolved.",
+    "limitations": "No unobstructed orthographic physical scan; precise texture, individual filaments and lower-right region approximated. Existing common card aspect retained."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/persistence-memory-card-back-v1.svg",
+    "blob": "1496cd9466bcc552d76a34fcca6f9548cde87886",
+    "bytes": 5939,
+    "commit": "11656b36ec98b3a69d64b38f75c9dc33a422f46a"
+  },
+  "production": {
+    "method": "SVG paths, gradients, local symbol reuse and one bounded blur filter; no generated imagery, no raster insertion, no external fonts",
+    "profile": "card / vector-print",
+    "features": [
+      "teal-nebula",
+      "organic-green-folds",
+      "magenta-stellar-core",
+      "yellow-warning-symbol"
+    ],
+    "sourceTrace": "qualitative, not exact print trace"
+  },
+  "checks": {
+    "xmlParse": "pass",
+    "render540": {
+      "size": [
+        540,
+        756
+      ],
+      "sha256": "30b9f91d7f63b2d5e1b362ffb7a5ba2ebe9aff6b5b9d13de0d97a5cbf51c8b70",
+      "observed": "Second pass adds thin branching green filaments, translucent lobes and softer/smaller stellar flare. Compared directly with p8; core and warning icon identifiable; source has more irregular cloudy detail than candidate."
+    },
+    "render88": {
+      "size": [
+        88,
+        123
+      ],
+      "sha256": "e5091213931081fe867bfffd5f1b5f1ef13547697207b7759bd54b83b30f4f5b",
+      "observed": "Distinct color, core and warning icon retained; fine lines merge."
+    },
+    "remoteBlobMatchesLocal": true,
+    "sourceTraceCLI": "not run",
+    "qualityCLI": "not run",
+    "boardRender": "not run",
+    "regression": "not run; candidate only",
+    "deviceReview": "pending"
+  },
+  "inventoryReview": {
+    "preserved": "Existing approved basic assets, Unity/white marker/Nethervoid/shrine previews, Genesis star pairs, Innovation Hub, Cube/Frog/Hab/lock and Exotech candidates; concurrent end-score changes preserved.",
+    "currentDeck": "Existing compact-layout g-event and g-event-discard identifiers and counts unchanged (10/0). No card front, rules, disclosure, state or production deployment changes.",
+    "next": [
+      "Other card backs only with verifiable reverse art; Genesis development inventory p3 shows fronts, not sufficient for reverse",
+      "Existing star pairs and Innovation Hub board integration; preserve saved IDs",
+      "Remaining shrine reverses with confirmed artwork and points",
+      "Station/ship and moon-face detail, candidate visual acceptance and live board integration"
+    ]
+  },
+  "deployment": "Not deployed or wired into board. Prior production and preview retained."
+}
