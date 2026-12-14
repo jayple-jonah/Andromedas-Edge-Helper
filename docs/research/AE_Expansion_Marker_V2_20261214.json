@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "baseline": "6d802c6dc48c6a7e207086e8138187d4db91140b",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "status": "SVG/board integration candidate, live visual review pending",
+  "reference": {
+    "source": "world-package.mjs: track-marker 20/25, vp-marker 4/5; rulebook main p3 catalog (white exact physical color and print not independently verified)",
+    "priorWhite": "ff8a82b1556b4c709fe53b30bbe4fe8a249c0856",
+    "markerGeometry": "art/track-marker-catalog.mjs",
+    "geometry": "existing 65 degree round marker master, unchanged paths"
+  },
+  "changes": {
+    "whiteMarker": "2 SVG symbols, 5 track + 1 VP; ivory material and contrast, shared dimensions/ground contact, height-linked layer display",
+    "genesisLeaderGeometry": false
+  },
+  "limits": [
+    "white material/marking contrast is an interpretive candidate, not verified official color",
+    "live browser render gate pending; no production promotion",
+    "no image generation; no rules or counts changed"
+  ]
+}

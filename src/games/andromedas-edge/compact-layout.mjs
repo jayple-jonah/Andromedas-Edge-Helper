@@ -2,6 +2,7 @@ import {resourceTrays} from './resource-trays.mjs';
 import {exampleStacks} from './example-stacks.mjs';
 import {mmToWorld,regionWorldSize,stationWorldSize,fixedView65} from './art/physical-scale.mjs';
 import {shipReliefDisplaySize,miniatureWorldGeometry} from './art/miniature-scale.mjs';
+import {markerGeometry} from './art/track-marker-catalog.mjs';
 // All-in storage example, not a rules-validated setup or a known shuffled deck.
 export const compactResourceArea=Object.freeze({x:980,y:807,w:350,h:158});
 export const compactAreas=Object.freeze({'card-supply':{x:1780,y:920,w:1116,h:350},'escalation-supply':{x:1780,y:1275,w:1116,h:350},'genesis-supply':{x:1780,y:1630,w:1116,h:350},'moon-supply':{x:1360,y:1534,w:380,h:362},'player-reserve':{x:0,y:1595,w:948,h:300}});
@@ -115,7 +116,8 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
   }
  }
  const unity='compact-unity-station';newArt(unity,'batch-first-pass.svg','e-unity-station',260,179,'유니티 정거장 · 임시 보관용');anchors[unity]={x:1550,y:2045};surfaces.push({id:unity,asset:unity,anchor:unity,w:205,h:141,z:1,selectable:false});
- for(const k of ['track','vp']){const a='compact-'+k+'-white';newArt(a,'track-marker-white-first-pass.svg',k+'-white',48,48,'흰색 '+(k==='track'?'진보':'승점')+' 표식');addStack({id:a+'-stack',asset:a,label:k==='track'?'흰색 진보':'흰색 승점',count:k==='track'?5:1,x:k==='track'?1455:1635,y:2160,w:24,h:24,projection:'sprite'})}
+ // Expansion markers use the same physical geometry as the four base colors.
+ for(const k of ['track','vp']){const a='compact-'+k+'-white';newArt(a,'track-marker-white-v2.svg',k+'-white',64,64,'흰색 '+(k==='track'?'진보':'승점')+' 표식');Object.assign(assets[a],{detailSprite:true,detailFast:true,detailMax:512,master:'track-marker-white-v2'});addStack({id:a+'-stack',asset:a,label:k==='track'?'흰색 진보':'흰색 승점',count:k==='track'?5:1,x:k==='track'?1455:1635,y:2160,w:markerGeometry.w,h:markerGeometry.h,projection:'sprite',discStack:true,geometry:markerGeometry})}
  for(const [i,c] of colors.entries()){const a='compact-gen-leader-'+c;newArt(a,'leader-masters.svg','leader-'+c,48,72,'제네시스 추가 '+ko[i]+' 지도자');addStack({id:a+'-stack',asset:a,label:ko[i]+' 추가',count:1,x:2410+i*85,y:2213,w:19,h:28,projection:'sprite'})}
  rack('compact-player-rack',pr,'추가 플레이어 · 정거장 축소 보관 / 함선 실물 비율',labels.splice(pstart).filter(l=>l.y<1900&&l.x<948),'#738596');
  rack('compact-unity-rack',{x:1360,y:1940,w:380,h:285},'에스컬레이션 · 유니티 정거장 / 추가 표식',[{x:1550,y:1976,text:'유니티 정거장 (축소 보관)'},{x:1455,y:2135,text:'흰색 진보'},{x:1635,y:2135,text:'흰색 승점'}],'#5779a4');rack('compact-gen-leader-rack',{x:2340,y:2160,w:556,h:80},'제네시스 추가 지도자',[],'#a68b69');
