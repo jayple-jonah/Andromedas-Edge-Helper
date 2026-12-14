@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "scope": "End-game threshold confirmation and live final score interaction",
+  "base": "cdd6e04c84a17ab4f527afef3fcd5836876ba1db",
+  "implementation": "35401b8fa359db1f7cdba6905439f92cb0547f72",
+  "test": "36c1b976019ba1d4a064ddeb4d74a9b4f162351d",
+  "releaseCommit": "698655207538743cb8305b3682819da67e6c5ceb",
+  "releaseBranch": "release/ae-end-score-interaction-20261214",
+  "tableBlob": "504eee1ccbbf08be366df8c758cdd188bfa1e48b",
+  "workerBlob": "5ca753a73c54830d1f23626735f0f9add521fa08",
+  "changes": [
+    "Invalidate threshold confirmation when player, points or event changes; reset stale score at turn transition; show below-threshold notice",
+    "Validate signed and nonnegative safe integer inputs; blank or invalid values become unconfirmed, not zero",
+    "Update score summary and destiny goal previews without rebuilding numeric fields",
+    "Require reconfirmation when manually confirmed module or other-effect points change; preserve existing score model and rules"
+  ],
+  "verification": {
+    "method": "18 committed source-extracted tests executed with mocked DOM/canvas/projection and substitute file loaders, including actual end-game reference model; table and worker syntax parsed; not live browser/device QA",
+    "scenarioGroupsPassed": 154,
+    "failed": 0,
+    "newGroups": 12
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "dad3602c-9250-4457-9ebc-b4b9e06aa34c",
+    "url": "https://dad3602c.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 49,
+    "missingAfterUpload": 0,
+    "manifestBase": "docs/research/AE_Shrine_Integration_20261214.json",
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Prior Cloudflare browser rendering HTTP 429; no new live visual QA performed"
+  },
+  "next": "Inspect battle outcome readiness and remaining concrete rule-interaction defects; actual mobile visual QA before production."
+}
