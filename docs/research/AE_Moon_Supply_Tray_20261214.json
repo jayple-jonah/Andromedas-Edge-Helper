@@ -71,5 +71,15 @@
     "canonical": "https://andromedas-edge-helper.pages.dev/games/andromedas-edge/table.html",
     "previousRangeWorkPreserved": true,
     "physicalOrigin": "https://0cf628fc.bgh-lab.pages.dev"
+  },
+  "roundShapeCorrection": {
+    "userConfirmed": "round circular discs, not polygonal tiles",
+    "commit": "5dea9202d8e9ca9073353d23916bf70ef0b56cff",
+    "blob": "0505accd65a013de5f3fd0be4ff4de5d9c0cff57",
+    "change": "Removed edgeShape octagon from seven moon stack definitions only; retained round alpha SVG artwork, original stack geometry and interaction state; unrelated hex tiles untouched",
+    "preview": "6ab26a61-b129-45b5-b5c4-a317f89aff26",
+    "visual": "blocked: Cloudflare browser rendering returned 429 daily limit, alternate paid browser unavailable",
+    "production": "not promoted; previous canonical release preserved",
+    "centralCLI": "not executed"
   }
 }
