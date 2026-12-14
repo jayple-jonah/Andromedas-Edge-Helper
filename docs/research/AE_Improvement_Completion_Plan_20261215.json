@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "scope": "AE 시연 및 실물 앱 종합 개선 추적표; E00–E13 기존 실시설계의 하위 작업 묶음, 전체 제품 완성률과 구분",
+  "authority": [
+    "AGENTS.md",
+    "docs/AE_Immersive_Function_Execution_Plan_20261205.md",
+    "docs/research/AE_Immersive_Function_Work_Queue_20261205.json"
+  ],
+  "baseline": "2b84a382921069b6bd2a22af247f2ccd6955f5fc",
+  "policy": {
+    "denominator": 24,
+    "implemented": "구현 및 해당 모의 검사/시험판 기록 확보; 기존 14개는 해당 원장 기록에 근거, 실제 화면 합격 아님",
+    "verified": "각 항목 완료 조건 및 실제 환경 증거 충족",
+    "rate": "implemented 또는 verified 수 / 24; verified 별도 표시; E00–E13 원래 패키지 상태는 별도 원장 유지",
+    "changes": "범위 변경 시 버전, 추가/삭제 이유와 분모 변경을 명시; 부분 항목 임의 점수 금지",
+    "report": "매 작업 구현률·검수완료율·현재 작업·배포 및 남은 문제 보고; 모의 검사 수는 별도",
+    "release": "운영판은 실제 검수 게이트 충족 전 유지; 승인 자산·병행 작업 보호"
+  },
+  "baselineMaster": {
+    "implemented": 6,
+    "inProgress": 7,
+    "planned": 1,
+    "verified": 0,
+    "total": 14,
+    "source": "기존 E00–E13 원장"
+  },
+  "items": [
+    {
+      "id": "I01",
+      "parent": "E01/E03",
+      "title": "시연 고정 구도·제스처 잠금",
+      "accept": "재생 중 카메라 변경 금지, 종료 복귀, 회전 정지",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Receipt_Viewport_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I02",
+      "parent": "E11",
+      "title": "진보·이벤트 고정 재생",
+      "accept": "표식 이동 1회, 탭 정지, 화면 회전 대응",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Track_Fixed_View_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I03",
+      "parent": "E01/E03",
+      "title": "시연 버튼·동선 배치",
+      "accept": "경로·기물·인쇄·HUD 보호, 안전 대체",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Receipt_Control_Layout_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I04",
+      "parent": "E09/E10",
+      "title": "건설·피해 결과 근접 표시",
+      "accept": "결과 대상과 실제 효과, 중복 설명 제거",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Receipt_Outcome_Cues_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I05",
+      "parent": "E09",
+      "title": "자유행동 결과 안내",
+      "accept": "실제 비용·획득·유지 수량의 시간 일치",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Free_Action_Cues_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I06",
+      "parent": "E01/E03",
+      "title": "정보 화면 재생·복귀",
+      "accept": "좁은 화면 재생, 정지 상태 유지",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Details_Playback_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I07",
+      "parent": "E04/E09",
+      "title": "구성물 직접 선택 정확도",
+      "accept": "겹침 시 임의 선택 금지",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Practice_Tap_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I08",
+      "parent": "E09",
+      "title": "준비 단계 강조 표시",
+      "accept": "실제 투영·겹침·화면 경계",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Ready_Markers_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I09",
+      "parent": "E09",
+      "title": "선택 목록·지불 준비",
+      "accept": "선택 수량 및 유효 조건 갱신",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Practice_Readiness_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I10",
+      "parent": "E09",
+      "title": "위성 장착·지도자 모집",
+      "accept": "조건 변경·복귀·모집 상태",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Slot_Leader_Readiness_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I11",
+      "parent": "E09",
+      "title": "전술 카드·세력 능력",
+      "accept": "미확정 수량 차단, 지속 효과 상태",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Card_Reference_Readiness_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I12",
+      "parent": "E11",
+      "title": "종료 발동·최종 점수",
+      "accept": "확인 초기화, 누락은 미확정",
+      "state": "implemented",
+      "evidence": "docs/research/AE_End_Score_Interaction_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I13",
+      "parent": "E10",
+      "title": "전투 결과·피해",
+      "accept": "전술 확인, 전 피해 대상 검증",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Battle_Outcome_Interaction_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I14",
+      "parent": "E10",
+      "title": "전투 준비·재굴림",
+      "accept": "참가자·조준·미확정 추가 결과값",
+      "state": "implemented",
+      "evidence": "docs/research/AE_Battle_Roll_Readiness_20261214.json",
+      "visualVerified": false
+    },
+    {
+      "id": "I15",
+      "parent": "E10",
+      "title": "약탈자 공습 조건 및 전투 연결",
+      "accept": "활성 지역·지도 전체·경로 변경 재확인, 이전 결과 무효화",
+      "state": "planned",
+      "evidence": null,
+      "visualVerified": false
+    },
+    {
+      "id": "I16",
+      "parent": "E07",
+      "title": "발사 범위·지역 활성화",
+      "accept": "14개 발사 사례와 직접 범위 판정, 불가·미확인 구별",
+      "state": "planned",
+      "evidence": null,
+      "visualVerified": false
+    },
+    {
+      "id": "I17",
+      "parent": "E08",
+      "title": "회수 6장면·한도·정리",
+      "accept": "비용/효과/회수/정리 연속성과 원본 v99 비교",
+      "state": "planned",
+      "evidence": null,
+      "visualVerified": false
+    },
+    {
+      "id": "I18",
+      "parent": "E04/E05",
+      "title": "준비·흐름 접근 및 재개",
+      "accept": "17단계·직접 접근·회전·저장, 판본/인원/길이 분기",
+      "state": "planned",
+      "evidence": null,
+      "visualVerified": false
+    },
+    {
+      "id": "I19",
+      "parent": "E02/E12",
+      "title": "규칙·도감·검색·기물 연결",
+      "accept": "원자 규칙/전문/FAQ/출처·오탐 및 미연결 확인",
+      "state": "planned",
+      "evidence": null,
+      "visualVerified": false
+    },
+    {
+      "id": "I20",
+      "parent": "E06/E09/E10/E11",
+      "title": "실제 구성물·카드·슬롯 상태 통합",
+      "accept": "승인된 원본, 정확한 인스턴스·공개·소유·수량; 미확인은 blocked",
+      "state": "planned",
+      "evidence": null,
+      "visualVerified": false
+    },
+    {
+      "id": "I21",
+      "parent": "E07–E12",
+      "title": "확장판 및 특수 판정",
+      "accept": "Escalation/Genesis 근거별 예외, 실제 확인된 데이터만 반영",
+      "state": "planned",
+      "evidence": null,
+      "visualVerified": false
+    },
+    {
+      "id": "I22",
+      "parent": "E00/E01/E13",
+      "title": "실제 모바일·PC 통합 검수",
+      "accept": "320/390 세로, 가로, PC 실제 브라우저 및 대표 시나리오, 실기기 별도",
+      "state": "planned",
+      "evidence": null,
+      "visualVerified": false
+    },
+    {
+      "id": "I23",
+      "parent": "E06/E13",
+      "title": "성능·오프라인·복구",
+      "accept": "실측 성능·캐시·저장 이관·복구·숨은 정보 보호",
+      "state": "planned",
+      "evidence": null,
+      "visualVerified": false
+    },
+    {
+      "id": "I24",
+      "parent": "E13",
+      "title": "운영판 출시 및 롤백",
+      "accept": "실제 검수 충족 후 canonical 전환·재확인·롤백",
+      "state": "planned",
+      "evidence": null,
+      "visualVerified": false
+    }
+  ],
+  "next": "I15"
+}
