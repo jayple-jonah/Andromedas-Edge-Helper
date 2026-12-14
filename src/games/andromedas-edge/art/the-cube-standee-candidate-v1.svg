@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="840" viewBox="0 0 240 280" role="img" aria-label="더 큐브 약탈자 스탠디 후보">
+ <defs>
+  <linearGradient id="pedestal" x1="0" y1="0" x2="1" y2=".12"><stop stop-color="#71374e"/><stop offset=".23" stop-color="#dc728a"/><stop offset=".46" stop-color="#fff1d8"/><stop offset=".59" stop-color="#ffc1c2"/><stop offset=".83" stop-color="#da647f"/><stop offset="1" stop-color="#7e385c"/></linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#372747"/><stop offset=".22" stop-color="#583854"/><stop offset=".47" stop-color="#334756"/><stop offset=".7" stop-color="#3d6845"/><stop offset="1" stop-color="#59463d"/></linearGradient>
+  <linearGradient id="facet" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#130f30"/><stop offset=".32" stop-color="#274556"/><stop offset=".67" stop-color="#356c3b"/><stop offset="1" stop-color="#78565b"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#efa2ce"/><stop offset=".28" stop-color="#a84e9b"/><stop offset=".55" stop-color="#86b567"/><stop offset=".78" stop-color="#c5cc78"/><stop offset="1" stop-color="#efa9bb"/></linearGradient>
+  <radialGradient id="energy"><stop stop-color="#fbffdb"/><stop offset=".14" stop-color="#d5ffb5"/><stop offset=".35" stop-color="#9ef682" stop-opacity=".92"/><stop offset=".62" stop-color="#49c969" stop-opacity=".63"/><stop offset=".86" stop-color="#3faa56" stop-opacity=".14"/><stop offset="1" stop-color="#3faa56" stop-opacity="0"/></radialGradient>
+  <radialGradient id="rose"><stop stop-color="#fd83bb" stop-opacity=".7"/><stop offset="1" stop-color="#fc73b0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="coreline" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4ffe1"/><stop offset=".48" stop-color="#caff99"/><stop offset="1" stop-color="#87df7a"/></linearGradient>
+  <path id="silhouette" d="M10 44 48 32 60 32 60 28 119 9 126 11 225 43 230 49 230 188 224 195 208 201 194 199 194 207 167 215 151 213 151 221 121 229 87 219 87 215 65 216 36 208 36 203 10 197 6 190 6 50Z"/>
+  <clipPath id="cut"><use xlink:href="#silhouette"/></clipPath>
+  <g id="left-grid" fill="none" stroke-linejoin="miter">
+   <path d="M4 6H27V36H20V86H12V122H25V154H4Z M31 4H50V30H40V60H28V99H36V133H55V160H28V146H15V103H22V49H31Z M54 5H82V17H68V44H51V72H44V115H57V147H70V161H95V143H79V114H70V84H63V58H73V28H93V5Z" stroke="#100f24" stroke-width="5" opacity=".62"/>
+   <path d="M4 6H27V36H20V86H12V122H25V154H4Z M31 4H50V30H40V60H28V99H36V133H55V160H28V146H15V103H22V49H31Z M54 5H82V17H68V44H51V72H44V115H57V147H70V161H95V143H79V114H70V84H63V58H73V28H93V5Z" stroke="url(#rim)" stroke-width="2.7" opacity=".92"/>
+   <path d="M8 11H21V31H15V81H7V118M35 9H44V25H35V55H24V96M58 10H77M76 35H96V67H88V94H99M38 105V127H58V149H65M8 130V149H20" stroke="#f2b1bd" stroke-width=".9" opacity=".58"/>
+   <path d="M77 28H96V47H85V77H72V108H86V135H99M66 46H57V68H50V95H60V129H68V153H85M30 65H37V91H32V119H44V142" stroke="#96da88" stroke-width="1.4" opacity=".56"/>
+  </g>
+  <g id="right-grid" fill="none" stroke-linejoin="miter">
+   <path d="M5 5H29V22H42V43H51V78H42V110H30V145H4Z M34 5H61V34H70V63H63V94H76V127H57V155H35V145H46V118H55V86H45V54H35Z M66 5H91V26H101V60H93V82H100V115H85V147H103V161H68V139H79V105H85V74H74V51H66Z" stroke="#151027" stroke-width="5" opacity=".7"/>
+   <path d="M5 5H29V22H42V43H51V78H42V110H30V145H4Z M34 5H61V34H70V63H63V94H76V127H57V155H35V145H46V118H55V86H45V54H35Z M66 5H91V26H101V60H93V82H100V115H85V147H103V161H68V139H79V105H85V74H74V51H66Z" stroke="url(#rim)" stroke-width="2.7" opacity=".92"/>
+   <path d="M9 10H24V26H37V48M38 10H56V39H65M70 10H86V30H96V55M46 123V149H39M89 121V143H99" stroke="#f3a7c9" stroke-width=".9" opacity=".64"/>
+   <path d="M4 31H16V55H28V83H22V112H12V137M33 65H40V84H34V108H24V135M64 99H70V118H59V139M78 52H88V68H84" stroke="#9fdf87" stroke-width="1.4" opacity=".65"/>
+  </g>
+ </defs>
+ <g data-trace="pink-support-candidate"><path d="M95 202 147 202 151 241 165 270 75 270 90 241Z" fill="url(#pedestal)" stroke="#a15e78" stroke-width=".9"/><path d="M105 216 134 216 139 264 100 264Z" fill="#ffe0c7" opacity=".28"/><path d="M96 231 89 252 84 265M145 232 151 251 156 265" fill="none" stroke="#f8b1b4" stroke-width="1.6" opacity=".7"/></g>
+ <g data-trace="stepped-cube-body"><use xlink:href="#silhouette" fill="url(#metal)" stroke="#ed9fc5" stroke-width="1.6"/><g clip-path="url(#cut)">
+  <path d="M6 49 121 10 121 229 6 193Z" fill="url(#facet)"/><path d="M121 10 230 45 230 192 121 229Z" fill="url(#metal)"/>
+  <g transform="matrix(1 -.326 0 1 12 48)"><path d="M2 3H105V178H2Z" fill="#222b3a" opacity=".45"/><use xlink:href="#left-grid"/></g>
+  <g transform="matrix(1 .321 0 1 122 16)"><path d="M2 3H104V179H2Z" fill="#18282d" opacity=".27"/><use xlink:href="#right-grid"/></g>
+  <ellipse cx="118" cy="128" rx="111" ry="112" fill="url(#energy)"/>
+  <ellipse cx="12" cy="92" rx="45" ry="110" fill="url(#rose)"/><ellipse cx="229" cy="88" rx="48" ry="112" fill="url(#rose)"/>
+  <g data-trace="nested-luminous-circuit-core" fill="none" stroke="url(#coreline)" stroke-linejoin="miter">
+   <path d="M75 80 119 66 164 80V174L119 189 75 174Z" stroke-width="1.8" opacity=".62"/><path d="M83 91 119 79 156 91V165L119 178 83 165Z" stroke-width="2.3" opacity=".76"/><path d="M91 102 119 93 148 102V155L119 164 91 155Z" stroke-width="2.6" opacity=".91"/><path d="M101 111 119 105 138 111V145L119 151 101 145Z" stroke-width="3.1"/><path d="M109 119 119 116 130 119V137L119 141 109 137Z" stroke-width="2.4"/>
+   <path d="M68 109V93H78V77M160 85H172V108H180V151H166V185H151M68 117H59V161H73V185H90M83 133H94M138 125H156M119 151V192H109V211" stroke-width="1.7" opacity=".74"/>
+   <path d="M119 66V42M119 189V221M91 102 76 98M148 102 163 97M91 155 77 161M148 155 163 161" stroke-width="1.2" opacity=".61"/>
+  </g>
+  <path d="M6 49 121 10 230 45 228 55 121 21 8 59Z" fill="#bf77ac" opacity=".2"/><path d="M121 14V226" fill="none" stroke="#ffe1c9" stroke-width="1.7" opacity=".77"/><path d="M124 16V226" fill="none" stroke="#8a5989" stroke-width="1.5" opacity=".74"/>
+ </g><use xlink:href="#silhouette" fill="none" stroke="#f3b4d0" stroke-width="1.4" opacity=".78"/><path d="M8 51 119 13 228 48M11 193 38 200 65 208 87 211 121 222 151 214 167 209 194 201 225 190" fill="none" stroke="#f6d3ca" stroke-width=".9" opacity=".68"/></g>
+</svg>
