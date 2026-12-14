@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-14",
+  "scope": "Fixed-view demonstration input lock only",
+  "base": "a091fc8794a2f7e84c53b3a8c8ef0bd2549e9885",
+  "implementation": "2988e2dd981f8a32f9bc93a28388eb1ef4826fa5",
+  "test": "5686857c3b2d1b64fc16a7990e704a1bb17559e2",
+  "sourceBlob": "d3b67679379b9503431f986745e8bc0f34080dd7",
+  "changes": [
+    "Clear gesture state on capture loss, cancellation, window blur and hidden document",
+    "Isolate gestures across presentation sessions",
+    "Block non-primary mouse buttons without toggling playback",
+    "Preserve fixed camera, ordinary central tap, multi-touch/drag suppression and normal controls after exit"
+  ],
+  "verification": {
+    "method": "Fetched exact committed source and ran four source-extracted regression scripts using mocked DOM / playback adapters and file-loader substitution; no actual device/browser test",
+    "scripts": {
+      "test-ae-fixed-view-input-lock.mjs": 12,
+      "test-ae-moon-viewport.mjs": 6,
+      "test-ae-receipt-viewport.mjs": 6,
+      "test-ae-flow-exit.mjs": 6
+    },
+    "totalPassed": 30
+  },
+  "deployment": {
+    "status": "not deployed",
+    "reason": "Prior integrated preview awaits live browser/visual QA. Local container cannot resolve preview hostname; preserve production and prior preview without promoting unverified change.",
+    "priorPreview": "https://c91ea664.andromedas-edge-helper.pages.dev/"
+  },
+  "next": "Live mobile/desktop pointer capture, rotation, pause/resume and visual overlap regression against an integrated preview before production promotion."
+}
