@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-14",
+  "baseline": "cdd6e04c84a17ab4f527afef3fcd5836876ba1db",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "status": "source-benchmarked SVG card-back candidate registered; actual board visual acceptance pending",
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "printedPage": 4,
+    "inspection": "Original PDF page rendered at 2x and card-stack illustration enlarged; off-axis frontmost back inspected.",
+    "observed": [
+      "Cream rounded card outline",
+      "Opposed angular plum circuit traces",
+      "Stepped purple/magenta field with subtle stellar texture",
+      "White octagonal central emblem containing violet ring and segmented curved marks"
+    ],
+    "limits": "Original is a small perspective stack image, not a measured orthographic scan; exact printed contour, nebula texture, fine glyph geometry and color remain approximate. Existing board card size contract 63x88 retained as reference, not physical measurement."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/exotech-card-back-v1.svg",
+    "blob": "9765e3c4c0d1e28b42f7c39cb2574cd6544112dd",
+    "bytes": 4373,
+    "commit": "891217e370dbcdc7374b47413e520a031fbb1ef8"
+  },
+  "production": {
+    "profile": "card / vector-print",
+    "method": "Hand-authored paths, gradients, clip, reused circuit and spark symbols; no generated image, no embedded bitmap, no live fonts",
+    "features": [
+      "opposed-circuit-corners",
+      "stepped-purple-field",
+      "central-exotech-emblem"
+    ],
+    "sourceTrace": "Qualitative feature mapping; perspective rectification and exact print trace not established."
+  },
+  "checks": {
+    "xmlParse": "pass",
+    "uniqueIds": true,
+    "embeddedRasterImages": 0,
+    "render540": {
+      "size": [
+        540,
+        756
+      ],
+      "sha256": "faf35b11a9c4e5e5d2ccc1cdce242d3f8574359284c344e1f4f0eed4e3d7784f",
+      "observed": "Frame and center icon clearly readable; smooth nebula and symmetric corner traces approximate source."
+    },
+    "render88": {
+      "size": [
+        88,
+        123
+      ],
+      "sha256": "57460bba3730f713b10977839e42e7f71c8caecb6a7da88d01b4f9ddcae48f5a",
+      "observed": "Purple/cream silhouette and central icon identifiable, fine stars diminish."
+    },
+    "remoteBlobMatchesLocal": true,
+    "sourceTraceCLI": "not run",
+    "qualityCLI": "not run",
+    "boardRender": "not run",
+    "regression": "not run; no board code modified",
+    "deviceReview": "pending"
+  },
+  "inventoryReview": {
+    "preserved": "Ceti Alpha and Sia corrupted/restored pairs, Innovation Hub existing source-benchmarked masters; do not duplicate. Existing Cube/Frog/Hab/lock candidates preserved. Other concurrent card readiness and preview changes preserved.",
+    "currentDeck": "compact-layout.mjs existing g-exotech 24-card back-only stack and g-exotech-discard 0-card stack share compact-card-g-exotech placeholder. No inventory, reveal permissions or card fronts changed.",
+    "next": [
+      "Wire source-backed star pairs and Innovation Hub after resolving placement, saved IDs and actual board review",
+      "Replace Exotech back placeholder without changing stack identity after visual gate",
+      "Remaining event/development/faction card backs as source permits",
+      "Five shrine reverse faces only with confirmed art and scoring",
+      "Remaining actual component candidates and board validation"
+    ]
+  },
+  "deployment": "No new deployment; production and prior preview retained; candidate not counted as visual completion."
+}
