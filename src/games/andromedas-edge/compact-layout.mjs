@@ -101,6 +101,15 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  extra.forEach(([id,label,count,symbol],i)=>{
   if(id==='e-moon')return;
   const a='compact-'+id,x=expand.x+56+i*111,y=expand.y+100;
+  if(id==='e-nethervoid'){
+   // Existing source-benchmarked vector master; full common-region size.
+   // The former moon slot is empty. Center the tile across the first two rack cells.
+   newArt(a,'nethervoid-v1.svg',null,540,420,'네더보이드 지역');
+   Object.assign(assets[a],{master:'nethervoid-v1',detailPlane:true,detailMax:1080});
+   addStack({id:a+'-stack',asset:a,label,count,x:expand.x+111,y,w:tw,h:th,edgeShape:'hex'});
+   labels.pop(); // Tile title is printed, avoid colliding with the rack header.
+   return;
+  }
   if(id==='e-unity-conn'){
    // Rulebook Escalation p3/xref235: opposing cutouts, circular mechanical print. Scale provisional.
    newArt(a,'unity-conn-v2.svg',null,160,160,label+' 토큰');
