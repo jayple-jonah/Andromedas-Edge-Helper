@@ -14,7 +14,7 @@ const rows=()=>[
 export const recallReturnTiming=Object.freeze({start:1250,shipEnd:2850,damageStart:2850,damageEnd:4100,energyStart:4100,energyEnd:5550,end:10500});
 const T=recallReturnTiming;
 export function createRecallReturnPractice(world){
- let receipt=null,energyHome=null,energyId=null,unusedId=null,damageHome=null,permanent=null;
+ let receipt=null,energyHome=null,energyId=null,unusedId=null,damageHome=null,permanent=null,baseline=null;
  const title='함선 회수 · 사용 에너지 정리';
  function prepare(){
   world.reset();receipt=null;const base=world.snapshot();
@@ -26,12 +26,12 @@ export function createRecallReturnPractice(world){
   const moves=[...rows().map(([id,dest])=>({id,dest})),{id:energyId,dest:stationPoint(837,561)},{id:unusedId,dest:stationPoint(332,349)},{id:'damage-1',dest:{x:map.x+30,y:map.y+22}},{id:'transport-4',dest:developed}];
   if(!world.moveMany(moves).ok)throw Error('회수 시연 시작 배치 실패');
   const mounted=world.move('city-1',developed);if(!mounted.ok||world.snapshot()['city-1'].anchor!=='mount:transport-4')throw Error('개발시설 결합 실패');
-  permanent=point(world.snapshot()['transport-4']);
+  permanent=point(world.snapshot()['transport-4']);baseline=JSON.stringify(world.snapshot());
  }
  prepare();
  function activate(){
   if(receipt)return {ok:false,reason:'이미 완료한 시연입니다.'};
-  const before=world.snapshot(),moves=[...rows().map(([id,,dest])=>({id,dest})),{id:energyId,dest:energyHome},{id:'damage-1',dest:damageHome}];
+  const before=world.snapshot();if(JSON.stringify(before)!==baseline)return {ok:false,reason:'회수 시연 시작 배치가 변경되었습니다. 처음부터 시작하세요.'};const moves=[...rows().map(([id,,dest])=>({id,dest})),{id:energyId,dest:energyHome},{id:'damage-1',dest:damageHome}];
   const result=world.moveMany(moves);if(!result.ok)return result;
   const after=result.state,legs=moves.map(({id})=>Object.freeze({id,from:Object.freeze({...before[id]}),to:Object.freeze({...after[id]}),delay:id==='damage-1'?T.damageStart:id===energyId?T.energyStart:T.start,duration:id==='damage-1'?T.damageEnd-T.damageStart:id===energyId?T.energyEnd-T.energyStart:T.shipEnd-T.start}));
   receipt=Object.freeze({legs:Object.freeze(legs),energyId,unusedId,permanent:Object.freeze({...permanent}),stockBefore:Object.values(before).filter(p=>p.asset==='energy'&&p.containerId==='energy-tray').length,end:T.end});
