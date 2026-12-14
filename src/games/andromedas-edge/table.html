@@ -1116,7 +1116,10 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
 
  function startRangeGuide(ship=null){if(lesson||reactor||launchSession||rangeSession)return;rangeSession={pose:ui.getCameraPose(),graph:buildRangeGraph(activeWorld.snapshot()),ship:basicShips[ship]?ship:'transport',own:[],ownComplete:false,target:null,occupancy:null,basicOnly:undefined,inBay:undefined,canActivate:undefined,jump:false,energy:undefined,pick:'own',stage:'own',question:0};flowCategory='launch';flowSelected=null;ui.focus(areas.board);refreshViews();renderRangeGuide()}
  function stopRangeGuide(restore=true){if(!rangeSession)return false;const pose=rangeSession.pose;rangeSession=null;ui.cancelInput();$('range-marks').replaceChildren();flowMark.setAttribute('hidden','');if(restore&&pose)ui.restoreCamera(pose);refreshViews();return true}
- function pickRangeRegion(id){const s=rangeSession;if(!s)return;if(s.pick==='own'){s.own=s.own.includes(id)?s.own.filter(x=>x!==id):[...s.own,id];s.ownComplete=false}else if(s.target!==id){s.target=id;s.occupancy=null;s.canActivate=undefined;s.question=0;s.stage='target'}renderRangeGuide()}
+ function resetRangeTargetFacts(s){s.occupancy=null;s.canActivate=undefined;s.jump=false;s.energy=undefined;s.question=0}
+ function updateRangeRegion(s,id){if(!s?.graph.byId.has(id))return false;if(s.pick==='own'){s.own=s.own.includes(id)?s.own.filter(x=>x!==id):[...s.own,id];s.ownComplete=false;resetRangeTargetFacts(s)}else if(s.target!==id){s.target=id;resetRangeTargetFacts(s);s.stage='target'}else return false;return true}
+ function rangeResultLabel(s,v){if(v.status==='allowed'&&v.energyCost===1)return '도약 · 에너지 1개';if(v.distance!==null)return '최단 '+v.distance+'칸';return s.ownComplete&&!s.own.length&&v.target?'첫 발사':'거리 미확인'}
+ function pickRangeRegion(id){if(updateRangeRegion(rangeSession,id))renderRangeGuide()}
  function refreshRangeMarks(){const s=rangeSession,host=$('range-marks');host.replaceChildren();if(!s||!ui)return;const g=s.graph,allowed=new Set(reachableRange(g,s.ship,s.own,s.ownComplete)),v=rangePreview(g,s);flowMark.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);$('flow-outline').setAttribute('d','');const project=p=>ui.screenPoint(p),add=(tag,attrs)=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,x] of Object.entries(attrs))el.setAttribute(k,String(x));host.append(el)};
   for(const row of g.rows){const own=s.own.includes(row.id),target=s.target===row.id,reach=allowed.has(row.id);if(!own&&!target&&!reach)continue;const p=row.point,points=[[-.5,-.25],[0,-.5],[.5,-.25],[.5,.25],[0,.5],[-.5,.25]].map(([x,y])=>project({x:p.x+x*regionWorldSize[0]*.92,y:p.y+y*regionWorldSize[1]*.92}));if(points.some(p=>!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)))continue;const color=target?(v.status==='allowed'?'#9dffd0':v.status==='blocked'?'#ff9c88':'#f3cc82'):own?'#b4b3ff':'#8be7d5';add('path',{d:'M '+points.map(p=>p.x+' '+p.y).join(' L ')+' Z',fill:color,'fill-opacity':target?.16:.055,stroke:color,'stroke-width':target?3:1.5,'stroke-dasharray':target?'0':'5 4'})}
   if(v.path.length>1){const ps=v.path.map(id=>project(g.byId.get(id).point));if(ps.every(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)))add('path',{d:'M '+ps.map(p=>p.x+' '+p.y).join(' L '),fill:'none',stroke:'#e3dbff','stroke-width':3,'stroke-linecap':'round','stroke-dasharray':'7 4'})}flowMark.removeAttribute('hidden');
@@ -1140,9 +1143,9 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   if(s.stage==='own'){
    add('strong','① 자기 함선 지역 · '+s.own.length+'곳');
    const inputs=add('div',undefined,'range-stage-inputs');
-   select('발사 함선',Object.entries(basicShips).map(([id,r])=>[id,r.name+' · 사거리 '+r.range]),s.ship,id=>{if(id!==s.ship){s.ship=id;s.jump=false;s.energy=undefined;s.basicOnly=undefined;s.inBay=undefined;s.question=0}renderRangeGuide()},inputs);
+   select('발사 함선',Object.entries(basicShips).map(([id,r])=>[id,r.name+' · 사거리 '+r.range]),s.ship,id=>{if(id!==s.ship){s.ship=id;resetRangeTargetFacts(s);s.basicOnly=undefined;s.inBay=undefined}renderRangeGuide()},inputs);
    regions(inputs);
-   add('small','게임판 클릭으로 선택·해제');
+   add('small','게임판 클릭으로 선택·해제 · 지도에 자기 함선이 없으면 0곳으로 확인');if(s.own.length){add('p',s.own.map(id=>g.byId.get(id)?.label+' · '+id.replace('region-','')).join(' / '))}
    nav('‹ 발사 사례',()=>{stopRangeGuide();renderFlow()},'전부 확인 →',()=>{s.ownComplete=true;go('target')});
   }else if(s.stage==='target'){
    add('strong','② 목표 지역 · '+(target?.label??'미선택'));
@@ -1154,12 +1157,12 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
    s.question=Math.max(0,Math.min(s.question??0,questions.length-1));const q=questions[s.question];
    add('strong','③ 조건 확인 '+(s.question+1)+' / '+questions.length);
    add('small',target.label+' · '+basicShips[s.ship].name);
-   select(q.label,q.options,q.value,x=>{q.apply(x);renderRangeGuide()});
+   select(q.label,q.options,q.value,x=>{if(rangeSession!==s)return;q.apply(x);renderRangeGuide()});
    nav('‹ 이전',()=>{if(s.question===0)go('target');else{s.question--;renderRangeGuide()}},s.question===questions.length-1?'결과 보기 →':'다음 →',()=>{if(s.question===questions.length-1)go('result');else{s.question++;renderRangeGuide()}});
   }else{
-   add('strong',(v.status==='allowed'?'가능':v.status==='blocked'?'불가':'확인 필요')+' · '+(v.distance===null?(s.ownComplete&&!s.own.length&&target?'첫 발사':'거리 미확인'):'최단 '+v.distance+'칸'),'range-result-'+v.status);
+   add('strong',(v.status==='allowed'?'가능':v.status==='blocked'?'불가':'확인 필요')+' · '+rangeResultLabel(s,v),'range-result-'+v.status);
    add('p',v.reason);
-   const detail=answerNode('details');detail.append(answerNode('summary','행동·규칙 근거'));if(v.target)detail.append(answerNode('p',baseActionGuide(v.target)));detail.append(answerNode('small','청록: 기본 사거리 후보 · 보라: 자기 함선. 빈 칸은 지역으로 계산하지 않으며 경로는 실제 경유 이동이 아닙니다. 점유·기지·세력 능력은 직접 확인. 기본판 p.8–10,15–17. 실제 배치는 변경하지 않습니다.'));host.append(detail);
+   const detail=answerNode('details');detail.append(answerNode('summary',v.status==='allowed'?'활성 지역 행동·규칙 근거':'조건 충족 후의 행동·규칙 근거'));if(v.target)detail.append(answerNode('p',(v.status==='allowed'?'':'발사 가능 여부 확정 전 참고: ')+baseActionGuide(v.target)));detail.append(answerNode('small','청록: 기본 사거리 후보 · 보라: 자기 함선. 빈 칸은 지역으로 계산하지 않으며 경로는 실제 경유 이동이 아닙니다. 점유·기지·세력 능력은 직접 확인. 기본판 p.8–10,15–17. 실제 배치는 변경하지 않습니다.'));host.append(detail);
    nav('‹ 조건 수정',()=>{s.question=0;go('check')},'다른 목표',()=>go('target'));
   }
   flowPanel.scrollTop=0;refreshRangeMarks();scheduleRelatedPanels();
