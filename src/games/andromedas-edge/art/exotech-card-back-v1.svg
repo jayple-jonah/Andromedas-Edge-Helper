@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="540" height="756" viewBox="0 0 180 252" role="img" aria-label="엑소테크 카드 뒷면">
+<defs>
+ <clipPath id="cut"><rect x="1" y="1" width="178" height="250" rx="8"/></clipPath>
+ <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef4"/><stop offset=".35" stop-color="#f1eddb"/><stop offset=".63" stop-color="#fffef7"/><stop offset="1" stop-color="#efe6cc"/></linearGradient>
+ <linearGradient id="nebula" x1=".1" y1="1" x2=".85" y2="0"><stop stop-color="#6d1c6f"/><stop offset=".25" stop-color="#b74798"/><stop offset=".49" stop-color="#813079"/><stop offset=".76" stop-color="#4e1b63"/><stop offset="1" stop-color="#3e174d"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cd77a7"/><stop offset=".48" stop-color="#68215f"/><stop offset="1" stop-color="#e196ba"/></linearGradient>
+ <radialGradient id="cloud"><stop stop-color="#f588ca" stop-opacity=".7"/><stop offset=".5" stop-color="#c44b9e" stop-opacity=".45"/><stop offset="1" stop-color="#9a3587" stop-opacity="0"/></radialGradient>
+ <radialGradient id="star"><stop stop-color="#fff9e7"/><stop offset=".23" stop-color="#ffe0f7" stop-opacity=".9"/><stop offset="1" stop-color="#f7b8ec" stop-opacity="0"/></radialGradient>
+ <path id="panel" d="M0 85 14 85 22 73 28 57 41 57 49 51 74 29 83 29 94 37 104 37 115 45 125 46 151 70 156 82 169 86 180 99V167H166L158 179 152 195 139 195 131 201 106 223 97 223 86 215 76 215 65 207 55 206 29 182 24 170 11 166 0 153Z"/>
+ <g id="circuit" fill="none" stroke-linejoin="round" stroke-linecap="square">
+  <path d="M0 55 27 33V46L35 40V29L60 8H70L77 0H101" stroke="#541a60" stroke-width="2.8"/>
+  <path d="M112 0 149 37V63L164 78H180M143 32V61L159 80 180 91" stroke="#632061" stroke-width="2.5"/>
+  <path d="M5 19 16 8H48M4 25 20 11H46M116 9 137 30V50M153 7 174 28V55M159 11 169 23V48M27 52 18 64V78M51 19 39 31V48" stroke="#d7c6a4" stroke-width=".8" opacity=".8"/>
+  <path d="M81 8H102L112 18M10 44 20 36M166 53V68L174 75" stroke="#d2a9a9" stroke-width=".9" opacity=".8"/>
+ </g>
+ <g id="spark"><circle r="3.5" fill="url(#star)"/><path d="M-3.4 0H3.4M0-3.4V3.4" stroke="#fff2f5" stroke-width=".45" opacity=".65"/><circle r=".65" fill="#fff4ec"/></g>
+</defs>
+<g clip-path="url(#cut)">
+ <rect width="180" height="252" fill="url(#ivory)"/>
+ <g data-trace="opposed-circuit-corners"><use xlink:href="#circuit"/><use xlink:href="#circuit" transform="rotate(180 90 126)"/></g>
+ <use xlink:href="#panel" fill="url(#nebula)" stroke="#652360" stroke-width="2.7" stroke-linejoin="round" data-trace="stepped-purple-field"/>
+ <use xlink:href="#panel" transform="translate(4 5.6) scale(.955 .955)" fill="none" stroke="url(#rim)" stroke-width="1.1" opacity=".9"/>
+ <ellipse cx="24" cy="101" rx="57" ry="49" fill="url(#cloud)"/><ellipse cx="133" cy="185" rx="58" ry="40" fill="url(#cloud)"/><ellipse cx="56" cy="175" rx="44" ry="40" fill="url(#cloud)" opacity=".72"/>
+ <g fill="#f9bee0" opacity=".52"><circle cx="19" cy="111" r=".65"/><circle cx="48" cy="62" r=".8"/><circle cx="74" cy="50" r=".5"/><circle cx="143" cy="85" r=".55"/><circle cx="159" cy="132" r=".8"/><circle cx="21" cy="146" r=".7"/><circle cx="40" cy="166" r=".5"/><circle cx="63" cy="189" r=".65"/><circle cx="83" cy="204" r=".55"/><circle cx="112" cy="194" r=".7"/><circle cx="139" cy="173" r=".5"/><circle cx="53" cy="83" r=".65"/><circle cx="128" cy="64" r=".55"/></g>
+ <g opacity=".8"><use xlink:href="#spark" x="48" y="166"/><use xlink:href="#spark" x="151" y="158"/><use xlink:href="#spark" x="69" y="72"/><use xlink:href="#spark" x="108" y="201"/></g>
+ <g data-trace="central-exotech-emblem" transform="translate(90 126)">
+  <path d="M-11-43H11L44-11V11L11 43H-11L-44 11V-11Z" fill="#63236e" stroke="#c46aaa" stroke-width="1.1"/>
+  <path d="M-9-37H9L37-9V9L9 37H-9L-37 9V-9Z" fill="#fffdf5"/>
+  <path d="M-3-33V-13M3-33V-13M-3 13V33M3 13V33" stroke="#75276f" stroke-width="4.6"/>
+  <path d="M-7-29-20-17Q-25-12-24-3L-15 3M7-29 20-17Q25-12 24-3L15 3M-7 29-20 17Q-25 12-24 3L-15-3M7 29 20 17Q25 12 24 3L15-3" fill="none" stroke="#75276f" stroke-width="5" stroke-linejoin="round"/>
+  <circle r="12.5" fill="#75276f"/><circle r="8" fill="#fffdf5"/>
+ </g>
+</g>
+<rect x="1" y="1" width="178" height="250" rx="8" fill="none" stroke="#70506e" stroke-width="1.2"/>
+</svg>
