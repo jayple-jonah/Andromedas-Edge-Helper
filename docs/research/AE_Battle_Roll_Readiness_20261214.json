@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-14",
+  "scope": "Live battle preparation and pending card result drafts",
+  "base": "b2e86ce9e3e721817e9767e894cc7f3c7f5575f8",
+  "implementation": "06f24bf02f1e5084808f83de83de02aaf60e6d76",
+  "test": "6d26ee8902f7e64e7a745b8a7e3892ea9e0e8ac0",
+  "releaseCommit": "715b7bafdbfc87c5580211062dba2ec31b2c1b4c",
+  "releaseBranch": "release/ae-battle-roll-readiness-20261214",
+  "tableBlob": "53c6cdb6dbb4907e430e08d3f7280c3882bc8ed4",
+  "workerBlob": "928b2cefca35f31ba382fb83e749edae79c69773",
+  "changes": [
+    "Validate preparation inputs live without replacing input fields; update side readiness, dice count, targeting and energy preview",
+    "Reconfirm ordinary individual battle on participant kind/add/remove changes; block multiple raider sides consistently with outcome reference",
+    "Accept only individual face values 1–6 with supported separators",
+    "Preserve unconfirmed additional card result drafts across participant switching; block final comparison until explicitly confirmed or restored",
+    "Preserve existing roll model, physical examples and concurrent Persistence of Memory candidate without unapproved runtime wiring"
+  ],
+  "verification": {
+    "method": "20 committed source-extracted test scripts with mocked DOM/canvas/projection and substitute file loaders including actual battle-roll reference model; table and worker syntax parsed; not live browser/device QA",
+    "scenarioGroupsPassed": 181,
+    "failed": 0,
+    "newGroups": 14
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "001466be-2fb9-4ee9-98a5-ab31cf3a6777",
+    "url": "https://001466be.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 49,
+    "missingAfterUpload": 0,
+    "manifestBase": "docs/research/AE_Shrine_Integration_20261214.json",
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Prior Cloudflare browser rendering HTTP 429; no live visual QA performed"
+  },
+  "next": "Inspect direct raid and remaining range guide rule-interaction defects; prioritize actual browser/device verification before production."
+}
