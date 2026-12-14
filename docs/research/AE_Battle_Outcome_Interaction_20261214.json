@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "scope": "Live battle outcome tactical confirmation and damage target verification",
+  "base": "86bd46e597069a4f73804007eecc6d1e5559a095",
+  "implementation": "727557a687ae2de8b772d4cb561a74b415d0b227",
+  "test": "f99cd01aeb8fafb9458c4dcbf77134aabb915ca2",
+  "releaseCommit": "96db4fd9d80bb0e7ecdc30ad65f04ca17c9d6180",
+  "releaseBranch": "release/ae-battle-outcome-interaction-20261214",
+  "tableBlob": "b0d1931084db59255dcade5d4d9c48bcf4f3f21c",
+  "workerBlob": "60906f6167459440a6f8d3f8f65f3238de8c3491",
+  "changes": [
+    "Invalidate tactical confirmation when changing choice, printed effect or future-repair condition; block unconfirmed or invalid record",
+    "Display live shield/scrap/raider-card/immune outcome for each losing-side target without rebuilding numeric fields",
+    "Disable final damage confirmation until every target is valid; distinguish player ship number and raider target",
+    "Preserve existing battle outcome model, physical example and concurrent Exotech candidate source; no unapproved runtime wiring"
+  ],
+  "verification": {
+    "method": "19 committed source-extracted test scripts with mocked DOM/canvas/projection and substitute file loaders, including actual compareBattleResults and createBattleOutcomeReference; table and worker syntax parsed; not live browser/device QA",
+    "scenarioGroupsPassed": 167,
+    "failed": 0,
+    "newGroups": 13
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "d6f08693-ff78-4436-9e24-0e4290ff018e",
+    "url": "https://d6f08693.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 49,
+    "missingAfterUpload": 0,
+    "manifestBase": "docs/research/AE_Shrine_Integration_20261214.json",
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Prior Cloudflare browser rendering HTTP 429; no new live visual QA performed"
+  },
+  "next": "Inspect battle roll preparation and reroll input validation for concrete defects; actual mobile visual QA before production."
+}
