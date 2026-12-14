@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-14",
+  "status": "production canonical success; actual mobile DOM and production canvas target click verified",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "216c5bc3-9751-4ffa-873d-c841cda74047",
+  "previousDeployment": "8e8652a3-81f4-4b6b-9569-540f13a20049",
+  "previewDeployment": "7110c080-b3d2-4629-9367-50063e4c8165",
+  "previewUrl": "https://7110c080.andromedas-edge-helper.pages.dev",
+  "mainSourceCommit": "5e55125154818f11ce9ac076bcee6dfb4c77803f",
+  "mainVerifiedBlob": "07d27a5c07401db9d9c60d95b5fbf60fd032a3ff",
+  "releaseCommit": "4ba7146261a91941d6225a36b3fb6931b48c34a3",
+  "releaseBranch": "release/ae-range-board-first-20261214",
+  "productionLocalAssets": {
+    "base": "docs/research/AE_Leader_Slot_Controls_Deployment_20261214.json",
+    "added": [
+      {
+        "path": "/games/andromedas-edge/table.html",
+        "blob": "075e7a5d4401a63379f3145e10a62a09fab63681",
+        "key": "075e7a5d4401a63379f3145e10a62a09f"
+      }
+    ],
+    "count": 9,
+    "missingHashes": 0
+  },
+  "physicalRelease": "https://0cf628fc.bgh-lab.pages.dev",
+  "worker": "4eb1afe703a59448bb96ef384b17d676b43078fc",
+  "changes": [
+    "board-first own-region selection, confirmation switches to target",
+    "separate basic performance and built ship confirmation",
+    "explicit selected state and count/target summary",
+    "same target preserves occupancy and activation; new target clears conditions",
+    "do not label first launch before target selected"
+  ],
+  "verification": {
+    "syntax": "module body parsed with import declarations removed and import.meta substituted for syntax only; worker parsed",
+    "mockChecks": {
+      "startsOwn": true,
+      "ownToggle": true,
+      "ownDeselect": true,
+      "independent": true,
+      "autoTarget": true,
+      "noPrematureFirst": true,
+      "sameTargetPreserved": true,
+      "newTargetReset": true
+    },
+    "preview": {
+      "viewport": "320x568",
+      "first": "① 자기 함선 지역",
+      "second": "② 목표 지역",
+      "independent": true,
+      "noPrematureFirst": true,
+      "preserved": "empty",
+      "errors": [],
+      "assets": "88/88; zero failed",
+      "contentWidth": 194,
+      "contentScrollWidth": 194
+    },
+    "production": {
+      "viewport": "390x844",
+      "release": "20261214-range-board-first",
+      "first": "① 자기 함선 지역",
+      "second": "② 목표 지역",
+      "directCanvasTargetClick": true,
+      "point": {
+        "x": 70.58416175842285,
+        "y": 454.3330993652344
+      },
+      "panel": {
+        "height": 178,
+        "scrollHeight": 965,
+        "width": 208,
+        "scrollWidth": 208
+      },
+      "assets": "88/88; zero failed",
+      "closed": true,
+      "errors": []
+    }
+  },
+  "limitations": "Scripted browser interactions, not physical device or screenshot visual acceptance. Direct target click checked; own-region actual canvas taps, leader marker and physical moon replay still pending. Range panel remains vertically scrollable (965 content / 178 viewport on production); next improve progressive condition disclosure and result visibility. Concurrent moon supply tray source retained on main but excluded from isolated release because its preview verification was pending. On next production integration, preserve main range changes and all verified production overlays; do not redeploy earlier moon-tray preview table without the range block.",
+  "next": "Compact board-first range panel by stage, verify actual own and target taps plus leader and moon replay; then progress/event track."
+}
