@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-14",
+  "scope": "Free-action outcome cues and concurrent Nethervoid integration",
+  "base": "e289ea334228e9c8fa762164d097c9ab9fd0ed6e",
+  "implementation": "68bacc8cfdde172d5a931d15556a8cb975ca1e94",
+  "test": "93483f9f6d4f7017ff82ff46087667f8bac5ced9",
+  "releaseCommit": "55ba4ebe27b825d1e9fd61683e260fd17060c6de",
+  "releaseBranch": "release/ae-free-action-cues-20261214",
+  "changes": [
+    "Distinguish completed payments, upcoming gains, completed rewards and card usage at actual receipt boundaries",
+    "Report selected and retained bonus counts and unchanged ships; token discard reward uses reference-only summary, excess discard has no fabricated reward",
+    "Neutral compact labels do not imply physical card or token placement; preserve launch and recall priority",
+    "Integrate concurrent Nethervoid table, layout, checkpoint, SVG and worker routing"
+  ],
+  "verification": {
+    "method": "12 committed source-extracted scripts executed with mocked DOM/canvas and substitute file loaders; table, renderer and worker syntax parsed; not live browser/device validation",
+    "scenarioGroupsPassed": 90,
+    "failed": 0,
+    "newGroups": 12
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "a9a8cf67-c94a-4dfa-802f-ac547a8ec2cc",
+    "url": "https://a9a8cf67.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 42,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Prior Cloudflare browser rendering HTTP 429 restriction; no live visual/interaction gate in this turn. No production promotion."
+  },
+  "next": "Inspect direct selection accessibility and receipt information fallback, then live visual QA when available."
+}
