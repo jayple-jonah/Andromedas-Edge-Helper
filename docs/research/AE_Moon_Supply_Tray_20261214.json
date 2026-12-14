@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "status": "implementation candidate; deployment and browser checks pending",
+  "status": "Production deployed, actual compact board and supply interactions verified; unverified front/reward and actual rules-driven population pending",
   "baseline": "8f7354721e2a374e7164d0f99deaecd3c6a2ceba",
   "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
   "profiles": [
@@ -20,7 +20,56 @@
   "scope": "real compact world stack IDs preserved, 51 base plus 6 ancient, no invented front/reward; ancient stack moved from expansion rack, matching old saved container coordinates migrated; 3 staging spots per color, draw one/return/shuffle via common world, undo existing",
   "checks": {
     "centralCLI": "not run in connector environment",
-    "browser": "pending",
-    "visual": "pending"
+    "assetLoading": {
+      "ready": 177,
+      "total": 177,
+      "failed": 0
+    },
+    "model": {
+      "allSevenDraw": true,
+      "total57Preserved": true,
+      "drawTop": true,
+      "wrongColorRejected": true,
+      "return": true,
+      "shuffle": true,
+      "undo": true,
+      "redo": true,
+      "fullStagingRejected": true,
+      "emptyStackBlocked": true,
+      "emptyPadSelectable": true,
+      "checkpointValid": true,
+      "oldAncientStackRestore": true
+    },
+    "browser": {
+      "viewport": [
+        390,
+        844
+      ],
+      "blueDraw": "9 to 8; drawn token in staging bay",
+      "return": "success",
+      "canonicalScreenshot": "production actual tray and drawn blue token visible; no asset error warning",
+      "pointer": "synthetic pointer input in Chromium, not physical-device input"
+    },
+    "fixes": [
+      "13 existing compact storage artwork paths restored from exact repository blobs",
+      "old energy tray coordinate collision bypassed for moon staging only",
+      "ancient stack ID/count preserved and checkpoint coordinate migrated"
+    ],
+    "limits": [
+      "Front/reward identities not confirmed; no automatic reward or rules-driven initial setup/claim state is connected",
+      "No physical device or full unrelated feature regression performed",
+      "Custom helper tray, not official game component"
+    ]
+  },
+  "deployment": {
+    "preview": "8f4936db-94a2-49fe-ad18-5b14cf5ecef7",
+    "production": "38ce87f3-6100-44f4-9282-c6a1201ba6f6",
+    "commit": "99229c6549cd3947ab0c8c1292b3f126ecc27432",
+    "previous": "216c5bc3-9751-4ffa-873d-c841cda74047",
+    "stage": "success",
+    "assets": 26,
+    "canonical": "https://andromedas-edge-helper.pages.dev/games/andromedas-edge/table.html",
+    "previousRangeWorkPreserved": true,
+    "physicalOrigin": "https://0cf628fc.bgh-lab.pages.dev"
   }
 }
