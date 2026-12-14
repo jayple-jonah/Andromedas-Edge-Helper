@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-14",
+  "scope": "Construction and battle outcome label priority, compact variants and target highlighting",
+  "base": "c3a0e46098f27dc74107a13f411e77dec68f28f4",
+  "implementation": [
+    "7a4e058259936e0620045ef3bf362d719af39e7e",
+    "e3f81951a84817c03813c08859dbe2f206100b88"
+  ],
+  "test": "ba7aed65200cfcd1ae72fcfb17c869daa43c7f6a",
+  "releaseCommit": "a367f88c9f659350f6222512f5f686b247d6a86f",
+  "releaseBranch": "release/ae-outcome-cues-20261214",
+  "rendererBlob": "e95496fc431f87ba082fff9a8cc0857e60d20553",
+  "workerBlob": "7245a48f65bdba2b5b3a7c052f15450ccbeb889f",
+  "changes": [
+    "Prioritize reference-only leader assignment, permanent ship assignment and reference rewards over previous arrival labels during construction",
+    "Replace unreadable 100ms shield cue with shield survival statement in existing final battle result period; keep existing movement and rule timing",
+    "Compact reference label variants preserve full text; reference ring anchors to real surviving cruiser or relevant construction piece on cached frames; no duplicate arrival ring",
+    "Recall and other receipt reference priority unchanged"
+  ],
+  "verification": {
+    "method": "11 committed source-extracted scripts executed with mocked DOM, canvas and substitute file loaders; renderer and worker syntax parsed; not live browser validation",
+    "scenarioGroupsPassed": 78,
+    "failed": 0,
+    "newGroups": 8
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "6e7403cc-a47e-4d92-95d4-aac0c6d844a9",
+    "url": "https://6e7403cc.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 41,
+    "missingAfterUpload": 0,
+    "productionHold": "Prior Cloudflare browser rendering HTTP 429 restriction; live visual/interaction gate not verified. No production promotion."
+  },
+  "next": "Review remaining free-action demonstrations and actual mobile result label placement when live browser available."
+}
