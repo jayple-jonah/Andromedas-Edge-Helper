@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-14",
+  "baseline": "b2e86ce9e3e721817e9767e894cc7f3c7f5575f8",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "scope": "Cosmic Swamp targeted SVG alignment correction",
+  "status": "v2 candidate registered; full tile and board review pending",
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "page": 12,
+    "observed": "Original tile title centered horizontally; six dice-reward groups preserved. Original page viewed directly.",
+    "other": "Escalation official PDF located but screenshot and download failed; unverified card-back production deferred."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/cosmic-swamp-v2.svg",
+    "blob": "a82746daa32a319ef53d33d8377b1b790aa00f4a",
+    "commit": "626ea3e26986b594376781d33778f411b5c8b5dc",
+    "priorBlob": "301d0268242698cbce1ed8ea82ff7c2f5e88b6cb"
+  },
+  "changes": {
+    "oldTransform": "translate(175.8 83) scale(.026 -.026)",
+    "newTransform": "translate(139.739 83) scale(.026 -.026)",
+    "titleCenterBefore": 216,
+    "titleCenterAfter": 180,
+    "viewBoxWidth": 360,
+    "protected": "All other SVG source bytes identical after reversing the single transform substitution; v1 retained; six rewards unchanged."
+  },
+  "checks": {
+    "remoteReadbackExact": true,
+    "singleChangeVerified": true,
+    "rewardGroups": 6,
+    "isolatedTitleRender": "CairoSVG alpha-bound center x216 to x180, comparison inspected. Local reconstructed title fragment only, not full registered asset render.",
+    "wholeTileRender": "not run",
+    "boardRender": "not run",
+    "centralCLI": "not run",
+    "regression": "not run",
+    "deviceReview": "pending"
+  },
+  "inventory": {
+    "svgFilesBefore": 161,
+    "svgFilesAfterThisAddition": 162,
+    "note": "Includes variants and historical masters, not count of completed unique components.",
+    "remaining": [
+      "Source-backed card backs (Escalation visual source needed)",
+      "Star and Innovation Hub placement, shared Cosmic Swamp/Nethervoid identity",
+      "Five shrine reverses; clear source and scores required",
+      "Genesis miniatures/control-lock/Hab candidates and live visual validation",
+      "Remaining ship/station variants, moon reward faces"
+    ]
+  },
+  "deployment": "No runtime modification or deployment; existing approved assets preserved.",
+  "policy": "SVG only; no image generation. Local raster output is verification of isolated title fragment."
+}
