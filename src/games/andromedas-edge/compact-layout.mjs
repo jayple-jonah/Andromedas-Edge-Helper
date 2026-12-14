@@ -115,6 +115,14 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
    addStack({id:a+'-stack',asset:a,label,count,x,y,w:52,h:57.2,projection:'sprite',geometry:{contactFootprint:[.34,.25]}});
    return;
   }
+  if(id==='e-upgrades'){
+   // Five physical tokens; the common back and full front distribution are not verified.
+   // Neutral helper marker is explicitly not official back artwork or a revealed effect.
+   newArt(a,'unity-upgrade-unknown-v1.svg',null,128,134,'유니티 업그레이드 · 앞면 미확인');
+   Object.assign(assets[a],{master:'unity-upgrade-unknown-v1',detailSprite:true,detailFast:true,detailMax:512});
+   addStack({id:a+'-stack',asset:a,label,count,x,y,w:49,h:51.45,projection:'sprite',discStack:true,geometry:{physicalWidth:45.08,physicalDepth:45.08,physicalHeight:4,groundContactY:.018,contactFootprint:[.4,.32]}});
+   return;
+  }
   newArt(a,'batch-first-pass.svg',symbol,96,86,label+' · 임시');addStack({id:a+'-stack',asset:a,label,count,x,y,w:83,h:74,edgeShape:'rect'});
  });
  const expansionLabels=labels.splice(start);rack('compact-escalation-pieces',{...expand,w:558},'에스컬레이션 전용 기물',expansionLabels.filter(l=>l.x<expand.x+558),'#5779a4');rack('compact-genesis-pieces',{...expand,x:expand.x+558,w:558},'제네시스 전용 기물',expansionLabels.filter(l=>l.x>=expand.x+558),'#a68b69');
