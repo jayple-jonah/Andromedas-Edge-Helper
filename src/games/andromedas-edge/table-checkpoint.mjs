@@ -35,7 +35,7 @@ export function createTableCheckpoint({world,getStorage,now=()=>new Date(),compa
    if(data?.schemaVersion!==(legacy?1:schemaVersion)||data.game!==game||data.scope!==scope||
       typeof data.savedAt!=='string'||!Number.isFinite(Date.parse(data.savedAt))||!data.board)
     return {ok:false,reason:labels.corrupt};
-   if(compact){const check=world.restoreSnapshot(data.board,{validateOnly:true});return check.ok?{ok:true,data}:check;}
+   if(compact){for(const [id,a] of Object.entries(data.board)){const b=baseline[id];if(id.startsWith('compact-e-moon-stack-piece-')&&a?.asset==='compact-e-moon'&&a.containerId==='compact-e-moon-stack'&&a.anchor===b?.anchor&&a.x===1947&&a.y===2085){a.x=b.x;a.y=b.y;}}const check=world.restoreSnapshot(data.board,{validateOnly:true});return check.ok?{ok:true,data}:check;}
    if(legacy)data.board=migrate(data.board);
    // Only untouched old reserve home coordinates are relocated; user moves remain intact.
    const formerRows={factory:1100,spaceport:1190,city:1300,obelisk:1430};

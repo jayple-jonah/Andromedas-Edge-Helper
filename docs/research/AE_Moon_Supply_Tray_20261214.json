@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-14",
+  "status": "implementation candidate; deployment and browser checks pending",
+  "baseline": "8f7354721e2a374e7164d0f99deaecd3c6a2ceba",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "profiles": [
+    "tray",
+    "token"
+  ],
+  "counts": {
+    "blue": 9,
+    "brown": 9,
+    "green": 9,
+    "red": 9,
+    "yellow": 9,
+    "nebula": 6,
+    "ancient": 6
+  },
+  "total": 57,
+  "scope": "real compact world stack IDs preserved, 51 base plus 6 ancient, no invented front/reward; ancient stack moved from expansion rack, matching old saved container coordinates migrated; 3 staging spots per color, draw one/return/shuffle via common world, undo existing",
+  "checks": {
+    "centralCLI": "not run in connector environment",
+    "browser": "pending",
+    "visual": "pending"
+  }
+}

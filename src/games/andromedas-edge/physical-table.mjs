@@ -166,7 +166,7 @@ export function makePhysicalTable({lesson=false,moonPreview=false,moonFace=38,mo
    r.x=host.x;r.y=host.y;r.lift=host.lift||0;r.angle=host.angle||0;
    r.supportHeight=mmToWorld(8.7);r.supportOffsetY=-mmToWorld(31.5*.15);
    r.groundContactY=developmentMountAtlas.frames[r.asset.slice(12)].mountContactY;r.mountedOn=host.id;
-  }return compactLayout?list.filter(r=>!compactLayout.byId.has(r.containerId)||r.pickVisibility!=='hidden').map(r=>{const d=compactLayout.byId.get(r.containerId);return d&&preview?.id!==r.id?{...r,x:d.x,y:d.y}:r}):list;
+  }return compactLayout?list.filter(r=>!compactLayout.byId.has(r.containerId)||compactLayout.byId.get(r.containerId)?.moonTray||r.pickVisibility!=='hidden').map(r=>{const d=compactLayout.byId.get(r.containerId);return d&&preview?.id!==r.id?{...r,x:d.x,y:d.y-(d.moonTray?Math.min(r.stackOrder??0,8)*1.45:0)}:r}):list;
  };
  world.move=(id,dest)=>{
   const state=world.snapshot(),mounted=Object.values(state).filter(a=>a.anchor===mountPrefix+id);

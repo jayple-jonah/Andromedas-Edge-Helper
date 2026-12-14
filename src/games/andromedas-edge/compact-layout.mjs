@@ -15,7 +15,7 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  const addStack=(d,{existing=[],back=false}={})=>{
   stacks.push(d);byId.set(d.id,d);anchors[d.id]={x:d.x,y:d.y};
   if(d.label)labels.push({x:d.x,y:d.y-d.h/2-7,text:d.label});
-  if(!d.noPad)surfaces.push({id:d.id,asset:'stack-pad',anchor:d.id,w:d.w+5,h:d.h+5,z:1,selectable:true});
+  if(!d.noPad)surfaces.push({id:d.id,asset:d.padAsset||'stack-pad',anchor:d.id,w:d.w+5,h:d.h+5,z:1,selectable:true});
   if(d.discard)return;
   const rows=existing.length?existing:Array.from({length:d.count},(_,i)=>({id:d.id+'-piece-'+(i+1),asset:d.asset,w:d.w,h:d.h,z:10,projection:d.projection||'plane',...(back?{referenceReveal:true,edgeShape:'rect',thickness:1.5}:{}),...(d.edgeShape?{edgeShape:d.edgeShape,thickness:2}:{}),...(d.geometry||{})}));
   rows.forEach((p,i)=>{Object.assign(p,{anchor:d.id,angle:0,containerId:d.id,stackOrder:rows.length-1-i});if(!existing.length)pieces.push(p)});
@@ -56,12 +56,23 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  addStack({id:'compact-special-stack',asset:special,label:'특수 지역 예비',count:1,x:1247,y:1094,w:tw*.80,h:th*.80,edgeShape:'hex'});
  rack('compact-tile-rack',{x:980,y:975,w:350,h:220},'지역 타일 예비 공급',labels.splice(0),'#7192b3');
  areas['tile-reserve']={x:980,y:975,w:350,h:220};
+ // Existing 51 base moons + 6 Escalation ancient moons: preserve all piece and stack IDs.
+ // Back artwork only. No unverified face/reward or gameplay distribution is fabricated.
  const moonStart=labels.length;
- for(const [i,c] of ['blue','brown','green','red','yellow','nebula'].entries()){
-  const asset='compact-moon-'+c;newArt(asset,'moon-masters-candidate.svg','moon-'+c+'-back',48,47,['파랑','갈색','초록','빨강','노랑','성운'][i]+' 위성');
-  addStack({id:asset+'-stack',asset,label:assets[asset].label,x:1423+(i%3)*125,y:1610+Math.floor(i/3)*104,w:29,h:29,count:c==='nebula'?6:9,edgeShape:'octagon'});
+ const moonColors=[["blue","파랑","#398bcd",9],["brown","갈색","#b78a52",9],["green","초록","#4ca979",9],["red","빨강","#db5b46",9],["yellow","노랑","#d6b837",9],["nebula","고아 성운","#8aaeb7",6],["ancient","고대 성운","#c264b3",6]];
+ const moonPad='moon-tray-well';register(moonPad,{url:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#0b151e" stroke="#607b89" stroke-width="1.2"/><circle cx="20" cy="20" r="16.4" fill="#172630" stroke="#344b56"/></svg>'),width:48,height:48,master:moonPad,label:'빈 위성 더미'});
+ for(const [i,[c,label,accent,count]] of moonColors.entries()){
+  const asset=c==='ancient'?'compact-e-moon':'compact-moon-'+c;
+  const file=c==='ancient'?'ancient-moon-back-v4.svg':'moon-back-v4-'+c+'.svg';
+  newArt(asset,file,null,96,96,label+' 위성');
+  Object.assign(assets[asset],{detailPlane:true,detailMax:384,master:'moon-v4-'+c});
+  addStack({id:asset+'-stack',asset,label:assets[asset].label,x:1423+(i%3)*125,y:1610+Math.floor(i/3)*104,w:29,h:29,count,edgeShape:'octagon',moonTray:true,padAsset:moonPad});
  }
- rack('compact-moon-rack',compactAreas['moon-supply'],'위성 공급 · 앞면 미확인',labels.splice(moonStart),'#7192b3');
+ labels.splice(moonStart);
+ const moonRack='compact-moon-rack',moonArea=compactAreas['moon-supply'];
+ newArt(moonRack,'moon-supply-tray-v1.svg',null,380,362,'색상별 위성 공급 트레이');
+ anchors[moonRack]={x:moonArea.x+moonArea.w/2,y:moonArea.y+moonArea.h/2};
+ surfaces.push({id:moonRack,asset:moonRack,anchor:moonRack,w:moonArea.w,h:moonArea.h,z:0,selectable:false,edgeShape:'rect',thickness:4});
  // A deck is an inventory of independent back-only pieces. No unknown face or effect is assigned.
  const cardW=mmToWorld(63),cardH=mmToWorld(88);
  const base=[['tactics','전술',80],['tactics-discard','전술 버림',0,'tactics'],['module','모듈 미분류',108],['module-discard','모듈 버림',0,'module'],['event-twilight','우주의 황혼',10],['event-twilight-discard','황혼 버림',0,'event-twilight'],['destiny','운명',20],['destiny-discard','운명 버림',0,'destiny'],['faction','기본 세력',12],['raider-card','약탈자 카드',10],['upgrade-neutral','중립 업그레이드',16],['upgrade-faction','세력 업그레이드',12],...['관측소','공장','우주항','도시','오벨리스크'].map((n,i)=>['development-'+i,n+' 카드',3])];
@@ -83,7 +94,7 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  // shapes and quantities from the existing inventory, not verified production faces.
  const extra=[['e-nethervoid','네더보이드',1,'e-nethervoid'],['e-moon','고대 성운 위성',6,'e-moon'],['e-unity-conn','지휘권',1,'e-unity-conn'],['e-probe','탐사선',1,'e-probe'],['e-upgrades','유니티 업그레이드',5,'e-upgrades'],['g-star','오염된 별',2,'g-star'],['g-shrine','신전',6,'g-shrine'],['g-swamp','우주 늪',1,'g-swamp'],['g-lock','지배 잠금',5,'g-lock'],['g-raider','신규 약탈자',2,'g-raider']];
  const expand={x:1780,y:1985,w:1116,h:170};const start=labels.length;
- extra.forEach(([id,label,count,symbol],i)=>{const a='compact-'+id;newArt(a,'batch-first-pass.svg',symbol,96,86,label+' · 임시');addStack({id:a+'-stack',asset:a,label,count,x:expand.x+56+i*111,y:expand.y+100,w:83,h:74,edgeShape:'rect'})});
+ extra.forEach(([id,label,count,symbol],i)=>{if(id==='e-moon')return;const a='compact-'+id;newArt(a,'batch-first-pass.svg',symbol,96,86,label+' · 임시');addStack({id:a+'-stack',asset:a,label,count,x:expand.x+56+i*111,y:expand.y+100,w:83,h:74,edgeShape:'rect'})});
  const expansionLabels=labels.splice(start);rack('compact-escalation-pieces',{...expand,w:558},'에스컬레이션 전용 기물',expansionLabels.filter(l=>l.x<expand.x+558),'#5779a4');rack('compact-genesis-pieces',{...expand,x:expand.x+558,w:558},'제네시스 전용 기물',expansionLabels.filter(l=>l.x>=expand.x+558),'#a68b69');
  areas['expansion-pieces']=expand;
  // Store extra player boards as scaled reference surfaces, with real individual ships
@@ -117,4 +128,19 @@ export function compactStackInfo(world,id){
  const rows=Object.values(world.snapshot()).filter(p=>p.containerId===id).sort((a,b)=>a.stackOrder-b.stackOrder);
  return {d,rows,top:rows.at(-1),remaining:rows.length};
 }
-export function compactDraw(world,id){const a=compactStackInfo(world,id);if(!a?.top||a.d.discard)return {ok:false,reason:'더미가 비었습니다.'};const d=a.d,p={x:d.x,y:d.y+d.h/2+22};return world.move(a.top.id,p)}
+export function compactDraw(world,id){
+ const a=compactStackInfo(world,id);if(!a?.top||a.d.discard)return {ok:false,reason:'더미가 비었습니다.'};
+ const d=a.d;let p={x:d.x,y:d.y+d.h/2+22};
+ if(d.moonTray){
+  const state=Object.values(world.snapshot());
+  p=[0,-38,38].map(dx=>({x:d.x+dx,y:d.y+35})).find(q=>!state.some(v=>v.visible&&v.containerId===null&&Math.hypot(v.x-q.x,v.y-q.y)<30));
+  if(!p)return {ok:false,reason:'꺼낸 위성을 게임판으로 옮긴 뒤 다시 뽑으세요.'};
+ }
+ const result=world.move(a.top.id,p);return result.ok?{...result,drawnId:a.top.id}:result;
+}
+export function compactShuffleMoon(world,id,rng=Math.random){
+ const a=compactStackInfo(world,id);if(!a?.d.moonTray||a.remaining<2)return {ok:false,reason:'섞을 위성이 부족합니다.'};
+ const ids=a.rows.map(v=>v.id);
+ for(let i=ids.length-1;i>0;i--){const n=rng();if(!Number.isFinite(n)||n<0||n>=1)return {ok:false,reason:'섞기 오류'};const j=Math.floor(n*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
+ return world.reorderStack(id,ids);
+}
