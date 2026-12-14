@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "scope": "Stable moon slot condition fields and leader recruitment readiness",
+  "base": "55f9372e3dfe5a5657ffdb87c9a3af583275a985",
+  "implementation": "8853be09e47331b292127cc52b947e22da5789c7",
+  "test": "8e162373ab20720f168887351f3f6ad7593c51ce",
+  "releaseCommit": "544d33d0a5a0cfcdf6540ad3399168bd048a66e0",
+  "releaseBranch": "release/ae-slot-leader-readiness-20261214",
+  "tableBlob": "7b8df682e1774f23392b2a7de6cb448140ea54cb",
+  "workerBlob": "5d097f005b3a4e2991421b45ea610d42c69b8984",
+  "changes": [
+    "Update slot condition verdict, effect and action in place; rerender only on slot-kind change, retaining focus and scroll",
+    "Read current state at activation and guard stale/completed handlers",
+    "Leader recruitment updates existing controls and keeps camera in region while other eligible leaders remain; focus station once all eligible leaders recruited",
+    "Preserve concurrent Cosmic Frog and Cube candidate source; no unapproved runtime wiring"
+  ],
+  "verification": {
+    "method": "16 committed source-extracted test scripts executed with mocked DOM/canvas/projection and substitute file loaders; table and worker syntax parsed; not live browser/device QA",
+    "scenarioGroupsPassed": 133,
+    "failed": 0,
+    "newGroups": 9
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "832c6b48-3b6e-4e82-8a77-89cf73257606",
+    "url": "https://832c6b48.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 49,
+    "missingAfterUpload": 0,
+    "manifestBase": "docs/research/AE_Shrine_Integration_20261214.json",
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Prior Cloudflare browser rendering HTTP 429; no new live visual QA performed"
+  },
+  "next": "Inspect remaining reference-only interaction and actual mobile visual/interaction QA before production; prioritize concrete defects."
+}
