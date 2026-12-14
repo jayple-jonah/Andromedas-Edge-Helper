@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "status": "round-cylinder implementation candidate; actual board visual acceptance pending",
+  "status": "Round cylindrical assets and actual stack elevation implemented; isolated model tests passed; preview deployed, live visual acceptance and production promotion pending.",
   "baseline": "692178513aee2089e5014bd717172ebe6afd682e",
   "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
   "reference": {
@@ -54,8 +54,38 @@
     "roundSideNoPolygon": true,
     "unchangedGameState": true,
     "centralCLI": "not executed",
-    "browser": "pending, Cloudflare browser quota blocked last turn",
-    "localReferenceRender": "pending"
+    "browser": "Blocked: Cloudflare 429 daily limit from previous turn, alternative browser unavailable; local direct network DNS failed.",
+    "localReferenceRender": "not run",
+    "model": {
+      "scope": "Actual compact-layout moon block/addStack/draw/shuffle, pinned central createBoardWorld/stackPolicy, exact physical-table display expression; isolated moon world",
+      "counts": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        6,
+        6
+      ],
+      "roundSprites": 57,
+      "allLayers": 57,
+      "allSevenDrawReturnShuffleUndoRedo": true,
+      "wrongColorReject": true,
+      "drawnSpriteSupportZero": true,
+      "stackHeightDropsOnePhysicalHeight": true,
+      "checkpoint": true
+    }
   },
-  "scope": "seven round cylindrical sprite assets, actual height-dependent stack projection and labels moved left to avoid overlap. No front/reward, inventory, placement anchor or gameplay change."
+  "scope": "seven round cylindrical sprite assets, actual height-dependent stack projection and labels moved left to avoid overlap. No front/reward, inventory, placement anchor or gameplay change.",
+  "deployment": {
+    "id": "8e196886-8ab0-4f57-a33c-b19686ce9171",
+    "environment": "preview",
+    "assetCount": 34,
+    "missingHashes": 0,
+    "sourceCommit": "5878a34b943e04e7b5e6f24f18332fc6c857d6f4",
+    "stableTableBlob": "2c6712ac3fe1a1fb95bd4681a759e76b5eafcebe",
+    "canonicalPreserved": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "url": "https://8e196886.andromedas-edge-helper.pages.dev/games/andromedas-edge/table.html",
+    "production": "not promoted"
+  }
 }
