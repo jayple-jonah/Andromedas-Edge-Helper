@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "scope": "Direct practice target selection using projected CSS-pixel bounds",
+  "base": "67363369d831fcc976ff820b42de90a8576b4172",
+  "implementation": "17fe3cb0c317e2a6f3e7c0d9f2e5a0133349f07f",
+  "test": "da8adc116902796341191d77386f27ab1a917b96",
+  "releaseCommit": "c7a628d49d0ad1ada94f1c720c66dc8e951fba52",
+  "releaseBranch": "release/ae-practice-tap-20261214",
+  "tableBlob": "845d7f41ab1abc6ad1b9a4db1c1edf8e4446f2bb",
+  "workerBlob": "3fbc3746f3843d017bc05864a1f5ca4fde97ae59",
+  "changes": [
+    "Resolve bonus, development cost and construction location taps against practice-only candidates and projected actual bounds",
+    "Use nearest center when unambiguous, limited marker tolerance on empty hit, do not select behind unrelated objects without matching candidate",
+    "Retain blocked bonus resource verdict; on ambiguous hits use existing list or location buttons rather than mutate selection",
+    "Preserve prior shrine integration and detail playback"
+  ],
+  "verification": {
+    "method": "13 committed source-extracted scripts with mocked DOM/canvas/projection and substitute file loaders; table and worker syntax parsed; not live browser/device QA",
+    "scenarioGroupsPassed": 106,
+    "failed": 0,
+    "newGroups": 10
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "817c4039-cc36-4c10-b46a-5d69766d4fb7",
+    "url": "https://817c4039.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 49,
+    "missingAfterUpload": 0,
+    "manifestBase": "docs/research/AE_Shrine_Integration_20261214.json",
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Prior Cloudflare browser rendering HTTP 429, no new live visual QA performed"
+  },
+  "next": "Check ready-state mark visibility and accessible candidate list navigation; live visual validation before production."
+}
