@@ -15,6 +15,20 @@ export function createSetupProgress({getStorage=()=>localStorage}={}){
   select,
   check(id,value){if(!ids.includes(id)||typeof value!=='boolean')return false;const set=new Set(s.checked);if(value)set.add(id);else set.delete(id);s.checked=ids.filter(i=>set.has(i));save();return true},
   advance(direction=1){return select(ids[Math.max(0,Math.min(ids.length-1,ids.indexOf(s.current)+(direction<0?-1:1)))])},
+  // Confirm exactly the currently displayed step. On the last step, resume
+  // any unchecked earlier step rather than implying that setup is complete.
+  confirmAndAdvance(id){
+   if(id!==s.current||!ids.includes(id))return {ok:false,complete:false};
+   const set=new Set([...s.checked,id]),checked=ids.filter(i=>set.has(i)),index=ids.indexOf(id);
+   const next=ids.slice(index+1).find(i=>!set.has(i))??ids.find(i=>!set.has(i))??null;
+   s={...s,checked,current:next??id};const saved=save();
+   return {ok:true,complete:next===null,next,saved,remaining:ids.length-checked.length};
+  },
+  invalidateRegionLayout(){
+   const affected=new Set(['regions','moons','leaders']),removed=s.checked.filter(i=>affected.has(i));
+   s={...s,checked:s.checked.filter(i=>!affected.has(i))};const saved=save();
+   return {removed,saved};
+  },
   configure(players,length){if(!baseSetupReference(players,length))return {ok:false,removed:[]};const changedPlayers=players!==s.players,changedLength=length!==s.length;const removed=s.checked.filter(i=>changedPlayers&&byPlayers.has(i)||changedLength&&i==='terminus');s={...s,players,length,checked:s.checked.filter(i=>!removed.includes(i))};if(removed.length)s.current=removed[0];save();return {ok:true,removed,changedPlayers,changedLength}},
   reset(){s={...fresh(),players:s.players,length:s.length};save()}
  };
