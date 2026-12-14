@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "status": "source committed and isolated preview deployed; production promotion blocked by existing browser quota",
+  "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+  "previewDeployment": "2a85739a-36d1-4d19-8557-8a1101be9021",
+  "previewUrl": "https://2a85739a.andromedas-edge-helper.pages.dev",
+  "mainSourceCommit": "692178513aee2089e5014bd717172ebe6afd682e",
+  "mainVerifiedBlob": "2522e05c8a37e468539a196f71a26d9a6c4ac66a",
+  "releaseCommit": "0412d6cea7aa4bec6c370db4fa47c63126d68011",
+  "releaseBranch": "release/ae-track-event-compact-20261214",
+  "baseProduction": "docs/research/AE_Range_Compact_Deployment_20261214.json",
+  "assetCandidate": {
+    "count": 26,
+    "missingHashes": 0,
+    "tableBlob": "4daeddd71ceee8b39e4bfd86ff443375dd764bca",
+    "worker": "efd124368d6de45c8c15f056ef71f6146bf0772b"
+  },
+  "changes": [
+    "separate progress and event controls; lock UI to mandatory pending reward or resolution stage",
+    "board tap selects progress track without changing its step; event marker selects event view; busy playback click remains pause/resume",
+    "single-player score inputs with retained drafts, previous/next navigation and final explicit confirmation",
+    "focus related panel on current event marker or selected/pending progress cell",
+    "collapse history, rule limitations and reset/end record controls"
+  ],
+  "verification": {
+    "syntax": "module body parsed with imports removed and import.meta substituted for syntax only; worker parsed",
+    "mock": "Actual renderTrackEvent function and existing track-event-practice reference model plus actual board/scale data, mock DOM and model-to-view adapter. 2, 3, 4 player complete event flows passed: tab separation, mandatory reveal, scheduled progress, score draft retention, calculated scores, spawn/special/reset order, player-count start cell. Pending progress reward gating passed.",
+    "previewStage": "success",
+    "liveBrowser": "not performed; previously reported Cloudflare HTTP 429 retry-after 85005 seconds remains active; no retry",
+    "localNetwork": "DNS resolution failed in container; chromium available but cannot load actual app"
+  },
+  "limitations": "No real browser/physical device, actual pointer or event marker movement verification, mobile panel dimensions or all reward variants verified. Existing artwork and rule model unchanged. Preview isolated from last verified production so prior unverified leader/moon recovery and concurrent round moon source are preserved in main but not included in this preview. Production remains previous verified version.",
+  "next": "Browser-test compact event and progress views at 320/390, actual marker movement and pointer, score validation and all reward variants, leader/moon recovery and concurrent round geometry; merge only verified changes before production."
+}
