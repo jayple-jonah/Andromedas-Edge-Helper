@@ -30,7 +30,7 @@ export function inspectRecallChapter(id,variant='normal'){
 }
 export const extraRecallIds=Object.freeze(['oxygen','architect','customs']);
 const cases={
- oxygen:{title:'산소 분출구 · 도시 보상',assumption:'주 반응로 활성화 완료 · 기존 과학 모듈 · 자기 도시 1개',start:2100,end:8800,marks:[0,900,2100,2950,3500,8800],refs:'부록 p.20 · 기본판 p.12–13 · B08-01',notice:'산소 분출구 타일과 승점 표식은 실제 구성물 미연결. 참고 위치와 예시 승점으로 표시합니다.'},
+ oxygen:{title:'산소 분출구 · 도시 보상',assumption:'주 반응로 활성화 완료 · 기존 과학 모듈 · 자기 도시 1개',start:2100,end:8800,marks:[0,900,2100,3500,8800],refs:'부록 p.20 · 기본판 p.12–13 · B08-01',notice:'산소 분출구 타일과 승점 표식은 실제 구성물 미연결. 참고 위치와 예시 승점으로 표시합니다.'},
  architect:{title:'설계자 · 전술 카드 획득',assumption:'수리 완료한 과학선 1기 · 비점유 설계자',start:1100,end:8500,marks:[0,1100,2600,4000,5400,8500],refs:'기본판 p.12–13 · B08-01',notice:'과학선은 실제 이동합니다. 전술 덱 미연결로 카드 1장 획득은 예시 수량만 표시합니다.'},
  customs:{title:'세관 · 상업 진보',assumption:'같은 줄 설계자에 과학선 배치 완료 · 에너지와 크레딧 보유',start:1100,end:10400,marks:[0,1100,2500,3500,4850,5750,10400],refs:'부록 p.19 · 기본판 p.12–13 · B08-01',notice:'세관 타일과 상업 진보 표식은 미연결. 참고 위치와 예시 전진 수치만 표시하며 칸 보너스는 자동 적용하지 않습니다.'}
 };
@@ -79,7 +79,7 @@ export function createExtraRecallPractice(world,id){
 }
 export function extraStage(r,t){
  const id=r.chapter;
- if(id==='oxygen')return {text:t<900?'주 반응로 작동 완료. 기존 과학 모듈 산소 분출구를 선택합니다.':t<2100?'산소 분출구 활성화: 기본 에너지 1개, 자기 도시 1개당 얼음 1개·승점 1점.':t<3500?'에너지와 도시 보상을 함께 얻습니다.':'에너지 3개 보관 · 얼음 +1 · 예시 승점 +1',readout:'에너지 '+(t>=3500?3:2)+'개 · 얼음 +'+(t>=3500?1:0)+' · 예시 승점 +'+(t>=2950?1:0),energy:t>=3500?1:0,ice:t>=3500?1:0,vp:t>=2950?1:0};
+ if(id==='oxygen')return {text:t<900?'주 반응로 작동 완료. 기존 과학 모듈 산소 분출구를 선택합니다.':t<2100?'산소 분출구 활성화: 기본 에너지 1개, 자기 도시 1개당 얼음 1개·승점 1점.':t<3500?'에너지와 도시 보상을 함께 얻습니다.':'에너지 3개 보관 · 얼음 +1 · 예시 승점 +1',readout:'에너지 '+(t>=3500?3:2)+'개 · 얼음 +'+(t>=3500?1:0)+' · 예시 승점 +'+(t>=3500?1:0),energy:t>=3500?1:0,ice:t>=3500?1:0,vp:t>=3500?1:0};
  if(id==='architect')return {text:t<1100?'수리 바지선에서 과학선을 가져옵니다.':t<2600?'과학선을 설계자에 배치합니다.':t<4000?'설계자 효과 중 전술 카드 뽑기를 선택합니다.':t<5400?'전술 카드 1장을 손패로 가져옵니다. (예시 수량)':'설계자 활성화 완료 · 예시 카드 +1',readout:'배치 '+(t>=2600?1:0)+'/1 · 예시 전술 카드 +'+(t>=5400?1:0),placed:t>=2600?1:0,cards:t>=5400?1:0};
  return {text:t<1100?'같은 줄의 설계자를 함선으로 먼저 활성화했습니다.':t<2500?'보유 에너지 1개를 세관의 참고 위치에 놓습니다.':t<3500?'세관 활성화 완료 · 별도 비용 자원 1개가 필요합니다.':t<4850?'크레딧 1개를 공급처에 지불합니다.':t<5750?'비용 지불 후 상업 트랙을 1칸 전진합니다.':'예시 상업 진보 +1 · 실제 도착 칸 보너스를 확인하세요.',readout:'사용 에너지 '+(t>=2500?1:0)+' · 크레딧 지불 '+(t>=4850?1:0)+' · 예시 상업 진보 +'+(t>=5750?1:0),used:t>=2500?1:0,paid:t>=4850?1:0,progress:t>=5750?1:0};
 }
@@ -94,7 +94,7 @@ export function extraCues(r,t){
   if(t<900)return [cue(reactor,oxygen,'산소 분출구 · 참고',true)];
   if(t<2100)return [cue(oxygen,r.city,'자기 도시 1개',true)];
   const out=r.legs.map(l=>cue(oxygen,position(l,t),l.kind==='energy'?'에너지 +1':'얼음 +1'));
-  if(t>=2950)out.push(cue(A['vp-0'],A['vp-1'],'예시 승점 +1',true));
+  if(t>=3500)out.push(cue(A['vp-0'],A['vp-1'],'예시 승점 +1',true));
   return out;
  }
  if(id==='architect')return t<4000?[cue(architect,position(r.legs[0],t),'설계자')]:[cue(architect,point(93,319),'카드 +1 · 예시',true)];
