@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "scope": "Tactics and faction reference readiness",
+  "base": "9ed44dc4832e96d9ce58f668e1d514b7aac81441",
+  "implementation": "e87baa9b43c9871bd7bd5060be97d8f24387bf05",
+  "test": "3f7374103f47fa82d6f79003cfba085b1f101e7c",
+  "releaseCommit": "aebd6cdd0c5b31afa6431ef10bc8495f2c51352f",
+  "releaseBranch": "release/ae-card-reference-readiness-20261214",
+  "tableBlob": "75b50096edd8b3bcd37195e873cb57d3cba0bfe1",
+  "workerBlob": "169f9b4b7dd8e60037585ed7a0d0cd6f1b37ff01",
+  "changes": [
+    "Validate both faction card count fields before activation; blank, negative, fractional and unsafe integer inputs block use instead of silently reusing old counts",
+    "Update readiness, count summary and status in place; retain current input focus",
+    "Update targeting adjustment in place; guard stale session, sustain steps, next turn and retry",
+    "Preserve reference-only card semantics and previous approved assets"
+  ],
+  "verification": {
+    "method": "17 source-extracted test scripts executed with mocked DOM/canvas/projection and substitute file loaders; table and worker syntax parsed; not live browser/device QA",
+    "scenarioGroupsPassed": 142,
+    "failed": 0,
+    "newGroups": 9
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "e0614ab4-8dad-4613-b299-4b27af62a2e7",
+    "url": "https://e0614ab4.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 49,
+    "missingAfterUpload": 0,
+    "manifestBase": "docs/research/AE_Shrine_Integration_20261214.json",
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Prior Cloudflare browser rendering HTTP 429; no live visual QA performed"
+  },
+  "next": "Inspect end-game reference and battle outcome interactions for concrete errors; actual mobile visual QA before production."
+}
