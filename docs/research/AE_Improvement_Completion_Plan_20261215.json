@@ -175,8 +175,8 @@
       "parent": "E08",
       "title": "회수 6장면·한도·정리",
       "accept": "비용/효과/회수/정리 연속성과 원본 v99 비교",
-      "state": "planned",
-      "evidence": null,
+      "state": "in-progress",
+      "evidence": "docs/research/AE_Recall_Cleanup_Interaction_20261215.json",
       "visualVerified": false
     },
     {
@@ -248,9 +248,9 @@
     "implemented": 16,
     "verified": 0,
     "total": 24,
-    "implementationRate": 66.66666666666667,
+    "implementationRate": 66.66666666666666,
     "verificationRate": 0,
-    "preview": "https://80328744.andromedas-edge-helper.pages.dev/",
-    "latestEvidence": "docs/research/AE_Launch_Range_Interaction_20261215.json"
+    "preview": "https://a0158a61.andromedas-edge-helper.pages.dev/",
+    "latestEvidence": "docs/research/AE_Recall_Cleanup_Interaction_20261215.json"
   }
 }
