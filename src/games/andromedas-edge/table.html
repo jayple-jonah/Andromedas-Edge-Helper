@@ -829,19 +829,20 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   if(launchSession!==s||token!==launchRun||!s.busy)return false;
   // The model and physical marker have already been committed exactly once.
   // Cancel only the visual projection; never perform the original action again.
-  ++launchRun;s.busy=false;if(skip)ui.cancelPresentation();ui.draw();renderTrackEvent();return true;
+  ++launchRun;s.busy=false;s.fixedTrackFrame=null;s.fixedTrackViewport=null;if(skip)ui.cancelPresentation();ui.draw();renderTrackEvent();return true;
  }
  function playTrackEventLeg(s){
   if(launchSession!==s||s.busy||!s.lastLeg)return false;
   const l=s.lastLeg,token=++launchRun;ui.cancelPresentation();s.busy=true;renderTrackEvent();
-  const x=Math.min(l.from.x,l.to.x)-130,y=Math.min(l.from.y,l.to.y)-100,w=Math.abs(l.from.x-l.to.x)+260,h=Math.abs(l.from.y-l.to.y)+200;ui.focus({x,y,w,h});
+  const x=Math.min(l.from.x,l.to.x)-130,y=Math.min(l.from.y,l.to.y)-100,w=Math.abs(l.from.x-l.to.x)+260,h=Math.abs(l.from.y-l.to.y)+200;s.fixedTrackFrame={x,y,w,h};s.fixedTrackViewport=receiptViewportKey();ui.focus(s.fixedTrackFrame);
   const ok=ui.presentMoves([l],()=>finishTrackEventLeg(s,token),{fixedCamera:true,endHold:400,onProgress:clock=>{if(token===launchRun)syncTrackPlayback(s,clock)}});
   if(!ok){finishTrackEventLeg(s,token,true);say('표식 이동은 처리됐습니다. 다시 보기로 시연을 재생할 수 있습니다.')}return ok;
  }
+ function reflowTrackEventPlayback(){const s=launchSession;if(s?.kind!=='track-event'||!s.busy||!s.fixedTrackFrame||s.fixedTrackViewport===receiptViewportKey())return false;const clock=ui.presentationState();if(!clock)return false;if(clock.playing)ui.pausePresentation();ui.cancelInput();ui.focus(s.fixedTrackFrame);s.fixedTrackViewport=receiptViewportKey();syncTrackPlayback(s,ui.presentationState());ui.draw();return true}
  function toggleTrackEventPlayback(s){
   if(launchSession!==s||!s.busy)return;
   const clock=ui.presentationState();if(!clock){finishTrackEventLeg(s,launchRun,true);return}
-  if(clock.playing)ui.pausePresentation();else ui.playPresentation();syncTrackPlayback(s,ui.presentationState());
+  if(clock.playing)ui.pausePresentation();else{reflowTrackEventPlayback();ui.playPresentation()}syncTrackPlayback(s,ui.presentationState());
  }
  function renderTrackEvent(){
   const s=launchSession;if(s?.kind!=='track-event')return;const p=s.practice,q=p.state(),mandatory=q.pending?'progress':!['idle','scheduled'].includes(q.phase)?'event':null,view=mandatory??s.view,t=progressTracks.find(t=>t.id===(q.pending?.id??s.selected)),at=trackPosition(t.id,q.positions[t.id]);
@@ -1506,16 +1507,16 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   const clock=ui.presentationState();if(clock&&s.stage==='playing'){ui.pausePresentation();ui.seekPresentation(Math.max(0,Math.min(clock.duration,time)));syncNativePlayback(s,ui.presentationState());say('화면 크기가 바뀌었습니다. 이전 재생 위치에서 다시 재생하세요.')}ui.draw();return true;
  }
  function installMoonCameraLock(){const canvas=$('table'),touches=new Map();let multi=false,owner=null;
-  const lockOwner=()=>reactorFixed||((nativePlayback&&(nativePlayback.nativeReceipt||(nativePlayback.kind==='free-reference'&&nativePlayback.practice.info().physical))&&['playing','result'].includes(nativePlayback.stage))?nativePlayback:null);
+  const lockOwner=()=>reactorFixed||(launchSession?.kind==='track-event'&&launchSession.busy?launchSession:null)||((nativePlayback&&(nativePlayback.nativeReceipt||(nativePlayback.kind==='free-reference'&&nativePlayback.practice.info().physical))&&['playing','result'].includes(nativePlayback.stage))?nativePlayback:null);
   const block=e=>{e.preventDefault();e.stopImmediatePropagation()};
   const reset=()=>{touches.clear();multi=false;owner=null};
   const syncOwner=()=>{const current=lockOwner();if(current!==owner){reset();owner=current}return current};
   canvas.addEventListener('pointerdown',e=>{if(!syncOwner())return;if(e.button!==0){block(e);return}if(!touches.size)multi=false;touches.set(e.pointerId,{x:e.clientX,y:e.clientY,moved:false});if(touches.size>1)multi=true;try{canvas.setPointerCapture(e.pointerId)}catch{}block(e)},true);
   canvas.addEventListener('pointermove',e=>{if(!syncOwner())return;const p=touches.get(e.pointerId);if(p&&Math.hypot(e.clientX-p.x,e.clientY-p.y)>8)p.moved=true;block(e)},true);
-  const finish=e=>{const had=touches.has(e.pointerId),current=syncOwner(),p=touches.get(e.pointerId);if(!current&&!had)return;touches.delete(e.pointerId);if(p&&!multi&&!p.moved&&e.type==='pointerup'){if(reactorFixed&&reactorClock&&!reactorClock.complete)toggleReactorPlayback();else if(nativePlayback?.stage==='playing'){if(nativePlayback.nativeReceipt)toggleReceiptPlayback(nativePlayback);else toggleMoonPlayback(nativePlayback)}}if(!touches.size)multi=false;block(e)};
+  const finish=e=>{const had=touches.has(e.pointerId),current=syncOwner(),p=touches.get(e.pointerId);if(!current&&!had)return;touches.delete(e.pointerId);if(p&&!multi&&!p.moved&&e.type==='pointerup'){if(reactorFixed&&reactorClock&&!reactorClock.complete)toggleReactorPlayback();else if(launchSession?.kind==='track-event'&&launchSession.busy)toggleTrackEventPlayback(launchSession);else if(nativePlayback?.stage==='playing'){if(nativePlayback.nativeReceipt)toggleReceiptPlayback(nativePlayback);else toggleMoonPlayback(nativePlayback)}}if(!touches.size)multi=false;block(e)};
   canvas.addEventListener('pointerup',finish,true);canvas.addEventListener('pointercancel',finish,true);
   canvas.addEventListener('lostpointercapture',e=>{if(!touches.has(e.pointerId))return;touches.delete(e.pointerId);if(!touches.size)multi=false},true);
-  window.addEventListener('blur',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
+  window.addEventListener('blur',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden){reset();if(ui.presentationState()?.playing)ui.pausePresentation()}});
   canvas.addEventListener('wheel',e=>{if(syncOwner())block(e)},{capture:true,passive:false});
  }
  // Printed ink/slot guards traced from station-purple.svg (bff63e9c...).
@@ -1796,7 +1797,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  if(moonPreview){$('moon-slot-demo').disabled=false;$('moon-slot-demo').onclick=()=>{showFlow(null,'free-slot');if(!flowPanel.hidden)startFreeReference('slot')}}
  $('dice-supply-shortcut').onclick=()=>functions.get('dice-supply').run();$('dice-supply-shortcut').disabled=false;
  for(const [id,fn] of Object.entries({fit:ui.fit,undo:ui.undo,redo:ui.redo})){register(id,$(id).textContent,()=>{if(launchSession&&id!=='fit')return;if(id==='fit')navigateView(fn);else{close();fn()}});$(id).onclick=()=>functions.get(id).run();$(id).disabled=false}
- let viewportFrame=0;const scheduleViewport=()=>{if(viewportFrame)return;viewportFrame=requestAnimationFrame(()=>{viewportFrame=0;reflowSelection();reflowReceiptPlayback();reflowMoonPlayback();if(lesson)refreshGuide();if(reactor){reflowReactorFixed();refreshReactor()}})};
+ let viewportFrame=0;const scheduleViewport=()=>{if(viewportFrame)return;viewportFrame=requestAnimationFrame(()=>{viewportFrame=0;reflowSelection();reflowReceiptPlayback();reflowMoonPlayback();reflowTrackEventPlayback();if(lesson)refreshGuide();if(reactor){reflowReactorFixed();refreshReactor()}})};
  window.addEventListener('resize',scheduleViewport);window.visualViewport?.addEventListener('resize',scheduleViewport);window.visualViewport?.addEventListener('scroll',scheduleViewport);
  mountGameHUD();installMoonCameraLock();ui.focus(areas.board);{const p=ui.assetProgress();say(p.done?(p.failed?'일부 구성물 로딩 실패 ('+p.failed+'종) · 새로고침 후 재시도':'짧게 눌러 확인 · 0.3초 누른 후 배치'):'구성물 준비 중 '+p.ready+'/'+p.total+' · 게임판 조작 가능')}
  window.addEventListener('pagehide',e=>{if(!e.persisted)ui.dispose()});
