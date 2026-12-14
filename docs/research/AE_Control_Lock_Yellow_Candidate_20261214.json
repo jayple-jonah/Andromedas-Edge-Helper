@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-14",
+  "status": "candidate; not accepted for integration",
+  "baseline": "67363369d831fcc976ff820b42de90a8576b4172",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "sha256": "04eca85138148ffd0d712d50dadde893e227cf41ba1cfbeb8b7a8cf9f06e896c",
+    "pages": [
+      3,
+      5
+    ],
+    "evidence": "Library PDF p3 rendered and enlarged at 360 DPI: five colored deluxe clips shown with prototype label. Page 5 rules confirm attachment to raider base. Official production geometry and physical dimensions not established.",
+    "prototype": true
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/control-lock-yellow-candidate-v1.svg",
+    "blob": "822096bee1a2c95a485753b877562ebc912be69c",
+    "bytes": 2211
+  },
+  "changedFeatures": [
+    "open-collar",
+    "inner-wall",
+    "bevel",
+    "extruded-side"
+  ],
+  "profile": "token (solid clip, candidate; no assumption of flat token geometry)",
+  "evidence": {
+    "localRender448": {
+      "sha256": "8d40d8df956ed612f6c8a33ac82deac078b18d584245733d99d3633ad2fc3a1d",
+      "observed": true
+    },
+    "localRender48": {
+      "sha256": "ef1014c741ac1f7673d1c96fa0489ea89681994d89bfaf54396d33199d23930d",
+      "observed": true
+    },
+    "remoteBlobIdentical": true
+  },
+  "checks": {
+    "svgRender": "pass at 448 and 48 pixels in CairoSVG; opening and silhouette legible",
+    "sourceTrace": "partial, not-run CLI",
+    "qualityCLI": "not-run",
+    "fixedView65": "not verified",
+    "boardRender": "not run",
+    "regression": "not run; unregistered asset only",
+    "deviceReview": "pending",
+    "performance": "not measured; no production assets/cache changed"
+  },
+  "defects": [
+    "Prototype reference is blurry; candidate outer contour is too uniformly rounded versus the reference's more pronounced block-like collar features.",
+    "Exact final clip shape, base fitting and true projection cannot be established from this photo.",
+    "Do not replicate other colors or register in actual board until representative is visually and functionally verified."
+  ],
+  "deployment": "No deployment, no registration, no changes to existing approved art or gameplay.",
+  "next": "Obtain clearer final physical reference; refine collar silhouette and attachment; test matching raider base, 65-degree projection, actual board render and relevant regression before color variants."
+}
