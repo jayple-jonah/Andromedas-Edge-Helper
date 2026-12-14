@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-15",
+  "scope": "I16 launch range selection and conditional activation",
+  "base": "27c4a5981a68a9d188bd2363a531ea555c8fc7ee",
+  "implementation": "571404cff853046b2db1a6a3b76742115daf09af",
+  "test": "2773af954ac2e64bd1ca08c952147870655ac6d2",
+  "releaseCommit": "7d68a3a80ae6dcd40b4e45201ff13522aa0bd20f",
+  "releaseBranch": "release/ae-launch-range-interaction-20261215",
+  "tableBlob": "0eff21e8a5da69355f795c71176b79b0f17805b7",
+  "workerBlob": "cd251bba7e58bf14476ab88e06171a8574188330",
+  "changes": [
+    "Reset previously confirmed target occupancy, alliance action, jump and energy on ship, origin or target changes; reject unknown region IDs",
+    "Show selected own-ship regions; preserve no-op same-target selection; guard stale condition callback",
+    "Show jump cost in result and separate permitted activation from conditional reference",
+    "Preserve existing official-source reference model and all fourteen authored scenarios; concurrent Genesis obelisk candidate retained without unapproved runtime wiring"
+  ],
+  "verification": {
+    "method": "22 source-extracted scripts with actual reference models and mocked DOM/canvas/projection/world/graph and substitute file loaders; not live browser/device QA",
+    "scenarioGroupsPassed": 220,
+    "failed": 0,
+    "newGroups": 26,
+    "launchCases": 14,
+    "rangeCases": 12
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "80328744-1899-4ec7-9ee0-646a0e5cefcf",
+    "url": "https://80328744.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 49,
+    "missingAfterUpload": 0,
+    "manifestBase": "docs/research/AE_Shrine_Integration_20261214.json",
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Actual browser/device acceptance still absent; earlier rendering rate limit"
+  },
+  "next": "I17 recall six chapters, storage limit and cleanup; compare v99 and preserve reference-only gaps."
+}
