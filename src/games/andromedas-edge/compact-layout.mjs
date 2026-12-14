@@ -98,7 +98,18 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  // shapes and quantities from the existing inventory, not verified production faces.
  const extra=[['e-nethervoid','네더보이드',1,'e-nethervoid'],['e-moon','고대 성운 위성',6,'e-moon'],['e-unity-conn','지휘권',1,'e-unity-conn'],['e-probe','탐사선',1,'e-probe'],['e-upgrades','유니티 업그레이드',5,'e-upgrades'],['g-star','오염된 별',2,'g-star'],['g-shrine','신전',6,'g-shrine'],['g-swamp','우주 늪',1,'g-swamp'],['g-lock','지배 잠금',5,'g-lock'],['g-raider','신규 약탈자',2,'g-raider']];
  const expand={x:1780,y:1985,w:1116,h:170};const start=labels.length;
- extra.forEach(([id,label,count,symbol],i)=>{if(id==='e-moon')return;const a='compact-'+id;newArt(a,'batch-first-pass.svg',symbol,96,86,label+' · 임시');addStack({id:a+'-stack',asset:a,label,count,x:expand.x+56+i*111,y:expand.y+100,w:83,h:74,edgeShape:'rect'})});
+ extra.forEach(([id,label,count,symbol],i)=>{
+  if(id==='e-moon')return;
+  const a='compact-'+id,x=expand.x+56+i*111,y=expand.y+100;
+  if(id==='e-unity-conn'){
+   // Rulebook Escalation p3/xref235: opposing cutouts, circular mechanical print. Scale provisional.
+   newArt(a,'unity-conn-v2.svg',null,160,160,label+' 토큰');
+   Object.assign(assets[a],{master:'unity-conn-v2',detailSprite:true,detailFast:true,detailMax:512});
+   addStack({id:a+'-stack',asset:a,label,count,x,y,w:83,h:83,projection:'sprite',geometry:{physicalWidth:78.85,physicalDepth:78.85,physicalHeight:5.9,groundContactY:.015,contactFootprint:[.4,.31]}});
+   return;
+  }
+  newArt(a,'batch-first-pass.svg',symbol,96,86,label+' · 임시');addStack({id:a+'-stack',asset:a,label,count,x,y,w:83,h:74,edgeShape:'rect'});
+ });
  const expansionLabels=labels.splice(start);rack('compact-escalation-pieces',{...expand,w:558},'에스컬레이션 전용 기물',expansionLabels.filter(l=>l.x<expand.x+558),'#5779a4');rack('compact-genesis-pieces',{...expand,x:expand.x+558,w:558},'제네시스 전용 기물',expansionLabels.filter(l=>l.x>=expand.x+558),'#a68b69');
  areas['expansion-pieces']=expand;
  // Store extra player boards as scaled reference surfaces, with real individual ships

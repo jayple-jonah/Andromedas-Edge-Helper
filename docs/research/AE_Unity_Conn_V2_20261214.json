@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-14",
+  "baseline": "979746a5159b34119821248980eef2e7771644a0",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "status": "source-inspected SVG candidate, app integration, visual and production gates pending",
+  "source": {
+    "document": "AE_rulebook_escalation_final.pdf",
+    "page": 3,
+    "xref": 235,
+    "observed": "opposing open slots, round exterior, segmented metallic perimeter, concentric stepped ring, radial teeth, central white ring and two dots",
+    "physicalPhoto": "not independently available",
+    "dimensions": "provisional, retained 83-world-unit width from existing rack; thickness estimated"
+  },
+  "changes": {
+    "asset": "art/unity-conn-v2.svg",
+    "id": "compact-e-unity-conn-stack",
+    "count": 1,
+    "projection": "65 degree SVG sprite",
+    "existingStateIdsPreserved": true,
+    "imageGeneration": false
+  },
+  "checks": {
+    "sourceViewed": true,
+    "svgNoRaster": true,
+    "browser": "pending",
+    "centralCLI": "not executed"
+  },
+  "remaining": [
+    "Unity probe miniature (reference p3 white loop/capsule)",
+    "Unity upgrade tokens (5 total; pictured front examples insufficient for full distribution)",
+    "Nethervoid, Genesis special pieces, cards, stations, reserve ships"
+  ]
+}
