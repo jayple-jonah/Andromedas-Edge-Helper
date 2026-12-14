@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 132 120" width="528" height="480" role="img" aria-label="노란색 디럭스 지배 잠금장치 후보 v2">
+<defs>
+ <linearGradient id="top" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f1d963"/><stop offset=".27" stop-color="#bf9b26"/><stop offset=".55" stop-color="#d6b52b"/><stop offset=".8" stop-color="#a9821b"/><stop offset="1" stop-color="#e0b92e"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#695015"/><stop offset=".22" stop-color="#ac8521"/><stop offset=".45" stop-color="#8d6617"/><stop offset=".71" stop-color="#5d4613"/><stop offset="1" stop-color="#a47f26"/></linearGradient>
+ <linearGradient id="inside" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#5e4714"/><stop offset=".43" stop-color="#947223"/><stop offset="1" stop-color="#c5a449"/></linearGradient>
+ <linearGradient id="bevel" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff3a0"/><stop offset=".45" stop-color="#d2b141"/><stop offset="1" stop-color="#806019"/></linearGradient>
+ <path id="plan" d="M15 17L23 12 38 12 41 17 41 29 36 34 36 44Q40 58 53 63Q66 69 79 63Q92 58 96 44V34L91 29V17L94 12H109L117 17V32L111 37V47Q109 66 94 77L94 83 82 88 77 85Q66 89 55 85L50 88 38 83V77Q23 66 21 47V37L15 32Z"/>
+ <clipPath id="clip"><use xlink:href="#plan"/></clipPath>
+</defs>
+<!-- Approximate plan based on prototype photo. Ground projection sin(65deg); elevation offset 9.2 units. No measured dimensions. -->
+<g transform="translate(0 11) scale(1 .906307787)">
+ <g data-trace="solid-extruded-wall">
+  <use xlink:href="#plan" transform="translate(0 10.15)" fill="url(#side)" stroke="#5d481b" stroke-width="1.1"/>
+  <path d="M15 32V42.15L21 47.15V57.15Q23 76.15 38 87.15V93.15L50 98.15 55 95.15Q66 99.15 77 95.15L82 98.15 94 93.15V87.15Q109 76.15 111 57.15V47.15L117 42.15V32L111 37V47Q109 66 94 77V83L82 88 77 85Q66 89 55 85L50 88 38 83V77Q23 66 21 47V37Z" fill="url(#side)" stroke="#73591c" stroke-width=".8"/>
+  <path d="M41 17V27.15 29 39.15 36 44.15V54.15Q40 68.15 53 73.15Q66 79.15 79 73.15Q92 68.15 96 54.15V44L91 39.15V29L96 34V44Q92 58 79 63Q66 69 53 63Q40 58 36 44V34L41 29Z" fill="url(#inside)" stroke="#70591d" stroke-width=".65"/>
+ </g>
+ <use xlink:href="#plan" fill="url(#top)" stroke="url(#bevel)" stroke-width="1.8" stroke-linejoin="round" data-trace="stepped-open-collar"/>
+ <g clip-path="url(#clip)">
+  <path d="M15 17L23 12H38L41 17V29L36 34V44Q40 58 53 63L48 70Q31 62 28 46V33L33 27V18H24L20 22Z" fill="#fff1a2" opacity=".24"/>
+  <path d="M117 17L109 12H94L91 17V29L96 34V44Q92 58 79 63L83 71Q101 62 104 46V33L99 27V19H109L113 22Z" fill="#74571a" opacity=".29"/>
+  <path d="M26 48Q29 65 43 73L54 78Q66 82 78 78L89 73Q103 65 106 48" fill="none" stroke="#f6db66" stroke-width="2.1" opacity=".42" stroke-linecap="round"/>
+  <path d="M20 19H33M99 19H111M43 81L50 84M82 84L89 81" fill="none" stroke="#fff3ab" stroke-width="1.3" opacity=".73" stroke-linecap="round"/>
+ </g>
+ <path d="M38 78V87M50 88V98M82 88V98M94 78V87" fill="none" stroke="#654b16" stroke-width=".9" opacity=".65"/>
+ <path d="M40 89L49 94M56 91Q66 95 76 91M84 94L92 89" fill="none" stroke="#dab447" stroke-width="1.2" opacity=".45"/>
+</g></svg>
