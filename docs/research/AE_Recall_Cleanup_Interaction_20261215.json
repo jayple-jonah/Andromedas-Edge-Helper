@@ -6,7 +6,8 @@
   "baseline": "1e8cb77963469b9ddf85b7f3773da56fb86311ea",
   "commits": [
     "215a73f589819542d38bd4b74f7da382b17c083b",
-    "2cb8aa238fdae99a305cb38fc5dd8c737d25238c"
+    "2cb8aa238fdae99a305cb38fc5dd8c737d25238c",
+    "1dd960ec9146cec4936f288226bcc0b4f7c9d711"
   ],
   "files": [
     "src/games/andromedas-edge/table.html"
@@ -26,21 +27,36 @@
     "회수 중 함선 복귀·방패 피해 제거·사용 에너지 반환·공급처 수량 및 미사용 에너지 유지 표시",
     "핵심 3모듈 재생 완료 후 다음 구간 접근",
     "회수 정리 후 기본 한도 수동 비교: 7개 항목, 미입력/초과 구분, 예외 안내; 상태 변경 없음",
-    "재생 실패를 명시하고 정상 완료 후에만 한도 입력 제공"
+    "재생 실패를 명시하고 정상 완료 후에만 한도 입력 제공",
+    "기존 회수 시계에 연동된 지속 카드/새 일반 카드 상태 비교: 사용 에너지 반환 종료 시점에 지속 카드 버림 및 효과 종료, 새 일반 카드 유지; 탐색/다시보기에서 같은 시간의 결과 일치; 실제 카드 인스턴스 미연결"
   ],
   "tests": {
     "limitCases": 13,
     "limitResult": "pass",
     "syntax": "transformed module body parsed; imports removed, import.meta substituted, async wrapper; native ESM/browser not run",
-    "originalV99": "group names and storage limit labels compared; visual/time/light equivalence not verified"
+    "originalV99": "group names and storage limit labels compared; visual/time/light equivalence not verified",
+    "cardTimelineCases": 12,
+    "cardTimelineResult": "pass; pure timeline state, including reverse seek and invalid time"
   },
   "remaining": [
-    "실제 카드 인스턴스 연결",
+    "실제 카드 인스턴스 연결 (I20과 연계)",
     "v99 비용·효과·빛·시간축 전체 비교 및 실제 화면 검수",
-    "시험판 배포 및 운영 검수"
+    "실제 모바일/PC 검수 및 운영판 출시 게이트"
   ],
   "visualVerified": false,
-  "previewDeployed": false,
+  "previewDeployed": true,
   "productionChanged": false,
-  "tracker": "I17 remains incomplete; no increment to 16/24"
+  "tracker": "I17 remains incomplete; no increment to 16/24",
+  "deployment": {
+    "status": "preview success",
+    "id": "a0158a61-367c-4e0b-b500-ef5ac7cec8f0",
+    "url": "https://a0158a61.andromedas-edge-helper.pages.dev/",
+    "releaseBranch": "release/ae-recall-cleanup-20261215",
+    "releaseCommit": "a6453757da99f57dc99a374b5ed6cdb487463f5d",
+    "tableBlob": "5112491dc4c315a6723c47e25fed480c1d680ef7",
+    "manifestAssets": 49,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "method": "prior immutable physical asset base and 49 local overrides; direct upload; no new unapproved component candidates"
+  }
 }
