@@ -118,9 +118,16 @@ export function receiptReferenceCue(kind,r,t){
   if(t>=2600&&t<3800)return cue(r.shipId,['지도자 '+r.leadersPaid+'명 배정','참고 수량']);
  }
  if(kind==='reactor'&&r.timing){if(t>=r.timing.energyEnd)return cue(r.shipId,['주 반응로 활성화 완료','에너지 2개 획득']);if(t>=r.timing.reactorEnd&&t<r.timing.energyStart)return cue(legs[1]?.id,['공급처 에너지 2개']);if(t>=r.timing.shipEnd&&t<r.timing.reactorEnd)return cue(r.shipId,['주 반응로 활성화','에너지 2개'])}
- if(kind==='battle-damage'){if(t>=r.effectEnd)return cue('cruiser',['중순양함 지역 유지','즉시 재전투 없음']);if(t>=4200&&t<4300)return cue('cruiser',['방패 사용 · 생존'])}
+ if(kind==='battle-damage'){if(t>=r.effectEnd)return cue('cruiser',['방패 피해 적용 · 생존','중순양함 지역 유지','즉시 재전투 없음'])}
  if(kind==='free-bonus'&&Number.isFinite(r.remaining)&&t>=Math.max(0,...legs.map(end)))return cue(null,['미선택·불가 자원',r.remaining+'개 유지']);
  return null;
+}
+// Reference-only effects take priority over repeated arrival text for these
+// two examples, but never interrupt actual movement or hide its outline.
+export function receiptReferencePriority(kind,reference){return !!reference&&['construction','battle-damage'].includes(kind)}
+export function receiptReferenceVariants(kind,reference){const lines=reference?.lines??[];if(!receiptReferencePriority(kind,reference))return [lines];
+ const wrap=line=>{const words=line.split(' ');if(words.length<2)return [line];let best=[line],score=Infinity;for(let i=1;i<words.length;i++){const a=words.slice(0,i).join(' '),b=words.slice(i).join(' '),cost=Math.max(a.length,b.length);if(cost<score){best=[a,b];score=cost}}return best};
+ const compact=lines.flatMap(wrap);return compact.join('|')===lines.join('|')?[lines]:[lines,compact]
 }
 function groupKey(kind,r,l){if(kind==='recall'&&l.module)return l.module+'|'+l.kind;if(kind==='launch')return l.id===r.shipId?'ship':l.caption??l.id;if(kind==='recall'&&!l.kind)return l.id===r.energyId?'energy':l.id==='damage-1'?'damage':'ship';return (l.kind??'')+'|'+(resource(l)??'')}
 export function receiptGroups(kind,r){const out=new Map();for(const l of r.legs){const key=[l.delay,end(l),groupKey(kind,r,l)].join('|');if(!out.has(key))out.set(key,{key,delay:l.delay,end:end(l),legs:[]});out.get(key).legs.push(l)}return [...out.values()].sort((a,b)=>a.delay-b.delay)}
@@ -137,7 +144,7 @@ export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()
   const bounds=(cache?.key!==key?visible:visible.filter(row=>active.has(row.id)||causeIds.has(row.id)||transferIds.has(row.id))).map(row=>({row,b:project(view,camera,row,ratio)})).filter(o=>rect(o.b)&&hit(safe,o.b));
   if(cache?.key!==key){const hud=obstacles().filter(Boolean).map(r=>({x:r.left-cr.left,y:r.top-cr.top,w:r.width,h:r.height})).filter(rect),ink=printed().filter(rect).map(r=>({...r,x:r.x-cr.left,y:r.y-cr.top})),other=bounds.filter(o=>!active.has(o.row.id)&&o.row.projection==='sprite').map(o=>o.b),scales=receiptJointScales(bounds.filter(o=>active.has(o.row.id)).map(o=>({id:o.row.id,b:o.b})),safe,[...hud,...other]);
    cache={key,hud,ink,other,otherRows:bounds.filter(o=>!active.has(o.row.id)&&o.row.projection==='sprite'),scales,labels:[],referenceShown:false,fallbackLabels:[],omittedLabels:[]};ctx.save();ctx.font='600 14px system-ui,sans-serif';
-   if(phase.mode!=='move')for(const g of phase.groups){const targets=g.legs.map(l=>bounds.find(o=>o.row.id===l.id)).filter(Boolean);if(!targets.length)continue;const guard=targets.map(o=>{const cap=scales.get(o.row.id)??1,b=o.b;return pad({x:b.x-b.w*(cap-1)/2,y:b.y-b.h*(cap-1)/2,w:b.w*cap,h:b.h*cap},3)});const text=receiptActionLabel(kind,receipt,g.legs[0],g.legs.length,phase.mode==='arrival'),words=text.split(' '),variants=[[text]];if(words.length>1)for(let i=1;i<words.length;i++)variants.push([words.slice(0,i).join(' '),words.slice(i).join(' ')]);const cause=causes.find(c=>g.legs.every(l=>c.effects.includes(l.id)));if(cause&&phase.mode==='prepare')variants.unshift([moduleNames[cause.module],text]);const sizes=variants.map(lines=>({lines,w:Math.ceil(Math.max(...lines.map(t=>{const m=ctx.measureText(t);return Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))})))+14,h:lines.length*20+10}));
+   if(phase.mode!=='move'&&!receiptReferencePriority(kind,reference))for(const g of phase.groups){const targets=g.legs.map(l=>bounds.find(o=>o.row.id===l.id)).filter(Boolean);if(!targets.length)continue;const guard=targets.map(o=>{const cap=scales.get(o.row.id)??1,b=o.b;return pad({x:b.x-b.w*(cap-1)/2,y:b.y-b.h*(cap-1)/2,w:b.w*cap,h:b.h*cap},3)});const text=receiptActionLabel(kind,receipt,g.legs[0],g.legs.length,phase.mode==='arrival'),words=text.split(' '),variants=[[text]];if(words.length>1)for(let i=1;i<words.length;i++)variants.push([words.slice(0,i).join(' '),words.slice(i).join(' ')]);const cause=causes.find(c=>g.legs.every(l=>c.effects.includes(l.id)));if(cause&&phase.mode==='prepare')variants.unshift([moduleNames[cause.module],text]);const sizes=variants.map(lines=>({lines,w:Math.ceil(Math.max(...lines.map(t=>{const m=ctx.measureText(t);return Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))})))+14,h:lines.length*20+10}));
     const otherActive=bounds.filter(o=>active.has(o.row.id)&&!targets.includes(o)).map(o=>{const b=o.b,s=scales.get(o.row.id)??1;return pad({x:b.x-b.w*(s-1)/2,y:b.y-b.h*(s-1)/2,w:b.w*s,h:b.h*s},3)});const obstacles=[...hud,...ink,...other,...guard,...otherActive,...cache.labels];let p=guard.map(target=>planNearCue({safe,target,sizes,obstacles})).filter(Boolean).sort((a,b)=>Number(!a.link)-Number(!b.link)||a.score-b.score)[0];
     // Core simultaneous module labels must remain identifiable even where
     // the local printed board / adjacent silhouettes leave no safe label slot.
@@ -148,11 +155,11 @@ export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()
    if(reference){
     const guard=o=>{const b=o.b,c=scales.get(o.row.id)??1;return pad({x:b.x-b.w*(c-1)/2,y:b.y-b.h*(c-1)/2,w:b.w*c,h:b.h*c},3)};
     const o=bounds.find(o=>o.row.id===reference.id),guards=bounds.filter(p=>p.row.projection==='sprite').map(guard),lines=reference.lines;
-    const size={lines,w:Math.ceil(Math.max(...lines.map(t=>{const m=ctx.measureText(t);return Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))})))+14,h:lines.length*20+10};
+    const sizes=receiptReferenceVariants(kind,reference).map(lines=>({lines,w:Math.ceil(Math.max(...lines.map(t=>{const m=ctx.measureText(t);return Math.max(m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))})))+14,h:lines.length*20+10}));
     const avoid=[...hud,...ink,...guards,...cache.labels];
-    let p=o?planNearCue({safe,target:guard(o),sizes:[size],obstacles:avoid}):null;
-    if(!p){const r=referenceTarget(),target=r?{x:r.left-cr.left,y:r.top-cr.top,w:r.width,h:r.height}:null;if(rect(target)){p=planNearCue({safe,target,sizes:[size],obstacles:avoid});if(p)p={...p,link:null}}}
-    if(p){cache.labels.push({...p,color:'#d7b4ff'});cache.referenceShown=true}
+    let p=o?planNearCue({safe,target:guard(o),sizes,obstacles:avoid}):null;
+    if(!p){const r=referenceTarget(),target=r?{x:r.left-cr.left,y:r.top-cr.top,w:r.width,h:r.height}:null;if(rect(target)){p=planNearCue({safe,target,sizes,obstacles:avoid});if(p)p={...p,link:null}}}
+    if(p){cache.labels.push({...p,color:'#d7b4ff'});cache.referenceShown=true}else if(receiptReferencePriority(kind,reference))cache.omittedLabels.push(lines.join(' / '))
    }
    ctx.restore();
   }
