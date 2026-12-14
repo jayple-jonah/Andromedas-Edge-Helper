@@ -977,35 +977,37 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   const panel=answerNode('details'),body=answerNode('div');panel.append(answerNode('summary','직접 공습 대상 확인'),body);host.append(panel);
   let graph=buildRangeGraph(activeWorld.snapshot()),target='',confirmed=false,rows=[],seq=0,selected=null,restored=false,resolved=false,playerSides=undefined,raiders=undefined;
   const label=id=>getRaider('raider-'+id)?.name??id;
-  const field=(h,title,value,fn,type='text')=>{const row=answerNode('label',title),input=document.createElement('input');input.type=type;if(type==='number'){input.min='0';input.step='1'}input.value=value??'';input.onchange=()=>{fn(type==='number'?(input.value===''?undefined:Number(input.value)):input.value);draw()};row.append(input);h.append(row)};
+  const field=(h,title,value,fn,type='text')=>{const row=answerNode('label',title),input=document.createElement('input');input.type=type;if(type==='number'){input.min='0';input.step='1'}input.value=value??'';input.onchange=()=>{fn(type==='number'?(parseEndNumber(input.value)):input.value);draw()};row.append(input);h.append(row)};
   const select=(h,title,options,value,fn)=>{const row=answerNode('label',title),el=document.createElement('select');for(const [id,name] of options){const o=answerNode('option',name);o.value=id;el.append(o)}el.value=value??'';el.onchange=()=>{fn(el.value);draw()};row.append(el);h.append(row)};
   const check=(h,title,val,fn)=>{const row=answerNode('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!val;cb.onchange=()=>{fn(cb.checked);draw()};row.append(cb,document.createTextNode(title));h.append(row)};
   const regions=[['','선택'],...graph.rows.map(x=>[x.id,x.label+' · '+x.id.replace('region-','')])];
   const focus=id=>{const p=graph.byId.get(id)?.point;if(p)ui.focus({x:p.x-145,y:p.y-125,w:290,h:250})};
   const clear=()=>{selected=null;resolved=false;playerSides=undefined;raiders=undefined};
+  const resetRoute=r=>{r.checked=undefined;r.specialEligible=undefined};
+  const changeMap=()=>{confirmed=false;clear()};
   const facts=r=>{const path=shortestRegionPath(graph,[r.region],target);return {id:r.id,type:r.type,distance:path?path.length-1:undefined,range:r.range,pathAllowed:r.checked,specialEligible:r.specialEligible}};
   function draw(){
    body.replaceChildren();body.append(answerNode('small','지도 위 약탈자만 개별 등록합니다. 미니어처 공급처는 지도 점유가 아닙니다. 기본판 지역 거리 계산 · 실제 기물 자동 이동 없음.'));
-   select(body,'최초 활성 지역',regions,target,v=>{target=v;clear()});if(target)body.append(flowButton('활성 지역 보기',()=>focus(target)));
+   select(body,'최초 활성 지역',regions,target,v=>{if(target!==v){target=v;rows.forEach(resetRoute);changeMap()}});if(target)body.append(flowButton('활성 지역 보기',()=>focus(target)));
    check(body,'지역 활성화 완료 · 지도 위 약탈자 전체 확인 · 일반 개별 공습',confirmed,v=>{confirmed=v;clear()});
    check(body,'제네시스 오염된 별/신전 복원 완료 턴',restored,v=>{restored=v;clear()});
    for(const [i,r] of rows.entries()){
     const item=answerNode('div'),rule=raiderStrikeRules[r.type],f=facts(r);item.append(answerNode('strong','약탈자 '+(i+1)+' · '+label(r.type)));
-    select(item,'종류',Object.values(raiderStrikeRules).map(x=>[x.id,label(x.id)+' · '+x.grade+'급']),r.type,v=>{r.type=v;r.range=undefined;r.checked=undefined;r.specialEligible=undefined;clear()});
-    select(item,'현재 지역',regions,r.region,v=>{r.region=v;clear()});if(r.region)item.append(flowButton('현재 위치 보기',()=>focus(r.region)));
+    select(item,'종류',Object.values(raiderStrikeRules).map(x=>[x.id,label(x.id)+' · '+x.grade+'급']),r.type,v=>{if(r.type!==v){r.type=v;r.range=undefined;resetRoute(r);changeMap()}});
+    select(item,'현재 지역',regions,r.region,v=>{if(r.region!==v){r.region=v;resetRoute(r);changeMap()}});if(r.region)item.append(flowButton('현재 위치 보기',()=>focus(r.region)));
     item.append(answerNode('small',f.distance===undefined?'거리 미확인':'거리 '+f.distance));
     if(f.distance!==0&&r.type==='ancient-brain')select(item,'고대 두뇌 특수 공습 조건 확인',[['','미확인'],['yes','가능'],['no','불가']],r.specialEligible===undefined?'':r.specialEligible?'yes':'no',v=>{r.specialEligible=v===''?undefined:v==='yes';clear()});
     else if(f.distance!==0){if(rule.range===null)field(item,'카드에 인쇄된 사거리',r.range,v=>{r.range=v;clear()},'number');else item.append(answerNode('small','규칙서 p.24 사거리 '+rule.range));select(item,'이동 경로·개별 진입 제한',[['','미확인'],['yes','진입 가능'],['no','진입 불가']],r.checked===undefined?'':r.checked?'yes':'no',v=>{r.checked=v===''?undefined:v==='yes';clear()})}
-    item.append(answerNode('small',rule.note),flowButton('제거',()=>{rows.splice(i,1);clear();draw()}));body.append(item);
+    item.append(answerNode('small',rule.note),flowButton('제거',()=>{rows.splice(i,1);changeMap();draw()}));body.append(item);
    }
-   if(rows.length<22)body.append(flowButton('지도 위 약탈자 추가',()=>{rows.push({id:'strike-'+(++seq),type:'vorticon-striker',region:'',range:undefined,checked:undefined});clear();draw()}));
+   if(rows.length<22)body.append(flowButton('지도 위 약탈자 추가',()=>{rows.push({id:'strike-'+(++seq),type:'vorticon-striker',region:'',range:undefined,checked:undefined});changeMap();draw()}));
    const p=planRaiderStrike({special:graph.unsupported||!confirmed,activated:confirmed,complete:confirmed,targetType:graph.byId.get(target)?.type,rows:rows.map(facts),restoredThisTurn:restored});
    body.append(answerNode('p',p.reason));
-   if(p.status==='required')for(const o of p.options){const ids=o.ids.map(id=>label(rows.find(r=>r.id===id).type));const b=flowButton((selected?.id===o.id?'✓ ':'')+(o.id==='swarm'?'S급 군집 '+o.ids.length+'기':ids.join(' · ')),()=>{const v=selectRaiderStrike(p,o.id);if(v.ok){selected={...v,id:o.id};resolved=false;draw()}});body.append(b)}
+   if(p.status==='required')for(const o of p.options){const ids=o.ids.map(id=>label(rows.find(r=>r.id===id).type));const b=flowButton((selected?.id===o.id?'✓ ':'')+(o.id==='swarm'?'S급 군집 '+o.ids.length+'기':ids.join(' · ')),()=>{const v=selectRaiderStrike(p,o.id);if(v.ok){clear();selected={...v,id:o.id};draw()}});body.append(b)}
    if(selected)body.append(answerNode('p','선택 공습 '+selected.moving.length+'기 · 활성 지역 최종 '+selected.present.length+'기 (특수 효과 전)'));
-   if((p.status==='skip'||selected)&&!p.skipBattle){
+   if((p.status==='skip'||p.status==='required'&&selected)&&!p.skipBattle){
     check(body,'공습 및 실제 개별 효과를 모두 처리함',resolved,v=>resolved=v);
-    field(body,'활성 지역에 남은 플레이어 세력 수',playerSides,v=>playerSides=v,'number');field(body,'남은 약탈자 개체 수',raiders,v=>raiders=v,'number');
+    field(body,'활성 지역에 남은 플레이어 세력 수',playerSides,v=>{playerSides=v;resolved=false},'number');field(body,'남은 약탈자 개체 수',raiders,v=>{raiders=v;resolved=false},'number');
     const v=strikeBattleGate({effectsResolved:resolved,playerSides,raiders});body.append(answerNode('p',v.reason));
     if(v.status==='required')body.append(flowButton('전투 단계 확인',()=>showFlow(null,'launch-battle')));
    }
