@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-15",
+  "baseline": "2b84a382921069b6bd2a22af247f2ccd6955f5fc",
+  "status": "representative coverage audit; refined prototype candidate registered",
+  "coverage": {
+    "unit": "component category, not individual card face, color, or SVG file",
+    "catalog": {
+      "file": "src/games/andromedas-edge/art/first-pass-components.json",
+      "blob": "aac80f2dc056721c1a393ff8ea3ac311d8cf2a10",
+      "originalCategories": 69,
+      "additionalCategories": [
+        "g-hab",
+        "g-innovation"
+      ]
+    },
+    "total": 71,
+    "withRepresentativeSVG": 52,
+    "withoutRepresentativeSVG": 19,
+    "percentage": 73.2394366197183,
+    "unchangedByThisRevision": true,
+    "missing": [
+      "faction",
+      "raider-card",
+      "event",
+      "module",
+      "tactics",
+      "destiny",
+      "development-card",
+      "upgrade-neutral",
+      "upgrade-faction",
+      "e-unity-station",
+      "e-commander",
+      "e-action",
+      "e-conflict",
+      "e-event",
+      "e-solo-event",
+      "e-solo-dev",
+      "g-faction",
+      "g-dev",
+      "g-upgrade"
+    ],
+    "limitation": "Representative presence includes provisional candidates; it is not visual acceptance, full production completeness or board integration. Those completion rates cannot be verified from the existing catalog."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/control-lock-yellow-candidate-v2.svg",
+    "blob": "f3279d14b31df3966668a970abeb740c4566f919",
+    "commit": "4ad0768dd65f0b239483265ea3a7a10aa875dcc7",
+    "bytes": 3246,
+    "previousVersionPreserved": true
+  },
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "sha256": "04eca85138148ffd0d712d50dadde893e227cf41ba1cfbeb8b7a8cf9f06e896c",
+    "pages": [
+      3,
+      5
+    ],
+    "observation": "Prototype appearance: open collar with angular arms; yellow reference and green prototype used to inspect the shape. Exact dimensions and attachment fit remain unverified."
+  },
+  "changes": [
+    "Stepped open collar",
+    "Extruded side and inner surfaces",
+    "Approximate 65-degree ground projection",
+    "Gold-yellow bevel and restrained material shading"
+  ],
+  "checks": {
+    "xmlParse": true,
+    "localRemoteBlobMatch": true,
+    "embeddedRaster": false,
+    "render528": {
+      "sha256": "73a31bf6a2bf62992a0d03da1b13229e5af4069560ae3da07be213682f67aa34",
+      "visuallyOpened": true
+    },
+    "render72": {
+      "sha256": "e1df1a5b5f61ba558fe47552cb61b0d1a916f858a137bfe9a8d1bfc8ae8cac86",
+      "visuallyOpened": true
+    },
+    "boardRender": false,
+    "physicalFit": false,
+    "approval": false
+  },
+  "deployment": "None; previous working assets preserved.",
+  "next": "Prioritize uncovered component category with a verified official source; obtain clear Escalation references before producing unverified card designs.",
+  "policy": "Hand-authored SVG only; no image generation."
+}
