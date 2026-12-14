@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "scope": "Track/event fixed-view demonstration and shared input recovery",
+  "base": "e6fca0cfe3928a14dd2e1a76acb762d725010384",
+  "mainImplementation": "3cc6757d9d81c23bfc78b37b2834c1ae9dfc05dc",
+  "mainTests": [
+    "5476205c65f229a957feb2f6bb9dc880f6ab969b",
+    "8284da9168f6dd8164f723112f1e219392ccbeab"
+  ],
+  "releaseBranch": "release/ae-track-fixed-20261214",
+  "releaseCommit": "b18b98b4111b975100fd00a84a52d9f4234a017a",
+  "sourceBlob": "4f49dfe8e33719c27f09945c6623fde36affc445",
+  "workerBlob": "fc880bef6d365c09e2e07a057e34abfe6d13b45f",
+  "changes": [
+    "Fixed track marker frame and gesture lock during playback; one-time reframe and paused timestamp on viewport change",
+    "Pause active presentation on document hide; no automatic resume",
+    "Preserve previous fixed-view input cancellation and approved asset routing"
+  ],
+  "verification": {
+    "method": "Exact release source-extracted scripts executed with mocked DOM/playback and substitute file loaders; syntax parsed with imports removed, not browser/device QA",
+    "scripts": 9,
+    "scenarioGroupsPassed": 63,
+    "failed": 0
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "a7a6856d-ea7a-4ca4-a644-73d26726988f",
+    "url": "https://a7a6856d.andromedas-edge-helper.pages.dev",
+    "manifestAssets": 40,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Cloudflare screenshot API HTTP 429; local DNS unavailable. Live visual/interaction gate remains unverified."
+  }
+}
