@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-14",
+  "status": "round-cylinder implementation candidate; actual board visual acceptance pending",
+  "baseline": "692178513aee2089e5014bd717172ebe6afd682e",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "reference": {
+    "marker": "art/track-marker-blue.svg 9eac93365784ae062c0694945eca04c85988e167",
+    "moonScale": "art/moon-scale.mjs cfc262a1de498e46c7704265d8f8d94d7d82eac5",
+    "renderer": "src/engine/perspective-board-view.mjs 74e828878d21236276044ebcce3930511ddb1f87",
+    "sourceFaces": [
+      {
+        "id": "blue",
+        "blob": "11acad00220db36458dd9b25b0d579a36295c897"
+      },
+      {
+        "id": "brown",
+        "blob": "230de573bb8475801fb9ca5c9fdb35df93ad4593"
+      },
+      {
+        "id": "green",
+        "blob": "976a87f37a17cf27309ba09296d4eb1aab90db33"
+      },
+      {
+        "id": "red",
+        "blob": "c7626c7f618776b5c51a03c901cc2cafcf8f696e"
+      },
+      {
+        "id": "yellow",
+        "blob": "cae5055410d7620d00b368d946e42171644e294d"
+      },
+      {
+        "id": "nebula",
+        "blob": "4692ad4f72bf48ee0ee0e57e536f2af158faabad"
+      },
+      {
+        "id": "ancient",
+        "blob": "bf2a734394616c31c817429051e2ae7ed3e467aa"
+      }
+    ]
+  },
+  "geometry": {
+    "diameterMmProvisional": 18,
+    "thicknessMmProvisional": 3,
+    "angle": 65,
+    "footprint": 29,
+    "physicalDiameterWorld": 28.42,
+    "physicalHeightWorld": 4.736666666666667,
+    "physicalLayerSupport": "stackOrder * physicalHeight",
+    "colors": 7,
+    "count": 57
+  },
+  "checks": {
+    "sourceFaceInnerMarkupExact": true,
+    "roundSideNoPolygon": true,
+    "unchangedGameState": true,
+    "centralCLI": "not executed",
+    "browser": "pending, Cloudflare browser quota blocked last turn",
+    "localReferenceRender": "pending"
+  },
+  "scope": "seven round cylindrical sprite assets, actual height-dependent stack projection and labels moved left to avoid overlap. No front/reward, inventory, placement anchor or gameplay change."
+}

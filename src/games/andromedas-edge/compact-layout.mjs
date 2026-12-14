@@ -1,6 +1,6 @@
 import {resourceTrays} from './resource-trays.mjs';
 import {exampleStacks} from './example-stacks.mjs';
-import {mmToWorld,regionWorldSize,stationWorldSize} from './art/physical-scale.mjs';
+import {mmToWorld,regionWorldSize,stationWorldSize,fixedView65} from './art/physical-scale.mjs';
 import {shipReliefDisplaySize,miniatureWorldGeometry} from './art/miniature-scale.mjs';
 // All-in storage example, not a rules-validated setup or a known shuffled deck.
 export const compactResourceArea=Object.freeze({x:980,y:807,w:350,h:158});
@@ -57,22 +57,23 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  rack('compact-tile-rack',{x:980,y:975,w:350,h:220},'지역 타일 예비 공급',labels.splice(0),'#7192b3');
  areas['tile-reserve']={x:980,y:975,w:350,h:220};
  // Existing 51 base moons + 6 Escalation ancient moons: preserve all piece and stack IDs.
- // Approved moon artwork has a circular alpha silhouette. Do not add polygonal edge geometry.
- // Round discs are layered by the existing moon-specific stack projection.
+ // 65° round-cylinder sprite: use approved v4 surface and marker-style curved wall.
+ // 18mm diameter / 3mm thickness is the existing provisional wooden-moon ratio.
+ // Keep the 29-world-unit footprint and original stack IDs/positions.
  // Back artwork only. No unverified face/reward or gameplay distribution is fabricated.
  const moonStart=labels.length;
  const moonColors=[["blue","파랑","#398bcd",9],["brown","갈색","#b78a52",9],["green","초록","#4ca979",9],["red","빨강","#db5b46",9],["yellow","노랑","#d6b837",9],["nebula","고아 성운","#8aaeb7",6],["ancient","고대 성운","#c264b3",6]];
  const moonPad='moon-tray-well';register(moonPad,{url:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#0b151e" stroke="#607b89" stroke-width="1.2"/><circle cx="20" cy="20" r="16.4" fill="#172630" stroke="#344b56"/></svg>'),width:48,height:48,master:moonPad,label:'빈 위성 더미'});
  for(const [i,[c,label,accent,count]] of moonColors.entries()){
   const asset=c==='ancient'?'compact-e-moon':'compact-moon-'+c;
-  const file=c==='ancient'?'ancient-moon-back-v4.svg':'moon-back-v4-'+c+'.svg';
-  newArt(asset,file,null,96,96,label+' 위성');
-  Object.assign(assets[asset],{detailPlane:true,detailMax:384,master:'moon-v4-'+c});
-  addStack({id:asset+'-stack',asset,label:assets[asset].label,x:1423+(i%3)*125,y:1610+Math.floor(i/3)*104,w:29,h:29,count,moonTray:true,padAsset:moonPad});
+  const file='moon-disc-v1-'+c+'.svg',w=29,diameter=w*.98,thickness=diameter/6;
+  newArt(asset,file,null,128,128,label+' 위성');
+  Object.assign(assets[asset],{detailSprite:true,detailMax:512,master:'moon-disc-v1-'+c});
+  addStack({id:asset+'-stack',asset,label:assets[asset].label,x:1423+(i%3)*125,y:1610+Math.floor(i/3)*104,w,h:w,count,moonTray:true,padAsset:moonPad,projection:'sprite',geometry:{physicalWidth:diameter,physicalDepth:diameter,physicalHeight:thickness,groundContactY:thickness*fixedView65.cos/(2*w),contactFootprint:[.4,.29]}});
  }
  labels.splice(moonStart);
  const moonRack='compact-moon-rack',moonArea=compactAreas['moon-supply'];
- newArt(moonRack,'moon-supply-tray-v1.svg',null,380,362,'색상별 위성 공급 트레이');
+ newArt(moonRack,'moon-supply-tray-v2.svg',null,380,362,'색상별 위성 공급 트레이');
  anchors[moonRack]={x:moonArea.x+moonArea.w/2,y:moonArea.y+moonArea.h/2};
  surfaces.push({id:moonRack,asset:moonRack,anchor:moonRack,w:moonArea.w,h:moonArea.h,z:0,selectable:false,edgeShape:'rect',thickness:4});
  // A deck is an inventory of independent back-only pieces. No unknown face or effect is assigned.
