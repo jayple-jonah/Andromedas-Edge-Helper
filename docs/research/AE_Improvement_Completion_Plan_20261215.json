@@ -157,8 +157,8 @@
       "parent": "E10",
       "title": "약탈자 공습 조건 및 전투 연결",
       "accept": "활성 지역·지도 전체·경로 변경 재확인, 이전 결과 무효화",
-      "state": "planned",
-      "evidence": null,
+      "state": "implemented",
+      "evidence": "docs/research/AE_Raider_Strike_Interaction_20261215.json",
       "visualVerified": false
     },
     {
@@ -243,5 +243,14 @@
       "visualVerified": false
     }
   ],
-  "next": "I15"
+  "next": "I16",
+  "progress": {
+    "implemented": 15,
+    "verified": 0,
+    "total": 24,
+    "implementationRate": 62.5,
+    "verificationRate": 0,
+    "preview": "https://63550a15.andromedas-edge-helper.pages.dev/",
+    "latestEvidence": "docs/research/AE_Raider_Strike_Interaction_20261215.json"
+  }
 }
