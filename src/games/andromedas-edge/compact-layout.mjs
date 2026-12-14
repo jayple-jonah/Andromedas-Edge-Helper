@@ -99,7 +99,7 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  const extra=[['e-nethervoid','네더보이드',1,'e-nethervoid'],['e-moon','고대 성운 위성',6,'e-moon'],['e-unity-conn','지휘권',1,'e-unity-conn'],['e-probe','탐사선',1,'e-probe'],['e-upgrades','유니티 업그레이드',5,'e-upgrades'],['g-star','오염된 별',2,'g-star'],['g-shrine','신전',6,'g-shrine'],['g-swamp','우주 늪',1,'g-swamp'],['g-lock','지배 잠금',5,'g-lock'],['g-raider','신규 약탈자',2,'g-raider']];
  const expand={x:1780,y:1985,w:1116,h:170};const start=labels.length;
  extra.forEach(([id,label,count,symbol],i)=>{
-  if(id==='e-moon')return;
+  if(id==='e-moon'||id==='g-shrine')return;
   const a='compact-'+id,x=expand.x+56+i*111,y=expand.y+100;
   if(id==='e-nethervoid'){
    // Existing source-benchmarked vector master; full common-region size.
@@ -135,7 +135,25 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
   newArt(a,'batch-first-pass.svg',symbol,96,86,label+' · 임시');addStack({id:a+'-stack',asset:a,label,count,x,y,w:83,h:74,edgeShape:'rect'});
  });
  const expansionLabels=labels.splice(start);rack('compact-escalation-pieces',{...expand,w:558},'에스컬레이션 전용 기물',expansionLabels.filter(l=>l.x<expand.x+558),'#5779a4');rack('compact-genesis-pieces',{...expand,x:expand.x+558,w:558},'제네시스 전용 기물',expansionLabels.filter(l=>l.x>=expand.x+558),'#a68b69');
- areas['expansion-pieces']=expand;
+ // Six distinct physical half-region tiles. Existing placeholder IDs survive migration.
+ const shrineArea={x:1780,y:2260,w:1116,h:146},shrineStart=labels.length;
+ const shrineTypes=[['commerce','상업'],['supremacy','패권'],['science','과학'],['industry','산업'],['civilization','문명'],['multitrack','복합']];
+ const shrinePad='compact-shrine-pad';
+ register(shrinePad,{url:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240"><path d="M96 3H264L357 237H3Z" fill="#111c26" stroke="#697d89" stroke-width="2" stroke-dasharray="5 4"/></svg>'),width:180,height:120,master:shrinePad,label:'신전 보관 칸'});
+ for(const [i,[kind,ko]] of shrineTypes.entries()){
+  const asset='compact-shrine-'+kind,stack=asset+'-stack',x=shrineArea.x+93+i*186,y=shrineArea.y+89,w=th,h=tw/2;
+  newArt(asset,'shrine-'+kind+'-unrestored-v1.svg',null,360,240,ko+' 신전');
+  Object.assign(assets[asset],{master:'shrine-'+kind+'-unrestored-v1',detailPlane:true,detailMax:1080});
+  const restored=kind==='commerce'?'compact-shrine-commerce-restored':null;
+  if(restored){newArt(restored,'shrine-commerce-restored-v1.svg',null,360,240,'상업 신전 복원');Object.assign(assets[restored],{master:'shrine-commerce-restored-v1',detailPlane:true,detailMax:1080});}
+  const piece={id:'compact-g-shrine-stack-piece-'+(i+1),asset,w,h,z:10,projection:'plane',...(restored?{referenceReveal:true,referenceFaces:[restored]}:{})};
+  pieces.push(piece);
+  addStack({id:stack,asset,label:ko+' 신전',count:1,x,y,w,h,padAsset:shrinePad,shrineKind:kind,restoredAsset:restored},{existing:[piece]});
+ }
+ rack('compact-shrine-rack',shrineArea,'제네시스 · 신전 반쪽 지역 6종',labels.splice(shrineStart),'#a68b69');
+ areas['shrine-supply']=shrineArea;
+ areas['expansion-pieces']={...expand,h:shrineArea.y+shrineArea.h-expand.y};
+
  // Store extra player boards as scaled reference surfaces, with real individual ships
  // and separate white markers. Main station and all existing pieces retain IDs/scale.
  const pr=compactAreas['player-reserve'];const pstart=labels.length;
@@ -161,7 +179,7 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
  // caches use a smaller raster only in the compact workspace to preserve the
  // global 32 MiB base texture budget. The SVG/detail bakes remain available.
  for(const [id,a] of Object.entries(assets))if(/^(planet-|base-|quasar-|vortex-)/.test(id)&&a.width>=540){const w=360;assets[id]={...a,width:w,height:Math.round(a.height*w/a.width)}}
- return {stacks,byId,stackOverrides,bounds:{w:2920,h:2250}};
+ return {stacks,byId,stackOverrides,bounds:{w:2920,h:2420}};
 }
 export function compactStackInfo(world,id){
  const d=world.compactStackDefs?.get(id);if(!d)return null;
