@@ -111,7 +111,11 @@ export function receiptReferenceCue(kind,r,t){
   if(r.chapter==='architect'&&t>=2600)return cue(target,t>=5400?['예시 전술 카드 +1']:['전술 카드 뽑기']);
   if(r.chapter==='customs'&&t>=4850)return cue(legs.find(l=>l.kind==='energy-use')?.id,t>=5750?['예시 상업 진보 +1','도착 칸 보너스 확인']:['상업 트랙 1칸 전진']);
  }
- if(kind==='free-development'&&Number.isFinite(r.flipAt)&&t>=r.flipAt)return cue(null,['예시 카드 사용 완료','전투 주사위 보너스 유지']);
+ if(kind==='free-development'){
+  if(Number.isFinite(r.flipAt)&&t>=r.flipAt){const paid=legs.filter(l=>l.kind==='pay').length,gained=legs.filter(l=>l.kind==='gain').length,repaired=legs.filter(l=>l.kind==='repair').length;return cue(null,[...(paid?['지불 '+paid+'개 · 획득 '+gained+'개']:repaired?['함선 '+repaired+'기 수리']:gained?['자원 '+gained+'개 획득']:[]),'예시 카드 사용 완료','전투 주사위 보너스 유지'])}
+  const pays=legs.filter(l=>l.kind==='pay'),gains=legs.filter(l=>l.kind==='gain');if(pays.length&&gains.length&&t>=Math.max(...pays.map(end))&&t<Math.min(...gains.map(l=>l.delay)))return cue(null,['비용 '+pays.length+'개 지불 완료','자원 '+gains.length+'개 획득 예정'])
+ }
+ if(kind==='free-discard'&&r.mode==='reward'&&r.referenceOnly&&legs.length&&Number.isFinite(r.effectEnd)&&t>=r.effectEnd)return cue(null,['예시 토큰 1개 버림',(resources[r.asset]??'자원')+' '+r.amount+'개 획득','동일 토큰 재사용 불가']);
  if(kind==='construction'&&r.referenceBenefits){
   if(t>=6300)return cue(r.facilityId,['예시 개발 카드 +'+r.card,'예시 '+r.track+' 진보 +'+r.progress,'예시 승점 +'+r.score]);
   if(t>=r.effectEnd)return cue(r.facilityId,['수송선 영구 배정','일반 회수·재건조 제외']);
@@ -119,12 +123,12 @@ export function receiptReferenceCue(kind,r,t){
  }
  if(kind==='reactor'&&r.timing){if(t>=r.timing.energyEnd)return cue(r.shipId,['주 반응로 활성화 완료','에너지 2개 획득']);if(t>=r.timing.reactorEnd&&t<r.timing.energyStart)return cue(legs[1]?.id,['공급처 에너지 2개']);if(t>=r.timing.shipEnd&&t<r.timing.reactorEnd)return cue(r.shipId,['주 반응로 활성화','에너지 2개'])}
  if(kind==='battle-damage'){if(t>=r.effectEnd)return cue('cruiser',['방패 피해 적용 · 생존','중순양함 지역 유지','즉시 재전투 없음'])}
- if(kind==='free-bonus'&&Number.isFinite(r.remaining)&&t>=Math.max(0,...legs.map(end)))return cue(null,['미선택·불가 자원',r.remaining+'개 유지']);
+ if(kind==='free-bonus'&&legs.length&&Number.isFinite(r.remaining)&&Number.isFinite(r.selected)&&t>=Math.max(...legs.map(end)))return cue(null,['선택 자원 '+r.selected+'개 획득','미선택·불가 '+r.remaining+'개 유지','함선 이동 없음']);
  return null;
 }
 // Reference-only effects take priority over repeated arrival text for these
-// two examples, but never interrupt actual movement or hide its outline.
-export function receiptReferencePriority(kind,reference){return !!reference&&['construction','battle-damage'].includes(kind)}
+// examples, but never interrupt actual movement or hide its outline.
+export function receiptReferencePriority(kind,reference){return !!reference&&['construction','battle-damage','free-development','free-discard','free-bonus'].includes(kind)}
 export function receiptReferenceVariants(kind,reference){const lines=reference?.lines??[];if(!receiptReferencePriority(kind,reference))return [lines];
  const wrap=line=>{const words=line.split(' ');if(words.length<2)return [line];let best=[line],score=Infinity;for(let i=1;i<words.length;i++){const a=words.slice(0,i).join(' '),b=words.slice(i).join(' '),cost=Math.max(a.length,b.length);if(cost<score){best=[a,b];score=cost}}return best};
  const compact=lines.flatMap(wrap);return compact.join('|')===lines.join('|')?[lines]:[lines,compact]
