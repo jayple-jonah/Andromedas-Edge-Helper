@@ -1505,12 +1505,18 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   if(!playFixedMoon(s,receipt,origin))return false;
   const clock=ui.presentationState();if(clock&&s.stage==='playing'){ui.pausePresentation();ui.seekPresentation(Math.max(0,Math.min(clock.duration,time)));syncNativePlayback(s,ui.presentationState());say('화면 크기가 바뀌었습니다. 이전 재생 위치에서 다시 재생하세요.')}ui.draw();return true;
  }
- function installMoonCameraLock(){const canvas=$('table'),touches=new Map();let multi=false;const locked=()=>!!reactorFixed||!!nativePlayback&&(!!nativePlayback.nativeReceipt||(nativePlayback.kind==='free-reference'&&nativePlayback.practice.info().physical))&&['playing','result'].includes(nativePlayback.stage);
+ function installMoonCameraLock(){const canvas=$('table'),touches=new Map();let multi=false,owner=null;
+  const lockOwner=()=>reactorFixed||((nativePlayback&&(nativePlayback.nativeReceipt||(nativePlayback.kind==='free-reference'&&nativePlayback.practice.info().physical))&&['playing','result'].includes(nativePlayback.stage))?nativePlayback:null);
   const block=e=>{e.preventDefault();e.stopImmediatePropagation()};
-  canvas.addEventListener('pointerdown',e=>{if(!locked())return;if(!touches.size)multi=false;touches.set(e.pointerId,{x:e.clientX,y:e.clientY,moved:false});if(touches.size>1)multi=true;try{canvas.setPointerCapture(e.pointerId)}catch{}block(e)},true);
-  canvas.addEventListener('pointermove',e=>{if(!locked())return;const p=touches.get(e.pointerId);if(p&&Math.hypot(e.clientX-p.x,e.clientY-p.y)>8)p.moved=true;block(e)},true);
-  const finish=e=>{const p=touches.get(e.pointerId);if(!locked()&&!p)return;touches.delete(e.pointerId);if(p&&!multi&&!p.moved&&e.type==='pointerup'){if(reactorFixed&&reactorClock&&!reactorClock.complete)toggleReactorPlayback();else if(nativePlayback?.stage==='playing'){if(nativePlayback.nativeReceipt)toggleReceiptPlayback(nativePlayback);else toggleMoonPlayback(nativePlayback)}}if(!touches.size)multi=false;block(e)};
-  canvas.addEventListener('pointerup',finish,true);canvas.addEventListener('pointercancel',finish,true);canvas.addEventListener('wheel',e=>{if(locked())block(e)},{capture:true,passive:false});
+  const reset=()=>{touches.clear();multi=false;owner=null};
+  const syncOwner=()=>{const current=lockOwner();if(current!==owner){reset();owner=current}return current};
+  canvas.addEventListener('pointerdown',e=>{if(!syncOwner())return;if(e.button!==0){block(e);return}if(!touches.size)multi=false;touches.set(e.pointerId,{x:e.clientX,y:e.clientY,moved:false});if(touches.size>1)multi=true;try{canvas.setPointerCapture(e.pointerId)}catch{}block(e)},true);
+  canvas.addEventListener('pointermove',e=>{if(!syncOwner())return;const p=touches.get(e.pointerId);if(p&&Math.hypot(e.clientX-p.x,e.clientY-p.y)>8)p.moved=true;block(e)},true);
+  const finish=e=>{const had=touches.has(e.pointerId),current=syncOwner(),p=touches.get(e.pointerId);if(!current&&!had)return;touches.delete(e.pointerId);if(p&&!multi&&!p.moved&&e.type==='pointerup'){if(reactorFixed&&reactorClock&&!reactorClock.complete)toggleReactorPlayback();else if(nativePlayback?.stage==='playing'){if(nativePlayback.nativeReceipt)toggleReceiptPlayback(nativePlayback);else toggleMoonPlayback(nativePlayback)}}if(!touches.size)multi=false;block(e)};
+  canvas.addEventListener('pointerup',finish,true);canvas.addEventListener('pointercancel',finish,true);
+  canvas.addEventListener('lostpointercapture',e=>{if(!touches.has(e.pointerId))return;touches.delete(e.pointerId);if(!touches.size)multi=false},true);
+  window.addEventListener('blur',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
+  canvas.addEventListener('wheel',e=>{if(syncOwner())block(e)},{capture:true,passive:false});
  }
  // Printed ink/slot guards traced from station-purple.svg (bff63e9c...).
  // Protect the tactical title, card symbol, socket and each moon socket
