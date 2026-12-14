@@ -1031,8 +1031,8 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   const participants=p.participants(),name=id=>participants.find(x=>x.id===id)?.name??id;
   const report=v=>{if(!v.ok)say(v.reason);else draw()};
   const select=(h,label,opts,value,fn)=>{const row=answerNode('label',label),el=document.createElement('select');for(const [id,n] of opts){const o=answerNode('option',n);o.value=id;el.append(o)}el.value=value;el.onchange=()=>{fn(el.value);draw()};row.append(el);h.append(row)};
-  const check=(h,label,value,fn)=>{const row=answerNode('label'),el=document.createElement('input');el.type='checkbox';el.checked=!!value;el.onchange=()=>{fn(el.checked);draw()};row.append(el,document.createTextNode(label));h.append(row)};
-  const field=(h,label,value,fn,num=false)=>{const row=answerNode('label',label),el=document.createElement('input');if(num){el.type='number';el.min='0';el.step='1'}el.value=value??'';el.onchange=()=>{fn(num?(el.value===''?undefined:Number(el.value)):el.value);draw()};row.append(el);h.append(row)};
+  const check=(h,label,value,fn)=>endCheck(h,label,value,fn);
+  const field=(h,label,value,fn)=>{const row=answerNode('label',label),el=document.createElement('input');el.value=value??'';el.oninput=()=>fn(el.value);row.append(el);h.append(row);return el};
   const actions={immune:'명시 면제',shield:'방패 피해 1개 · 지역 유지',scrapyard:'폐기장 위쪽', 'raider-card':'자기 약탈자 카드'};
   function draw(){
    const s=p.state();body.replaceChildren();body.append(answerNode('small','실제 굴림 결과 기반 참고 기록 · 실제 게임판/카드 자동 변경 없음'));
@@ -1043,18 +1043,19 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
     if(s.ops[x.id]){body.append(answerNode('p',s.ops[x.id].effect+' · 처리 확인'));continue}
     if(!s.rewardConfirmed)continue;
     const q=choices[x.id]??(choices[x.id]={kind:'pass',effect:'',confirmed:false,repairsFuture:false});
-    select(body,'선택',[['pass','패스'],['card','전술 카드 1장'],['moon','장착 위성 효과']],q.kind,v=>q.kind=v);
-    if(q.kind==='moon'){field(body,'확인한 위성 인쇄 효과',q.effect,v=>q.effect=v);check(body,'이번 전투에서 아직 폐기되지 않은 함선을 미리 수리하려는 경우',q.repairsFuture,v=>q.repairsFuture=v)}
-    check(body,'해당 선택·장착 상태·실제 효과 처리를 확인함',q.confirmed,v=>q.confirmed=v);
-    body.append(flowButton('전술 작전 기록',()=>report(p.tactical(x.id,{...q,slotted:q.confirmed,effectConfirmed:q.confirmed,repairsFuture:q.kind==='moon'&&q.repairsFuture}))));
+    let confirmation,run;const refresh=()=>{if(run)run.disabled=!q.confirmed||(q.kind==='moon'&&(!q.effect.trim()||q.repairsFuture))};const invalidate=()=>{q.confirmed=false;if(confirmation)confirmation.checked=false;refresh()};
+    select(body,'선택',[['pass','패스'],['card','전술 카드 1장'],['moon','장착 위성 효과']],q.kind,v=>{if(q.kind!==v){q.kind=v;q.effect='';q.repairsFuture=false;invalidate()}});
+    if(q.kind==='moon'){field(body,'확인한 위성 인쇄 효과',q.effect,v=>{q.effect=v;invalidate()});check(body,'이번 전투에서 아직 폐기되지 않은 함선을 미리 수리하려는 경우',q.repairsFuture,v=>{q.repairsFuture=v;invalidate()})}
+    confirmation=check(body,'해당 선택·장착 상태·실제 효과 처리를 확인함',q.confirmed,v=>{q.confirmed=v;refresh()});
+    run=flowButton('전술 작전 기록',()=>{if(run.disabled)return;report(p.tactical(x.id,{...q,slotted:q.confirmed,effectConfirmed:q.confirmed,repairsFuture:q.kind==='moon'&&q.repairsFuture}))});body.append(run);refresh();
    }
    if(s.phase==='damage'){
     if(!rows)rows=participants.filter(x=>s.losers.includes(x.id)).map(x=>({id:x.id,ships:Array.from({length:x.kind==='player'?x.ships:1},(_,i)=>({id:x.id+'-'+(i+1),shields:undefined,damage:undefined,immune:false}))}));
-    body.append(answerNode('strong','6. 피해 대상 확인'));
+    body.append(answerNode('strong','6. 피해 대상 확인'));const previews=[];let apply;const refreshDamage=()=>{let ready=0;for(const {ship,kind,view} of previews){const v=planShipDamage(ship,kind);if(v.ok)ready++;view.textContent=v.ok?actions[v.action]:v.reason;view.dataset.ready=String(v.ok)}if(apply){apply.disabled=ready!==previews.length;apply.textContent=apply.disabled?'피해 대상 확인 '+ready+'/'+previews.length:'피해 처리 결과 확정'}};
     for(const row of rows){const side=participants.find(x=>x.id===row.id);body.append(answerNode('p',name(row.id)+(side.kind==='player'?' · 모든 참가 함선':' · 피해를 받을 약탈자 한 기')));
-     for(const ship of row.ships){body.append(answerNode('small',ship.id));field(body,'총 방패 수',ship.shields,v=>ship.shields=v,true);field(body,'이미 받은 방패 피해',ship.damage,v=>ship.damage=v,true);check(body,'명시 피해 면제 확인',ship.immune,v=>ship.immune=v);const v=planShipDamage(ship,side.kind);body.append(answerNode('small',v.ok?actions[v.action]:v.reason))}
+     for(const [i,ship] of row.ships.entries()){body.append(answerNode('small',(side.kind==='player'?'참가 함선 ':'약탈자 ')+(i+1)));endNumber(body,'총 방패 수',ship.shields,v=>{ship.shields=v;refreshDamage()});endNumber(body,'이미 받은 방패 피해',ship.damage,v=>{ship.damage=v;refreshDamage()});check(body,'명시 피해 면제 확인',ship.immune,v=>{ship.immune=v;refreshDamage()});const view=answerNode('small');view.setAttribute('role','status');previews.push({ship,kind:side.kind,view});body.append(view)}
     }
-    body.append(flowButton('피해 처리 결과 확정',()=>report(p.applyDamage(rows))));
+    apply=flowButton('피해 처리 결과 확정',()=>{if(!apply.disabled)report(p.applyDamage(rows))});body.append(apply);refreshDamage();
    }else if(s.phase==='complete'){body.append(answerNode('strong','피해 처리 완료 · 실제 배치 직접 반영'));for(const d of s.damage)body.append(answerNode('p',name(d.side)+' · '+d.id+' · '+actions[d.action]));body.append(answerNode('small','전투 종료 후 적대 함선이 남아도 즉시 다시 전투하지 않습니다.'))}
    body.append(answerNode('small','기본판 p.22–24 · 2판 R05 · B15-07/08/B16-02'));
   }
