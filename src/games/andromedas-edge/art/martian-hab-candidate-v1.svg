@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 120 120" role="img" aria-label="화성 개척민 거주 시설 후보">
+ <defs>
+  <linearGradient id="wall" x1="0" y1=".1" x2="1" y2=".65"><stop stop-color="#233f2e"/><stop offset=".14" stop-color="#56735b"/><stop offset=".29" stop-color="#a1b6a1"/><stop offset=".43" stop-color="#4f7556"/><stop offset=".7" stop-color="#263f2c"/><stop offset=".88" stop-color="#395b3e"/><stop offset="1" stop-color="#7b9277"/></linearGradient>
+  <radialGradient id="dome" cx=".36" cy=".22" r=".83"><stop stop-color="#f1f5e9" stop-opacity=".97"/><stop offset=".16" stop-color="#c8d5c9" stop-opacity=".95"/><stop offset=".32" stop-color="#93a99a" stop-opacity=".9"/><stop offset=".52" stop-color="#688a71"/><stop offset=".77" stop-color="#44684b"/><stop offset="1" stop-color="#213c2b"/></radialGradient>
+  <linearGradient id="lip" x1="0" y1="0" x2=".78" y2="1"><stop stop-color="#809a7e"/><stop offset=".28" stop-color="#526d51"/><stop offset=".64" stop-color="#203d27"/><stop offset="1" stop-color="#4e6b4c"/></linearGradient>
+  <radialGradient id="depth" cx=".55" cy=".55" r=".62"><stop stop-color="#253b28"/><stop offset=".66" stop-color="#36583c"/><stop offset="1" stop-color="#8da08a"/></radialGradient>
+  <linearGradient id="reflection" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fff0" stop-opacity=".7"/><stop offset=".45" stop-color="#d9e6d9" stop-opacity=".3"/><stop offset="1" stop-color="#adceaf" stop-opacity="0"/></linearGradient>
+  <clipPath id="shell"><path d="M8 59C10 32 32 8 60 8S110 32 112 59C114 85 90 105 60 105S6 85 8 59Z"/></clipPath>
+ </defs>
+ <!-- Approximate normalized proportions, not physical measurements. Ring foreshortening sin(65deg)=0.9063. -->
+ <ellipse cx="60" cy="66" rx="54" ry="48.94" fill="#14281c" opacity=".15"/>
+ <g data-trace="circular-base-lip">
+  <path d="M6 61A54 48.94 0 0 1 114 61L114 65A54 48.94 0 0 1 6 65Z" fill="url(#wall)" stroke="#354e38" stroke-width=".65"/>
+  <ellipse cx="60" cy="61" rx="54" ry="48.94" fill="url(#lip)" stroke="#526b51" stroke-width=".8"/>
+  <ellipse cx="60" cy="59.3" rx="49.6" ry="44.95" fill="url(#depth)" stroke="#a1b29b" stroke-width=".8"/>
+ </g>
+ <g data-trace="rounded-translucent-dome" clip-path="url(#shell)">
+  <path d="M8 59C10 32 32 8 60 8S110 32 112 59C114 85 90 105 60 105S6 85 8 59Z" fill="url(#dome)"/>
+  <path d="M10 62C13 35 33 18 56 15 37 27 26 47 25 66 24 86 37 97 49 103 24 99 9 83 10 62Z" fill="url(#reflection)" opacity=".8"/>
+  <path d="M95 27C105 39 111 53 110 69 107 88 94 100 78 103 92 90 95 72 96 57 97 46 94 36 89 26Z" fill="#294c35" opacity=".39"/>
+  <path d="M30 30C36 18 51 13 65 14 76 14 86 20 92 29 74 22 61 23 49 25 42 27 36 30 30 30Z" fill="#edf5e9" opacity=".47"/>
+  <path d="M32 33C37 25 45 21 52 19 56 18 59 21 57 23 49 26 43 28 38 34 35 36 32 36 32 33Z" fill="#f3fff2" opacity=".63"/>
+  <path d="M14 73C24 91 41 99 60 100 79 100 98 90 108 76 101 94 83 105 60 105 35 105 17 92 14 73Z" fill="#183c27" opacity=".5"/>
+  <path d="M23 47C19 56 19 66 23 75M94 45C98 58 98 68 94 79" fill="none" stroke="#c1d8be" stroke-width="1.4" stroke-linecap="round" opacity=".27"/>
+ </g>
+ <path d="M9 59C11 32 32 8 60 8S109 32 111 59C113 85 90 105 60 105S7 85 9 59Z" fill="none" stroke="#59725a" stroke-width=".85"/>
+ <path d="M7 64A53 48.03 0 0 0 113 64" fill="none" stroke="#81997d" stroke-width="1.15" opacity=".7"/>
+ <path d="M9 72A52 47.13 0 0 0 111 72" fill="none" stroke="#263d2b" stroke-width=".65" opacity=".7"/>
+</svg>
