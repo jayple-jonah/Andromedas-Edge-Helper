@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-14",
+  "baseline": "9ed44dc4832e96d9ce58f668e1d514b7aac81441",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "status": "SVG representative candidate registered; final physical reference and board acceptance pending",
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "pages": [
+      3,
+      6
+    ],
+    "observed": "P3 component inventory explicitly labels 5 Habs and prototype; enlarged photograph shows green-gray translucent rounded dome, round lower rim and hollow underside. Faction text confirms five Habs mark terraformed planets.",
+    "limits": "Prototype photo low resolution; final dimensions, internal geometry, exact transparency and placement contact unverified."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/martian-hab-candidate-v1.svg",
+    "blob": "50a22734bd0cbb93c4030ed0d14fa6953fea697c",
+    "bytes": 3491,
+    "commit": "1294a1ca867ddcb3602a0ad8ff73b6c226ea9110"
+  },
+  "production": {
+    "method": "direct SVG paths, ellipses, gradients, local clipping; no embedded raster or generated imagery",
+    "profile": "small solid faction marker",
+    "geometry": "approximate normalized proportions; circular base ellipse ratio sin(65deg) per physical-scale.mjs; dome curvature approximate, not measured or fully projected mesh",
+    "changedFeatures": [
+      "circular-base-lip",
+      "rounded-translucent-dome",
+      "highlight and material shading"
+    ],
+    "sourceTrace": "qualitative partial; underside not modeled because normal board view faces upward"
+  },
+  "checks": {
+    "xmlParse": "pass",
+    "render480": {
+      "sha256": "f7d73edf932f7ff07be75d319c8aaf42257f548f975aab0524c65ee1153d69fc",
+      "observed": "dome, rim and green/white reflections distinct; material remains approximate and smooth"
+    },
+    "render72": {
+      "sha256": "eeef23a5846469d395a22f3c77098981fa40974c440d1bc73f872ff43b0aa6fb",
+      "observed": "silhouette, green material and rim identifiable"
+    },
+    "remoteBlobMatchesLocal": true,
+    "sourceTraceCLI": "not run",
+    "qualityCLI": "not run",
+    "fixedView65": "base ratio confirmed numerically; whole geometry unverified; regression script not run",
+    "boardRender": "not run",
+    "regression": "not run; asset only",
+    "deviceReview": "pending"
+  },
+  "overall": {
+    "existing": "Basic assets and previous Unity/marker/Nethervoid/shrine integration retained; Cube/Frog/control lock/Hab candidates now registered; no duplicate SVG created",
+    "next": [
+      "Corrupted stars and Innovation Hub existing masters: inspect board registration and source gaps",
+      "Remaining five shrine reverses: exact artwork and scores required",
+      "Control lock final geometry and attachment",
+      "Cube/Frog/Hab actual final physical reference, scale and board integration",
+      "Card backs, station/ship variants, moon face inventory"
+    ]
+  },
+  "deployment": "No board or gameplay modification; production and concurrent preview work retained."
+}
