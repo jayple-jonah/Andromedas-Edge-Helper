@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-14",
+  "scope": "Ready-state selection marker geometry and badge placement",
+  "base": "0a16888e89af0bebc91d2df2708c05c1003b83e7",
+  "implementation": "dcc3c2d82a95d6c567421fc37a4966a1059b54b0",
+  "test": "ddd116c0f37128716b03a9fea7415f2e6fe6e0b7",
+  "releaseCommit": "27d93610e4b1fb7e28d5e30e108d6edaa948e533",
+  "releaseBranch": "release/ae-ready-markers-20261214",
+  "tableBlob": "8026644966c325a24af9ad98c708a2a136b65d3b",
+  "workerBlob": "70229718c99a5911344a8cf974e12f6fe3d1458c",
+  "changes": [
+    "Shared ready marker layout uses actual projected sprite width and height, minimum 10 CSS px ellipse radii",
+    "Selected badges placed first, alternate four corners avoid adjacent marker bounds, previously placed badges and HUD",
+    "Hide clipped or HUD-overlapping marks; retain existing selection lists and color/status semantics",
+    "Apply to bonus selection, development payments and construction target/cost markers; preserve rules and movement",
+    "Preserve concurrent control lock candidate source, do not wire unapproved candidate into runtime"
+  ],
+  "verification": {
+    "method": "14 committed source-extracted scripts with mocked DOM/canvas/projection and substitute file loaders; table and worker syntax parsed; not live browser/device QA",
+    "scenarioGroupsPassed": 116,
+    "failed": 0,
+    "newGroups": 10
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "7da3a545-ba35-4f0a-b7ee-350258d377df",
+    "url": "https://7da3a545.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 49,
+    "missingAfterUpload": 0,
+    "manifestBase": "docs/research/AE_Shrine_Integration_20261214.json",
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Prior Cloudflare browser rendering HTTP 429; no live visual QA performed"
+  },
+  "next": "Check ready-state keyboard/list selection and avoid unnecessary interaction steps; live visual validation before production."
+}
