@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-14",
+  "status": "Integrated source and preview deployed successfully. Production promotion pending actual browser and round moon visual acceptance.",
+  "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+  "previewDeployment": "e4e63663-1605-42d0-9a66-cda0ba10180b",
+  "previewUrl": "https://e4e63663.andromedas-edge-helper.pages.dev/",
+  "releaseCommit": "89a07ad70105cc928e275d5e864c23fbb5d149aa",
+  "releaseBranch": "release/ae-integrated-20261214",
+  "mainSourceCommits": [
+    "06e47323f617c3fa0addc788c0b00ba1594e38eb",
+    "ba60c428e351d54dce87590f6e8cadfbd8080d22",
+    "6d802c6dc48c6a7e207086e8138187d4db91140b"
+  ],
+  "assets": {
+    "count": 34,
+    "missingHashes": 0,
+    "tableBlob": "c798db5c87a741e787380555fd338eefe0ffb4a8",
+    "worker": "e3550922438e303d9a802a2e5bf54e5c78a7a8eb",
+    "compactLayoutKey": "b4673023b4821324d7535098c6181770",
+    "physicalTableKey": "764ff1c32469e46a6e465650beaff81d"
+  },
+  "includes": [
+    "AE_Range_Compact_Deployment_20261214.json",
+    "AE_Leader_Moon_Recovery_20261214.json",
+    "AE_Track_Event_Compact_20261214.json",
+    "AE_Moon_Disc_Thickness_20261214.json"
+  ],
+  "changes": [
+    "Focus correct initial progress cell rather than event board when entering progress scene",
+    "Show only relevant placement confirmations when map fullness is specified",
+    "Live completed-player count and provisional score; prevent negative, fractional or missing score inputs before advancing and finalizing",
+    "Numeric inputs width/height and checkbox layout; reposition related panel after content changes",
+    "Persist reusable source-extracted regression script"
+  ],
+  "verification": {
+    "regressionScript": "scripts/test-ae-track-leader-moon-ui.mjs",
+    "execution": "Reopened exact saved script from integrated release commit and ran its mock DOM harness with exact fetched source data replacing local file loader. All six scenarios passed.",
+    "passed": [
+      "2-player event full flow with live validation",
+      "3-player event full flow with live validation",
+      "4-player event full flow with live validation",
+      "pending reward gating",
+      "leader collision and selection",
+      "moon replay failure recovery"
+    ],
+    "syntax": "table module body and worker parsed; script parse verified",
+    "previewDeployment": "success",
+    "localNetwork": "DNS failed for production host and github.com; Chromium installed but cannot load app",
+    "browser": "Cloudflare daily HTTP 429 retry-after from previous turn remains in force; no premature retry. No alternate non-metered live browser found."
+  },
+  "limitations": "Mock DOM regression is not real browser verification. Actual layout, direct clicks, physical moon playback, 65-degree round stack visual acceptance, live asset loading and PWA behavior remain unverified for integrated candidate. Latest moon geometry was incorporated from concurrent source; not independently visually accepted in this turn. No automatic paid browser or production promotion. Prior verified operational release kept intact.",
+  "next": "Run actual integrated preview mobile and desktop smoke; visually inspect 7 moon stacks; test leader selection, moon playback/recovery, track event progression and range, then promote current verified version with canonical concurrency check."
+}
