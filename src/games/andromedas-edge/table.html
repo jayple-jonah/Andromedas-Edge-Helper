@@ -802,7 +802,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=makePhysicalTable().world;let practice;
   try{practice=createTrackEventPractice(practiceWorld,{players,steps:selected?{[selected.id]:selected.step}:{}})}catch(e){say('예시 준비 실패: '+e.message);return}
   ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('예시 게임판 준비 실패');return}
-  activeWorld=practiceWorld;launchSession={kind:'track-event',practice,pose,players,selected:selected?.id??'science',view:selected||flowSelected?.id==='end-progress'?'progress':'event',busy:false,scoreDraft:[],scorePlayer:0};$('undo').disabled=true;$('redo').disabled=true;refreshViews();ui.focus(selected?{x:trackPosition(selected.id,selected.step).point.x-120,y:trackPosition(selected.id,selected.step).point.y-140,w:240,h:280}:areas.event);ui.draw();renderTrackEvent();
+  activeWorld=practiceWorld;launchSession={kind:'track-event',practice,pose,players,selected:selected?.id??'science',view:selected||flowSelected?.id==='end-progress'?'progress':'event',busy:false,scoreDraft:[],scorePlayer:0};$('undo').disabled=true;$('redo').disabled=true;refreshViews();const current=launchSession,cell=trackPosition(current.selected,practice.state().positions[current.selected]);ui.focus(current.view==='progress'?{x:cell.point.x-120,y:cell.point.y-140,w:240,h:280}:areas.event);ui.draw();renderTrackEvent();
  }
  function refreshTrackEventMarks(){
   const s=launchSession;if(s?.kind!=='track-event')return;const host=$('range-marks'),q=s.practice.state();host.replaceChildren();flowMark.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);$('flow-outline').setAttribute('d','');
@@ -810,7 +810,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  }
  function runTrackEvent(method,...args){
   const s=launchSession;if(s?.kind!=='track-event'||s.busy)return;const r=s.practice.perform(method,...args);if(!r.ok){say(r.reason);return}
-  if(r.state.pending)s.view='progress';else if(r.state.phase!=='idle'&&r.state.phase!=='scheduled'||['advanceEvent','reveal','beginResolution','score','confirmStep','endTriggered'].includes(method)||method==='advance'&&r.result?.cell?.effect==='event')s.view='event';if(method==='beginResolution'){s.scoreDraft=[];s.scorePlayer=0}if(!r.leg){ui.draw();renderTrackEvent();return}
+  if(r.state.pending)s.view='progress';else if(r.state.phase!=='idle'&&r.state.phase!=='scheduled'||['advanceEvent','reveal','beginResolution','score','confirmStep','endTriggered'].includes(method)||method==='advance'&&r.result?.cell?.effect==='event')s.view='event';if(method==='beginResolution'){s.scoreDraft=[];s.scorePlayer=0}if(r.state.phase!=='reveal')s.revealMapFull='';if(!r.leg){ui.draw();renderTrackEvent();return}
   s.busy=true;renderTrackEvent();const token=++launchRun,l=r.leg,x=Math.min(l.from.x,l.to.x)-130,y=Math.min(l.from.y,l.to.y)-100,w=Math.abs(l.from.x-l.to.x)+260,h=Math.abs(l.from.y-l.to.y)+200;ui.focus({x,y,w,h});
   const ok=ui.presentMoves([l],()=>{if(launchSession!==s||token!==launchRun)return;s.busy=false;renderTrackEvent()},{endHold:400});if(!ok){s.busy=false;ui.draw();renderTrackEvent()}
  }
@@ -844,15 +844,15 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
    add('strong','이벤트 · '+({idle:'트랙 진행',reveal:'즉시 행성 공개',scheduled:'턴 종료 예약',score:'1. 점수',spawn:'2. 약탈자 등장',special:'3. 특수 효과',reset:'4. 초기화'})[q.phase]);
    add('small',q.ending?'게임 종료 발동 · 새 이벤트 금지':q.phase==='idle'?'발동까지 '+(eventSlots.length-1-q.eventIndex)+'칸':'이벤트 '+q.eventNo+'회');
    if(q.phase==='idle'){const external=check('명시된 이벤트 전진 효과 확인');action('이벤트 1칸 전진',()=>runTrackEvent('advanceEvent','명시 효과 예시',external()),q.ending)}
-   if(q.phase==='reveal'){const full=field('지도 빈칸',[['','미확인'],['no','빈칸 있음'],['yes','빈칸 없음']]),planet=check('다음 빈칸에 새 행성 공개·배치'),moons=check('같은 색 위성 3개 · 맨 위 공개'),done=check('즉시 공개 단계 확인');action('정거장에 표식 옮기기',()=>runTrackEvent('reveal',{mapFull:full.value===''?undefined:full.value==='yes',planetPlaced:planet(),moonsPlaced:moons(),confirmed:done()}))}
+   if(q.phase==='reveal'){const full=field('지도 빈칸',[['','미확인'],['no','빈칸 있음'],['yes','빈칸 없음']],s.revealMapFull??'',v=>{s.revealMapFull=v;renderTrackEvent()});const planet=full.value==='no'?check('다음 빈칸에 새 행성 공개·배치'):()=>false,moons=full.value==='no'?check('같은 색 위성 3개 · 맨 위 공개'):()=>false;if(full.value==='yes')add('small','새 행성 및 위성 배치 생략');const done=check('즉시 공개 단계 확인');action('정거장에 표식 옮기기',()=>runTrackEvent('reveal',{mapFull:full.value===''?undefined:full.value==='yes',planetPlaced:planet(),moonsPlaced:moons(),confirmed:done()}),full.value==='')}
    if(q.phase==='scheduled'){const turn=check('현재 턴 행동 종료'),limits=check('보유 한도 확인'),card=check('이벤트 덱 맨 위 카드 공개'),ruling=q.ending?check('예약 이벤트 공식 판정 확인 · 해결 허용'):()=>false;action('턴 종료 이벤트 해결 시작',()=>runTrackEvent('beginResolution',{turnEnded:turn(),limitsChecked:limits(),cardRevealed:card(),scheduledRulingConfirmed:ruling()}))}
    if(q.phase==='score'){
     const drafts=s.scoreDraft??(s.scoreDraft=[]);while(drafts.length<s.players)drafts.push({id:'player-'+(drafts.length+1)});
     const i=Math.max(0,Math.min(s.players-1,s.scorePlayer??0)),row=drafts[i],valid=r=>[r.printedVP,r.damagedModules].every(n=>Number.isSafeInteger(n)&&n>=0);
-    add('strong','플레이어 '+(i+1)+' / '+s.players+' · 입력 '+drafts.filter(valid).length+'명');
-    const inputs=add('div',undefined,'range-stage-inputs');num('인쇄 승점',row.printedVP,n=>row.printedVP=n,inputs);num('피해 모듈 수',row.damagedModules,n=>row.damagedModules=n,inputs);
-    pair('‹ 이전',()=>{s.scorePlayer=i-1;renderTrackEvent()},'다음 ›',()=>{s.scorePlayer=i+1;renderTrackEvent()},i===0,i===s.players-1);
-    if(i===s.players-1){const confirmed=check('지정 트랙·피해·예외 및 점수 처리 확인');action('점수 단계 확정',()=>runTrackEvent('score',drafts.map(r=>({...r})),confirmed()))}
+    const count=add('strong');count.setAttribute('aria-live','polite');const result=add('small');let nextButton,finishButton,confirmed=()=>false;const sync=()=>{count.textContent='플레이어 '+(i+1)+' / '+s.players+' · 입력 '+drafts.filter(valid).length+'명';result.textContent=valid(row)?'예상 '+Math.max(0,row.printedVP-row.damagedModules)+'점':'두 수치를 모두 0 이상의 정수로 입력';if(nextButton)nextButton.disabled=i===s.players-1||!valid(row);if(finishButton)finishButton.disabled=!drafts.every(valid)};
+    const inputs=add('div',undefined,'range-stage-inputs');num('인쇄 승점',row.printedVP,n=>{row.printedVP=n;sync()},inputs);num('피해 모듈 수',row.damagedModules,n=>{row.damagedModules=n;sync()},inputs);
+    const nav=pair('‹ 이전',()=>{s.scorePlayer=i-1;renderTrackEvent()},'다음 ›',()=>{if(!valid(row))return;s.scorePlayer=i+1;renderTrackEvent()},i===0,i===s.players-1);nextButton=nav.children[1];
+    if(i===s.players-1){confirmed=check('지정 트랙·피해·예외 및 점수 처리 확인');finishButton=action('점수 단계 확정',()=>runTrackEvent('score',drafts.map(r=>({...r})),confirmed()))}sync();
    }
    if(['spawn','special','reset'].includes(q.phase)){const msg={spawn:'카드 지정 등급 약탈자 등장 및 개별 배치 조건 확인',special:'카드의 특수 효과 모두 해결 · 명시 예외 외 행동 금지',reset:'이벤트 카드 공개 버림 완료 · 인원별 시작 칸 초기화'}[q.phase],ok=check(msg);action('현재 단계 처리 확인',()=>runTrackEvent('confirmStep',q.phase,ok()))}
    if(q.scoreRows){const scores=add('details');scores.append(answerNode('summary','점수 처리 결과'));for(const [i,r] of q.scoreRows.entries())scores.append(answerNode('small','플레이어 '+(i+1)+' · '+r.printedVP+' − '+r.damagedModules+' → '+r.score+'점'))}
