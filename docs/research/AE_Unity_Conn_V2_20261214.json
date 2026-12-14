@@ -2,7 +2,7 @@
   "date": "2026-12-14",
   "baseline": "979746a5159b34119821248980eef2e7771644a0",
   "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
-  "status": "source-inspected SVG candidate, app integration, visual and production gates pending",
+  "status": "Source-inspected SVG candidate, exact blob local render reviewed, isolated game-world regression passed and preview deployed; full live board visual acceptance pending",
   "source": {
     "document": "AE_rulebook_escalation_final.pdf",
     "page": 3,
@@ -22,12 +22,35 @@
   "checks": {
     "sourceViewed": true,
     "svgNoRaster": true,
-    "browser": "pending",
-    "centralCLI": "not executed"
+    "blob": "d19a5ed595e003a3ed8ba2214baca6c070113641",
+    "uniqueSvgIds": true,
+    "referencesDefined": true,
+    "localRender": "CairoSVG 400px, local bytes checked against exact Git blob; notch silhouette, concentric markings and thickness inspected",
+    "model": {
+      "isolatedExpansionInventory": 24,
+      "idsPreserved": true,
+      "anchorsPreserved": true,
+      "connCount": 1,
+      "draw": true,
+      "return": true,
+      "undo": true,
+      "checkpoint": true,
+      "otherPiecesUnchanged": true
+    },
+    "centralCLI": "not executed",
+    "liveBrowser": "not executed; earlier 429 browser quota; no promotion without actual board visual check"
   },
   "remaining": [
     "Unity probe miniature (reference p3 white loop/capsule)",
     "Unity upgrade tokens (5 total; pictured front examples insufficient for full distribution)",
     "Nethervoid, Genesis special pieces, cards, stations, reserve ships"
-  ]
+  ],
+  "deployment": {
+    "id": "9049653b-309a-4f04-8041-c55089b77047",
+    "sourceCommit": "629f64806063c1a96f49af6c8ca2717010a638b5",
+    "url": "https://9049653b.andromedas-edge-helper.pages.dev/games/andromedas-edge/table.html",
+    "assetCount": 36,
+    "canonicalPreserved": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "status": "preview successful"
+  }
 }
