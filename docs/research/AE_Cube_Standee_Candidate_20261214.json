@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-14",
+  "baseline": "0a16888e89af0bebc91d2df2708c05c1003b83e7",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "status": "SVG candidate registered; visual acceptance and game-board integration pending",
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "pages": [
+      3,
+      5
+    ],
+    "observed": "Page 3 standee: pink-purple stepped cube outline, green center, pink support partly obscured. Page 5 artwork: two visible angled faces with distinct stepped modular lines, luminous green core and rose/purple edges; C-class raider. Production deluxe miniature not established.",
+    "limitations": "Support bottom is obscured in component photo; exact cut contour, dimensions, fine line count and final physical base unavailable."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/the-cube-standee-candidate-v1.svg",
+    "blob": "a6dbc4a01e309d3e9981f7abf3f4c38db8d37d8f",
+    "bytes": 6421,
+    "commit": "b1939c33208a5861e01ef23f0ebdf84bfb803389"
+  },
+  "production": {
+    "method": "direct SVG paths, gradients and reusable local symbols; no generated or embedded raster imagery",
+    "profile": "standee illustration candidate; not a measured miniature",
+    "changedFeatures": [
+      "stepped-cube-body",
+      "left-grid",
+      "right-grid",
+      "nested-luminous-circuit-core",
+      "pink-support-candidate"
+    ],
+    "sourceTrace": "qualitative correspondence; not exact contour/line mapping",
+    "protected": "No edits to existing components, rules, shared engine or production assets"
+  },
+  "checks": {
+    "xmlParse": "pass",
+    "render480": {
+      "sha256": "183e58538a83047b4d06e0c3561de0fbd4156e1522f751708f3a11e8e9df2499",
+      "observed": "stepped outline, asymmetric face circuitry and green center readable; center geometry and smooth material remain interpretive"
+    },
+    "render72": {
+      "sha256": "a483fe8faca915bef7fb26d490fdbdd0e470d5080f71b7f3b92ad555d35d06ac",
+      "observed": "silhouette and green/pink distinction retained; finest lines reduce"
+    },
+    "remoteBlobMatchesLocal": true,
+    "sourceTraceCLI": "not run",
+    "qualityCLI": "not run",
+    "boardRender": "not run",
+    "regression": "not run; asset unregistered in board",
+    "deviceReview": "pending"
+  },
+  "overall": {
+    "existingAssets": "Base ships, raiders, facilities, resources; expansion white markers, Unity conn/probe/upgrades, Nethervoid and six shrine supply faces exist; shrine reverse commerce only; exact live visual acceptance not claimed",
+    "remaining": [
+      "Cube exact standee/base and live rendering",
+      "Cosmic Frog",
+      "Martian Terraformer Habs",
+      "Control lock final reference and attachment",
+      "Five shrine reverse faces",
+      "Cosmic Swamp/Nethervoid shared identity; corrupted stars and Innovation Hub integration",
+      "Card backs, remaining station and ship variants, moon face inventory"
+    ]
+  },
+  "deployment": "None. Existing production and integrated preview retained. Candidate not counted as complete."
+}
