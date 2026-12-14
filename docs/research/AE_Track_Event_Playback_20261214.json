@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-14",
+  "status": "Integrated preview deployed successfully; production remains previous verified release pending live browser/visual QA.",
+  "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+  "previewDeployment": "c7b9db9c-cade-4181-b05c-b421bbe3c7fe",
+  "previewUrl": "https://c7b9db9c.andromedas-edge-helper.pages.dev/",
+  "releaseCommit": "aeede0cad59c5183611df7b82851bdf805ea8fd9",
+  "releaseBranch": "release/ae-track-playback-integrated-20261214",
+  "mainSourceCommits": [
+    "ce6d0864ff206daf7d821792587191876990d891",
+    "99644a07ac5fdb59d04b546059a9991aef972601"
+  ],
+  "assets": {
+    "count": 35,
+    "missingHashesAfterUpload": 0,
+    "tableBlob": "e2bdba49ce2141a6e03881dc6d5415697386d34d",
+    "worker": "509966f8e5b36dbdd11f169392e3a54241a195d5",
+    "compactLayoutBlob": "8e504ee1aded08d3954707ad9940e6cc5dcc0b4b",
+    "physicalTableBlob": "5f95752ace5b5386eb4b573e7133e119b67ee55c",
+    "whiteMarkerBlob": "baa112bb8a24af902c43079e269691c07af4aebf"
+  },
+  "includes": [
+    "AE_Integrated_Regression_20261214.json",
+    "AE_Expansion_Marker_V2_20261214.json"
+  ],
+  "changes": [
+    "Explicit pause/resume and complete-movement controls for event marker animation; direct board click toggles without the generic pre-click interruption",
+    "Replay last movement without running model action a second time",
+    "Cancel stale animation callbacks via launch generation token; isolate completed/closed session",
+    "Handle presentation setup failure and permit replay",
+    "Clear old replay when a new action without a movement succeeds"
+  ],
+  "verification": {
+    "syntax": "table module body and worker parsed",
+    "scripts": [
+      "scripts/test-ae-track-leader-moon-ui.mjs",
+      "scripts/test-ae-track-event-playback.mjs"
+    ],
+    "execution": "Both saved scripts were re-fetched at exact integrated release commit and their source-extracted mock harnesses executed against exact source data. 12 scenarios passed.",
+    "playbackPassed": [
+      "pause/resume",
+      "skip and stale callback",
+      "replay without duplicate",
+      "failure recovery",
+      "session isolation",
+      "stale replay cleared"
+    ],
+    "previousIntegratedPassed": [
+      "2 players full flow + live score validation",
+      "3 players full flow + live score validation",
+      "4 players full flow + live score validation",
+      "pending reward gating",
+      "leader collision and selection",
+      "moon replay failure recovery"
+    ],
+    "previewStage": "success",
+    "browser": "Cloudflare browser quota restriction from prior turn, no premature retry; local DNS still failed"
+  },
+  "limitations": "Not live browser/physical device verification. Current integrated preview includes unverified round moon and white expansion marker visuals. Production not promoted. No paid alternative service used. Asset check initially reported missing files; rechecked and uploaded missing exact repo content, final missing count zero.",
+  "next": "Live browser verification of integrated preview including track playback, round moon and white expansion markers; promote only after QA and canonical concurrency check."
+}
