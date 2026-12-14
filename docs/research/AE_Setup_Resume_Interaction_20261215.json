@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-15",
+  "item": "I18",
+  "state": "partial",
+  "base": "b4fec79544a1ca664a069a3a4e4c02f738fef148",
+  "commits": [
+    "9831ac4c5ed910555785bfcc0ece5c6ad2b313ec",
+    "27d8a204e25f8d2f03f68a274f984d4aedff7ce1"
+  ],
+  "changes": [
+    "마지막 단계에서 미확인 단계가 남아 있으면 첫 미확인으로 이동; 확인 버튼은 현재 단계만 처리하고 이미 바뀐 단계의 stale callback 거부",
+    "확인 후 다음 미완료 단계 이동; 17개 확인 완료 시만 종료 및 저장 실패 안내",
+    "지역 재추첨은 지역·위성·지도자 확인만 해제; 다른 확인 보존; 이전 지역 저장본 삭제 실패 명시"
+  ],
+  "source": "existing setup-reference.mjs (base rulebook pp.4–7); no new expansion rules asserted",
+  "tests": {
+    "modelMock54": "pass",
+    "actualBaseReference54": "pass, nine 2/3/4-player × short/medium/long settings",
+    "total": 108,
+    "syntax": "transformed module body parsed",
+    "scope": "source-extracted JS and in-memory storage; not browser or device tests"
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "7bf4b480-7f48-4cad-9ac5-f2c4d59692a2",
+    "url": "https://7bf4b480.andromedas-edge-helper.pages.dev/",
+    "releaseCommit": "e17d1ba5c08a8eb839f535f9adbeda92226cc747",
+    "releaseBranch": "release/ae-setup-resume-20261215",
+    "manifestAssets": 52,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9"
+  },
+  "remaining": [
+    "direct flow entry and rotation/reopen browser verification",
+    "edition-specific setup; expansion references and actual assets",
+    "live mobile/PC acceptance; earlier rate limit"
+  ],
+  "visualVerified": false
+}
