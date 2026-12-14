@@ -501,7 +501,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   if(id==='moons')renderMoonGuide(host);
   for(const area of meta.targets){const b=el('button',($(area)?.textContent||area)+' 위치 보기');b.type='button';b.onclick=()=>focusSetup(meta,area);host.append(b)}
   const ref=el('a','기본판 규칙서 '+page+'쪽');ref.href=setupSource+'#page='+page;ref.target='_blank';ref.rel='noopener noreferrer';host.append(ref,check);
-  const next=el('button',index===rows.length-1?'확인하고 준비 안내 닫기':'확인하고 다음');next.type='button';next.onclick=()=>{setupProgress.check(id,true);if(index===rows.length-1){$('setup-close').click();return}setupProgress.advance();setupFocus=null;renderSetup();refreshSetupMark()};host.append(next);
+  const remaining=state.total-state.checked.length-Number(!state.checked.includes(id));const next=el('button',remaining===0?'확인 완료 · 안내 닫기':'확인하고 미완료 단계로');next.type='button';next.onclick=()=>{const result=setupProgress.confirmAndAdvance(id);if(!result.ok)return;if(result.complete){$('setup-close').click();say(result.saved?'실물 준비 17단계 확인 완료':'실물 준비 17단계 확인 완료 · 현재 세션에만 유지');return}setupFocus=null;setupNotice='미확인 '+result.remaining+'단계 남음';renderSetup();refreshSetupMark()};host.append(next);
   $('setup-region-draw').hidden=id!=='regions';if(id==='regions')renderSetupDraw();
   if(setupListOpen)for(const [group,steps] of data.groups){list.append(el('h2',group));for(const [sid,name] of steps){const b=el('button',(state.checked.includes(sid)?'✓ ':'')+name);b.type='button';b.dataset.setupStep=sid;b.setAttribute('aria-current',sid===id?'step':'false');b.onclick=()=>{setupProgress.select(sid);setupListOpen=false;setupFocus=null;renderSetup();refreshSetupMark()};list.append(b)}}
  }
@@ -544,7 +544,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  $('setup-shuffle').onclick=()=>actOnSetupDraw(()=>!setupRegionGuide&&(setupRegionGuide=createBaseRegionGuide(Number($('setup-players').value),{storage:setupStorage})),'setup-mix');
  $('setup-mix').onclick=()=>actOnSetupDraw(()=>setupRegionGuide?.mix(),'setup-reveal');
  $('setup-reveal').onclick=()=>actOnSetupDraw(()=>{if(!setupRegionGuide?.reveal())return false;const last=currentSetupMap()?.placed.at(-1);if(last)focusSetupPoint(last.point);return true},'setup-reveal');
- $('setup-restart').onclick=()=>{setupRegionGuide=null;clearStoredRegionGuide(setupStorage);clearMoonGuide();setupProgress.check('regions',false);setupProgress.check('moons',false);renderSetup();renderSetupDraw();$('setup-shuffle').focus()};
+ $('setup-restart').onclick=()=>{setupRegionGuide=null;const cleared=clearStoredRegionGuide(setupStorage);clearMoonGuide();const result=setupProgress.invalidateRegionLayout();setupNotice=(result.removed.length?'지역 재설정 · 관련 '+result.removed.length+'개 확인 해제':'지역 재설정 · 기존 확인 유지')+(cleared?'':' · 이전 지역 저장본 삭제 실패');renderSetup();renderSetupDraw();$('setup-shuffle').focus()};
  for(const id of ['setup-players','setup-length'])$(id).addEventListener('change',()=>{
   const changed=setupProgress.configure(Number($('setup-players').value),$('setup-length').value);if(changed.changedPlayers){setupRegionGuide=null;clearStoredRegionGuide(setupStorage);clearMoonGuide()}
   setupNotice=changed.removed.length?'변경 조건에 해당하는 '+changed.removed.length+'개 확인만 해제했습니다.':'기존 확인 기록을 유지합니다.';setupFocus=null;renderSetup();refreshSetupMark()
