@@ -166,8 +166,8 @@
       "parent": "E07",
       "title": "발사 범위·지역 활성화",
       "accept": "14개 발사 사례와 직접 범위 판정, 불가·미확인 구별",
-      "state": "planned",
-      "evidence": null,
+      "state": "implemented",
+      "evidence": "docs/research/AE_Launch_Range_Interaction_20261215.json",
       "visualVerified": false
     },
     {
@@ -243,14 +243,14 @@
       "visualVerified": false
     }
   ],
-  "next": "I16",
+  "next": "I17",
   "progress": {
-    "implemented": 15,
+    "implemented": 16,
     "verified": 0,
     "total": 24,
-    "implementationRate": 62.5,
+    "implementationRate": 66.66666666666667,
     "verificationRate": 0,
-    "preview": "https://63550a15.andromedas-edge-helper.pages.dev/",
-    "latestEvidence": "docs/research/AE_Raider_Strike_Interaction_20261215.json"
+    "preview": "https://80328744.andromedas-edge-helper.pages.dev/",
+    "latestEvidence": "docs/research/AE_Launch_Range_Interaction_20261215.json"
   }
 }
