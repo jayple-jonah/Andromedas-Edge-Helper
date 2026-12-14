@@ -1196,7 +1196,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  }
  detail.append(answerNode('small','초과 표시만으로 반환·버림을 확정하지 않습니다. 이벤트 초과 보상 유예, 카드 한도 변경 및 세력·확장 특수 효과는 별도 확인합니다.'),answerNode('small','B04-05 · 기본판 7, 9, 14, 20, 25쪽 (기존 규칙 참조)'));host.append(detail)
 }
- const recallReadout=(s,v)=>extraRecallIds.includes(s.chapter)?v.readout:s.chapter==='core'?'배치 '+v.placed+'/3 · 에너지 +'+v.energy+' · 크레딧 +'+v.credit+' · 수리 '+v.repair+'/1':'복귀 '+v.returned+'/4 · 방패 피해 '+(v.damageRemoved?'제거 완료':'제거 전')+' · 사용 에너지 반환 '+v.energyReturned+'/1 · 미사용 1개 유지';
+ const recallReadout=(s,v)=>extraRecallIds.includes(s.chapter)?v.readout:s.chapter==='core'?'배치 '+v.placed+'/3 · 에너지 +'+v.energy+' · 크레딧 +'+v.credit+' · 수리 '+v.repair+'/1':'복귀 '+v.returned+'/4 · 방패 피해 '+(v.damageRemoved?'제거 완료':'제거 전')+' · 사용 에너지 반환 '+v.energyReturned+'/1 · 공급처 '+v.stock+'개 · 미사용 1개 유지';
  const recallStageAt=(s,r,t)=>extraRecallIds.includes(s.chapter)?extraStage(r,t):s.chapter==='core'?coreStage(r,t):recallReturnStage(r,t);
 
  function startRecallReturn(chapter='return'){
