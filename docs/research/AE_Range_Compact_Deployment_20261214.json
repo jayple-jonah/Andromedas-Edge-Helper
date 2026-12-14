@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-14",
+  "status": "production canonical success; compact range guide merged with verified moon supply tray",
+  "production": "https://andromedas-edge-helper.pages.dev/",
+  "deploymentId": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+  "previousDeployment": "38ce87f3-6100-44f4-9282-c6a1201ba6f6",
+  "previewDeployment": "f6bd7f20-9ae1-43b8-b4da-24f62a17ecab",
+  "mainSourceCommits": [
+    "361ffa06f04a7943dc2416d6390441065c177c2c",
+    "fde4ec918db9e7c6e874a5421c729da7cc27da34"
+  ],
+  "mainVerifiedBlob": "2c6712ac3fe1a1fb95bd4681a759e76b5eafcebe",
+  "releaseCommit": "b7576c7eb674968ab9309414fd59f3aa2d82bd68",
+  "releaseBranch": "release/ae-range-compact-merged-20261214",
+  "baseMoonTray": "docs/research/AE_Moon_Supply_Tray_20261214.json",
+  "baseRange": "docs/research/AE_Range_Board_First_Deployment_20261214.json",
+  "productionLocalAssets": {
+    "count": 26,
+    "missingHashes": 0,
+    "changed": {
+      "path": "/games/andromedas-edge/table.html",
+      "blob": "2c6712ac3fe1a1fb95bd4681a759e76b5eafcebe",
+      "key": "2c6712ac3fe1a1fb95bd4681a759e76b"
+    },
+    "worker": "9c59db6ab492d210588f99de6075e68b24aa7a22"
+  },
+  "changes": [
+    "own/target/condition/result separate stages",
+    "one condition at a time with back/next and explicit unknown",
+    "ship and region lists in one row; no forced camera zoom",
+    "compact result and collapsible rule details",
+    "correct selected-region anchor via graph.byId"
+  ],
+  "verification": {
+    "syntax": "module body parsed with import declarations removed and import.meta substituted for parse only; worker parsed",
+    "isolatedPreview": {
+      "viewport": "320x568",
+      "heightByStage": [
+        195,
+        195,
+        195,
+        196
+      ],
+      "scrollHeightByStage": [
+        195,
+        195,
+        195,
+        196
+      ],
+      "horizontalOverflow": false,
+      "ownTap": true,
+      "ownDeselect": true,
+      "targetTap": true,
+      "result": "가능 · 첫 발사",
+      "blocked": "불가 · 첫 발사",
+      "retained": "yes",
+      "assets": "88/88; zero failed",
+      "errors": []
+    },
+    "mergedPreview": {
+      "viewport": "390x844",
+      "heightByStage": [
+        195,
+        195,
+        195,
+        196
+      ],
+      "scrollHeightByStage": [
+        195,
+        195,
+        195,
+        196
+      ],
+      "horizontalOverflow": false,
+      "ownTap": true,
+      "ownDeselect": true,
+      "targetTap": true,
+      "result": "가능 · 첫 발사",
+      "assets": "177/177; zero failed",
+      "errors": []
+    },
+    "production": {
+      "viewport": "390x844",
+      "release": "20261214-range-compact-moon-tray",
+      "ownPanel": {
+        "height": 195,
+        "scrollHeight": 195,
+        "width": 208,
+        "scrollWidth": 208
+      },
+      "first": "① 자기 함선 지역 · 0곳",
+      "second": "② 목표 지역 · 미선택",
+      "assets": "177/177; zero failed",
+      "closed": true,
+      "errors": [],
+      "httpErrors": []
+    }
+  },
+  "limitations": "Scripted Chromium pointer/DOM checks, not actual physical device; no full unrelated regression or visual screenshot acceptance. Merged preview first readiness wait exceeded 40 s, retry loaded all 177, and preview-only icon request returned 404 once; production smoke had zero HTTP errors. Existing moon tray assets/routes preserved and all loaded, draw/return not repeated this turn. All rule variants/conditional jump and alliance flows not exhaustively retested. Leader marker and physical moon replay still pending.",
+  "next": "Verify leader direct marker click and physical moon replay; then progress/event track."
+}
