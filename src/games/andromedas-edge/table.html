@@ -1470,7 +1470,31 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  }
  // Shared receipt player; the existing per-action timeline remains authoritative.
  function receiptControlTarget(s){return rectUnion(s.nativeReceipt.legs.flatMap(l=>[worldPointRect(l.from,14),worldPointRect(l.to,14)]))}
- function positionReceiptControls(s){const target=receiptControlTarget(s),safe=practiceSafeRect(),hud=moonCueHUD().map(r=>({x:r.left,y:r.top,w:r.width,h:r.height})),r=nativeControls.getBoundingClientRect(),route=s.nativeReceipt.legs.map(l=>rectUnion([worldPointRect(l.from,22),worldPointRect(l.to,22)])).filter(validRect),surfaces=[projectAreaRect(areas.station),projectAreaRect(areas.board)].filter(validRect),size={w:r.width,h:r.height,variant:'controls'};const p=chooseCuePanel({safe,target,sizes:[size],obstacles:[...hud,...route,...surfaces]})||chooseCuePanel({safe,target,sizes:[size],obstacles:[...hud,...route]});if(!p)return false;nativeControls.style.left=p.x+'px';nativeControls.style.top=p.y+'px';nativeControlsRect=screenRect(nativeControls);return true}
+ // Protect the actual projected sprite silhouette along the route and at its
+ // enlarged endpoints. Split long diagonal paths to avoid reserving empty corners.
+ function receiptControlGuards(s){
+  const guards=[],receipt=s.nativeReceipt;
+  for(const l of receipt.legs){const a=ui.screenPoint(l.from),b=ui.screenPoint(l.to),bounds=ui.screenBounds(l.id);if(!a||!b||![a.x,a.y,b.x,b.y].every(Number.isFinite))continue;
+   const w=validRect(bounds)?Math.max(44,bounds.w+12):44,h=validRect(bounds)?Math.max(44,bounds.h+12):44;
+   const box=(p,k=1)=>({x:p.x-w*k/2,y:p.y-h*k/2,w:w*k,h:h*k});
+   const steps=Math.max(1,Math.min(12,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/Math.max(24,Math.min(w,h)))));let previous=a;
+   for(let i=1;i<=steps;i++){const p={x:a.x+(b.x-a.x)*i/steps,y:a.y+(b.y-a.y)*i/steps};guards.push(rectUnion([box(previous),box(p)]));previous=p}
+   guards.push(box(a,2.5),box(b,2.5))
+  }
+  const related=[receipt.shipId,receipt.facilityId,...(s.kind==='battle-damage'?['cruiser']:[])].filter(Boolean);for(const id of new Set(related)){const b=ui.screenBounds(id);if(validRect(b))guards.push({x:b.x-6,y:b.y-6,w:b.w+12,h:b.h+12})}
+  return guards.filter(validRect)
+ }
+ function positionReceiptControls(s){
+  const target=receiptControlTarget(s),safe=practiceSafeRect(),hud=moonCueHUD().map(r=>({x:r.left,y:r.top,w:r.width,h:r.height})),route=receiptControlGuards(s),ink=moonLabelObstacles(false),surfaces=[projectAreaRect(areas.station),projectAreaRect(areas.board)].filter(validRect);
+  if(!validRect(target)||!validRect(safe))return false;
+  // Prefer a single row outside both surfaces; only then try safe empty
+  // spaces inside them. Every layout retains actual 48px action buttons.
+  for(const guard of [[...hud,...route,...ink,...surfaces],[...hud,...route,...ink]])for(const cols of [3,2,1]){
+   nativeControls.style.setProperty('--cols',String(cols));const r=nativeControls.getBoundingClientRect(),size={w:r.width,h:r.height,variant:'controls'};if(!validRect({x:0,y:0,...size}))continue;
+   const p=chooseCuePanel({safe,target,sizes:[size],obstacles:guard});if(!p)continue;nativeControls.style.left=p.x+'px';nativeControls.style.top=p.y+'px';nativeControlsRect=screenRect(nativeControls);return true
+  }
+  nativeControls.style.setProperty('--cols','3');return false
+ }
  function receiptViewportKey(){const v=window.visualViewport;return [innerWidth,innerHeight,v?.width??innerWidth,v?.height??innerHeight,v?.offsetLeft??0,v?.offsetTop??0].join('|')}
  function restoreReceiptScene(s,force=false){if(!force&&s.nativeViewport===receiptViewportKey())return;ui.cancelInput();ui.focus(s.nativeFrame);s.nativePose=ui.getCameraPose();s.nativeViewport=receiptViewportKey()}
  function returnReceiptScene(s,resume=false){if(launchSession!==s)return false;restoreReceiptScene(s,true);s.nativeDetails=false;s.nativeAutoDetails=false;flowContent.querySelector('[data-native-back]')?.remove();if(!renderReceiptControls(s))return false;if((resume||s.nativeResumePending)&&s.stage==='playing'){s.nativeResumePending=false;ui.playPresentation()}else s.nativeResumePending=false;ui.draw();return true}
@@ -1522,7 +1546,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  // Printed ink/slot guards traced from station-purple.svg (bff63e9c...).
  // Protect the tactical title, card symbol, socket and each moon socket
  // individually instead of forbidding the entire dark background.
- function moonLabelObstacles(){const printed=printedReferences.filter(r=>r.asset!=='tactical-moon').map(r=>printedScreenBounds(r,p=>ui.screenPoint(p)));const zones=[[48,234,90,43],[72,298,42,42],[66,366,54,56],[164,281,54,54],[218,296,54,54],[229,348,54,54],[185,386,54,54],[184,354,41,18],[675,282,88,166],[164,452,602,157],[400,258,96,20]];for(const [x,y,w,h] of zones){const pts=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(([x,y])=>worldPointRect(stationPoint(x,y),2));printed.push(rectUnion(pts))}return [...printed,projectAreaRect(areas.board)].filter(validRect)}
+ function moonLabelObstacles(includeBoard=true){const printed=printedReferences.filter(r=>r.asset!=='tactical-moon').map(r=>printedScreenBounds(r,p=>ui.screenPoint(p)));const zones=[[48,234,90,43],[72,298,42,42],[66,366,54,56],[164,281,54,54],[218,296,54,54],[229,348,54,54],[185,386,54,54],[184,354,41,18],[675,282,88,166],[164,452,602,157],[400,258,96,20]];for(const [x,y,w,h] of zones){const pts=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(([x,y])=>worldPointRect(stationPoint(x,y),2));printed.push(rectUnion(pts))}return [...printed,...(includeBoard?[projectAreaRect(areas.board)]:[])].filter(validRect)}
  function moonSceneVisible(from,to){const canvas=$('table').getBoundingClientRect(),a=ui.screenPoint(from),b=ui.screenPoint(to),inside=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=16&&p.x<=canvas.width-16&&p.y>=16&&p.y<=canvas.height-16;return inside(a)&&inside(b)}
  function moonCueHUD(){return [document.querySelector('header'),document.querySelector('.tools'),$('book-toggle'),$('hand-toggle'),$('status'),guideRail].filter(el=>el&&!el.hidden&&!flowPanel.contains(el)&&el.dataset.localStatus!=='true'&&el.getClientRects().length).map(el=>el.getBoundingClientRect())}
  function resetMoonControls(){clearRelatedPanel(flowPanel);scheduleRelatedPanels()}
