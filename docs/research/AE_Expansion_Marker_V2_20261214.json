@@ -2,7 +2,7 @@
   "date": "2026-12-14",
   "baseline": "6d802c6dc48c6a7e207086e8138187d4db91140b",
   "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
-  "status": "SVG/board integration candidate, live visual review pending",
+  "status": "SVG candidate and board wiring committed; isolated world regression and local source render checked; preview deployed; actual board visual acceptance pending",
   "reference": {
     "source": "world-package.mjs: track-marker 20/25, vp-marker 4/5; rulebook main p3 catalog (white exact physical color and print not independently verified)",
     "priorWhite": "ff8a82b1556b4c709fe53b30bbe4fe8a249c0856",
@@ -17,5 +17,39 @@
     "white material/marking contrast is an interpretive candidate, not verified official color",
     "live browser render gate pending; no production promotion",
     "no image generation; no rules or counts changed"
-  ]
+  ],
+  "checks": {
+    "svgBlob": "baa112bb8a24af902c43079e269691c07af4aebf",
+    "localRender": "CairoSVG render of exact blob with xlink compatibility and enlarged single symbols/5-layer stack inspected; not production browser",
+    "isolatedWorld": {
+      "markerCount": [
+        5,
+        1
+      ],
+      "moonCount": 57,
+      "drawLowersHeight": true,
+      "undo": true,
+      "allSevenMoonDraw": true,
+      "checkpoint": true
+    },
+    "liveBrowser": "not verified; Cloudflare 429 gate remains, local DNS failed and local Chromium timed out",
+    "centralCLI": "not run"
+  },
+  "deployment": {
+    "id": "0e6f6590-4e17-4489-a4a2-7dabce54b3a6",
+    "sourceCommit": "336307a16e0820e5202492c1502995eb8871899f",
+    "url": "https://0e6f6590.andromedas-edge-helper.pages.dev/games/andromedas-edge/table.html",
+    "assets": 35,
+    "canonicalPreserved": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "status": "preview successful"
+  },
+  "remaining": {
+    "priority": [
+      "expansion-specific physical shapes: Unity command, probe, upgrade tokens; Genesis shrines, corrupted stars, locks, swamp and raiders",
+      "card-back placeholders",
+      "additional station and reserve ship first-pass variants",
+      "actual moon face inventories and rule-driven distribution"
+    ],
+    "note": "no official artwork or unverified counts invented; additional leaders untouched this pass"
+  }
 }
