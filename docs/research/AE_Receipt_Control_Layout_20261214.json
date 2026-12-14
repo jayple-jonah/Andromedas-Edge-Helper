@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-14",
+  "scope": "Construction and battle receipt control geometry; shared native receipt player",
+  "base": "683e366759837c23202ecdbd1ff5fb102554ca5c",
+  "implementation": [
+    "ca0ad3d318732410f4fe07d52165f9f66dbda1a4",
+    "6bf604af2a91b0195f4243950f541a54abfe8a2a"
+  ],
+  "test": "9fe97b8e01be1522370a71aafac81d3a4ac2b579",
+  "releaseCommit": "e65095f4c11e8167a91bf0656eaea7455482aac4",
+  "releaseBranch": "release/ae-receipt-layout-20261214",
+  "tableBlob": "6de2f9c6746cf65a54e14e76b0a8962cf7e5bd63",
+  "workerBlob": "8b957c3a60db991c86e2ceb34c38e4715eeb6b32",
+  "changes": [
+    "Measured projected moving sprite footprints, protected enlargement at endpoints up to 2.5x, split diagonal swept regions",
+    "Protected stationary construction ship and surviving battle cruiser, retained printed ink obstacles",
+    "Tried three-, two-, then one-column control layout without shrinking 48px buttons; retained information fallback when no safe placement exists"
+  ],
+  "verification": {
+    "method": "10 source-extracted test scripts executed against committed source with mock DOM/projection and substitute file loaders; module syntax parsed with imports removed; not live browser or device validation",
+    "scenarioGroupsPassed": 70,
+    "failed": 0,
+    "newGroups": 7
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "0ca1f25b-cd3b-48ae-aaeb-50a41b2ef5d0",
+    "url": "https://0ca1f25b.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 40,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Prior Cloudflare browser rendering HTTP 429 restriction remains; no new live mobile/PC visual validation. Do not claim real overlap-free rendering."
+  },
+  "next": "Live visual review of construction and battle control placement and cue readability, then close remaining concrete issues."
+}
