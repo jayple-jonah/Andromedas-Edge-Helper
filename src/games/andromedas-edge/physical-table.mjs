@@ -150,7 +150,13 @@ export function makePhysicalTable({lesson=false,moonPreview=false,moonFace=38,mo
   const host=candidates[0]?.a;
   return host?{kind:'snap',slotId:mountPrefix+host.id,x:host.x,y:host.y,angle:host.angle}:null;
  };
- const placement=(id,p,state)=>resolveResourcePlacement(id,p,state)??mountTarget(id,p,state)??gridPlacement(id,p,state);
+ const placement=(id,p,state)=>{
+  // Compact storage moved the old energy tray to the common rack. Its legacy
+  // physical boundary must not reject a moon entering the new supply staging bay.
+  const area=compactLayout?.byId&&selectedAreas['moon-supply'];
+  if(area&&/^(compact-moon-(?:blue|brown|green|red|yellow|nebula)|compact-e-moon)$/.test(state[id]?.asset??'')&&p.x>=area.x&&p.x<=area.x+area.w&&p.y>=area.y&&p.y<=area.y+area.h)return {kind:'free',x:p.x,y:p.y};
+  return resolveResourcePlacement(id,p,state)??mountTarget(id,p,state)??gridPlacement(id,p,state);
+ };
  const legacyAssetIds=[...new Set([...surfaces,...pieces].flatMap(p=>[p.asset,...(p.referenceFaces||[])]))];
  const compactLayout=compact?applyCompactLayout({anchors,pieces,surfaces,assets:selectedArt,areas:selectedAreas}):null;
  const world=createBoardWorld({bounds:{x:0,y:0,w:Math.max(raiderWorldWidth,resourceWorldWidth,diceSupplyArea.x+diceSupplyArea.w+20,leaderSupplyArea.x+leaderSupplyArea.w+20,compactLayout?.bounds.w??0),h:Math.max(1900,compactLayout?.bounds.h??0)},anchors,surfaces,pieces,assets:selectedArt},{show:pieces.map(p=>p.id)},{mode:'free',placement,stacks:[...allExampleStacks.map(d=>compactLayout?.stackOverrides.get(d.id)||d),...(compactLayout?.stacks||[])]});
