@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-14",
+  "baseline": "56cee16230a645febb4ed1fd438f52d185112501",
+  "central": "a608dec4837db073691a69e165a6deb01cb73f1c",
+  "status": "SVG candidate registered; representative visual acceptance pending",
+  "source": {
+    "document": "AE_Genesis_Rulebook_sm.pdf",
+    "pages": [
+      3,
+      5
+    ],
+    "observed": "Page 3 component standee enlarged directly from PDF: domed dark head, raised right lobe, pink lights, green/yellow skull-like center with two dark openings, magenta/green folds and broad lower support. Page 5 identifies B-class Cosmic Frog, range 2 and special strike restriction; four modules on entry. No rule changes.",
+    "limits": "Reference small and partially occluded by components; exact contours, fine texture, backside, dimensions and base attachment unverified."
+  },
+  "asset": {
+    "path": "src/games/andromedas-edge/art/cosmic-frog-standee-candidate-v1.svg",
+    "blob": "1b7b1495bef0d77258f23b1a6c2aa80624ab8b2c",
+    "bytes": 9106,
+    "commit": "801f08fbd4318c3c365344240d09079a31cdadff"
+  },
+  "production": {
+    "method": "direct SVG paths, clip and gradients; no embedded raster or generated imagery",
+    "profile": "flat printed standee candidate; not measured miniature",
+    "changedFeatures": [
+      "domed-head",
+      "raised-right-lobe",
+      "left-folds",
+      "luminous-skull-like-core",
+      "magenta-jaw-fold",
+      "organic-surface-shading",
+      "lower-standee"
+    ],
+    "sourceTrace": "qualitative; not verified exact"
+  },
+  "checks": {
+    "xmlParse": "pass",
+    "render480": {
+      "sha256": "c3940709572e366f5893c2621fa84efa69b659e9855e3359117e9871148cd9f7",
+      "observed": "asymmetric silhouette, luminous center and folds visible; second pass adds curved core and local surface shading, still flatter and less organically detailed than printed reference"
+    },
+    "render72": {
+      "sha256": "b7a24c37e44f297d187b5d6fc866ebf91c91a89e643f76d15bf10373c896690e",
+      "observed": "primary silhouette and colors visible; subtle details merge"
+    },
+    "remoteBlobMatchesLocal": true,
+    "sourceTraceCLI": "not run",
+    "qualityCLI": "not run",
+    "fixedView65": "not verified",
+    "boardRender": "not run",
+    "regression": "not run; no existing code changed",
+    "deviceReview": "pending",
+    "performance": "not measured; 9106 bytes, no raster or filters"
+  },
+  "overall": {
+    "existing": "Existing basic components, Unity parts, white markers, six shrine fronts, commerce reverse, Nethervoid and two Genesis raider standee candidates retained",
+    "next": [
+      "Martian Terraformer Habs (prototype reference; candidate only if final shape unverified)",
+      "Control locks final reference and attachment",
+      "Five remaining shrine reverses",
+      "Cosmic Swamp/Nethervoid shared identity, corrupted stars and Innovation Hub integration",
+      "Additional station/ship, cards and moon faces"
+    ]
+  },
+  "deployment": "Not deployed or wired into game board; prior production and previews retained."
+}
