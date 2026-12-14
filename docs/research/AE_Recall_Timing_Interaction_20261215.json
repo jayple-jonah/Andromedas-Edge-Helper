@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-15",
+  "item": "I17",
+  "state": "partial",
+  "base": "f38849cb725769f5a5188364b0ba78949f84b38f",
+  "commits": [
+    "157bc8eecf40682d3fdf5af8d47c9c58d8305e60",
+    "f5b828ac7509ecb71faa7b2c26765fac9497ec24"
+  ],
+  "changes": [
+    "산소 보상 승점 표시와 에너지·얼음 도착 및 근접 표시를 3500ms에 동기화; 중간 탐색 표식 정리",
+    "회수 정리 시작 배치의 변경 감지 및 거래 거부; 재시도 후 정상 실행"
+  ],
+  "checks": {
+    "extraTimeline": 29,
+    "returnMockWorld": 20,
+    "total": 49,
+    "result": "pass",
+    "scope": "source transformed and executed with supplied anchors or mocked world; native ESM full browser not verified",
+    "visual": "390x844 browser screenshot attempted; HTTP 429 rate limited; no visual acceptance"
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "e5adab0a-930a-4988-ac33-cf0a6c5918cf",
+    "url": "https://e5adab0a.andromedas-edge-helper.pages.dev/",
+    "releaseBranch": "release/ae-recall-timing-20261215",
+    "releaseCommit": "8e2844e0ad4e8282447c954deefbaea83c0e2915",
+    "manifestAssets": 51,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9"
+  },
+  "previousEvidence": "docs/research/AE_Recall_Cleanup_Interaction_20261215.json",
+  "remaining": [
+    "full v99 light and timing comparison",
+    "actual card/track/module asset links, I20",
+    "live screen/device acceptance"
+  ],
+  "visualVerified": false
+}
