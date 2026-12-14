@@ -108,6 +108,13 @@ export function applyCompactLayout({anchors,pieces,surfaces,assets,areas}){
    addStack({id:a+'-stack',asset:a,label,count,x,y,w:83,h:83,projection:'sprite',geometry:{physicalWidth:78.85,physicalDepth:78.85,physicalHeight:5.9,groundContactY:.015,contactFootprint:[.4,.31]}});
    return;
   }
+  if(id==='e-probe'){
+   // Escalation p3/xref233: ivory rounded housing, open lower loop; one-view approximation.
+   newArt(a,'unity-probe-v2.svg',null,160,176,label);
+   Object.assign(assets[a],{master:'unity-probe-v2',detailSprite:true,detailFast:true,detailMax:512});
+   addStack({id:a+'-stack',asset:a,label,count,x,y,w:52,h:57.2,projection:'sprite',geometry:{contactFootprint:[.34,.25]}});
+   return;
+  }
   newArt(a,'batch-first-pass.svg',symbol,96,86,label+' · 임시');addStack({id:a+'-stack',asset:a,label,count,x,y,w:83,h:74,edgeShape:'rect'});
  });
  const expansionLabels=labels.splice(start);rack('compact-escalation-pieces',{...expand,w:558},'에스컬레이션 전용 기물',expansionLabels.filter(l=>l.x<expand.x+558),'#5779a4');rack('compact-genesis-pieces',{...expand,x:expand.x+558,w:558},'제네시스 전용 기물',expansionLabels.filter(l=>l.x>=expand.x+558),'#a68b69');

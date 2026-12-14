@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="유니티 탐사선">
+ <defs>
+  <linearGradient id="ring-wall" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#bfc2ba"/><stop offset=".26" stop-color="#dedfd4"/><stop offset=".57" stop-color="#f0efe5"/><stop offset=".85" stop-color="#d0d2c6"/><stop offset="1" stop-color="#aeb4aa"/></linearGradient>
+  <linearGradient id="ring-face" x1=".08" y1=".15" x2=".86" y2=".96"><stop stop-color="#fbfaf1"/><stop offset=".35" stop-color="#e8e8dd"/><stop offset=".7" stop-color="#d4d7cc"/><stop offset="1" stop-color="#ecece0"/></linearGradient>
+  <linearGradient id="ring-inner" x1=".25" y1="0" x2=".68" y2="1"><stop stop-color="#adb3aa"/><stop offset=".35" stop-color="#c4c9bd"/><stop offset=".82" stop-color="#e5e6da"/><stop offset="1" stop-color="#f4f3e9"/></linearGradient>
+  <linearGradient id="housing" x1=".18" y1=".05" x2=".83" y2=".92"><stop stop-color="#fffdf3"/><stop offset=".29" stop-color="#f1f0e5"/><stop offset=".6" stop-color="#e4e5d9"/><stop offset="1" stop-color="#c9cdc1"/></linearGradient>
+  <linearGradient id="bevel" x1=".1" y1="0" x2=".84" y2="1"><stop stop-color="#f8f8ee"/><stop offset=".5" stop-color="#d8dbd0"/><stop offset="1" stop-color="#b6bcb1"/></linearGradient>
+  <linearGradient id="front" x1=".2" y1=".05" x2=".82" y2=".97"><stop stop-color="#eceee2"/><stop offset=".45" stop-color="#d9ddd0"/><stop offset="1" stop-color="#c1c7bb"/></linearGradient>
+  <radialGradient id="socket" cx=".34" cy=".23" r=".9"><stop stop-color="#f4f3e9"/><stop offset=".62" stop-color="#d9dcd0"/><stop offset="1" stop-color="#b8bfb3"/></radialGradient>
+ </defs>
+ <g data-part="hollow-base" transform="rotate(20 100 110)">
+  <path data-part="base-thickness" d="M25 128C25 94 54 77 99 77C145 77 174 97 174 132L174 146C174 177 146 198 100 198C55 198 25 177 25 145Z M45 131C45 109 66 97 100 97C132 97 154 109 154 132L154 140C154 160 132 177 100 177C67 177 45 161 45 140Z" fill="url(#ring-wall)" fill-rule="evenodd" stroke="#b9c0b5" stroke-width="1.25"/>
+  <path data-part="inner-wall" d="M45 130C45 107 66 96 100 96C134 96 154 108 154 131L154 143C154 164 132 177 100 177C68 177 45 161 45 143Z M51 137C51 116 71 105 100 105C129 105 148 117 148 138C148 157 129 170 100 170C72 170 51 156 51 137Z" fill="url(#ring-inner)" fill-rule="evenodd"/>
+  <path data-part="base-upper-rim" d="M25 128C25 94 54 77 99 77C145 77 174 97 174 132C174 163 146 184 100 184C55 184 25 162 25 128Z M45 131C45 109 66 97 100 97C132 97 154 109 154 132C154 153 132 169 100 169C67 169 45 153 45 131Z" fill="url(#ring-face)" fill-rule="evenodd" stroke="#ccd1c5" stroke-width="1.1"/>
+  <path d="M29 125C31 99 58 81 95 81M36 149C47 170 68 179 100 180C125 180 149 169 162 150" fill="none" stroke="#fffff6" stroke-width="2.3" stroke-linecap="round" opacity=".7"/>
+  <path d="M31 159C43 179 69 192 100 192C129 192 157 178 168 159" fill="none" stroke="#b5bdb1" stroke-width="1.5" opacity=".7"/>
+  <g data-part="rounded-housing">
+   <path d="M37 60C39 39 58 24 79 19C104 12 137 18 154 35C165 46 170 62 166 81L160 111C156 128 137 141 113 144L77 142C52 140 35 127 33 109L32 88Z" fill="url(#bevel)" stroke="#bac1b4" stroke-width="1.2"/>
+   <path data-part="upper-cap" d="M37 61C40 39 58 26 80 21C105 14 135 20 152 36C164 47 169 63 165 79C160 94 141 105 116 109C94 112 65 105 48 94C36 86 32 74 37 61Z" fill="url(#housing)" stroke="#e3e5d9" stroke-width="1.1"/>
+   <path d="M41 58C49 38 68 27 87 25C110 20 131 25 145 35" fill="none" stroke="#fffef7" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+   <path data-part="front-beveled-face" d="M34 78C42 91 60 101 80 105C107 111 139 106 164 84L159 111C155 128 137 139 112 143L78 141C55 139 37 128 34 112Z" fill="url(#front)" stroke="#c6ccbf" stroke-width="1.15"/>
+   <path d="M39 92L44 112C49 126 59 132 72 136L80 105C63 102 50 98 39 92Z" fill="#e5e7dc" opacity=".65"/>
+   <path d="M145 100L140 127C148 121 155 115 157 106L161 90Z" fill="#bfc7b9" opacity=".8"/>
+   <path d="M39 91C57 103 83 110 106 110C130 109 150 100 160 90" fill="none" stroke="#c1c9bb" stroke-width="1.6"/>
+   <path d="M45 95C62 105 82 112 105 112C126 112 145 105 155 98" fill="none" stroke="#f4f5eb" stroke-width="1.1" opacity=".85"/>
+   <g data-part="oval-coupling" transform="translate(99 117)">
+    <ellipse cy="1.5" rx="27" ry="17" fill="#b2bcb0" stroke="#c6cec0" stroke-width="1.4"/>
+    <ellipse rx="24.6" ry="14.2" fill="url(#bevel)" stroke="#eeeee3" stroke-width="1.65"/>
+    <ellipse cy=".8" rx="19.5" ry="10.4" fill="url(#socket)" stroke="#bcc7b9" stroke-width="1.4"/>
+    <path d="M-17 1C-15-5-7-8 0-8C7-8 14-5 17 0" fill="none" stroke="#fbfbf2" stroke-width="1.35" stroke-linecap="round"/>
+    <path d="M-15 5C-7 10 7 10 15 5" fill="none" stroke="#b0baad" stroke-width=".9" opacity=".8"/>
+   </g>
+   <path d="M44 62L48 52M152 54L155 65" fill="none" stroke="#e1e5d9" stroke-width="1.35" stroke-linecap="round"/>
+  </g>
+ </g>
+</svg>
