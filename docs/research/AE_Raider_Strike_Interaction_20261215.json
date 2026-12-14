@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-15",
+  "scope": "I15 direct raid map/route confirmation and post-strike battle gate",
+  "base": "9f6c42f12bad3289153cce88a9051ef8c5e3c331",
+  "implementation": "3271eb2b3d9b6752fb661409892b28e974602580",
+  "test": "357fe34eab0fca01752d6992cea9fe836cfa390a",
+  "releaseCommit": "7a24b2e1facb9b234c82b6b07cea3cb1f6c11ef0",
+  "releaseBranch": "release/ae-raid-interaction-20261215",
+  "tableBlob": "e999c649466f52e295b972dfe9ba1385921da66b",
+  "workerBlob": "4bea37592401786fd569d4840bb9aa2129d467f6",
+  "changes": [
+    "Invalidate confirmed map roster when target, raider type, origin or membership changes; clear stale route or special eligibility on target/origin changes",
+    "Discard old selected strike and post-effect counts on reselection; prevent stale battle gate; reconfirm when counts change",
+    "Reject invalid fractional/negative numbers; preserve verified rule model, reference-only state and concurrent Cosmic Swamp art source without unapproved runtime wiring"
+  ],
+  "verification": {
+    "method": "21 source-extracted scripts with actual rule/reference models and mocked DOM/canvas/projection/graph plus substitute file loaders; not live browser/device QA",
+    "scenarioGroupsPassed": 194,
+    "failed": 0,
+    "newGroups": 13
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "63550a15-42f6-4f44-a415-4f34db38ddc5",
+    "url": "https://63550a15.andromedas-edge-helper.pages.dev/",
+    "manifestAssets": 49,
+    "missingAfterUpload": 0,
+    "manifestBase": "docs/research/AE_Shrine_Integration_20261214.json",
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9",
+    "productionHold": "Earlier browser rendering HTTP 429; actual device acceptance still absent"
+  },
+  "next": "I16 range and launch; I22 actual browser verification as soon as available."
+}
