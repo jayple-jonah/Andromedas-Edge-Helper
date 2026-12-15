@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    "I18",
+    "I22",
+    "I23"
+  ],
+  "state": "partial",
+  "base": "9ac72ce3856fc80d1a0452566e1d51db512a2b6a",
+  "commits": [
+    "e8bceda12d29105fdc8d2a2bcdce7edcc7f3f582",
+    "510fe0bd0a63c76b376b0fab36640846ac6a7164",
+    "c8a20fd152d64154bdba4c3908a5d54580fb8afd",
+    "ab2042b65b64113db5c1c01aeb28d44faaacf06f"
+  ],
+  "changes": [
+    "최근 규칙 31개 중 마지막 열람 ID만 저장, 명시적으로 다시 열기 및 기록 지우기, 실제 배치 및 시연 상태 미저장",
+    "기본 이미지 32MiB 제한 초과 시 compact resident raster와 필요한 경우 detail-capable region raster만 조정, 원본/좌표/고정 보드/예약 상세 예산 유지",
+    "제네시스 신전 공급처 이동 버튼 및 미연결 구역의 초기화 실패 방지"
+  ],
+  "tests": {
+    "flowModel": 103,
+    "baseBudgetModel": 28,
+    "menuMock": "pass",
+    "syntax": "transformed module bodies parsed",
+    "liveBrowser": {
+      "viewport": "390×844 mobile emulation, cloud browser",
+      "initialPreview": "028d0cb3: captured base asset budget exhausted",
+      "intermediatePreview": "562ced9b: captured board rendered but missing area menu causes null textContent startup error",
+      "finalPreview": "ccac5a1d: captured board, assets ready status, guide rail and active controls; DOM-driven recall-cleanup open, close, reopen and resume confirmed by selector and screenshot",
+      "limitations": "not real device; only one viewport and one scripted flow route; reload, rotation, detailed artwork comparison, full scenarios and performance profiling remain unverified"
+    }
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "ccac5a1d-e344-40e3-9099-1af4cb4a5e5b",
+    "url": "https://ccac5a1d.andromedas-edge-helper.pages.dev/",
+    "releaseBranch": "release/ae-startup-repair-20261215",
+    "releaseCommit": "e697525af45eec3865ae8bf1ddc7eb9b974b07fc",
+    "manifestAssets": 54,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9"
+  },
+  "remaining": [
+    "I17 full v99 comparison unchanged",
+    "I18 expansion setup, rotation, direct path and live reload",
+    "I22 remaining viewport/scenario/device tests",
+    "I23 measured memory, offline/recovery and artwork quality check"
+  ],
+  "visualVerified": false
+}
