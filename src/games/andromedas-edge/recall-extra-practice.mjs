@@ -89,17 +89,17 @@ const position=(l,t)=>mix(l.from,l.to,smooth((t-l.delay)/l.duration));
 const frame=pts=>{const x=Math.min(...pts.map(p=>p.x)),y=Math.min(...pts.map(p=>p.y)),r=Math.max(...pts.map(p=>p.x)),b=Math.max(...pts.map(p=>p.y));return {x:x-100,y:y-90,w:Math.max(300,r-x+200),h:Math.max(250,b-y+180)}};
 export function extraCues(r,t){
  const id=r.chapter;
- const cue=(a,b,label,reference=false)=>({module:id,modulePoint:a,position:b,arrived:t>=r.end,label,reference});
+ const cue=(a,b,label,reference=false,arrival=r.end)=>({module:id,modulePoint:a,position:b,arrived:t>=arrival,label,reference});
  if(id==='oxygen'){
   if(t<900)return [cue(reactor,oxygen,'산소 분출구 · 참고',true)];
   if(t<2100)return [cue(oxygen,r.city,'자기 도시 1개',true)];
-  const out=r.legs.map(l=>cue(oxygen,position(l,t),l.kind==='energy'?'에너지 +1':'얼음 +1'));
-  if(t>=3500)out.push(cue(A['vp-0'],A['vp-1'],'예시 승점 +1',true));
+  const out=r.legs.map(l=>cue(oxygen,position(l,t),(l.kind==='energy'?'에너지':'얼음')+(t>=l.delay+l.duration?' +1':' 1개 이동'),false,l.delay+l.duration));
+  if(t>=3500)out.push(cue(A['vp-0'],A['vp-1'],'예시 승점 +1',true,3500));
   return out;
  }
- if(id==='architect')return t<4000?[cue(architect,position(r.legs[0],t),'설계자')]:[cue(architect,point(93,319),'카드 +1 · 예시',true)];
- if(t<3500)return [cue(architect,customs,'세관 · 참고',true),cue(customs,position(r.legs[0],t),'사용 에너지')];
- if(t<4850)return [cue(customs,position(r.legs[1],t),'비용 크레딧 1개')];
- return [cue(A['track-commerce-0'],A['track-commerce-1'],'상업 +1 · 예시',true)];
+ if(id==='architect')return t<4000?[cue(architect,position(r.legs[0],t),'설계자',false,r.legs[0].delay+r.legs[0].duration)]:[cue(architect,point(93,319),t<5400?'카드 뽑기 · 예시':'카드 +1 · 예시',true,5400)];
+ if(t<3500)return [cue(architect,customs,'세관 · 참고',true),cue(customs,position(r.legs[0],t),'사용 에너지',false,r.legs[0].delay+r.legs[0].duration)];
+ if(t<4850)return [cue(customs,position(r.legs[1],t),'비용 크레딧 1개',false,r.legs[1].delay+r.legs[1].duration)];
+ return [cue(A['track-commerce-0'],A['track-commerce-1'],t<5750?'상업 1칸 전진 · 예시':'상업 +1 · 예시',true,5750)];
 }
 export function extraFrame(r,t){const cues=extraCues(r,t);return frame(cues.flatMap(c=>[c.modulePoint,c.position]))}
