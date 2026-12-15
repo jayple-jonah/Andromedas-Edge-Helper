@@ -50,9 +50,35 @@ function isolateSvgSymbol(svg,svgAsset,width,height){
  return svg;
 }
 
+// Only reduce resident raster resolution when the compact inventory would
+// otherwise prevent the entire table from opening. Preserve SVG/bake sources,
+// world geometry, reference faces, core board textures and detail reserves.
+export function fitCompactBaseBudget(ids,assets,budget=32*1024*1024){
+ const unique=[...new Set(ids)],bytes=a=>a.width*a.height*4;
+ const total=()=>unique.filter(id=>assets[id]?.cacheTier!=='detail-resident').reduce((n,id)=>n+bytes(assets[id]),0);
+ const before=total();let current=before;
+ if(current<=budget||!unique.some(id=>id.startsWith('compact-')))return {assets,before,after:current,adjusted:[]};
+ const result={...assets},adjusted=[];
+ const eligible=unique.filter(id=>{const a=assets[id];return a?.cacheTier!=='detail-resident'&&id.startsWith('compact-')&&Math.max(a.width,a.height)>180&&!a.bakeFrame;});
+ const region=unique.filter(id=>{const a=assets[id];return a?.cacheTier!=='detail-resident'&&a.detailPlane&&/^(planet-|base-|quasar-|vortex-)/.test(id)&&Math.max(a.width,a.height)>240;});
+ for(const [rows,min] of [[eligible,180],[region,240]]){
+  if(current<=budget)break;
+  for(const id of rows.sort((a,b)=>bytes(result[b])-bytes(result[a])||a.localeCompare(b))){
+   if(current<=budget)break;
+   const a=result[id],long=Math.max(a.width,a.height),floor=Math.min(long,min);
+   const scale=Math.max(floor/long,Math.sqrt(Math.max(0,(bytes(a)-(current-budget))/bytes(a))));
+   const width=Math.max(1,Math.floor(a.width*scale)),height=Math.max(1,Math.floor(a.height*scale));
+   if(width===a.width&&height===a.height)continue;
+   result[id]={...a,width,height};current-=bytes(a)-bytes(result[id]);adjusted.push({id,width,height});
+  }
+ }
+ return {assets:result,before,after:current,adjusted};
+}
+
 export async function preparePhysicalArt(ids,assets,{material='original',progressive=false,optimized=true,highDetail=false}={}){
  if(material==='pbr65')assets=selectPbr65Assets(assets,import.meta.url,{optimized,highDetail});
  else if(material!=='original')throw Error('unknown miniature material');
+ const fitted=fitCompactBaseBudget(ids,assets);assets=fitted.assets;
  const texts=new Map(),encoded=createEncodedArtCache(),atlases=createTransientAtlasPool(ids,assets);
  const failedOptimized=new Set();
  async function decodeDirect(url,originalUrl){
@@ -97,7 +123,7 @@ export async function preparePhysicalArt(ids,assets,{material='original',progres
  const requests=new Map(ids.map(id=>{const a=assets[id];const request=provider.acquire({game:'andromedas-edge',master:a.master,id,px:Math.max(a.width,a.height),palette:'original',format:'rgba',version:'1',bytes:a.width*a.height*4},{priority:progressive?priority(id):1}).then(l=>{if(closed){l.release();return}leases.push(l);loaded.set(id,l.value);notify()},e=>{if(!closed){failed.set(id,e);notify()}});return [id,request]}));
  const all=Promise.all(requests.values()).then(()=>{atlases.dispose();return progress()});
  const detail=createSurfaceDetail({assets,source,onError:e=>console.warn('surface detail fallback',e)});
- const lease={artStats:()=>({encoded:encoded.stats(),atlases:atlases.stats(),base:provider.stats(),budgetSplit:{baseBytes,fixedDetailBytes,dynamicDetailBudget:8*1024*1024-fixedDetailBytes,totalBaseAndDetailBudget:40*1024*1024}}),get:id=>loaded.get(id),isReady:id=>loaded.has(id),progress,subscribe(fn){listeners.add(fn);fn(progress());return ()=>listeners.delete(fn)},ready:all,updateDetail(...args){detail.update(...args);raiders.update(...args)},drawDetail:detail.draw,getDetail:r=>raiders.get(r)||detail.get(r),release(){if(closed)return;closed=true;listeners.clear();detail.dispose();raiders.dispose();loaded.clear();leases.forEach(l=>l.release());provider.dispose();encoded.dispose()}};
+ const lease={artStats:()=>({encoded:encoded.stats(),atlases:atlases.stats(),base:provider.stats(),budgetSplit:{baseBytes,originalBaseBytes:fitted.before,adjustedBaseAssets:fitted.adjusted,fixedDetailBytes,dynamicDetailBudget:8*1024*1024-fixedDetailBytes,totalBaseAndDetailBudget:40*1024*1024}}),get:id=>loaded.get(id),isReady:id=>loaded.has(id),progress,subscribe(fn){listeners.add(fn);fn(progress());return ()=>listeners.delete(fn)},ready:all,updateDetail(...args){detail.update(...args);raiders.update(...args)},drawDetail:detail.draw,getDetail:r=>raiders.get(r)||detail.get(r),release(){if(closed)return;closed=true;listeners.clear();detail.dispose();raiders.dispose();loaded.clear();leases.forEach(l=>l.release());provider.dispose();encoded.dispose()}};
  if(progressive){const first=ids.includes('board')?'board':ids[0];if(first)await requests.get(first);if(first&&failed.has(first)){const err=failed.get(first);lease.release();throw err}}
  else{await all;if(failed.size){const err=failed.values().next().value;lease.release();throw err}}
  return lease;
