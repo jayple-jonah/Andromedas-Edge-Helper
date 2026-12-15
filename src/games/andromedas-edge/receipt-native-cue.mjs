@@ -110,6 +110,11 @@ export function receiptReferenceCue(kind,r,t){
   if(r.chapter==='oxygen'&&t>=3500)return cue(r.city?.id??(r.city?'city-1':null),['예시 승점 +1']);
   if(r.chapter==='architect'&&t>=2600)return cue(target,t>=5400?['예시 전술 카드 +1']:['전술 카드 뽑기']);
   if(r.chapter==='customs'&&t>=4850)return cue(legs.find(l=>l.kind==='energy-use')?.id,t>=5750?['예시 상업 진보 +1','도착 칸 보너스 확인']:['상업 트랙 1칸 전진']);
+  // Return cleanup has no linked physical tactic card instances. Show an
+  // explicitly unlinked reference at the controls after the actual energy return.
+  const used=legs.find(l=>l.id===r.energyId);
+  if(!r.chapter&&used&&Number.isFinite(end(used))&&t>=end(used))return cue(null,['예시 지속 카드 버림','새 일반 카드 유지']);
+
  }
  if(kind==='free-development'){
   if(Number.isFinite(r.flipAt)&&t>=r.flipAt){const paid=legs.filter(l=>l.kind==='pay').length,gained=legs.filter(l=>l.kind==='gain').length,repaired=legs.filter(l=>l.kind==='repair').length;return cue(null,[...(paid?['지불 '+paid+'개 · 획득 '+gained+'개']:repaired?['함선 '+repaired+'기 수리']:gained?['자원 '+gained+'개 획득']:[]),'예시 카드 사용 완료','전투 주사위 보너스 유지'])}
@@ -163,7 +168,7 @@ export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()
     const avoid=[...hud,...ink,...guards,...cache.labels];
     let p=o?planNearCue({safe,target:guard(o),sizes,obstacles:avoid}):null;
     if(!p){const r=referenceTarget(),target=r?{x:r.left-cr.left,y:r.top-cr.top,w:r.width,h:r.height}:null;if(rect(target)){p=planNearCue({safe,target,sizes,obstacles:avoid});if(p)p={...p,link:null}}}
-    if(p){cache.labels.push({...p,color:'#d7b4ff'});cache.referenceShown=true}else if(receiptReferencePriority(kind,reference))cache.omittedLabels.push(lines.join(' / '))
+    if(p){cache.labels.push({...p,color:'#d7b4ff'});cache.referenceShown=true}else if(kind==='recall'||receiptReferencePriority(kind,reference))cache.omittedLabels.push(lines.join(' / '))
    }
    ctx.restore();
   }
