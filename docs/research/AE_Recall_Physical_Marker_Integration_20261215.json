@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    "I17",
+    "I20",
+    "I22"
+  ],
+  "state": "partial",
+  "base": "822debab4ee5091934fc33ae9135dbeb0a7df268",
+  "commits": [
+    "2223c7d2d53681d0e335514d350a6c308e85ecc2",
+    "2e73e3d38daccfa59ee58bc83b52efd3f3846479"
+  ],
+  "sourceComparison": {
+    "ref": "c1bfde5f97659a5a35236b619df9df74246fd247",
+    "path": "src/launcher/ae-return-film.js",
+    "lines": "1011–1056",
+    "notes": "v99 oxygen reward chain includes score, customs includes progress; original continuous glow/keyword relay not fully reproduced or timed against actual captures."
+  },
+  "changes": [
+    "산소: 기존 보라색 승점 표식 vp-0→vp-1, 에너지·얼음과 3500ms에 동시 도착",
+    "세관: 기존 보라색 상업 표식 track-commerce-9→track-commerce-8, 비용 지불 후 4850–5750ms 이동; 이전 참고 표시의 잘못된 전진 방향 수정",
+    "실제 게임판이 아닌 독립 연습판에만 기존 표식 인스턴스 이동, 카드/모듈 참고 표시 유지",
+    "표식 이동과 함선 회수 안내 구분, 실제 도착 표식과 세관 안내 연결"
+  ],
+  "tests": {
+    "markerModelCases": 15,
+    "cueModelCases": 10,
+    "total": 25,
+    "liveBrowser": [
+      {
+        "viewport": "1280x800",
+        "result": "deployed native ESM physical-world transactions for both chapters: source, receipt destination, actual state destination, retry source assertions passed; subsequently combined UI load timed out before guide rail appeared"
+      },
+      {
+        "viewport": "1280x800",
+        "result": "separate customs UI playback completed and progress marker at next track cell with reference reward prompt visible"
+      },
+      {
+        "viewport": "1280x800",
+        "result": "separate oxygen UI playback completed, VP marker ring and all three rewards visible"
+      }
+    ],
+    "limitations": "Not actual devices; no independent verification of printed track cells beyond existing board catalog; full v99 timeline/light comparison and card/module integration pending."
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "b4e40cff-1009-496c-8a78-eee62479def8",
+    "url": "https://b4e40cff.andromedas-edge-helper.pages.dev/",
+    "releaseBranch": "release/ae-recall-markers-20261215",
+    "releaseCommit": "eee18ca25c43b90ad4afc5afe9fb54b5e4bddd70",
+    "manifestAssets": 54,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9"
+  },
+  "previousEvidence": "docs/research/AE_Recall_Outcome_Readability_20261215.json",
+  "remaining": [
+    "I17 actual card/module connections and full v99 light/time comparison",
+    "I20 actual card/module/slot public state, approved assets only",
+    "I22 mobile playback and real device acceptance"
+  ],
+  "visualVerified": false
+}
