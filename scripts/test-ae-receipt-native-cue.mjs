@@ -33,18 +33,18 @@ const refCases=[
  ['recall',{chapter:'architect',legs:[effect]},2599,null],
  ['recall',{chapter:'architect',legs:[effect]},2600,'전술 카드 뽑기'],
  ['recall',{chapter:'architect',legs:[effect]},5400,'예시 전술 카드 +1'],
- ['recall',{chapter:'customs',legs:[effect]},5750,'예시 상업 진보 +1|도착 칸 보너스 확인'],
- ['recall',{chapter:'oxygen',legs:[effect]},3500,'예시 승점 +1'],
+ ['recall',{chapter:'customs',legs:[{...effect,kind:'progress'}]},2600,'예시 상업 진보 +1|도착 칸 보너스 확인'],
+ ['recall',{chapter:'oxygen',legs:[effect]},3500,'에너지 +1 · 얼음 +1|예시 승점 +1'],
  ['free-development',{legs:[effect],flipAt:3150},3149,null],
- ['free-development',{legs:[effect],flipAt:3150},3150,'예시 카드 사용 완료|전투 주사위 보너스 유지'],
+ ['free-development',{legs:[effect],flipAt:3150},3150,'자원 1개 획득|예시 카드 사용 완료|전투 주사위 보너스 유지'],
  ['construction',construction,2600,'지도자 2명 배정|참고 수량'],
  ['construction',construction,5400,'수송선 영구 배정|일반 회수·재건조 제외'],
  ['construction',construction,6300,'예시 개발 카드 +1|예시 상업 진보 +1|예시 승점 +4'],
  ['launch',{legs:[effect],partial:true,shipId:'ship',activation:{kind:'moon'}},2600,'맨 위 위성 1개|실물 확인'],
- ['free-bonus',{legs:[effect],remaining:2},2600,'미선택·불가 자원|2개 유지']
+ ['free-bonus',{legs:[effect],remaining:2,selected:1},2600,'선택 자원 1개 획득|미선택·불가 2개 유지|함선 이동 없음']
 ];
 for(const [k,r,t,want] of refCases)ok((N.receiptReferenceCue(k,r,t)?.lines.join('|')??null)===want,'stationary reference '+k+' '+t);
-ok(N.receiptReferenceCue('recall',{chapter:'customs',legs:[{...effect,id:'customs-energy',kind:'energy-use'},{...effect,id:'credit-pay',kind:'pay'}]},5750).id==='customs-energy','customs effect stays at customs energy, not payment supply');
+ok(!N.receiptReferenceCue('recall',{chapter:'customs',legs:[{...effect,kind:'pay'}]},5750),'no progress result without a physical marker');
 {
  const control={left:110,top:650,width:152,height:48},canvas={dataset:{},getBoundingClientRect:()=>({left:0,top:0,width:390,height:844})},view={screenBounds:row=>({x:row.x-8,y:row.y-8,w:16,h:16})},items=[{id:effect.id,x:180,y:180,w:16,h:16,projection:'sprite'}],boxes=[];
  const ctx={save(){},restore(){},setTransform(){},beginPath(){},ellipse(){},stroke(){},fill(){},moveTo(){},lineTo(){},roundRect(x,y,w,h){boxes.push({x,y,w,h})},strokeText(){},fillText(){},measureText:t=>({width:[...t].length*10})};

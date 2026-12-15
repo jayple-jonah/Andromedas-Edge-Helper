@@ -481,6 +481,7 @@ import {createRecallCorePractice,coreStage,coreFrame,coreCues,coreTiming} from '
 }
 
 import {createExtraRecallPractice,extraRecallIds,extraStage,extraFrame,extraCues,oxygenReward,inspectRecallChapter} from '../src/games/andromedas-edge/recall-extra-practice.mjs';
+import {receiptReferenceCue,receiptTransferWindow} from '../src/games/andromedas-edge/receipt-native-cue.mjs';
 {
  const actual=makePhysicalTable().world,original=actual.snapshot();
  for(const id of extraRecallIds){
@@ -493,7 +494,22 @@ import {createExtraRecallPractice,extraRecallIds,extraStage,extraFrame,extraCues
   const stock=k=>Object.values(after).filter(p=>p.containerId===k+'-tray').length;
   if(id==='oxygen'){assert.equal(stock('energy'),47);assert.equal(stock('ice'),24);assert.equal(after['city-1'].anchor,'mount:transport-4');assert.equal(extraStage(r,r.end).vp,1)}
   else if(id==='architect'){assert.equal(r.legs.length,1);assert.equal(extraStage(r,r.end).cards,1)}
-  else{assert.equal(stock('credit'),25);assert.equal(stock('energy'),48);assert.equal(extraStage(r,4849).progress,0);assert.equal(extraStage(r,r.end).progress,1)}
+  else{
+   assert.equal(stock('credit'),25);
+   assert.equal(stock('energy'),48);
+   const payment=r.legs.find(l=>l.kind==='pay'),marker=r.legs.find(l=>l.kind==='progress');
+   const paidAt=payment.delay+payment.duration,arrival=marker.delay+marker.duration;
+   assert.equal(extraStage(r,paidAt-1).paid,0);
+   assert.equal(extraStage(r,paidAt).paid,1);
+   assert.ok(marker.delay>paidAt);
+   const pulse=receiptTransferWindow('recall',r,(paidAt+marker.delay)/2);
+   assert.deepEqual(pulse.map(({source,target,progress})=>({source,target,progress})),[{source:payment.id,target:marker.id,progress:.5}]);
+   assert.equal(receiptTransferWindow('recall',r,marker.delay).length,0);
+   assert.equal(extraStage(r,arrival-1).progress,0);
+   assert.equal(extraStage(r,arrival).progress,1);
+   assert.equal(receiptReferenceCue('recall',r,arrival-1),null);
+   assert.equal(receiptReferenceCue('recall',r,arrival).id,marker.id);
+  }
   for(const t of [...r.marks,...r.marks.slice(1).map(t=>t-1),0]){
    player.seek(t);const s=extraStage(r,t),f=extraFrame(r,t),cues=extraCues(r,t);
    assert.equal(typeof s.readout,'string');assert.ok(Object.values(f).every(Number.isFinite)&&f.w>0&&f.h>0);

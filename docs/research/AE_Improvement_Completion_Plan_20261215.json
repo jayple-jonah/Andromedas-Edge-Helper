@@ -177,7 +177,12 @@
       "accept": "비용/효과/회수/정리 연속성과 원본 v99 비교",
       "state": "in-progress",
       "evidence": "docs/research/AE_Recall_Causal_Glow_20261215.json",
-      "visualVerified": false
+      "visualVerified": false,
+      "latestUpdate": {
+        "change": "세관 크레딧 지불과 상업 표식 출발 사이 600ms 확보. 실제 표식 도착 후 결과 표시.",
+        "model": "회수 시간축과 전용 Canvas 모의 검사 통과",
+        "remaining": "v99 화면 비교, 실제 빛 가시성·회전·실기기, 카드·모듈 연결"
+      }
     },
     {
       "id": "I18",
