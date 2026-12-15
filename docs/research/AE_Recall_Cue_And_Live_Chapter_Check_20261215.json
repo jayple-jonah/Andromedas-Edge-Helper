@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    "I17",
+    "I22"
+  ],
+  "state": "partial",
+  "base": "21efc466c500e7e21c2a73a607c45e5c7cab3051",
+  "commits": [
+    "db5247516652f2af964417ba70bf54a83f5f4e6f",
+    "a9bd9eb9b738d37c55e4fae3c56589e682cf0111"
+  ],
+  "changes": [
+    "산소 에너지·얼음 도착 전에는 이동, 도착 후 +1 표시. 설계자 카드 뽑기와 획득, 세관 진보 진행과 완료를 구분. 개별 시각 신호 도착 시점을 단계와 일치",
+    "실제 사용 에너지 반환 후 지속 카드 버림·새 일반 카드 유지 안내를 native 결과 화면에 추가. 카드 인스턴스 미연결이므로 예시로만 표시",
+    "회수 참조 안내가 배치되지 않으면 omittedLabels 진단에 기록"
+  ],
+  "tests": {
+    "extraCueCases": 24,
+    "nativeReferenceCases": 18,
+    "total": 42,
+    "scope": "source-extracted JavaScript with supplied anchors, not native module integration",
+    "liveBrowser": {
+      "viewport": "1280×800 cloud Chrome emulation",
+      "core": {
+        "preview": "368ee4d7",
+        "result": "pass: completion status, energy +2, credit +1, repair completed visible"
+      },
+      "oxygen": {
+        "preview": "5bfb970e",
+        "result": "pass: completion and example VP +1 displayed; ice arrival label not visible in final capture"
+      },
+      "architect": {
+        "preview": "5bfb970e",
+        "result": "pass: completion and example tactics card +1 displayed"
+      },
+      "customs": {
+        "preview": "5bfb970e",
+        "result": "pass: completion and example commerce progress +1 and bonus prompt displayed"
+      },
+      "blocked": {
+        "preview": "5bfb970e",
+        "result": "pass: damage, occupied, missing input each shows blocked and 0 movement / 0 reward in DOM; final capture panel shows navigation ahead of result, reference module absent"
+      },
+      "return": {
+        "preview": "5bfb970e",
+        "result": "pass: completion, used energy return, example sustained card discarded / new ordinary card retained shown"
+      }
+    },
+    "limitations": "Not full timepoint/screenshot comparison to v99, no real devices, not all labels visible simultaneously; core on prior preview; actual card/module/score/track instances not yet linked."
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "5bfb970e-332d-4145-806c-4b42812bab84",
+    "url": "https://5bfb970e.andromedas-edge-helper.pages.dev/",
+    "releaseBranch": "release/ae-recall-cues-20261215",
+    "releaseCommit": "6cf6f3d73b6d220ce36c194f14162b72335a8339",
+    "manifestAssets": 54,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9"
+  },
+  "previousEvidence": "docs/research/AE_Setup_Readability_Practice_Compatibility_20261215.json",
+  "remaining": [
+    "I17 full v99 visual/temporal comparison and missing label placement, blocked panel result visibility",
+    "I20 actual card, module, progress marker and score instance integration",
+    "I22 mobile chapter playback and real device acceptance"
+  ],
+  "visualVerified": false
+}
