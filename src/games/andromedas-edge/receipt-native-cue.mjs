@@ -158,6 +158,26 @@ export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()
  const project=(view,camera,row,ratio)=>{const b=view.screenBounds(row,camera);return {x:b.x/ratio,y:b.y/ratio,w:b.w/ratio,h:b.h/ratio}};
  const color=l=>receiptCueColor(kind,receipt,l);
  function decorate(items,state){if(!cache||reduced()||state.complete)return items;const phase=phaseAt(state.time);if(phase.mode==='move')return items;const selected=new Map(phase.groups.flatMap(g=>g.legs.map(l=>[l.id,{l,g}])));return items.map(row=>{const q=selected.get(row.id);if(!q||row.projection!=='sprite')return row;const cap=cache.scales.get(row.id)??1,t=phase.mode==='prepare'?Math.max(0,Math.min(1,1-(q.g.delay-state.time)/700)):Math.max(0,Math.min(1,(state.time-q.g.end)/700)),pulse=Math.sin(Math.PI*t)**2;return {...row,presentationScale:1+(cap-1)*pulse,presentationGlow:color(q.l)}})}
+ // A crowded board can leave no safe corridor for a transfer stroke.
+ // Use a brief matched pulse at whichever physical endpoints are unobscured.
+ function drawBlockedTransfer(ctx,source,target,progress,color,safe,guard){
+  const endpoints=[[source,1-progress],[target,progress]];
+  let count=0;
+  for(const [endpoint,weight] of endpoints){
+   if(!endpoint||weight<.1)continue;
+   const b=pad(endpoint.b,5+weight*3);
+   if(!within(safe,b)||guard.some(o=>hit(o,b)))continue;
+   ctx.beginPath();
+   ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2,0,0,2*Math.PI);
+   ctx.strokeStyle=color;
+   ctx.lineWidth=2;
+   ctx.globalAlpha=.4+weight*.55;
+   ctx.stroke();
+   count++;
+  }
+  ctx.globalAlpha=1;
+  return count;
+ }
  function draw({ctx,view,camera,items,state,canvas,cssRatio=1}){
   const ratio=cssRatio,cr=canvas.getBoundingClientRect(),safe={x:8,y:8,w:cr.width-16,h:cr.height-16},phase=phaseAt(state.time),reference=phase.mode==='move'?null:receiptReferenceCue(kind,receipt,state.time),causes=receiptCauseLinks(kind,receipt,state.time),causeIds=new Set(causes.map(c=>c.id)),transfers=phase.mode!=='move'&&!state.complete&&!reduced()?receiptTransferWindow(kind,receipt,state.time):[],transferIds=new Set(transfers.map(c=>c.target)),key=cameraKey()+'|'+phase.mode+'|'+phase.groups.map(g=>g.key).join(',')+'|'+(reference?reference.id+reference.lines.join('|'):'')+'|'+causes.map(c=>c.id).join(',')+'|'+cr.width+'|'+cr.height+'|'+ratio+'|'+!!state.complete;
   const visible=items.filter(r=>r.visible!==false&&r.pickVisibility!=='hidden'&&(r.opacity??1)>0),active=new Set(phase.groups.flatMap(g=>g.legs.map(l=>l.id)));
@@ -183,14 +203,15 @@ export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()
    }
    ctx.restore();
   }
-  ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);let tails=0;if(phase.mode==='move'&&!reduced())for(const g of phase.groups)for(const l of g.legs){const o=bounds.find(o=>o.row.id===l.id);if(!o)continue;const start=project(view,camera,{...o.row,...l.from,lift:0},ratio),origin={x:start.x+start.w/2,y:start.y+start.h/2};const tail=receiptMotionTail(origin,o.b,safe,[...cache.hud,...cache.other,...bounds.filter(p=>p.row.id!==l.id).map(p=>p.b)]);if(!tail)continue;tails++;ctx.lineCap='round';for(const [width,alpha] of [[5,.16],[2,.55]]){ctx.beginPath();ctx.moveTo(tail.tail.x,tail.tail.y);ctx.lineTo(tail.head.x,tail.head.y);ctx.lineWidth=width;ctx.strokeStyle=color(l);ctx.globalAlpha=alpha;ctx.stroke()}ctx.globalAlpha=1}let transferCount=0;for(const tr of transfers){const a=bounds.find(o=>o.row.id===tr.source),b=bounds.find(o=>o.row.id===tr.target);if(!a||!b)continue;
+  ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);let tails=0;if(phase.mode==='move'&&!reduced())for(const g of phase.groups)for(const l of g.legs){const o=bounds.find(o=>o.row.id===l.id);if(!o)continue;const start=project(view,camera,{...o.row,...l.from,lift:0},ratio),origin={x:start.x+start.w/2,y:start.y+start.h/2};const tail=receiptMotionTail(origin,o.b,safe,[...cache.hud,...cache.other,...bounds.filter(p=>p.row.id!==l.id).map(p=>p.b)]);if(!tail)continue;tails++;ctx.lineCap='round';for(const [width,alpha] of [[5,.16],[2,.55]]){ctx.beginPath();ctx.moveTo(tail.tail.x,tail.tail.y);ctx.lineTo(tail.head.x,tail.head.y);ctx.lineWidth=width;ctx.strokeStyle=color(l);ctx.globalAlpha=alpha;ctx.stroke()}ctx.globalAlpha=1}let transferCount=0,endpointPulseCount=0;for(const tr of transfers){const a=bounds.find(o=>o.row.id===tr.source),b=bounds.find(o=>o.row.id===tr.target);
  const guard=[...cache.hud,...cache.ink,...cache.labels,...cache.otherRows.filter(o=>o.row.id!==tr.source&&o.row.id!==tr.target).map(o=>o.b),...bounds.filter(o=>o.row.id!==tr.source&&o.row.id!==tr.target&&active.has(o.row.id)).map(o=>{const k=cache.scales.get(o.row.id)??1,b=o.b;return {x:b.x-b.w*(k-1)/2,y:b.y-b.h*(k-1)/2,w:b.w*k,h:b.h*k}})];
- const segments=receiptTransferSegments(a.b,b.b,safe,guard,tr.progress);
+ const segments=receiptTransferSegments(a?.b,b?.b,safe,guard,tr.progress);
+ if(!segments.length)endpointPulseCount+=drawBlockedTransfer(ctx,a,b,tr.progress,tr.color,safe,[...cache.hud,...cache.labels]);
  for(const seg of segments){transferCount++;ctx.lineCap='round';for(const [width,alpha] of [[6,.20],[2,.88]]){ctx.strokeStyle=tr.color;ctx.lineWidth=width;ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(seg.from.x,seg.from.y);ctx.lineTo(seg.to.x,seg.to.y);ctx.stroke()}ctx.globalAlpha=1}
  }let causeRings=0;for(const c of causes){if(active.has(c.id))continue;const o=bounds.find(b=>b.row.id===c.id);if(!o)continue;const b=pad(o.b,5);if(!within(safe,b)||cache.hud.some(h=>hit(h,b)))continue;causeRings++;ctx.strokeStyle=c.color;ctx.lineWidth=2;ctx.globalAlpha=.8;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2,0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}for(const g of (kind!=='recall'&&receiptReferencePriority(kind,reference)?[]:phase.groups))for(const l of g.legs){const o=bounds.find(o=>o.row.id===l.id);if(!o||!within(safe,o.b))continue;const b=o.b;ctx.strokeStyle=color(l);ctx.lineWidth=1.5;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,Math.max(6,b.w/2+3),Math.max(5,b.h/2+3),0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}
   if(receiptReferencePriority(kind,reference)){const o=bounds.find(o=>o.row.id===reference.id);if(o){const b=pad(o.b,4);if(within(safe,b)&&!cache.hud.some(h=>hit(h,b))){ctx.strokeStyle='#d7b4ff';ctx.lineWidth=2;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2,0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}}}
   for(const p of cache.labels){if(p.link){ctx.beginPath();ctx.strokeStyle=p.color;ctx.lineWidth=1;ctx.moveTo(p.link.start.x,p.link.start.y);ctx.lineTo(p.link.end.x,p.link.end.y);ctx.stroke()}ctx.beginPath();ctx.roundRect(p.x,p.y,p.w,p.h,6);ctx.fillStyle='rgba(7,9,10,.50)';ctx.strokeStyle=p.color;ctx.lineWidth=1;ctx.fill();ctx.stroke();ctx.font='600 14px system-ui,sans-serif';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=2.5;for(const [i,t] of p.lines.entries()){ctx.strokeText(t,p.x+7,p.y+15+i*20);ctx.fillText(t,p.x+7,p.y+15+i*20)}}
-  ctx.restore();canvas.dataset.nativeReceiptFallbackLabels=cache.fallbackLabels.join('|');canvas.dataset.nativeReceiptOmittedLabels=cache.omittedLabels.join('|');canvas.dataset.nativeReceiptTransfers=String(transferCount);canvas.dataset.nativeReceiptTails=String(tails);canvas.dataset.nativeReceiptCauses=causes.map(c=>c.module).join(',');canvas.dataset.nativeReceiptCauseRings=String(causeRings);canvas.dataset.nativeReceiptPhase=phase.mode;canvas.dataset.nativeReceiptLabels=cache.labels.map(p=>p.lines.join(' ')).join('|');canvas.dataset.nativeReceiptReference=reference?.lines.join(' / ')??'';canvas.dataset.nativeReceiptReferenceShown=String(cache.referenceShown);
+  ctx.restore();canvas.dataset.nativeReceiptFallbackLabels=cache.fallbackLabels.join('|');canvas.dataset.nativeReceiptOmittedLabels=cache.omittedLabels.join('|');canvas.dataset.nativeReceiptTransfers=String(transferCount);canvas.dataset.nativeReceiptEndpointPulses=String(endpointPulseCount);canvas.dataset.nativeReceiptTails=String(tails);canvas.dataset.nativeReceiptCauses=causes.map(c=>c.module).join(',');canvas.dataset.nativeReceiptCauseRings=String(causeRings);canvas.dataset.nativeReceiptPhase=phase.mode;canvas.dataset.nativeReceiptLabels=cache.labels.map(p=>p.lines.join(' ')).join('|');canvas.dataset.nativeReceiptReference=reference?.lines.join(' / ')??'';canvas.dataset.nativeReceiptReferenceShown=String(cache.referenceShown);
  }
  return {decorate,draw,clear(){cache=null}};
 }

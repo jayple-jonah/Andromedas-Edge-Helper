@@ -1,5 +1,6 @@
 import {stationPoint} from './art/physical-scale.mjs';
 import {getComponentReference,coreModuleReference} from './component-reference.mjs';
+import {getFlowScene} from './flow-reference.mjs';
 // Local straight-edge paths from station-purple.svg (bff63e9c9817e818ad412aa28120687ea8ab64a2).
 // Credit zone uses an interior polygon excluding curved corners.
 const shipPolygon=[[175,31],[286,31],[297,44],[297,70],[291,80],[297,98],[285,108],[285,139],[295,153],[295,239],[284,257],[179,257],[167,243],[167,155],[178,140],[178,109],[167,97],[176,78],[167,66],[167,45]];
@@ -16,7 +17,19 @@ const entries=[
 ];
 export const printedReferences=Object.freeze(entries.map(([asset,title,poly,action])=>Object.freeze({id:'print-station-'+asset,asset,title,action,polygon:Object.freeze(poly.map(([x,y])=>Object.freeze(stationPoint(x,y))))})));
 export const getPrintedReference=id=>printedReferences.find(x=>x.id===id)||null;
-export const printedInfo=entry=>entry&&(entry.asset==='tactical-moon'?{caption:'전술 작전 공간',stats:[],lines:['획득한 위성을 장착하는 위치입니다.','대표 빈 슬롯 장착 시연은 실제 게임 배치를 변경하지 않습니다.'],rules:[],route:'B09-01',summary:'관련 규칙'}:coreModuleReference(entry.asset)||getComponentReference(entry.asset));
+const moonSlotRule=getFlowScene('free-slot');
+export function printedInfo(entry){
+ if(!entry)return null;
+ if(entry.asset!=='tactical-moon')return coreModuleReference(entry.asset)||getComponentReference(entry.asset);
+ return {
+  caption:'전술 작전 공간',
+  stats:[],
+  lines:['획득한 위성을 장착하는 위치입니다.','대표 빈 슬롯 장착 시연은 실제 게임 배치를 변경하지 않습니다.'],
+  rules:[{ruleId:moonSlotRule.ruleId,core:moonSlotRule.answer,details:[],refs:[{document:'기본판 최종 영문 규칙서',page:moonSlotRule.page,section:moonSlotRule.section}]}],
+  route:moonSlotRule.ruleId,
+  summary:'관련 규칙'
+ };
+}
 function inside(p,poly){let hit=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.y>p.y)!==(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)hit=!hit}return hit}
 export function hitPrintedReference(p){if(!p||![p.x,p.y].every(Number.isFinite))return null;return printedReferences.find(e=>inside(p,e.polygon))||null}
 export function printedScreenBounds(entry,project){if(!entry)return null;const pts=entry.polygon.map(project);if(pts.some(p=>!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)))return null;const x=Math.min(...pts.map(p=>p.x)),y=Math.min(...pts.map(p=>p.y));return {x,y,w:Math.max(...pts.map(p=>p.x))-x,h:Math.max(...pts.map(p=>p.y))-y}}

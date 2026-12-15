@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {physicalArt} from '../src/games/andromedas-edge/physical-table.mjs';
+import {makePhysicalTable,physicalArt} from '../src/games/andromedas-edge/physical-table.mjs';
 import {pbr65Manifest,pbr65Optimized,selectPbr65Assets} from '../src/games/andromedas-edge/pbr65-assets.mjs';
-import {planRaiderDetail} from '../src/games/andromedas-edge/physical-art.mjs';
+import {fitCompactBaseBudget,planRaiderDetail} from '../src/games/andromedas-edge/physical-art.mjs';
 
 const base=physicalArt, candidate=selectPbr65Assets(base),original=selectPbr65Assets(base,undefined,{optimized:false});
 let originalBytes=0,optimizedBytes=0;
@@ -14,7 +14,11 @@ assert.equal(pbr65Manifest.filter(r=>r.asset.startsWith('raider-')).length,14);
 assert.equal(pbr65Manifest.filter(r=>r.asset.startsWith('development-')).length,5);
 assert.equal(new Set(pbr65Manifest.map(r=>r.asset)).size,19);
 assert.equal(bytes(base),bytes(candidate));
-assert.ok(bytes(candidate)<=32*1024*1024);
+const compact=makePhysicalTable({compact:true});
+const activeIds=compact.world.assetIds();
+const fitted=fitCompactBaseBudget(activeIds,selectPbr65Assets(compact.assets));
+assert.ok(fitted.after<=32*1024*1024);
+assert.ok(fitted.after<=fitted.before);
 for(const row of pbr65Manifest){
  const a=candidate[row.asset], b=base[row.asset];
  assert.equal(a.width,b.width);assert.equal(a.height,b.height);

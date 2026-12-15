@@ -787,6 +787,7 @@ import {raiderStrikeRules,inspectRaiderException,planRaiderStrike,selectRaiderSt
 }
 
 import {diceTrayRect,diceDuration,rotateDie,upwardFace,diceReplay,dicePose} from '../src/games/andromedas-edge/dice-tray-presentation.mjs';
+import {standardDieWorld} from '../src/games/andromedas-edge/art/physical-scale.mjs';
 {
 
  for(let n=0;n<=6;n++){
@@ -797,7 +798,7 @@ import {diceTrayRect,diceDuration,rotateDie,upwardFace,diceReplay,dicePose} from
    const poses=dicePose(first,r,t);assert.equal(poses.length,n);
    for(const d of poses){
     assert.ok([d.x,d.y,d.z,d.rx,d.ry,d.rz].every(Number.isFinite));assert.ok(d.x>0&&d.x<diceTrayRect.w&&d.y>0&&d.y<diceTrayRect.h);
-    const extent=22*[[1,0,0],[0,1,0],[0,0,1]].reduce((s,v)=>s+Math.abs(rotateDie(v,d.rx,d.ry,d.rz)[2]),0);
+    const extent=(standardDieWorld/2)*[[1,0,0],[0,1,0],[0,0,1]].reduce((s,v)=>s+Math.abs(rotateDie(v,d.rx,d.ry,d.rz)[2]),0);
     assert.ok(d.z>=extent-1e-8);
     if(t>=diceDuration){assert.equal(upwardFace(d.rx,d.ry,d.rz),first.values[d.id]);assert.equal(d.eligible,first.pending.includes(d.id));assert.equal(d.rolling,false)}else assert.equal(d.face,null);
    }
