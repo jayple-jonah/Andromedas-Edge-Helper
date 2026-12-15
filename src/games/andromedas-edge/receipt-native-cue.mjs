@@ -36,6 +36,7 @@ export function receiptSceneFrame(receipt,frame,items=[]){
 }
 const moduleNames={reactor:'주 반응로',treasury:'재무부',shipwright:'조선공',oxygen:'산소 분출구',architect:'설계자',customs:'세관'};
 const moduleColors=Object.freeze({reactor:'#a7ed9a',treasury:'#f4d27c',shipwright:'#83cfff'});
+const recallFamilyColors=Object.freeze({oxygen:'#a4e5a0',architect:'#a9ceff',customs:'#f3d18a'});
 // Explicit receipt attribution only: never infer an effect from proximity or
 // temporal order alone. Extra/reference-only modules retain their own cues.
 export function receiptCauseLinks(kind,r,t){
@@ -47,6 +48,12 @@ export function receiptCauseLinks(kind,r,t){
   const start=end(source),finish=Math.max(...effects.map(end));if(t<start||t>finish+700)continue;
   out.push({id:source.id,module,color:moduleColors[module],effects:effects.map(l=>l.id),start,finish})
  }
+ if(kind==='recall'&&Object.hasOwn(recallFamilyColors,r.chapter)&&Array.isArray(r.causeLinks))for(const c of r.causeLinks){
+  if(typeof c.source!=='string'||!Number.isFinite(c.start)||!Array.isArray(c.effects)||!c.effects.length)continue;
+  const effects=legs.filter(l=>c.effects.includes(l.id)&&l.id!==c.source&&l.delay>=c.start);if(effects.length!==c.effects.length)continue;
+  const finish=Math.max(...effects.map(end));if(t<c.start||t>finish+700)continue;
+  out.push({id:c.source,module:r.chapter,color:recallFamilyColors[r.chapter],effects:effects.map(l=>l.id),start:c.start,finish});
+ }
  return out
 }
 // Only the final 700ms before a recorded reward departs. This is a
@@ -57,8 +64,8 @@ export function receiptTransferWindow(kind,r,t){
   const pending=legs.filter(l=>c.effects.includes(l.id)&&t<l.delay&&t>=Math.max(c.start,l.delay-700));
   if(!pending.length)continue;
   // One pulse per simultaneous effect group, not one per identical token.
-  const first=pending[0],start=Math.max(c.start,first.delay-700);
-  out.push({source:c.id,target:first.id,module:c.module,color:c.color,progress:(t-start)/Math.max(1,first.delay-start)})
+  const targets=(kind==='recall'&&Object.hasOwn(recallFamilyColors,c.module))?[...new Map(pending.map(l=>[l.kind,l])).values()]:[pending[0]];
+  for(const first of targets){const start=Math.max(c.start,first.delay-700);out.push({source:c.id,target:first.id,module:c.module,color:c.color,progress:(t-start)/Math.max(1,first.delay-start)})}
  }
  return out
 }
@@ -77,6 +84,7 @@ export function receiptTransferSegments(source,target,safe,obstacles=[],progress
  return runs.filter(([l,h])=>h-l>=5).map(([l,h])=>({from:point(l),to:point(h),length:h-l}))
 }
 export function receiptCueColor(kind,r,l){
+ if(kind==='recall'&&Object.hasOwn(recallFamilyColors,r.chapter))return recallFamilyColors[r.chapter];
  if(l.kind==='pay'||l.kind==='scrap'||l.kind==='shield'||l.kind==='energy-use')return '#ffd092';
  if(kind==='reactor'||(kind==='recall'&&Object.hasOwn(moduleColors,l.module)))return moduleColors[kind==='reactor'?'reactor':l.module];
  if(l.kind==='vp'||l.kind==='progress')return '#d7b4ff';if(l.kind==='energy')return moduleColors.reactor;if(l.kind==='credit'||kind==='battle-tactical')return moduleColors.treasury;
