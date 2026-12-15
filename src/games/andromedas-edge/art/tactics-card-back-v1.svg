@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 252" width="540" height="756" role="img" aria-label="전술 카드 뒷면">
+<defs>
+<clipPath id="cut"><rect x="1" y="1" width="178" height="250" rx="9"/></clipPath>
+<linearGradient id="ivory" x2="1" y2="1"><stop stop-color="#fffdf7"/><stop offset=".5" stop-color="#f9eae0"/><stop offset="1" stop-color="#fffaf2"/></linearGradient>
+<radialGradient id="core" cx=".52" cy=".56" r=".72"><stop stop-color="#ee6941"/><stop offset=".35" stop-color="#cf402b"/><stop offset=".7" stop-color="#a72620"/><stop offset="1" stop-color="#671719"/></radialGradient>
+<linearGradient id="rim" x2=".8" y2="1"><stop stop-color="#f5a08a"/><stop offset=".4" stop-color="#86221e"/><stop offset=".7" stop-color="#e76a4c"/><stop offset="1" stop-color="#9c2c21"/></linearGradient>
+<radialGradient id="flare"><stop stop-color="#ffc38c" stop-opacity=".72"/><stop offset="1" stop-color="#ff7851" stop-opacity="0"/></radialGradient>
+<g id="corner" fill="none" stroke-linejoin="round"><path d="M0 36L28 9H57L67 0M0 49L35 15H59L76 0M0 62L39 24H61L81 4H101" stroke="#b74233" stroke-width="2.5"/><path d="M4 11L14 1M12 18L28 2M44 34H64L85 13H109L126 29H143L180 64M115 0L135 19H151L180 46" stroke="#e6aa98" stroke-width="1.6"/><path d="M0 78L17 61V47L40 27M140 10L158 28V42L180 64" stroke="#8a2c29" stroke-width="3.2"/></g>
+<path id="field" d="M0 86L23 63 39 63 64 36H116L141 63H157L180 86V166L157 189H141L116 216H64L39 189H23L0 166Z"/>
+</defs>
+<g clip-path="url(#cut)"><rect width="180" height="252" fill="url(#ivory)"/>
+<g data-trace="white-circuit-frame"><use href="#corner"/><use href="#corner" transform="rotate(180 90 126)"/></g>
+<use href="#field" fill="url(#core)" stroke="#9a2e25" stroke-width="4"/>
+<use href="#field" transform="translate(5 7) scale(.9444 .9444)" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
+<use href="#field" transform="translate(10 14) scale(.8889 .8889)" fill="none" stroke="#ff9c78" opacity=".64" stroke-width=".9"/>
+<ellipse cx="45" cy="161" rx="59" ry="52" fill="url(#flare)"/><ellipse cx="135" cy="91" rx="54" ry="45" fill="url(#flare)"/>
+<g fill="none" stroke="#ffb28b" opacity=".38" stroke-width=".9"><path d="M12 102L34 80H55L72 63H104M168 150L146 172H125L108 189H76M13 150L31 171H50L64 186M167 102L149 81H130L116 66"/><path d="M26 114V98L45 87M154 138V154L135 165M48 176L67 194H86M132 76L113 58H94"/></g>
+<g fill="#ffe0be" opacity=".48"><circle cx="24" cy="124" r="1.2"/><circle cx="38" cy="96" r=".8"/><circle cx="69" cy="81" r="1"/><circle cx="143" cy="121" r="1.1"/><circle cx="135" cy="159" r=".7"/><circle cx="81" cy="188" r="1"/><circle cx="54" cy="165" r=".8"/><circle cx="113" cy="73" r=".8"/></g>
+<g data-trace="central-tactics-emblem" transform="translate(90 126)"><path d="M-22-42H22L42-22V22L22 42H-22L-42 22V-22Z" fill="#ae3325" stroke="#f49a71" stroke-width="2.5"/><path d="M-18-35H18L35-18V18L18 35H-18L-35 18V-18Z" fill="#fff9ec"/><path d="M-22-20H-8L10-7H20M-20 20H-8L10 7H20M-17-20V-5L-5 7V20" fill="none" stroke="#d34a32" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff9ec" stroke="#d34a32" stroke-width="4.5"><circle cx="-21" cy="-20" r="8"/><circle cx="21" cy="-8" r="8"/><circle cx="-5" cy="21" r="8"/><circle cx="21" cy="8" r="8"/></g></g>
+</g><rect x="1" y="1" width="178" height="250" rx="9" fill="none" stroke="#c79889" stroke-width="1.2"/>
+</svg>
