@@ -68,7 +68,14 @@ export const moonPreviewAssets=moonPairAssets(38);
  // 12 × 3.5 mm is a candidate scale, not a physical measurement. Two shared 48px sprites.
 export const markerPreviewAssets=Object.freeze({'track-purple':markerArt['track-purple'],'vp-purple':markerArt['vp-purple']});
 export const markerPreviewGeometry=markerGeometry;
-export function makePhysicalTable({lesson=false,moonPreview=false,moonFace=38,moonPractice=false,markerPreview=false,compact=false}={}){
+// Isolated examples retain their original geometry. The canvas engine switches
+// worlds only when their outer bounds match; extend empty space, never move pieces.
+export function physicalWorkspaceBounds(natural,requested=null){
+ if(requested===null)return {...natural};
+ if(!requested||requested.x!==natural.x||requested.y!==natural.y||!Number.isFinite(requested.w)||!Number.isFinite(requested.h)||requested.w<natural.w||requested.h<natural.h)throw Error('invalid practice workspace bounds');
+ return {x:natural.x,y:natural.y,w:requested.w,h:requested.h};
+}
+export function makePhysicalTable({lesson=false,moonPreview=false,moonFace=38,moonPractice=false,markerPreview=false,compact=false,workspaceBounds=null}={}){
  if(markerPreview&&moonPreview)throw Error('choose only one representative preview');
  if(moonPractice&&!moonPreview)throw Error('moon practice requires reference assets');
  const selectedMoonAssets=moonPreview?moonPairAssets(moonFace):{};
@@ -159,7 +166,8 @@ export function makePhysicalTable({lesson=false,moonPreview=false,moonFace=38,mo
  };
  const legacyAssetIds=[...new Set([...surfaces,...pieces].flatMap(p=>[p.asset,...(p.referenceFaces||[])]))];
  const compactLayout=compact?applyCompactLayout({anchors,pieces,surfaces,assets:selectedArt,areas:selectedAreas}):null;
- const world=createBoardWorld({bounds:{x:0,y:0,w:Math.max(raiderWorldWidth,resourceWorldWidth,diceSupplyArea.x+diceSupplyArea.w+20,leaderSupplyArea.x+leaderSupplyArea.w+20,compactLayout?.bounds.w??0),h:Math.max(1900,compactLayout?.bounds.h??0)},anchors,surfaces,pieces,assets:selectedArt},{show:pieces.map(p=>p.id)},{mode:'free',placement,stacks:[...allExampleStacks.map(d=>compactLayout?.stackOverrides.get(d.id)||d),...(compactLayout?.stacks||[])]});
+ const bounds=physicalWorkspaceBounds({x:0,y:0,w:Math.max(raiderWorldWidth,resourceWorldWidth,diceSupplyArea.x+diceSupplyArea.w+20,leaderSupplyArea.x+leaderSupplyArea.w+20,compactLayout?.bounds.w??0),h:Math.max(1900,compactLayout?.bounds.h??0)},workspaceBounds);
+ const world=createBoardWorld({bounds,anchors,surfaces,pieces,assets:selectedArt},{show:pieces.map(p=>p.id)},{mode:'free',placement,stacks:[...allExampleStacks.map(d=>compactLayout?.stackOverrides.get(d.id)||d),...(compactLayout?.stacks||[])]});
  if(compactLayout){world.compactStackDefs=compactLayout.byId;world.compactExampleStackDefs=compactLayout.stackOverrides;const assetIds=world.assetIds;world.assetIds=()=>[...new Set([...assetIds(),...legacyAssetIds])];}
  // The mounted visual shares the ship's position and its raised mating socket.
  const baseList=world.displayList.bind(world),baseMove=world.move.bind(world),baseMoveMany=world.moveMany.bind(world);
