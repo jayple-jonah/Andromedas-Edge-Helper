@@ -201,6 +201,7 @@ const names={transport:'수송선',fighter:'전투기',science:'과학선',cruis
 try{
  const moonParams=new URLSearchParams(location.search),markerPreview=moonParams.get('markerPreview')==='1',moonPreview=!markerPreview&&moonParams.get('moonPreview')==='1',moonFace=moonReference(moonParams.get('moonFace')).xref;
  const baseTable=makePhysicalTable({moonPreview,moonFace,markerPreview,compact:!moonPreview&&!markerPreview}),{world,areas}=baseTable;
+ const createPracticeWorld=(options={})=>makePhysicalTable({...options,workspaceBounds:world.bounds}).world;
  // Lease the existing representative moon artwork without adding a fake moon to
  // the user's normal world; only the isolated lesson contains the sample.
  const moonLessonAssets=markerPreview?null:makePhysicalTable({moonPreview:true,moonFace,moonPractice:true}).assets;
@@ -381,7 +382,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   if(reactor)exitReactor();
   if(lesson){close();lessonHidden=false;ui.focus(lessonFocus);refreshGuide();return}
   ui.cancelInput();returnPose=ui.getCameraPose();close();
-  const practice=makePhysicalTable({lesson:true}).world;
+  const practice=createPracticeWorld({lesson:true});
   if(!ui.switchWorld(practice)){say('연습용 게임판을 준비하지 못했습니다.');return}
   activeWorld=practice;lesson=createPlacementLesson({world:practice,pieceId:'transport-1',target:lessonTarget,radius:lessonLayout.radius});
   $('undo').disabled=true;$('redo').disabled=true;lessonHidden=false;lessonPrevious=null;
@@ -429,7 +430,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  function startReactor(){
   if(lesson)exitLesson();if(reactor){close();refreshReactor();return}
   ui.cancelInput();reactorPose=ui.getCameraPose();close();
-  const practice=makePhysicalTable().world;if(!ui.switchWorld(practice)){say('시연 게임판을 준비하지 못했습니다.');return}
+  const practice=createPracticeWorld();if(!ui.switchWorld(practice)){say('시연 게임판을 준비하지 못했습니다.');return}
   activeWorld=practice;reactor=createReactorPractice(practice);$('undo').disabled=true;$('redo').disabled=true;
   ui.focus({x:reactorExample.source.x-145,y:reactorExample.source.y-125,w:290,h:250});ui.draw();refreshReactor();say('주 반응로 보상 시연 · 기존 배치 보존');
  }
@@ -822,7 +823,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   const row=answerNode('div',undefined,'flow-choices');for(const n of [2,3,4])row.append(flowButton(n+'인 예시',()=>startTrackEvent(n)));host.append(row);
  }
  function startTrackEvent(players=2,selected=null){
-  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=makePhysicalTable().world;let practice;
+  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=createPracticeWorld();let practice;
   try{practice=createTrackEventPractice(practiceWorld,{players,steps:selected?{[selected.id]:selected.step}:{}})}catch(e){say('예시 준비 실패: '+e.message);return}
   ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('예시 게임판 준비 실패');return}
   activeWorld=practiceWorld;launchSession={kind:'track-event',practice,pose,players,selected:selected?.id??'science',view:selected||flowSelected?.id==='end-progress'?'progress':'event',busy:false,scoreDraft:[],scorePlayer:0};$('undo').disabled=true;$('redo').disabled=true;refreshViews();const current=launchSession,cell=trackPosition(current.selected,practice.state().positions[current.selected]);ui.focus(current.view==='progress'?{x:cell.point.x-120,y:cell.point.y-140,w:240,h:280}:areas.event);ui.draw();renderTrackEvent();
@@ -1071,7 +1072,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   draw();return panel;
  }
  function startBattleDamage(){
-  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=makePhysicalTable().world;let practice;
+  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=createPracticeWorld();let practice;
   try{practice=createBattleDamagePractice(practiceWorld)}catch(e){say('피해 예시 준비 실패: '+e.message);return}
   ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('시연 게임판 준비 실패');return}
   activeWorld=practiceWorld;launchSession={kind:'battle-damage',practice,pose,stage:'ready',clock:null,tacticalAnimation:false};$('undo').disabled=true;$('redo').disabled=true;refreshViews();const p=practice.info().targetPoint;ui.focus({x:p.x-160,y:p.y-140,w:320,h:280});ui.draw();renderBattleDamage();
@@ -1203,7 +1204,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
 
  function startRecallReturn(chapter='return'){
   if(lesson||reactor||rangeSession)return;stopLaunchPractice();
-  const pose=ui.getCameraPose(),practiceWorld=makePhysicalTable().world;let practice;
+  const pose=ui.getCameraPose(),practiceWorld=createPracticeWorld();let practice;
   try{practice=chapter==='blocked'?createBlockedRecallPractice(practiceWorld):extraRecallIds.includes(chapter)?createExtraRecallPractice(practiceWorld,chapter):chapter==='core'?createRecallCorePractice(practiceWorld):createRecallReturnPractice(practiceWorld)}catch(e){say('회수 시연 준비 실패: '+e.message);return}
   ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('시연 게임판 준비 실패');return}
   activeWorld=practiceWorld;launchSession={kind:'recall',chapter,practice,pose,stage:'ready',clock:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();ui.focus(chapter==='blocked'?blockedRecallFrame(practice.info()):{x:0,y:400,w:1740,h:1500});ui.draw();renderRecallReturn();say('회수 시연 · 실제 배치 보존');
@@ -1280,7 +1281,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   detail.append(result,answerNode('small','예시: '+a.example),answerNode('small','실제 기물·카드는 변경하지 않습니다.'));host.append(detail);refresh();
  }
  function startBonusPractice(){
-  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=makePhysicalTable().world;let practice;
+  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=createPracticeWorld();let practice;
   try{practice=createBonusPractice(practiceWorld)}catch(e){say('시연 준비 실패: '+e.message);return}
   ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('시연 게임판 준비 실패');return}
   activeWorld=practiceWorld;launchSession={kind:'free-bonus',practice,pose,stage:'ready',clock:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();ui.focus(areas.board);ui.draw();renderBonusPractice();
@@ -1382,7 +1383,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   build.append(answerNode('strong','개발 행동 · 시설 건설'),answerNode('small','개발 행동 획득 후 비용 지불 · 수송선 영구 배정'));appendConstructionChoices(build);host.append(card,build);
  }
  function startDevelopmentPractice(id){
-  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=makePhysicalTable().world;let practice;
+  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=createPracticeWorld();let practice;
   try{practice=createDevelopmentPractice(practiceWorld,id)}catch(e){say('시연 준비 실패: '+e.message);return}
   ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('시연 게임판 준비 실패');return}
   activeWorld=practiceWorld;launchSession={kind:'free-development',practice,pose,stage:'ready',clock:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();ui.focus(id==='factory'?areas.scrapyard:areas.station);ui.draw();renderDevelopmentPractice();
@@ -1409,7 +1410,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
 
 
  function startDiscardPractice(id){
-  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=makePhysicalTable().world;let practice;
+  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=createPracticeWorld();let practice;
   try{practice=createDiscardRewardPractice(practiceWorld,id)}catch(e){say('시연 준비 실패: '+e.message);return}
   ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('시연 게임판 준비 실패');return}
   activeWorld=practiceWorld;launchSession={kind:'free-discard',practice,pose,stage:'ready',clock:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();ui.focus(areas.station);ui.draw();renderDiscardPractice();
@@ -1441,7 +1442,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
 
 
  function startFreeReference(id){
-  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),physicalMoon=id==='slot'&&!markerPreview,practiceWorld=makePhysicalTable(physicalMoon?{moonPreview:true,moonFace,moonPractice:true}:{}).world;let practice;
+  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),physicalMoon=id==='slot'&&!markerPreview,practiceWorld=createPracticeWorld(physicalMoon?{moonPreview:true,moonFace,moonPractice:true}:{});let practice;
   try{practice=id==='leader'?createLeaderReference(practiceWorld):createSlotReference(practiceWorld)}catch(e){say('예시 준비 실패: '+e.message);return}
   ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('시연 게임판 준비 실패');return}
   activeWorld=practiceWorld;launchSession={kind:'free-reference',chapter:id,practice,pose,stage:'ready',clock:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();if(!physicalMoon)ui.focus(id==='leader'?areas.board:areas.station);ui.draw();renderFreeReference();
@@ -1693,7 +1694,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   for(const p of constructionPlanets){const b=flowButton(p.facilityName+' 건설',()=>startConstructionPractice(p.id));b.dataset.developmentAction='build';b.setAttribute('aria-label',p.facilityName+' 건설 · '+p.name);nav.append(b)}host.append(nav);
  }
  function startConstructionPractice(id){
-  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=makePhysicalTable().world;let practice;
+  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=createPracticeWorld();let practice;
   try{practice=createConstructionPractice(practiceWorld,id)}catch(e){say('건설 예시 준비 실패: '+e.message);return}
   ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('시연 게임판 준비 실패');return}
   activeWorld=practiceWorld;launchSession={kind:'construction',practice,pose,stage:'ready',clock:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();const p=practice.info().targetPoint;ui.focus({x:p.x-150,y:p.y-140,w:300,h:280});ui.draw();renderConstructionPractice();
@@ -1730,7 +1731,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
 
 
  function startCardReference(id){
-  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=makePhysicalTable().world,practice=id==='tactics'?createTacticsReference():createFactionReference();
+  if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=createPracticeWorld(),practice=id==='tactics'?createTacticsReference():createFactionReference();
   ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('예시 게임판 준비 실패');return}
   activeWorld=practiceWorld;launchSession={kind:'free-card-reference',chapter:id,practice,pose,stage:'ready',clock:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();ui.focus(areas.station);ui.draw();renderCardReference();
  }
@@ -1767,7 +1768,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   compare.append(result);flowContent.append(compare,flowButton('처음부터',()=>{if(launchSession!==s)return;p.retry();s.lastStep=null;renderCardReference()}),answerNode('small',tactics?'기본판 p.13–14 · 부록 p.25 · B09-02/B08-03':'기본판 p.14 · 부록 p.8 · B09-08'),answerNode('small','참고 상태만 변경 · 실제 카드 이동·공개·소비 및 사용자 게임판 변경 없음'));refreshFlowMark();
  }
 
- function startLaunchPractice(id){if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=makePhysicalTable().world;let practice;try{practice=createLaunchPractice(practiceWorld,id)}catch(e){say('시연 준비 실패: '+e.message);return}ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('시연 게임판 준비 실패');return}activeWorld=practiceWorld;launchSession={practice,pose,stage:'ready',clock:null,compare:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();const s=practice.info();ui.focus({x:s.targetPoint.x-140,y:s.targetPoint.y-120,w:280,h:240});ui.draw();renderLaunchPractice();say('발사 시연 · 실제 배치 보존')}
+ function startLaunchPractice(id){if(lesson||reactor||rangeSession)return;stopLaunchPractice();const pose=ui.getCameraPose(),practiceWorld=createPracticeWorld();let practice;try{practice=createLaunchPractice(practiceWorld,id)}catch(e){say('시연 준비 실패: '+e.message);return}ui.cancelInput();if(!ui.switchWorld(practiceWorld)){say('시연 게임판 준비 실패');return}activeWorld=practiceWorld;launchSession={practice,pose,stage:'ready',clock:null,compare:null};$('undo').disabled=true;$('redo').disabled=true;refreshViews();const s=practice.info();ui.focus({x:s.targetPoint.x-140,y:s.targetPoint.y-120,w:280,h:240});ui.draw();renderLaunchPractice();say('발사 시연 · 실제 배치 보존')}
  function playLaunchReceipt(receipt){if(!launchSession||!receipt)return;const token=++launchRun,session=launchSession;session.stage='playing';session.clock=null;const end=Math.max(...receipt.legs.map(l=>l.delay+l.duration));renderLaunchPractice();say('발사 시연 진행 중 · 실제 배치 보존');const ok=presentIntuitive(session,'launch',receipt,()=>{if(launchSession!==session||token!==launchRun)return;session.stage='result';renderLaunchPractice();say('발사 완료 · 최초 활성 지역 유지')},{frame:t=>launchFrame(receipt,t),endHold:receipt.end-end,onProgress:clock=>{if(launchSession!==session||token!==launchRun)return;session.clock=clock;const stage=$('launch-stage'),seek=$('launch-seek'),pause=$('launch-pause');if(stage)stage.textContent=launchStage(receipt,clock.time);if(seek)seek.value=String(Math.round(clock.time));if(pause)pause.textContent=clock.complete||session.stage==='result'?'다시 보기':clock.playing?'일시정지':'재생';refreshFlowMark()}},()=>playLaunchReceipt(receipt));if(!ok){session.stage='result';session.clock={time:receipt.end,playing:false};renderLaunchPractice();say('재생 실패 · 예시 결과 위치만 표시')}}
  function launchNextMark(receipt,time){const marks=[...new Set([receipt.arrive,...receipt.legs.flatMap(l=>[l.delay,l.delay+l.duration]),...(receipt.raid&&!receipt.legs.some(l=>l.id.startsWith('raider-'))?[receipt.end-1200]:[]),receipt.end])].filter(Number.isFinite).sort((a,b)=>a-b);return marks.find(t=>t>time+1)??receipt.end}
  function renderLaunchPractice(){const session=launchSession;if(!session)return;const s=session.practice.info(),verdict=session.practice.inspect('normal'),receipt=session.practice.receipt();flowContent.replaceChildren();
