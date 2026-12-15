@@ -176,7 +176,7 @@
       "title": "회수 6장면·한도·정리",
       "accept": "비용/효과/회수/정리 연속성과 원본 v99 비교",
       "state": "in-progress",
-      "evidence": "docs/research/AE_Recall_Outcome_Readability_20261215.json",
+      "evidence": "docs/research/AE_Recall_Physical_Marker_Integration_20261215.json",
       "visualVerified": false
     },
     {
@@ -202,8 +202,8 @@
       "parent": "E06/E09/E10/E11",
       "title": "실제 구성물·카드·슬롯 상태 통합",
       "accept": "승인된 원본, 정확한 인스턴스·공개·소유·수량; 미확인은 blocked",
-      "state": "planned",
-      "evidence": null,
+      "state": "in-progress",
+      "evidence": "docs/research/AE_Recall_Physical_Marker_Integration_20261215.json",
       "visualVerified": false
     },
     {
@@ -221,7 +221,7 @@
       "title": "실제 모바일·PC 통합 검수",
       "accept": "320/390 세로, 가로, PC 실제 브라우저 및 대표 시나리오, 실기기 별도",
       "state": "in-progress",
-      "evidence": "docs/research/AE_Recall_Outcome_Readability_20261215.json",
+      "evidence": "docs/research/AE_Recall_Physical_Marker_Integration_20261215.json",
       "visualVerified": false
     },
     {
@@ -250,7 +250,7 @@
     "total": 24,
     "implementationRate": 66.66666666666666,
     "verificationRate": 0,
-    "preview": "https://01106653.andromedas-edge-helper.pages.dev/",
-    "latestEvidence": "docs/research/AE_Recall_Outcome_Readability_20261215.json"
+    "preview": "https://b4e40cff.andromedas-edge-helper.pages.dev/",
+    "latestEvidence": "docs/research/AE_Recall_Physical_Marker_Integration_20261215.json"
   }
 }
