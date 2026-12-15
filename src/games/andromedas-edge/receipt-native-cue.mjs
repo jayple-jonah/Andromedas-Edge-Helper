@@ -117,7 +117,10 @@ export function receiptReferenceCue(kind,r,t){
  if(kind==='recall'){
   if(r.chapter==='oxygen'&&t>=3500)return {...cue(null,['에너지 +1 · 얼음 +1','예시 승점 +1']),summary:true};
   if(r.chapter==='architect'&&t>=2600)return cue(target,t>=5400?['예시 전술 카드 +1']:['전술 카드 뽑기']);
-  if(r.chapter==='customs'&&t>=4850)return cue(legs.find(l=>l.kind==='progress')?.id??null,t>=5750?['예시 상업 진보 +1','도착 칸 보너스 확인']:['상업 트랙 1칸 전진']);
+  if(r.chapter==='customs'){
+   const progress=legs.find(l=>l.kind==='progress');
+   if(progress&&t>=end(progress))return cue(progress.id,['예시 상업 진보 +1','도착 칸 보너스 확인']);
+  }
   // Return cleanup has no linked physical tactic card instances. Show an
   // explicitly unlinked reference at the controls after the actual energy return.
   const used=legs.find(l=>l.id===r.energyId);
