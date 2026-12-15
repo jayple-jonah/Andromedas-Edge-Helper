@@ -54,3 +54,15 @@ export const getFlowScene=id=>flowGroups.flatMap(g=>g.items).find(s=>s.id===id)|
 const key=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
 export function findFlowScenes(query){const q=key(query);if(!q)return [];return flowGroups.flatMap(g=>g.items).filter(s=>[s.title,s.ruleId,...s.aliases].some(v=>key(v)===q));}
 export function flowGroupFor(id){return flowGroups.find(g=>g.items.some(s=>s.id===id))||null}
+
+ // Persist only the last opened rule, not example transactions or hidden state.
+ export const flowResumeKey='bgh.ae.flow-reference.resume.v1';
+ export function createFlowResume({getStorage=()=>localStorage}={}){
+  let scene=null,notice='';
+  try{const raw=getStorage().getItem(flowResumeKey);if(raw!==null){const v=JSON.parse(raw);if(v?.version===1&&typeof v.sceneId==='string'&&getFlowScene(v.sceneId))scene=getFlowScene(v.sceneId);else notice='이전 흐름 기록을 확인할 수 없습니다.'}}catch{notice='이전 흐름 기록을 읽을 수 없습니다.'}
+  return {
+   view:()=>({scene,notice}),
+   remember(id){const next=getFlowScene(id);if(!next)return false;if(scene?.id===id&&!notice)return true;scene=next;try{getStorage().setItem(flowResumeKey,JSON.stringify({version:1,sceneId:id}));notice='';return true}catch{notice='현재 세션에서만 최근 규칙을 유지합니다.';return false}},
+   clear(){scene=null;try{getStorage().removeItem(flowResumeKey);notice='';return true}catch{notice='저장된 흐름 기록을 삭제하지 못했습니다.';return false}}
+  };
+ }
