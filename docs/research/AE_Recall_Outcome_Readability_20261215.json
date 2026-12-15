@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    "I17",
+    "I22"
+  ],
+  "state": "partial",
+  "base": "66db55b1d62f2c452536c36d7cccdc86aa64f848",
+  "commits": [
+    "6c832738b22753ce6320f0ba7ce235c247525f10",
+    "938e0d5b6445ed865380baffe4b18455e692e569"
+  ],
+  "changes": [
+    "산소 분출구 보상 완료 시 에너지 +1·얼음 +1·예시 승점 +1을 한 중립 요약으로 표시, 실제 이동 기물 강조 유지, 실제 승점 기물과 연결한 것처럼 표현하지 않음",
+    "회수 구간 근접 안내가 안전하게 배치되지 않을 경우 제어 버튼 근처에 연결선 없는 보조 안내 허용",
+    "활성 불가 결과와 이동·보상 수량을 우선 배치하고 전체 6개 구간 이동 메뉴는 접기"
+  ],
+  "tests": {
+    "cueModelCases": 19,
+    "syntax": "source-extracted module parsed",
+    "liveBrowser": [
+      {
+        "viewport": "1280x800",
+        "result": "oxygen full playback completed; native reference shown true, energy and ice +1 and example VP +1 together visible in screenshot"
+      },
+      {
+        "viewport": "390x844",
+        "result": "all three blocked conditions tested; 0 movement and 0 reward count within panel viewport; final missing-input screenshot shows reason and counts"
+      }
+    ],
+    "limitations": "Cloud browser, not physical devices; other chapters not rerun this increment; reference-only module and VP not connected, control buttons below visible panel may still require scrolling; full v99 equivalence pending."
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "01106653-c861-4c61-be3a-1d9ab114e45b",
+    "url": "https://01106653.andromedas-edge-helper.pages.dev/",
+    "releaseBranch": "release/ae-recall-readable-20261215",
+    "releaseCommit": "eb18b8220b82107fb0b7c0ad2f0bd212d276027e",
+    "manifestAssets": 54,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9"
+  },
+  "previousEvidence": "docs/research/AE_Recall_Cue_And_Live_Chapter_Check_20261215.json",
+  "remaining": [
+    "I17 full v99 visual and timing comparison",
+    "I20 actual card/module/progress marker integration; preserve candidate approval gate",
+    "I22 mobile playback, actual devices"
+  ],
+  "visualVerified": false
+}
