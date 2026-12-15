@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    "I17",
+    "I22"
+  ],
+  "state": "partial",
+  "base": "957ec451e5773404d8f9946bde751fb25d50fa30",
+  "commits": [
+    "a6e80fabaa618cf5b902b10fd721d2813d3709a4",
+    "26a519a373555824f7c649e8c05450d88732cbbe"
+  ],
+  "sourceComparison": {
+    "ref": "c1bfde5f97659a5a35236b619df9df74246fd247",
+    "path": "src/launcher/ae-return-film.js",
+    "lines": "1013–1055",
+    "notes": "effect families oxygen green, architect blue, customs gold; source-based relay and continuous glow envelope. Current implementation reuses explicit physical endpoints and family colors, not identical original glow envelope or keyword relay."
+  },
+  "changes": [
+    "산소: 중순양함(주 반응로 배치)→에너지, 도시→얼음·승점의 명시적 기물 연결; 실제 보상별 사전 빛 효과",
+    "세관: 사용 에너지→비용 크레딧, 지불 완료 크레딧→상업 진보 표식 인과 강조; 기존 이동 시간 유지",
+    "설계자 색상 계열 적용, 실제 카드 미연결이므로 가짜 카드 이동 없음",
+    "기존 핵심 모듈 연결 및 기물 보호 경로 유지"
+  ],
+  "tests": {
+    "causeAndPulseModelCases": 50,
+    "scope": "source-extracted pure JS, time boundaries, reverse seeks, missing endpoints and colors",
+    "liveBrowser": [
+      {
+        "viewport": "1280x800",
+        "chapter": "oxygen",
+        "result": "completion pass; max rendered transfer segments 2, max cause rings 2, cause detected"
+      },
+      {
+        "viewport": "1280x800",
+        "chapter": "customs",
+        "result": "completion pass; max cause rings 2, cause detected; max rendered transfer segments 0, visible pulse remains unverified"
+      }
+    ],
+    "limitations": "Cloud browser, not physical devices. Transfer segments are deliberately clipped by protected regions; exact reason for zero segments in customs not independently isolated. No complete v99 visual/time equivalence."
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "84475028-f0d3-4246-82cf-44c685df82d7",
+    "url": "https://84475028.andromedas-edge-helper.pages.dev/",
+    "releaseBranch": "release/ae-recall-causal-glow-20261215",
+    "releaseCommit": "765d2675c0bd2a35c7493a6ac52494d3b1648db0",
+    "manifestAssets": 54,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9"
+  },
+  "previousEvidence": "docs/research/AE_Recall_Physical_Marker_Integration_20261215.json",
+  "remaining": [
+    "세관 빛 경로 가시성 개선 및 모바일 검수",
+    "v99 문구별 빛 전달·강조 시간축 비교",
+    "I20 실제 카드와 모듈 연결"
+  ],
+  "visualVerified": false
+}
