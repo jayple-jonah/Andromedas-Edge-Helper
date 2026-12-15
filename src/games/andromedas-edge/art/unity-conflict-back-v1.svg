@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163 243" width="489" height="729" role="img" aria-label="유니티 충돌 카드 뒷면">
+<defs>
+ <clipPath id="cut"><rect width="163" height="243" rx="9"/></clipPath>
+ <linearGradient id="space" x2=".8" y2="1"><stop stop-color="#050708"/><stop offset=".45" stop-color="#151819"/><stop offset=".72" stop-color="#08090b"/><stop offset="1" stop-color="#14181a"/></linearGradient>
+ <linearGradient id="metal" x2="1" y2=".25"><stop stop-color="#1b2022"/><stop offset=".3" stop-color="#686b6b"/><stop offset=".53" stop-color="#24282b"/><stop offset=".78" stop-color="#888b8a"/><stop offset="1" stop-color="#25272a"/></linearGradient>
+ <radialGradient id="disc" cx=".4" cy=".3" r=".83"><stop stop-color="#34383a"/><stop offset=".37" stop-color="#202426"/><stop offset=".75" stop-color="#101314"/><stop offset="1" stop-color="#06090a"/></radialGradient>
+ <g id="axis"><path d="M62 0H101L114 58 105 68 58 68 49 58Z" fill="#fff"/><path d="M72 0H91L99 59H64Z" fill="#16191b"/><path d="M76 0H80V57H67Z M83 0H87L96 57H83Z" fill="url(#metal)"/><path d="M15 80L27 66 40 57 43 60 32 70 22 84Z" fill="#f8f9f7"/><path d="M148 80L136 66 123 57 120 60 131 70 141 84Z" fill="#f8f9f7"/></g>
+ <g id="wing" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M47 105Q37 121 40 135L48 146 53 147 47 138 44 131 45 121 50 111Z"/><path d="M53 112Q47 124 49 134L55 141 62 143 59 139 54 134 53 128 57 117Z"/><path d="M59 124Q54 130 58 135L65 137 70 145 73 147 72 141 67 135 63 133 63 128Z"/><path d="M48 145L56 151 64 153 72 158 69 153 63 149 57 148 53 144Z"/></g>
+ <g id="stem" fill="none" stroke="#fff" stroke-width="2.7"><circle cx="68" cy="101" r="5"/><path d="M68 106V137L77 145V157" stroke-linecap="round"/></g>
+</defs>
+<g clip-path="url(#cut)"><rect width="163" height="243" fill="url(#space)"/>
+<g fill="none" opacity=".22" stroke="#77766a" stroke-width=".55"><path d="M0 27H163M0 47H163M0 102H163M0 121H163M0 137H163M0 173H163M0 220H163"/><path d="M2 18L58 12M111 34L158 25M0 197L61 219M100 225L163 196"/></g>
+<g fill="#b6a17c" opacity=".48"><circle cx="15" cy="22" r=".6"/><circle cx="127" cy="28" r=".5"/><circle cx="146" cy="47" r=".7"/><circle cx="14" cy="196" r=".8"/><circle cx="139" cy="213" r=".5"/><circle cx="122" cy="231" r=".6"/></g>
+<g data-trace="four-axis-frame"><use href="#axis"/><use href="#axis" transform="rotate(180 81.5 121.5)"/><path d="M0 96L23 91V151L0 147Z M163 96L140 91V151L163 147Z" fill="#fff"/><path d="M0 112H27V131H0Z M136 112H163V131H136Z" fill="url(#metal)" stroke="#151718" stroke-width="1.4"/></g>
+<g data-trace="central-disc"><circle cx="81.5" cy="121.5" r="69.5" fill="url(#disc)" stroke="#151718" stroke-width="1.4"/><path d="M18 104Q34 55 81 54T145 102M19 139Q35 188 81 189T144 139" fill="none" stroke="#515554" stroke-width="1.1" opacity=".55"/><path d="M19 111H144M19 124H144M23 137H140M30 153H133" stroke="#44494a" stroke-width=".7" opacity=".35"/></g>
+<g data-trace="unity-conflict-emblem"><use href="#wing"/><use href="#wing" transform="translate(163 0) scale(-1 1)"/><use href="#stem"/><use href="#stem" transform="translate(163 0) scale(-1 1)"/><circle cx="81.5" cy="89" r="5.6" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M81.5 95V158" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+</g></svg>
