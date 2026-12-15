@@ -79,7 +79,7 @@ export function receiptTransferSegments(source,target,safe,obstacles=[],progress
 export function receiptCueColor(kind,r,l){
  if(l.kind==='pay'||l.kind==='scrap'||l.kind==='shield'||l.kind==='energy-use')return '#ffd092';
  if(kind==='reactor'||(kind==='recall'&&Object.hasOwn(moduleColors,l.module)))return moduleColors[kind==='reactor'?'reactor':l.module];
- if(l.kind==='energy')return moduleColors.reactor;if(l.kind==='credit'||kind==='battle-tactical')return moduleColors.treasury;
+ if(l.kind==='vp'||l.kind==='progress')return '#d7b4ff';if(l.kind==='energy')return moduleColors.reactor;if(l.kind==='credit'||kind==='battle-tactical')return moduleColors.treasury;
  return '#a4ffe0'
 }
 const resources={energy:'에너지',ice:'얼음',credit:'크레딧',titanium:'티타늄',nanocarbon:'나노카본'};
@@ -87,7 +87,7 @@ function resource(l){const a=l.from?.asset??l.to?.asset??l.asset??l.id;return ty
 export function receiptActionLabel(kind,r,l,count,arrived){
  const k=l.kind, res=resource(l),rn=res?resources[res]:'자원',n=count>1?' '+count+'개':'';
  if(kind==='launch'){if(l.id===r.shipId)return arrived?'발사 완료':'함선 발사';if(l.id.startsWith('raider-'))return arrived?'공습 도착':'약탈자 공습';if(l.caption)return l.caption;const ship=r.legs?.find(p=>p.id===r.shipId);if(res==='energy'&&r.verdict?.energyCost&&ship&&end(l)<=ship.delay)return '에너지 '+count+'개 '+(arrived?'지불 완료':'지불');return res?rn+' '+count+'개 '+(arrived?'획득':'이동'):'이동 확인'}
- if(kind==='recall'){if(k==='activate')return moduleNames[l.module]??'모듈 배치';if(k==='energy'||k==='credit'||k==='ice')return (resources[k]??rn)+' '+(arrived?'+':'')+count+'개';if(k==='repair')return arrived?'수리 완료':'과학선 수리';if(k==='ship')return arrived?'설계자 배치':'과학선 배치';if(k==='energy-use')return '세관 에너지 1개';if(k==='pay')return '크레딧 1개 지불';if(l.id===r.energyId)return '사용 에너지 반환';if(l.id==='damage-1')return '방패 피해 제거';return '함선 '+count+'기 '+(arrived?'복귀':'회수')}
+ if(kind==='recall'){if(k==='activate')return moduleNames[l.module]??'모듈 배치';if(k==='energy'||k==='credit'||k==='ice')return (resources[k]??rn)+' '+(arrived?'+':'')+count+'개';if(k==='repair')return arrived?'수리 완료':'과학선 수리';if(k==='ship')return arrived?'설계자 배치':'과학선 배치';if(k==='vp')return arrived?'예시 승점 +1':'승점 표식 이동';if(k==='progress')return arrived?'상업 진보 +1':'상업 진보 1칸';if(k==='energy-use')return '세관 에너지 1개';if(k==='pay')return '크레딧 1개 지불';if(l.id===r.energyId)return '사용 에너지 반환';if(l.id==='damage-1')return '방패 피해 제거';return '함선 '+count+'기 '+(arrived?'복귀':'회수')}
  if(kind==='free-bonus')return rn+' '+count+'개 '+(arrived?'획득':'선택');
  if(kind==='free-development')return k==='pay'?rn+' '+count+'개 '+(arrived?'지불 완료':'지불'):k==='repair'?'함선 '+count+'기 '+(arrived?'수리 완료':'수리'):rn+' '+count+'개 '+(arrived?'획득':'이동');
  if(kind==='free-discard')return rn+' '+count+'개 '+(arrived?'획득':'보상');
@@ -109,7 +109,7 @@ export function receiptReferenceCue(kind,r,t){
  if(kind==='recall'){
   if(r.chapter==='oxygen'&&t>=3500)return {...cue(null,['에너지 +1 · 얼음 +1','예시 승점 +1']),summary:true};
   if(r.chapter==='architect'&&t>=2600)return cue(target,t>=5400?['예시 전술 카드 +1']:['전술 카드 뽑기']);
-  if(r.chapter==='customs'&&t>=4850)return cue(legs.find(l=>l.kind==='energy-use')?.id,t>=5750?['예시 상업 진보 +1','도착 칸 보너스 확인']:['상업 트랙 1칸 전진']);
+  if(r.chapter==='customs'&&t>=4850)return cue(legs.find(l=>l.kind==='progress')?.id??null,t>=5750?['예시 상업 진보 +1','도착 칸 보너스 확인']:['상업 트랙 1칸 전진']);
   // Return cleanup has no linked physical tactic card instances. Show an
   // explicitly unlinked reference at the controls after the actual energy return.
   const used=legs.find(l=>l.id===r.energyId);
