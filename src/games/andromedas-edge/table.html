@@ -141,7 +141,7 @@ import {createViewBookmarks} from '../../engine/view-bookmarks.mjs';
 import {createLaunchPractice,launchPracticeInfo,launchFrame,launchStage} from './launch-practice.mjs';
 import {basicShips} from './ship-reference.mjs';
 import {buildRangeGraph,hitRangeRegion,rangePreview,reachableRange,baseActionGuide,shortestRegionPath} from './launch-range.mjs';
-import {flowOverview,flowGroups,getFlowScene,flowGroupFor,findFlowScenes} from './flow-reference.mjs';
+import {flowOverview,flowGroups,getFlowScene,flowGroupFor,findFlowScenes,createFlowResume} from './flow-reference.mjs';
 import {moduleInfo,inspectRecall,recallNotes,recallExceptions} from './recall-reference.mjs';
 import {createRecallReturnPractice,recallReturnStage,recallReturnFrame,recallReturnTiming} from './recall-return-practice.mjs';
 import {createRecallCorePractice,coreStage,coreFrame,coreCues,coreTiming} from './recall-core-practice.mjs';
@@ -572,7 +572,7 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
  function navigateView(action){if(reactorNavigationBlocked())return false;close();const ok=views.navigate(action);refreshViews();return ok}
  let searchIndex=[],searchMode='all';
  const answerHost=$('search-answer');
- const flowPanel=$('flow-panel'),flowContent=$('flow-content'),flowMark=$('flow-mark');
+ const flowPanel=$('flow-panel'),flowContent=$('flow-content'),flowMark=$('flow-mark'),flowResume=createFlowResume();
  let flowPose=null,flowSelected=null,flowCategory=null,flowReturn=null,launchSession=null,launchRun=0,rangeSession=null,flowSourceAnchor=null,raiderAnchor=null,relatedRAF=0;
  let dicePresentation=null,diceFrame=0;
  resetFlow=()=>{const pose=flowPose??launchSession?.pose??rangeSession?.pose,wasOpen=!flowPanel.hidden||!!launchSession||!!rangeSession;stopDicePresentation();stopRangeGuide(false);$('range-marks').replaceChildren();stopLaunchPractice(false);flowPanel.hidden=true;flowMark.setAttribute('hidden','');flowPose=null;flowSelected=null;flowCategory=null;flowReturn=null;flowSourceAnchor=null;clearRelatedPanel(flowPanel);$('related-window-link').setAttribute('hidden','');if(wasOpen&&pose)ui.restoreCamera(pose);if(wasOpen)refreshViews();};
@@ -624,10 +624,10 @@ function showRaiderCard(asset,id=null){const r=getRaider(asset),a=r&&appendixRai
   if(rangeSession){renderRangeGuide();return}
   if(launchSession){if(launchSession.kind==='recall')renderRecallReturn();else if(launchSession.kind==='free-bonus')renderBonusPractice();else if(launchSession.kind==='free-development')renderDevelopmentPractice();else if(launchSession.kind==='free-discard')renderDiscardPractice();else if(launchSession.kind==='free-reference')renderFreeReference();else if(launchSession.kind==='construction')renderConstructionPractice();else if(launchSession.kind==='free-card-reference')renderCardReference();else if(launchSession.kind==='battle-damage')renderBattleDamage();else if(launchSession.kind==='track-event')renderTrackEvent();else renderLaunchPractice();return}
   flowContent.replaceChildren();
-  if(!flowCategory){const choice=answerNode('div',undefined,'flow-choices');flowContent.append(answerNode('p',flowOverview.answer),choice);for(const g of flowGroups){const b=flowButton(g.title,()=>{flowCategory=g.id;flowSelected=null;renderFlow()});b.dataset.flowGroup=g.id;choice.append(b)}flowContent.append(answerNode('small',flowOverview.condition),answerNode('small',flowOverview.free),answerNode('small',flowOverview.end),answerNode('small',flowOverview.refs));}
+  if(!flowCategory){const choice=answerNode('div',undefined,'flow-choices');flowContent.append(answerNode('p',flowOverview.answer));const resume=flowResume.view();if(resume.scene){const id=resume.scene.id,b=flowButton('이어서 보기 · '+resume.scene.title,()=>{const scene=getFlowScene(id),group=flowGroupFor(id);if(!scene||!group)return;flowCategory=group.id;flowSelected=scene;renderFlow()});b.dataset.flowResume=id;flowContent.append(b,answerNode('small','최근 규칙만 열기 · 이전 시연 및 실제 배치는 복원하지 않습니다.'));const clear=flowButton('최근 규칙 기록 지우기',()=>{flowResume.clear();renderFlow()});flowContent.append(clear)}if(resume.notice)flowContent.append(answerNode('small',resume.notice));flowContent.append(choice);for(const g of flowGroups){const b=flowButton(g.title,()=>{flowCategory=g.id;flowSelected=null;renderFlow()});b.dataset.flowGroup=g.id;choice.append(b)}flowContent.append(answerNode('small',flowOverview.condition),answerNode('small',flowOverview.free),answerNode('small',flowOverview.end),answerNode('small',flowOverview.refs));}
   else {const g=flowGroups.find(v=>v.id===flowCategory);if(!g){flowCategory=null;return renderFlow()}flowContent.append(flowButton('‹ 전체 흐름',()=>{flowCategory=null;flowSelected=null;renderFlow()}),answerNode('strong',g.title),answerNode('small',g.caption));
    if(g.id==='launch'&&!flowSelected)flowContent.append(flowButton('직접 발사 위치 확인',()=>startRangeGuide()));
-   if(flowSelected){const scene=flowSelected;flowContent.append(flowButton('‹ '+g.title+' 항목',()=>{flowSelected=null;renderFlow()}),answerNode('strong',scene.title),answerNode('p',scene.answer),answerNode('small','기본판 '+scene.page+' · '+scene.section+' · '+scene.ruleId));
+   if(flowSelected){const scene=flowSelected;flowResume.remember(scene.id);flowContent.append(flowButton('‹ '+g.title+' 항목',()=>{flowSelected=null;renderFlow()}),answerNode('strong',scene.title),answerNode('p',scene.answer),answerNode('small','기본판 '+scene.page+' · '+scene.section+' · '+scene.ruleId));
     if(scene.area&&areas[scene.area])flowContent.append(flowButton('실물 관련 위치 보기',()=>{ui.focus(areas[scene.area]);refreshFlowMark()}));
     if(g.id==='recall'){if(scene.id==='recall-activate'||scene.id==='recall-reactor')appendRecallCheck(flowContent);appendRecallNotes(flowContent,scene.id);}
     if(g.id==='free')appendFreeCheck(flowContent,scene.id);
