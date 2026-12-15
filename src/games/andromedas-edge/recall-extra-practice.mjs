@@ -76,7 +76,11 @@ export function createExtraRecallPractice(world,id){
   if(markerSteps[id]){const leg=extraMarkerLeg(id,before);if(!leg)return {ok:false,reason:'예시 표식 위치 확인 필요'};effects.push(leg);}
   const result=world.moveMany(effects.map(p=>({id:p.id,dest:p.to})));if(!result.ok)return result;
   const legs=effects.map(p=>Object.freeze({...p,from:Object.freeze({...before[p.id]}),to:Object.freeze({...result.state[p.id]})}));
-  receipt=Object.freeze({chapter:id,legs:Object.freeze(legs),end:c.end,marks:Object.freeze([...c.marks]),city: id==='oxygen'?Object.freeze({...before['city-1']}):null,stockBefore:Object.freeze(Object.fromEntries(['energy','ice','credit'].map(k=>[k,stock(before,k).length])))});
+  // Explicit physical cause endpoints; missing module/card artwork stays reference-only.
+  const effectId=kind=>legs.find(l=>l.kind===kind)?.id;
+  const links=id==='oxygen'?[{source:'cruiser',effects:[effectId('energy')],start:900},{source:'city-1',effects:[effectId('ice'),effectId('vp')],start:900}]:id==='customs'?[{source:effectId('energy-use'),effects:[effectId('pay')],start:2500},{source:effectId('pay'),effects:[effectId('progress')],start:4850}]:[];
+  const causeLinks=Object.freeze(links.filter(link=>before[link.source]?.visible&&link.effects.every(e=>e&&legs.some(l=>l.id===e))).map(link=>Object.freeze({...link,effects:Object.freeze(link.effects)})));
+  receipt=Object.freeze({chapter:id,causeLinks,legs:Object.freeze(legs),end:c.end,marks:Object.freeze([...c.marks]),city: id==='oxygen'?Object.freeze({...before['city-1']}):null,stockBefore:Object.freeze(Object.fromEntries(['energy','ice','credit'].map(k=>[k,stock(before,k).length])))});
   return {ok:true,receipt};
  }
  return {info:()=>({...c,source:id==='oxygen'?reactor:id==='architect'?base.science:base.science,targetPoint:id==='oxygen'?oxygen:id==='architect'?architect:customs}),activate,retry:prepare,receipt:()=>receipt,inspect:variant=>inspectRecallChapter(id,variant)};
