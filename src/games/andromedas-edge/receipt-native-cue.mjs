@@ -107,7 +107,7 @@ export function receiptReferenceCue(kind,r,t){
   if(r.activation?.kind==='monolith')return cue(r.shipId,['전술 카드 3장','실물 확인']);
  }
  if(kind==='recall'){
-  if(r.chapter==='oxygen'&&t>=3500)return cue(r.city?.id??(r.city?'city-1':null),['예시 승점 +1']);
+  if(r.chapter==='oxygen'&&t>=3500)return {...cue(null,['에너지 +1 · 얼음 +1','예시 승점 +1']),summary:true};
   if(r.chapter==='architect'&&t>=2600)return cue(target,t>=5400?['예시 전술 카드 +1']:['전술 카드 뽑기']);
   if(r.chapter==='customs'&&t>=4850)return cue(legs.find(l=>l.kind==='energy-use')?.id,t>=5750?['예시 상업 진보 +1','도착 칸 보너스 확인']:['상업 트랙 1칸 전진']);
   // Return cleanup has no linked physical tactic card instances. Show an
@@ -133,7 +133,7 @@ export function receiptReferenceCue(kind,r,t){
 }
 // Reference-only effects take priority over repeated arrival text for these
 // examples, but never interrupt actual movement or hide its outline.
-export function receiptReferencePriority(kind,reference){return !!reference&&['construction','battle-damage','free-development','free-discard','free-bonus'].includes(kind)}
+export function receiptReferencePriority(kind,reference){return !!reference&&((kind==='recall'&&reference.summary===true)||['construction','battle-damage','free-development','free-discard','free-bonus'].includes(kind))}
 export function receiptReferenceVariants(kind,reference){const lines=reference?.lines??[];if(!receiptReferencePriority(kind,reference))return [lines];
  const wrap=line=>{const words=line.split(' ');if(words.length<2)return [line];let best=[line],score=Infinity;for(let i=1;i<words.length;i++){const a=words.slice(0,i).join(' '),b=words.slice(i).join(' '),cost=Math.max(a.length,b.length);if(cost<score){best=[a,b];score=cost}}return best};
  const compact=lines.flatMap(wrap);return compact.join('|')===lines.join('|')?[lines]:[lines,compact]
@@ -158,7 +158,7 @@ export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()
     // Core simultaneous module labels must remain identifiable even where
     // the local printed board / adjacent silhouettes leave no safe label slot.
     // A neutral, unlinked fallback beside controls cannot imply a false position.
-    if(!p&&kind==='recall'&&Object.hasOwn(moduleColors,g.legs[0].module)){const r=referenceTarget(),target=r?{x:r.left-cr.left,y:r.top-cr.top,w:r.width,h:r.height}:null;if(rect(target)){p=planNearCue({safe,target,sizes,obstacles});if(p){p={...p,link:null};cache.fallbackLabels.push(text)}}}
+    if(!p&&kind==='recall'){const r=referenceTarget(),target=r?{x:r.left-cr.left,y:r.top-cr.top,w:r.width,h:r.height}:null;if(rect(target)){p=planNearCue({safe,target,sizes,obstacles});if(p){p={...p,link:null};cache.fallbackLabels.push(text)}}}
     if(p)cache.labels.push({...p,color:color(g.legs[0])});else cache.omittedLabels.push(text);
    }
    if(reference){
@@ -176,7 +176,7 @@ export function createReceiptNativeCue({kind,receipt,obstacles=()=>[],printed=()
  const guard=[...cache.hud,...cache.ink,...cache.labels,...cache.otherRows.filter(o=>o.row.id!==tr.source&&o.row.id!==tr.target).map(o=>o.b),...bounds.filter(o=>o.row.id!==tr.source&&o.row.id!==tr.target&&active.has(o.row.id)).map(o=>{const k=cache.scales.get(o.row.id)??1,b=o.b;return {x:b.x-b.w*(k-1)/2,y:b.y-b.h*(k-1)/2,w:b.w*k,h:b.h*k}})];
  const segments=receiptTransferSegments(a.b,b.b,safe,guard,tr.progress);
  for(const seg of segments){transferCount++;ctx.lineCap='round';for(const [width,alpha] of [[6,.20],[2,.88]]){ctx.strokeStyle=tr.color;ctx.lineWidth=width;ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(seg.from.x,seg.from.y);ctx.lineTo(seg.to.x,seg.to.y);ctx.stroke()}ctx.globalAlpha=1}
- }let causeRings=0;for(const c of causes){if(active.has(c.id))continue;const o=bounds.find(b=>b.row.id===c.id);if(!o)continue;const b=pad(o.b,5);if(!within(safe,b)||cache.hud.some(h=>hit(h,b)))continue;causeRings++;ctx.strokeStyle=c.color;ctx.lineWidth=2;ctx.globalAlpha=.8;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2,0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}for(const g of (receiptReferencePriority(kind,reference)?[]:phase.groups))for(const l of g.legs){const o=bounds.find(o=>o.row.id===l.id);if(!o||!within(safe,o.b))continue;const b=o.b;ctx.strokeStyle=color(l);ctx.lineWidth=1.5;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,Math.max(6,b.w/2+3),Math.max(5,b.h/2+3),0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}
+ }let causeRings=0;for(const c of causes){if(active.has(c.id))continue;const o=bounds.find(b=>b.row.id===c.id);if(!o)continue;const b=pad(o.b,5);if(!within(safe,b)||cache.hud.some(h=>hit(h,b)))continue;causeRings++;ctx.strokeStyle=c.color;ctx.lineWidth=2;ctx.globalAlpha=.8;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2,0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}for(const g of (kind!=='recall'&&receiptReferencePriority(kind,reference)?[]:phase.groups))for(const l of g.legs){const o=bounds.find(o=>o.row.id===l.id);if(!o||!within(safe,o.b))continue;const b=o.b;ctx.strokeStyle=color(l);ctx.lineWidth=1.5;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,Math.max(6,b.w/2+3),Math.max(5,b.h/2+3),0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}
   if(receiptReferencePriority(kind,reference)){const o=bounds.find(o=>o.row.id===reference.id);if(o){const b=pad(o.b,4);if(within(safe,b)&&!cache.hud.some(h=>hit(h,b))){ctx.strokeStyle='#d7b4ff';ctx.lineWidth=2;ctx.globalAlpha=.85;ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2,0,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1}}}
   for(const p of cache.labels){if(p.link){ctx.beginPath();ctx.strokeStyle=p.color;ctx.lineWidth=1;ctx.moveTo(p.link.start.x,p.link.start.y);ctx.lineTo(p.link.end.x,p.link.end.y);ctx.stroke()}ctx.beginPath();ctx.roundRect(p.x,p.y,p.w,p.h,6);ctx.fillStyle='rgba(7,9,10,.50)';ctx.strokeStyle=p.color;ctx.lineWidth=1;ctx.fill();ctx.stroke();ctx.font='600 14px system-ui,sans-serif';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=2.5;for(const [i,t] of p.lines.entries()){ctx.strokeText(t,p.x+7,p.y+15+i*20);ctx.fillText(t,p.x+7,p.y+15+i*20)}}
   ctx.restore();canvas.dataset.nativeReceiptFallbackLabels=cache.fallbackLabels.join('|');canvas.dataset.nativeReceiptOmittedLabels=cache.omittedLabels.join('|');canvas.dataset.nativeReceiptTransfers=String(transferCount);canvas.dataset.nativeReceiptTails=String(tails);canvas.dataset.nativeReceiptCauses=causes.map(c=>c.module).join(',');canvas.dataset.nativeReceiptCauseRings=String(causeRings);canvas.dataset.nativeReceiptPhase=phase.mode;canvas.dataset.nativeReceiptLabels=cache.labels.map(p=>p.lines.join(' ')).join('|');canvas.dataset.nativeReceiptReference=reference?.lines.join(' / ')??'';canvas.dataset.nativeReceiptReferenceShown=String(cache.referenceShown);
