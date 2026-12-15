@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    "I17",
+    "I18",
+    "I22"
+  ],
+  "state": "partial",
+  "base": "7726163ce0076662ab7c716fb7f7d1ac1042b99b",
+  "commits": [
+    "1e57a0a7892c4c447e796bbaf5bfae4d1953bfa5",
+    "99820dd36e92a7c4b0c53c3068ec7f9c78f861d0",
+    "392955c9e9574791901d3b3cc30ff2839f545630"
+  ],
+  "changes": [
+    "설정 인원·게임 길이 접기, 요약 상태 표시, 불필요한 고정 안내 숨김, 위치 강조가 없는 준비 읽기 패널의 높이 우선 배치",
+    "실물 게임판과 비압축 독립 연습판의 외곽 크기가 달라 공통 엔진 switchWorld에서 거부되는 문제를 workspaceBounds로 해결, 원본 좌표 및 실제 배치 유지",
+    "독립 시연 진입 12개 생성 경로에 공통 작업공간 크기 적용"
+  ],
+  "tests": {
+    "workspaceBoundsCases": 11,
+    "syntax": "source-extracted transformed module body parsed",
+    "liveBrowser": [
+      {
+        "preview": "ccac5a1d",
+        "viewport": "320x720",
+        "result": "last setup step -> first incomplete pass; main description not visible without scrolling"
+      },
+      {
+        "preview": "47490e12",
+        "viewport": "320x720",
+        "result": "collapsed settings, 3-player change, last step -> first incomplete, content within panel pass; screenshot includes description and confirmation controls"
+      },
+      {
+        "preview": "47490e12",
+        "viewport": "844x390",
+        "result": "landscape setup terminus step direct access and panel within viewport pass; scroll still necessary"
+      },
+      {
+        "preview": "47490e12",
+        "viewport": "1280x800",
+        "result": "recall scene launch fails: isolated world bounds mismatch; diagnosed using shared engine switchWorld source"
+      },
+      {
+        "preview": "368ee4d7",
+        "viewport": "1280x800",
+        "result": "recall cleanup playback starts, movement and near cue visible, reaches exact '회수 시연 완료' status and result controls; browser emulation"
+      }
+    ],
+    "limitations": "No actual device QA; other eleven routes not fully live-tested; setup screenshots from preceding preview whose setup markup retained; no full v99 equivalence or actual card instance test."
+  },
+  "deployment": {
+    "status": "preview success",
+    "id": "368ee4d7-a205-4d4c-8036-54d9a315defa",
+    "url": "https://368ee4d7.andromedas-edge-helper.pages.dev/",
+    "releaseBranch": "release/ae-practice-bounds-20261215",
+    "releaseCommit": "96f17be09a25dd058966e401c65156da604aef09",
+    "manifestAssets": 54,
+    "missingAfterUpload": 0,
+    "productionUnchanged": "ad8b63f5-6800-4c85-9149-9fc0da8a5bd9"
+  },
+  "previousEvidence": [
+    "docs/research/AE_Recall_Timing_Interaction_20261215.json",
+    "docs/research/AE_Flow_Resume_Startup_Repair_20261215.json"
+  ],
+  "remaining": [
+    "I17 v99 six chapters timing/light, actual card/track/module linkage",
+    "I18 expansion setup and real reload/rotation",
+    "I22 other scene paths, physical devices",
+    "I23 measured memory/offline/recovery"
+  ],
+  "visualVerified": false
+}
