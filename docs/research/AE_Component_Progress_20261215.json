@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
-  "baseline": "5b8cf1b2c269e68344fb9b566366f6bbdd7703fc",
-  "status": "Base orange module back representative candidate registered",
+  "baseline": "66db55b1d62f2c452536c36d7cccdc86aa64f848",
+  "status": "Base raider A card back representative candidate registered",
   "coverage": {
     "unit": "component category, not individual card face, color, or SVG file",
     "catalog": {
@@ -14,13 +14,12 @@
       ]
     },
     "total": 71,
-    "withRepresentativeSVG": 57,
-    "withoutRepresentativeSVG": 14,
-    "percentage": 80.28169014084507,
+    "withRepresentativeSVG": 58,
+    "withoutRepresentativeSVG": 13,
+    "percentage": 81.69014084507043,
     "unchangedByThisRevision": false,
     "missing": [
       "faction",
-      "raider-card",
       "event",
       "destiny",
       "development-card",
@@ -34,93 +33,102 @@
       "e-solo-event",
       "e-solo-dev"
     ],
-    "limitation": "Representative coverage includes provisional candidates and incomplete face sets. Module has one orange back candidate of four types (108 physical modules total in base); exact all-face inventory and board integration not established.",
+    "limitation": "Representative coverage includes incomplete faces and provisional candidates. Raider card A back only; all back variants and individual fronts are not verified. Full visual approval and board integration rates not established.",
     "deltaCategories": 1
   },
   "asset": {
-    "path": "src/games/andromedas-edge/art/module-commerce-back-v1.svg",
-    "blob": "75a6dd9625c574ef78488126e353499fe5c0a303",
-    "commit": "ff448640208d9a48f7be1b82d4ced1aa690b8d46",
-    "bytes": 2376
+    "path": "src/games/andromedas-edge/art/raider-card-back-v1.svg",
+    "blob": "22fa0ebc6d65eabeb17eb4c961c3b574756bc2af",
+    "commit": "5ead63cbf7afb3fae7b35f42f14c62ade6552861",
+    "bytes": 7085
   },
   "source": {
     "document": "AE_rulebook_main_final_part1.pdf",
     "page": 3,
-    "observation": "Direct PDF page rendered at 2x; orange back enlarged from page at 5x. Inventory 108 modules in four types. Rounded square orange background, fine corner traces, white inset outline, two-tone yellow/orange center with dark double opposed diagonal arrows and cream outer border. Photo shows stack; fine circuit positions and colors approximated. Other backs not inferred."
+    "xref": 62,
+    "mask": 233,
+    "pixels": [
+      382,
+      520
+    ],
+    "observation": "Direct PDF page rendered and inspected. Full embedded CMYK card image converted to RGB with original alpha mask and inspected separately; inventory 10 raider cards. A glyph, gold jagged crest, thin internal traces, corner circuits and diagonal magenta/violet nebula. No measured physical specimen or other variant assumed."
   },
   "changes": [
-    "Square independent SVG; four reflected reusable corner traces",
-    "Two-tone central square, opposed diagonal arrow glyphs, white inset stepped outline",
-    "No raster, no live font, no guessed rule content"
+    "Hand-authored vector gold crest and outlined A letter, internal circuit paths and corner traces",
+    "Layered nebula gradients, stars and second-pass curved highlights",
+    "Source aspect ratio 382:520 preserved; no original raster embedded"
   ],
   "checks": {
     "xmlParse": true,
+    "uniqueIds": true,
     "resolvedHref": true,
     "noRaster": true,
     "localRemoteBlobMatch": true,
-    "render540": {
+    "render573": {
       "size": [
-        540,
-        540
+        573,
+        780
       ],
-      "sha256": "2ef4d37359b1c4d29888fb8a23c5fd12c23164bd19a2fa027103e7d687000fde",
+      "sha256": "c15f6eb6f9323f419a0c80b3b4a4ae417e259413926821a595dcbdf1c10e3eac",
       "visuallyOpened": true
     },
-    "render72": {
+    "render88": {
       "size": [
-        72,
-        72
+        88,
+        120
       ],
-      "sha256": "ab2d5d8af474efd14255ffc2f3c8fbb45124fdbca5546026e5de815851fe6777",
+      "sha256": "350522e85b9153f033a4d13695b05ef7b65d85a70185c64636bcec69a51c1086",
       "visuallyOpened": true
     },
-    "visual": "Recognizable close color blocks, square central mark and circuit frame. Fine original circuits are approximate and simplified; no exact physical specimen measurement.",
+    "visual": "Main emblem and color composition recognizable at both sizes. Original nebula is considerably more organic and detailed; vector candidate remains stylized and approximate.",
     "boardRender": false,
     "approval": false,
     "centralCLI": "not run"
   },
-  "deployment": "None; no runtime, deck, or gameplay change.",
-  "next": "14 uncovered representative categories (seven base, seven Escalation). Base raider card back visible in p3; inspect full source before producing. Other module types require their own evidence.",
+  "deployment": "None; no runtime, deck or gameplay change.",
+  "next": "13 uncovered representative categories (six base and seven Escalation); prioritize base destiny or development card with direct official source.",
   "policy": "Hand-authored SVG only; no image generation; PNG renders for verification only.",
   "previousRevision": {
-    "baseline": "21efc466c500e7e21c2a73a607c45e5c7cab3051",
-    "status": "Base tactics card back representative candidate registered",
+    "baseline": "5b8cf1b2c269e68344fb9b566366f6bbdd7703fc",
+    "status": "Base orange module back representative candidate registered",
     "asset": {
-      "path": "src/games/andromedas-edge/art/tactics-card-back-v1.svg",
-      "blob": "2d9bbc0b1b98b2a21dad4177fe651a3cd8e1c01a",
-      "commit": "3081f42421444f7b2fd6e821ae1ee5cc814038c4",
-      "bytes": 3374
+      "path": "src/games/andromedas-edge/art/module-commerce-back-v1.svg",
+      "blob": "75a6dd9625c574ef78488126e353499fe5c0a303",
+      "commit": "ff448640208d9a48f7be1b82d4ced1aa690b8d46",
+      "bytes": 2376
     },
     "source": {
       "document": "AE_rulebook_main_final_part1.pdf",
       "page": 3,
-      "observation": "Original local PDF materialized and page rendered and directly inspected. Inventory 80 tactics cards, white circuit frame, red/orange field, central white octagonal emblem with circular circuit terminals. Perspective and partial occlusion limit exact contour and detail. Common card aspect retained, not measured."
+      "observation": "Direct PDF page rendered at 2x; orange back enlarged from page at 5x. Inventory 108 modules in four types. Rounded square orange background, fine corner traces, white inset outline, two-tone yellow/orange center with dark double opposed diagonal arrows and cream outer border. Photo shows stack; fine circuit positions and colors approximated. Other backs not inferred."
     },
     "changes": [
-      "Hand-authored circuit paths, stepped red field, four-terminal emblem, layered highlights",
-      "Standalone reusable back; no rule text or card fronts invented"
+      "Square independent SVG; four reflected reusable corner traces",
+      "Two-tone central square, opposed diagonal arrow glyphs, white inset stepped outline",
+      "No raster, no live font, no guessed rule content"
     ],
     "checks": {
       "xmlParse": true,
+      "resolvedHref": true,
       "noRaster": true,
       "localRemoteBlobMatch": true,
       "render540": {
         "size": [
           540,
-          756
+          540
         ],
-        "sha256": "43123ebfbef457512d552bd99d73f0a0d483482e2087bf4f5798cdc717d682a6",
+        "sha256": "2ef4d37359b1c4d29888fb8a23c5fd12c23164bd19a2fa027103e7d687000fde",
         "visuallyOpened": true
       },
-      "render88": {
+      "render72": {
         "size": [
-          88,
-          123
+          72,
+          72
         ],
-        "sha256": "ffe48d7d716d0d4d1df7b49aff2b26eca1672a6acee21ba0429bde9dba56e6e3",
+        "sha256": "ab2d5d8af474efd14255ffc2f3c8fbb45124fdbca5546026e5de815851fe6777",
         "visuallyOpened": true
       },
-      "visual": "Color and emblem identifiable; circuit arrangement and fine texture approximate, not exact orthographic reproduction.",
+      "visual": "Recognizable close color blocks, square central mark and circuit frame. Fine original circuits are approximate and simplified; no exact physical specimen measurement.",
       "boardRender": false,
       "approval": false,
       "centralCLI": "not run"
@@ -137,15 +145,14 @@
         ]
       },
       "total": 71,
-      "withRepresentativeSVG": 56,
-      "withoutRepresentativeSVG": 15,
-      "percentage": 78.87323943661971,
+      "withRepresentativeSVG": 57,
+      "withoutRepresentativeSVG": 14,
+      "percentage": 80.28169014084507,
       "unchangedByThisRevision": false,
       "missing": [
         "faction",
         "raider-card",
         "event",
-        "module",
         "destiny",
         "development-card",
         "upgrade-neutral",
@@ -158,53 +165,48 @@
         "e-solo-event",
         "e-solo-dev"
       ],
-      "limitation": "Representative coverage includes provisional candidates and incomplete face sets. Tactics has one shared back candidate, not 80 completed card faces. Full visual approval and game-board application rates not established.",
+      "limitation": "Representative coverage includes provisional candidates and incomplete face sets. Module has one orange back candidate of four types (108 physical modules total in base); exact all-face inventory and board integration not established.",
       "deltaCategories": 1
     },
     "previousRevision": {
-      "baseline": "1e8cb77963469b9ddf85b7f3773da56fb86311ea",
-      "status": "Genesis faction representative front candidate registered",
+      "baseline": "21efc466c500e7e21c2a73a607c45e5c7cab3051",
+      "status": "Base tactics card back representative candidate registered",
       "asset": {
-        "path": "src/games/andromedas-edge/art/genesis-martian-faction-candidate-v1.svg",
-        "blob": "3e1032a60efe8c985bd0d8597272b99240b63742",
-        "commit": "2ea874d88855e291512ad1a4ce008de550bc0b9d",
-        "bytes": 8078
+        "path": "src/games/andromedas-edge/art/tactics-card-back-v1.svg",
+        "blob": "2d9bbc0b1b98b2a21dad4177fe651a3cd8e1c01a",
+        "commit": "3081f42421444f7b2fd6e821ae1ee5cc814038c4",
+        "bytes": 3374
       },
       "source": {
-        "document": "AE_Genesis_Rulebook_sm.pdf",
-        "pages": [
-          3,
-          7
-        ],
-        "observation": "Directly opened PDF page 3 and enlarged Martian Terraformers card; left brown panel, green/yellow diamonds, astronaut with dark helmet and green chest, angular background ship, orange terrain and domes. Page 7 extracted text confirms 5 Habs used to mark terraformed planets. Full ability text and symbol semantics not independently verified."
+        "document": "AE_rulebook_main_final_part1.pdf",
+        "page": 3,
+        "observation": "Original local PDF materialized and page rendered and directly inspected. Inventory 80 tactics cards, white circuit frame, red/orange field, central white octagonal emblem with circular circuit terminals. Perspective and partial occlusion limit exact contour and detail. Common card aspect retained, not measured."
       },
       "changes": [
-        "Hand-authored vector astronaut, helmet, ship facets, terrain and five domes",
-        "Korean/English title and verified Hab count/purpose; explicit unresolved ability panel",
-        "No invented ability mechanics"
+        "Hand-authored circuit paths, stepped red field, four-terminal emblem, layered highlights",
+        "Standalone reusable back; no rule text or card fronts invented"
       ],
       "checks": {
         "xmlParse": true,
-        "uniqueIds": true,
         "noRaster": true,
         "localRemoteBlobMatch": true,
-        "render1080": {
+        "render540": {
           "size": [
-            1080,
-            432
+            540,
+            756
           ],
-          "sha256": "49b037c3022761d48c3043b30f6f45bb9b555df57647eb013b3ec9a68d5872c0",
+          "sha256": "43123ebfbef457512d552bd99d73f0a0d483482e2087bf4f5798cdc717d682a6",
           "visuallyOpened": true
         },
-        "render360": {
+        "render88": {
           "size": [
-            360,
-            144
+            88,
+            123
           ],
-          "sha256": "bfd81d940b8d0463b31f4dfb0b47d5b36c81353e34e2a58006826d4bb898851d",
+          "sha256": "ffe48d7d716d0d4d1df7b49aff2b26eca1672a6acee21ba0429bde9dba56e6e3",
           "visuallyOpened": true
         },
-        "visual": "Main source-specific composition recognizable; vector illustration flatter, less organic and less realistic than source. Title and notes use live fallback fonts. Layout intentionally adapted to verified information rather than exact card reproduction.",
+        "visual": "Color and emblem identifiable; circuit arrangement and fine texture approximate, not exact orthographic reproduction.",
         "boardRender": false,
         "approval": false,
         "centralCLI": "not run"
@@ -221,16 +223,15 @@
           ]
         },
         "total": 71,
-        "withRepresentativeSVG": 55,
-        "withoutRepresentativeSVG": 16,
-        "percentage": 77.46478873239437,
+        "withRepresentativeSVG": 56,
+        "withoutRepresentativeSVG": 15,
+        "percentage": 78.87323943661971,
         "unchangedByThisRevision": false,
         "missing": [
           "faction",
           "raider-card",
           "event",
           "module",
-          "tactics",
           "destiny",
           "development-card",
           "upgrade-neutral",
@@ -243,51 +244,53 @@
           "e-solo-event",
           "e-solo-dev"
         ],
-        "limitation": "Representative coverage includes provisional candidates and incomplete card sets: g-dev one front of 15, g-upgrade one front of 3, g-faction one front of 3. Full visual acceptance, individual face completion, and board integration not established.",
+        "limitation": "Representative coverage includes provisional candidates and incomplete face sets. Tactics has one shared back candidate, not 80 completed card faces. Full visual approval and game-board application rates not established.",
         "deltaCategories": 1
       },
       "previousRevision": {
-        "baseline": "86ce26109011ff72937d5a0eb1ebd23fbfd88419",
-        "status": "Genesis faction ship upgrade representative candidate registered",
+        "baseline": "1e8cb77963469b9ddf85b7f3773da56fb86311ea",
+        "status": "Genesis faction representative front candidate registered",
         "asset": {
-          "path": "src/games/andromedas-edge/art/genesis-untethered-owl-upgrade-candidate-v1.svg",
-          "blob": "5a535aa073d447bcfc0b418ca3414d055afc4737",
-          "commit": "0b0488de49a037b3ef3e1bf3ccdf05414e93d842",
-          "bytes": 5188
+          "path": "src/games/andromedas-edge/art/genesis-martian-faction-candidate-v1.svg",
+          "blob": "3e1032a60efe8c985bd0d8597272b99240b63742",
+          "commit": "2ea874d88855e291512ad1a4ce008de550bc0b9d",
+          "bytes": 8078
         },
         "source": {
           "document": "AE_Genesis_Rulebook_sm.pdf",
-          "sha256": "04eca85138148ffd0d712d50dadde893e227cf41ba1cfbeb8b7a8cf9f06e896c",
-          "page": 3,
-          "observation": "Direct PDF page and crop visually inspected. Inventory explicitly states three faction ship upgrade tiles. Rightmost photographed tile shows a dark technical frame, white three-arm ship symbol, visible title appearing as Untethered Owl and heading Owl Eyes, light lower panel and green footer. Top numerals visually appear 3 and 1. Exact small glyphs, ability text, footer effect and true dimensions are unconfirmed; no gameplay semantics assigned."
+          "pages": [
+            3,
+            7
+          ],
+          "observation": "Directly opened PDF page 3 and enlarged Martian Terraformers card; left brown panel, green/yellow diamonds, astronaut with dark helmet and green chest, angular background ship, orange terrain and domes. Page 7 extracted text confirms 5 Habs used to mark terraformed planets. Full ability text and symbol semantics not independently verified."
         },
         "changes": [
-          "Direct SVG paths, gradients and reused technical-frame/ship elements",
-          "Three-arm white ship illustration, dark frame, light ability panel and green footer",
-          "Explicit Korean unresolved ability-text label instead of invented rule text"
+          "Hand-authored vector astronaut, helmet, ship facets, terrain and five domes",
+          "Korean/English title and verified Hab count/purpose; explicit unresolved ability panel",
+          "No invented ability mechanics"
         ],
         "checks": {
           "xmlParse": true,
           "uniqueIds": true,
           "noRaster": true,
           "localRemoteBlobMatch": true,
-          "render540": {
+          "render1080": {
             "size": [
-              540,
-              798
+              1080,
+              432
             ],
-            "sha256": "ae43180cfa15df78c0ab3e11c981edcdc70483fde550356f5a8ab6d86bf59fd3",
+            "sha256": "49b037c3022761d48c3043b30f6f45bb9b555df57647eb013b3ec9a68d5872c0",
             "visuallyOpened": true
           },
-          "render88": {
+          "render360": {
             "size": [
-              88,
-              130
+              360,
+              144
             ],
-            "sha256": "cabbac6d8947c335d09408767f29ad3fc4653c53c0aad6740442c4b7629c0fcb",
+            "sha256": "bfd81d940b8d0463b31f4dfb0b47d5b36c81353e34e2a58006826d4bb898851d",
             "visuallyOpened": true
           },
-          "visual": "Main shape, color blocks and frame recognizable. Approximate tiny glyphs and texture; English title and Korean unresolved label rely on live fallback fonts. No source text or effect fabricated.",
+          "visual": "Main source-specific composition recognizable; vector illustration flatter, less organic and less realistic than source. Title and notes use live fallback fonts. Layout intentionally adapted to verified information rather than exact card reproduction.",
           "boardRender": false,
           "approval": false,
           "centralCLI": "not run"
@@ -304,9 +307,9 @@
             ]
           },
           "total": 71,
-          "withRepresentativeSVG": 54,
-          "withoutRepresentativeSVG": 17,
-          "percentage": 76.05633802816901,
+          "withRepresentativeSVG": 55,
+          "withoutRepresentativeSVG": 16,
+          "percentage": 77.46478873239437,
           "unchangedByThisRevision": false,
           "missing": [
             "faction",
@@ -324,50 +327,42 @@
             "e-conflict",
             "e-event",
             "e-solo-event",
-            "e-solo-dev",
-            "g-faction"
+            "e-solo-dev"
           ],
-          "limitation": "Representative coverage includes provisional candidates, incomplete face sets and incomplete effects. g-dev has one front candidate of 15, g-upgrade has one front candidate of 3. Full visual approval, all faces, rules and game-board application completion rates not established.",
+          "limitation": "Representative coverage includes provisional candidates and incomplete card sets: g-dev one front of 15, g-upgrade one front of 3, g-faction one front of 3. Full visual acceptance, individual face completion, and board integration not established.",
           "deltaCategories": 1
         },
         "previousRevision": {
-          "baseline": "27c4a5981a68a9d188bd2363a531ea555c8fc7ee",
-          "status": "Genesis development card representative front candidate registered",
+          "baseline": "86ce26109011ff72937d5a0eb1ebd23fbfd88419",
+          "status": "Genesis faction ship upgrade representative candidate registered",
           "asset": {
-            "path": "src/games/andromedas-edge/art/genesis-obelisk-card-front-candidate-v1.svg",
-            "blob": "f5c45845846e99824da2d2fb6bf51584ca516fe0",
-            "commit": "bec9a3ed94cd4e44afa45069e87e8eab9d700b20",
-            "bytes": 6108
+            "path": "src/games/andromedas-edge/art/genesis-untethered-owl-upgrade-candidate-v1.svg",
+            "blob": "5a535aa073d447bcfc0b418ca3414d055afc4737",
+            "commit": "0b0488de49a037b3ef3e1bf3ccdf05414e93d842",
+            "bytes": 5188
           },
           "source": {
             "document": "AE_Genesis_Rulebook_sm.pdf",
             "sha256": "04eca85138148ffd0d712d50dadde893e227cf41ba1cfbeb8b7a8cf9f06e896c",
-            "page": 7,
-            "xref": 507,
-            "pixels": [
-              109,
-              161
-            ],
-            "observation": "Direct local PDF page and embedded card graphic visually inspected. Obelisk card front has red angular frame, blue sky, clouds, dark obelisk with white-orange illuminated core and dark one-time ability panel. Page text confirms 15 new cards, 3 each development type, one-time abilities. Exact pictograms/ability meanings and physical dimensions unconfirmed."
+            "page": 3,
+            "observation": "Direct PDF page and crop visually inspected. Inventory explicitly states three faction ship upgrade tiles. Rightmost photographed tile shows a dark technical frame, white three-arm ship symbol, visible title appearing as Untethered Owl and heading Owl Eyes, light lower panel and green footer. Top numerals visually appear 3 and 1. Exact small glyphs, ability text, footer effect and true dimensions are unconfirmed; no gameplay semantics assigned."
           },
           "changes": [
-            "Direct SVG geometric illustration and frame, vector Korean title and one-time ability label",
-            "Upper and lower icon silhouettes approximate, semantic interpretation deliberately withheld",
-            "Second pass corrected title panel lettering and layered background contours"
+            "Direct SVG paths, gradients and reused technical-frame/ship elements",
+            "Three-arm white ship illustration, dark frame, light ability panel and green footer",
+            "Explicit Korean unresolved ability-text label instead of invented rule text"
           ],
           "checks": {
             "xmlParse": true,
             "uniqueIds": true,
-            "resolvedHref": true,
             "noRaster": true,
-            "noLiveText": true,
             "localRemoteBlobMatch": true,
             "render540": {
               "size": [
                 540,
                 798
               ],
-              "sha256": "239d157082338aa32ad5d3fa5f023dde76cd36991e23fda45d58cc7ad11ed5d9",
+              "sha256": "ae43180cfa15df78c0ab3e11c981edcdc70483fde550356f5a8ab6d86bf59fd3",
               "visuallyOpened": true
             },
             "render88": {
@@ -375,10 +370,10 @@
                 88,
                 130
               ],
-              "sha256": "63bbed4c23429cda2a6f555594caf1adff1eed960688249cb3764b20012027a2",
+              "sha256": "cabbac6d8947c335d09408767f29ad3fc4653c53c0aad6740442c4b7629c0fcb",
               "visuallyOpened": true
             },
-            "visual": "Recognizable main outline, frame and core; finer rock/cloud texture and icons remain approximate.",
+            "visual": "Main shape, color blocks and frame recognizable. Approximate tiny glyphs and texture; English title and Korean unresolved label rely on live fallback fonts. No source text or effect fabricated.",
             "boardRender": false,
             "approval": false,
             "centralCLI": "not run"
@@ -395,9 +390,9 @@
               ]
             },
             "total": 71,
-            "withRepresentativeSVG": 53,
-            "withoutRepresentativeSVG": 18,
-            "percentage": 74.64788732394366,
+            "withRepresentativeSVG": 54,
+            "withoutRepresentativeSVG": 17,
+            "percentage": 76.05633802816901,
             "unchangedByThisRevision": false,
             "missing": [
               "faction",
@@ -416,52 +411,63 @@
               "e-event",
               "e-solo-event",
               "e-solo-dev",
-              "g-faction",
-              "g-upgrade"
+              "g-faction"
             ],
-            "limitation": "Representative coverage includes incomplete front/back sets and provisional candidates. g-dev has one illustrated front candidate of 15, no verified ability interpretation. Full completion and board integration rates not established.",
+            "limitation": "Representative coverage includes provisional candidates, incomplete face sets and incomplete effects. g-dev has one front candidate of 15, g-upgrade has one front candidate of 3. Full visual approval, all faces, rules and game-board application completion rates not established.",
             "deltaCategories": 1
           },
           "previousRevision": {
-            "baseline": "2b84a382921069b6bd2a22af247f2ccd6955f5fc",
-            "status": "representative coverage audit; refined prototype candidate registered",
+            "baseline": "27c4a5981a68a9d188bd2363a531ea555c8fc7ee",
+            "status": "Genesis development card representative front candidate registered",
             "asset": {
-              "path": "src/games/andromedas-edge/art/control-lock-yellow-candidate-v2.svg",
-              "blob": "f3279d14b31df3966668a970abeb740c4566f919",
-              "commit": "4ad0768dd65f0b239483265ea3a7a10aa875dcc7",
-              "bytes": 3246,
-              "previousVersionPreserved": true
+              "path": "src/games/andromedas-edge/art/genesis-obelisk-card-front-candidate-v1.svg",
+              "blob": "f5c45845846e99824da2d2fb6bf51584ca516fe0",
+              "commit": "bec9a3ed94cd4e44afa45069e87e8eab9d700b20",
+              "bytes": 6108
             },
             "source": {
               "document": "AE_Genesis_Rulebook_sm.pdf",
               "sha256": "04eca85138148ffd0d712d50dadde893e227cf41ba1cfbeb8b7a8cf9f06e896c",
-              "pages": [
-                3,
-                5
+              "page": 7,
+              "xref": 507,
+              "pixels": [
+                109,
+                161
               ],
-              "observation": "Prototype appearance: open collar with angular arms; yellow reference and green prototype used to inspect the shape. Exact dimensions and attachment fit remain unverified."
+              "observation": "Direct local PDF page and embedded card graphic visually inspected. Obelisk card front has red angular frame, blue sky, clouds, dark obelisk with white-orange illuminated core and dark one-time ability panel. Page text confirms 15 new cards, 3 each development type, one-time abilities. Exact pictograms/ability meanings and physical dimensions unconfirmed."
             },
             "changes": [
-              "Stepped open collar",
-              "Extruded side and inner surfaces",
-              "Approximate 65-degree ground projection",
-              "Gold-yellow bevel and restrained material shading"
+              "Direct SVG geometric illustration and frame, vector Korean title and one-time ability label",
+              "Upper and lower icon silhouettes approximate, semantic interpretation deliberately withheld",
+              "Second pass corrected title panel lettering and layered background contours"
             ],
             "checks": {
               "xmlParse": true,
+              "uniqueIds": true,
+              "resolvedHref": true,
+              "noRaster": true,
+              "noLiveText": true,
               "localRemoteBlobMatch": true,
-              "embeddedRaster": false,
-              "render528": {
-                "sha256": "73a31bf6a2bf62992a0d03da1b13229e5af4069560ae3da07be213682f67aa34",
+              "render540": {
+                "size": [
+                  540,
+                  798
+                ],
+                "sha256": "239d157082338aa32ad5d3fa5f023dde76cd36991e23fda45d58cc7ad11ed5d9",
                 "visuallyOpened": true
               },
-              "render72": {
-                "sha256": "e1df1a5b5f61ba558fe47552cb61b0d1a916f858a137bfe9a8d1bfc8ae8cac86",
+              "render88": {
+                "size": [
+                  88,
+                  130
+                ],
+                "sha256": "63bbed4c23429cda2a6f555594caf1adff1eed960688249cb3764b20012027a2",
                 "visuallyOpened": true
               },
+              "visual": "Recognizable main outline, frame and core; finer rock/cloud texture and icons remain approximate.",
               "boardRender": false,
-              "physicalFit": false,
-              "approval": false
+              "approval": false,
+              "centralCLI": "not run"
             },
             "coverage": {
               "unit": "component category, not individual card face, color, or SVG file",
@@ -475,10 +481,10 @@
                 ]
               },
               "total": 71,
-              "withRepresentativeSVG": 52,
-              "withoutRepresentativeSVG": 19,
-              "percentage": 73.2394366197183,
-              "unchangedByThisRevision": true,
+              "withRepresentativeSVG": 53,
+              "withoutRepresentativeSVG": 18,
+              "percentage": 74.64788732394366,
+              "unchangedByThisRevision": false,
               "missing": [
                 "faction",
                 "raider-card",
@@ -497,10 +503,91 @@
                 "e-solo-event",
                 "e-solo-dev",
                 "g-faction",
-                "g-dev",
                 "g-upgrade"
               ],
-              "limitation": "Representative presence includes provisional candidates; it is not visual acceptance, full production completeness or board integration. Those completion rates cannot be verified from the existing catalog."
+              "limitation": "Representative coverage includes incomplete front/back sets and provisional candidates. g-dev has one illustrated front candidate of 15, no verified ability interpretation. Full completion and board integration rates not established.",
+              "deltaCategories": 1
+            },
+            "previousRevision": {
+              "baseline": "2b84a382921069b6bd2a22af247f2ccd6955f5fc",
+              "status": "representative coverage audit; refined prototype candidate registered",
+              "asset": {
+                "path": "src/games/andromedas-edge/art/control-lock-yellow-candidate-v2.svg",
+                "blob": "f3279d14b31df3966668a970abeb740c4566f919",
+                "commit": "4ad0768dd65f0b239483265ea3a7a10aa875dcc7",
+                "bytes": 3246,
+                "previousVersionPreserved": true
+              },
+              "source": {
+                "document": "AE_Genesis_Rulebook_sm.pdf",
+                "sha256": "04eca85138148ffd0d712d50dadde893e227cf41ba1cfbeb8b7a8cf9f06e896c",
+                "pages": [
+                  3,
+                  5
+                ],
+                "observation": "Prototype appearance: open collar with angular arms; yellow reference and green prototype used to inspect the shape. Exact dimensions and attachment fit remain unverified."
+              },
+              "changes": [
+                "Stepped open collar",
+                "Extruded side and inner surfaces",
+                "Approximate 65-degree ground projection",
+                "Gold-yellow bevel and restrained material shading"
+              ],
+              "checks": {
+                "xmlParse": true,
+                "localRemoteBlobMatch": true,
+                "embeddedRaster": false,
+                "render528": {
+                  "sha256": "73a31bf6a2bf62992a0d03da1b13229e5af4069560ae3da07be213682f67aa34",
+                  "visuallyOpened": true
+                },
+                "render72": {
+                  "sha256": "e1df1a5b5f61ba558fe47552cb61b0d1a916f858a137bfe9a8d1bfc8ae8cac86",
+                  "visuallyOpened": true
+                },
+                "boardRender": false,
+                "physicalFit": false,
+                "approval": false
+              },
+              "coverage": {
+                "unit": "component category, not individual card face, color, or SVG file",
+                "catalog": {
+                  "file": "src/games/andromedas-edge/art/first-pass-components.json",
+                  "blob": "aac80f2dc056721c1a393ff8ea3ac311d8cf2a10",
+                  "originalCategories": 69,
+                  "additionalCategories": [
+                    "g-hab",
+                    "g-innovation"
+                  ]
+                },
+                "total": 71,
+                "withRepresentativeSVG": 52,
+                "withoutRepresentativeSVG": 19,
+                "percentage": 73.2394366197183,
+                "unchangedByThisRevision": true,
+                "missing": [
+                  "faction",
+                  "raider-card",
+                  "event",
+                  "module",
+                  "tactics",
+                  "destiny",
+                  "development-card",
+                  "upgrade-neutral",
+                  "upgrade-faction",
+                  "e-unity-station",
+                  "e-commander",
+                  "e-action",
+                  "e-conflict",
+                  "e-event",
+                  "e-solo-event",
+                  "e-solo-dev",
+                  "g-faction",
+                  "g-dev",
+                  "g-upgrade"
+                ],
+                "limitation": "Representative presence includes provisional candidates; it is not visual acceptance, full production completeness or board integration. Those completion rates cannot be verified from the existing catalog."
+              }
             }
           }
         }
