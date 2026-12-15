@@ -3,11 +3,13 @@ import {stationPoint} from './art/physical-scale.mjs';
 import {createRecallCorePractice} from './recall-core-practice.mjs';
 import {inspectRecall} from './recall-reference.mjs';
 // v99 chapters 2–4: physical tokens plus explicit reference-only annotations.
-// No fabricated card, module, score or track piece. Each chapter is isolated.
+// Existing physical purple markers are used in isolated examples; no fabricated cards or modules.
 // Appendix pp19–20; B08-01. v99 Customs Office is in Architect's row.
 const A=boardLayout.anchors;
 const point=(x,y)=>stationPoint(x,y),reactor=point(837,141),architect=point(837,561);
 const oxygen=point(1015,141),customs=point(1015,561);
+const markerSteps=Object.freeze({oxygen:Object.freeze({id:'marker-vp-purple',asset:'vp-purple',from:'vp-0',to:'vp-1',delay:2100,duration:1400,kind:'vp'}),customs:Object.freeze({id:'marker-track-commerce-purple',asset:'track-purple',from:'track-commerce-9',to:'track-commerce-8',delay:4850,duration:900,kind:'progress'})});
+export function extraMarkerLeg(id,state){const m=markerSteps[id],p=m&&state?.[m.id],from=m&&A[m.from],to=m&&A[m.to];if(!m||!p?.visible||p.asset!==m.asset||!from||!to||Math.hypot(p.x-from.x,p.y-from.y)>.01)return null;return {id:m.id,to,delay:m.delay,duration:m.duration,kind:m.kind};}
 const readyFacts={special:false,damaged:false,occupied:false,inputReady:true,outputReady:true,endScoring:false,costReady:true};
 const facts={
  oxygen:{...readyFacts,module:'science',method:'reactor',newScience:false,reactorLinked:true},
@@ -30,9 +32,9 @@ export function inspectRecallChapter(id,variant='normal'){
 }
 export const extraRecallIds=Object.freeze(['oxygen','architect','customs']);
 const cases={
- oxygen:{title:'산소 분출구 · 도시 보상',assumption:'주 반응로 활성화 완료 · 기존 과학 모듈 · 자기 도시 1개',start:2100,end:8800,marks:[0,900,2100,3500,8800],refs:'부록 p.20 · 기본판 p.12–13 · B08-01',notice:'산소 분출구 타일과 승점 표식은 실제 구성물 미연결. 참고 위치와 예시 승점으로 표시합니다.'},
+ oxygen:{title:'산소 분출구 · 도시 보상',assumption:'주 반응로 활성화 완료 · 기존 과학 모듈 · 자기 도시 1개',start:2100,end:8800,marks:[0,900,2100,3500,8800],refs:'부록 p.20 · 기본판 p.12–13 · B08-01',notice:'산소 분출구 타일은 참고 위치입니다. 보라색 승점 표식은 독립 예시에서 실제 이동합니다.'},
  architect:{title:'설계자 · 전술 카드 획득',assumption:'수리 완료한 과학선 1기 · 비점유 설계자',start:1100,end:8500,marks:[0,1100,2600,4000,5400,8500],refs:'기본판 p.12–13 · B08-01',notice:'과학선은 실제 이동합니다. 전술 덱 미연결로 카드 1장 획득은 예시 수량만 표시합니다.'},
- customs:{title:'세관 · 상업 진보',assumption:'같은 줄 설계자에 과학선 배치 완료 · 에너지와 크레딧 보유',start:1100,end:10400,marks:[0,1100,2500,3500,4850,5750,10400],refs:'부록 p.19 · 기본판 p.12–13 · B08-01',notice:'세관 타일과 상업 진보 표식은 미연결. 참고 위치와 예시 전진 수치만 표시하며 칸 보너스는 자동 적용하지 않습니다.'}
+ customs:{title:'세관 · 상업 진보',assumption:'같은 줄 설계자에 과학선 배치 완료 · 에너지와 크레딧 보유',start:1100,end:10400,marks:[0,1100,2500,3500,4850,5750,10400],refs:'부록 p.19 · 기본판 p.12–13 · B08-01',notice:'세관 타일은 참고 위치입니다. 보라색 상업 진보 표식은 독립 예시에서 실제 이동하며 칸 보너스는 자동 적용하지 않습니다.'}
 };
 const stock=(s,asset)=>Object.values(s).filter(p=>p.visible&&p.asset===asset&&p.containerId===asset+'-tray');
 export function createExtraRecallPractice(world,id){
@@ -50,7 +52,8 @@ export function createExtraRecallPractice(world,id){
   if(id==='customs'){
    const m=world.move('science',architect);if(!m.ok)throw Error(m.reason);
   }
-  base=world.snapshot();receipt=null;
+  const m=markerSteps[id];if(m){const p=world.snapshot()[m.id];if(!p?.visible||p.asset!==m.asset||!world.move(m.id,A[m.from]).ok)throw Error('예시 표식 시작 위치 연결 실패');}
+  base=world.snapshot();if(m&&!extraMarkerLeg(id,base))throw Error('예시 표식 시작 위치 불일치');receipt=null;
  }
  prepare();
  function activate(){
@@ -70,6 +73,7 @@ export function createExtraRecallPractice(world,id){
    const credit=before[creditHome.id];if(!e||!credit||credit.containerId!==null)return {ok:false,reason:'보유 에너지와 비용 자원 확인 필요'};
    effects=[{id:e.id,to:customs,delay:1100,duration:1400,kind:'energy-use'},{id:credit.id,to:{x:creditHome.x,y:creditHome.y},delay:3500,duration:1350,kind:'pay'}];
   }
+  if(markerSteps[id]){const leg=extraMarkerLeg(id,before);if(!leg)return {ok:false,reason:'예시 표식 위치 확인 필요'};effects.push(leg);}
   const result=world.moveMany(effects.map(p=>({id:p.id,dest:p.to})));if(!result.ok)return result;
   const legs=effects.map(p=>Object.freeze({...p,from:Object.freeze({...before[p.id]}),to:Object.freeze({...result.state[p.id]})}));
   receipt=Object.freeze({chapter:id,legs:Object.freeze(legs),end:c.end,marks:Object.freeze([...c.marks]),city: id==='oxygen'?Object.freeze({...before['city-1']}):null,stockBefore:Object.freeze(Object.fromEntries(['energy','ice','credit'].map(k=>[k,stock(before,k).length])))});
@@ -93,13 +97,13 @@ export function extraCues(r,t){
  if(id==='oxygen'){
   if(t<900)return [cue(reactor,oxygen,'산소 분출구 · 참고',true)];
   if(t<2100)return [cue(oxygen,r.city,'자기 도시 1개',true)];
-  const out=r.legs.map(l=>cue(oxygen,position(l,t),(l.kind==='energy'?'에너지':'얼음')+(t>=l.delay+l.duration?' +1':' 1개 이동'),false,l.delay+l.duration));
-  if(t>=3500)out.push(cue(A['vp-0'],A['vp-1'],'예시 승점 +1',true,3500));
+  const out=r.legs.filter(l=>l.kind!=='vp').map(l=>cue(oxygen,position(l,t),(l.kind==='energy'?'에너지':'얼음')+(t>=l.delay+l.duration?' +1':' 1개 이동'),false,l.delay+l.duration));
+  const vp=r.legs.find(l=>l.kind==='vp');if(vp)out.push(cue(vp.from,position(vp,t),t>=3500?'예시 승점 +1':'승점 표식 이동',false,3500));
   return out;
  }
  if(id==='architect')return t<4000?[cue(architect,position(r.legs[0],t),'설계자',false,r.legs[0].delay+r.legs[0].duration)]:[cue(architect,point(93,319),t<5400?'카드 뽑기 · 예시':'카드 +1 · 예시',true,5400)];
  if(t<3500)return [cue(architect,customs,'세관 · 참고',true),cue(customs,position(r.legs[0],t),'사용 에너지',false,r.legs[0].delay+r.legs[0].duration)];
  if(t<4850)return [cue(customs,position(r.legs[1],t),'비용 크레딧 1개',false,r.legs[1].delay+r.legs[1].duration)];
- return [cue(A['track-commerce-0'],A['track-commerce-1'],t<5750?'상업 1칸 전진 · 예시':'상업 +1 · 예시',true,5750)];
+ const progress=r.legs.find(l=>l.kind==='progress');return progress?[cue(progress.from,position(progress,t),t<5750?'상업 1칸 전진 · 예시':'상업 +1 · 예시',false,5750)]:[];
 }
 export function extraFrame(r,t){const cues=extraCues(r,t);return frame(cues.flatMap(c=>[c.modulePoint,c.position]))}
