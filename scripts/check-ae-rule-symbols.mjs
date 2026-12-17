@@ -5,6 +5,7 @@ const paths={
   "unity-station-mat-v1.svg": ["progress-commerce","progress-civilization","progress-industry","progress-science"],
   "unity-captain-sky-front-v1.svg": [
     "repair",
+    "module-square-frame",
     "progress-commerce",
     "progress-civilization",
     "progress-industry",
@@ -31,7 +32,7 @@ const paths={
 };
 function group(s,marker){const i=s.indexOf(marker);if(i<0)throw Error("missing "+marker);const a=s.lastIndexOf("<g",i);if(a<0)throw Error("missing group "+marker);let depth=0;for(const m of s.slice(a).matchAll(/<g(?=[\s>])[^>]*>|<\/g\s*>/g)){if(m[0].startsWith("</"))depth--;else if(!m[0].endsWith("/>"))depth++;if(depth===0)return s.slice(a,a+m.index+m[0].length)}throw Error("unclosed group "+marker)}
 function check(master,files,paths){
- const out=[];for(const [file,keys] of Object.entries(paths)){const src=files[file];for(const k of keys){const marker=`id="ae-rule-${k}"`;if(src.split(marker).length!==2||group(src,marker)!==group(master,marker))throw Error(file+" shared geometry differs: "+k);if(!src.includes(`href="#ae-rule-${k}"`))throw Error(file+" unused master: "+k);out.push(file+" : "+k)}}
+ const out=[];for(const [file,keys] of Object.entries(paths)){const src=files[file];for(const k of keys){const id=k==="module-square-frame"?"ae-module-square-frame":`ae-rule-${k}`;const marker=`id="${id}"`;if(src.split(marker).length!==2||group(src,marker)!==group(master,marker))throw Error(file+" shared geometry differs: "+k);if(!src.includes(`href="#${id}"`))throw Error(file+" unused master: "+k);out.push(file+" : "+k)}}
  const pathsOnly=s=>Array.from(s.matchAll(/<path\b[^>]*\bd="([^"]+)"/g),x=>x[1]);
  const expected=pathsOnly(group(master,'id="ae-rule-repair"'));
  for(const [f,marker] of [["ancient-moon-repair-v1.svg",'id="repair"'],["base-shipyard-v1.svg",'data-trace="repair-symbol"']]){if(JSON.stringify(pathsOnly(group(files[f],marker)))!==JSON.stringify(expected))throw Error(f+" repair source differs");out.push(f+" : repair source")}
