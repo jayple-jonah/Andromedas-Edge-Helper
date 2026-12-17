@@ -1,0 +1,3911 @@
+{
+  "schema": "ae-symbol-source-audit-v1",
+  "date": "2026-12-17",
+  "baseline": "d30ebc33920bffa66c1fd13027f341ce3604836d",
+  "phase": "prepared; no artwork changes in this revision",
+  "sourceDocs": [
+    {
+      "file": "AE_rulebook_main_final_part1.pdf",
+      "sha256": "12db1660babe18a4c1da6a97865b7604264b0061124f78d5e1544036c45c92a3",
+      "pages": "1–13",
+      "purpose": "component, ship, board and printed rule context"
+    },
+    {
+      "file": "AE_rulebook_main_final_part2.pdf",
+      "sha256": "16cf931e5f97b6b6d852d7ed4fd59d1915892deaf51c9b75ac986aefbd80e39a",
+      "pages": "14–28",
+      "directlyViewed": "printed 28 / PDF 15",
+      "purpose": "official base icon reference"
+    },
+    {
+      "file": "AE_rulebook_escalation_final.pdf",
+      "sha256": "465d867beeae7ae9e1a9c80f51106621599934e0cd142d63a27d36d158286542",
+      "pages": "1–12",
+      "directlyViewed": "12",
+      "purpose": "Unity / expansion icon reference and component examples"
+    },
+    {
+      "file": "AE_Genesis_Rulebook_sm.pdf",
+      "sha256": "04eca85138148ffd0d712d50dadde893e227cf41ba1cfbeb8b7a8cf9f06e896c",
+      "pages": "1–12",
+      "purpose": "new mechanics and printed examples; p10 shrine shockwave and track/enshrine"
+    },
+    {
+      "file": "AE_rulebook_appendix_final.pdf",
+      "sha256": "92e7f428e42546d863b5e4824b9ccdaa83e4721eccad64be2f13fae119472ee9",
+      "pages": "1–28",
+      "purpose": "card meanings, variant effects and exceptions"
+    }
+  ],
+  "counts": {
+    "representativeCategories": 71,
+    "representativeCoverage": 100,
+    "svgFiles": 183,
+    "existingIconRows": 52,
+    "sharedMasters": 5,
+    "existingSharedCheckedFiles": 10,
+    "existingSharedComparisons": 17,
+    "fullFileSourceReviewsThisAudit": 0,
+    "occurrenceCount": null,
+    "finalVisualApprovalCount": null
+  },
+  "definitions": {
+    "scope": "All 183 baseline SVG paths including archive versions, sheets, pure illustrations and master; classify active/dependency/archive/no-printed-icon before selecting modification targets; not 183 active components.",
+    "counting": "Files: fully source-reviewed incl. justified no-icon/archive classification / baseline files; semantic glyph occurrences: confirmed matching / mapped in-scope occurrences (denominator unknown until census); master adoption separate; do not count prior path equality as full review.",
+    "source": "PDF file hash + printed page/PDF page + xref or crop rectangle, edition and original visual meaning. Existing app metadata supports search only.",
+    "occurrenceFields": [
+      "semanticId",
+      "variantId",
+      "sourceDoc",
+      "printedPage",
+      "pdfPage",
+      "xrefOrCrop",
+      "sourceMeaning",
+      "svgLocator",
+      "svgBounds",
+      "wrapperShape",
+      "transform",
+      "quantity",
+      "neighbors",
+      "expectedMaster",
+      "observedPathSignature",
+      "status",
+      "beforeBlob",
+      "afterBlob",
+      "renderEvidence",
+      "ruleReview",
+      "blocker"
+    ],
+    "statuses": [
+      "unmapped",
+      "source-missing",
+      "source-ambiguous",
+      "match",
+      "mismatch",
+      "intentional-variant",
+      "fixed-pending-render",
+      "verified",
+      "no-printed-icon",
+      "archive-only"
+    ],
+    "noGuess": "Never infer glyph meaning from color/shape alone; preserve different wrappers and counts; no blanket replacement or redesign. Keep historic assets and approved silhouettes."
+  },
+  "sources": {
+    "iconRows": {
+      "path": "src/games/andromedas-edge/source-reference-icons.mjs",
+      "blob": "cfc42328d8563446e0d7721b672bf1b0e4b4f6f1"
+    },
+    "catalog": {
+      "path": "src/games/andromedas-edge/art/first-pass-components.json",
+      "blob": "aac80f2dc056721c1a393ff8ea3ac311d8cf2a10"
+    },
+    "master": {
+      "path": "src/games/andromedas-edge/art/rule-symbol-masters.svg",
+      "blob": "78e9494df172cc0c706e181f454e7850eda60a05"
+    },
+    "existingChecker": {
+      "path": "scripts/check-ae-rule-symbols.mjs",
+      "blob": "a2f79619b07ee6b4be787729e1d23236cd25690d"
+    }
+  },
+  "iconRegistrySeed": [
+    {
+      "id": "I01-01",
+      "ko": "또는",
+      "en": "OR",
+      "group": "효과·자원",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "OR"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.16",
+          "Modules / Buying or Acquiring Modules / Slotting Moons into Modules / Moon Half Slots"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-02",
+      "ko": "비용 → 보상",
+      "en": "Input Output",
+      "group": "효과·자원",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Input Output"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.13,16",
+          "Slot a Moon Token / Slotting Moons into Modules"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-03",
+      "ko": "모든 플레이어",
+      "en": "All Players",
+      "group": "효과·자원",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "All Players"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.10,14,19–20,25",
+          "Alliance Base Actions / Event Cards / Event Spaces / The Event Track / Game End"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-04",
+      "ko": "피해",
+      "en": "Damage",
+      "group": "함선·전투",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Damage"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.16,20,23,25",
+          "Buying Modules / Event Scoring / Damage & Repair / Final Scoring"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-05",
+      "ko": "아무 자원",
+      "en": "Any Resource",
+      "group": "효과·자원",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Any Resource"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.7,9,13–14",
+          "Resources / Taking Your Turn / Tactics Cards"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-06",
+      "ko": "사거리",
+      "en": "Range",
+      "group": "함선·전투",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Range"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.15",
+          "Starships / Building Your Fleet / Ship Types / Ship Specs / Ship Abilities / Ship Upgrades"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-07",
+      "ko": "사거리 +1",
+      "en": "Range +1",
+      "group": "함선·전투",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기존 원본 심볼 원장 · 관련 규칙 원문 위치 참조",
+          "Range +1"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.15",
+          "Starships / Building Your Fleet / Ship Types / Ship Specs / Ship Abilities / Ship Upgrades"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-08",
+      "ko": "방패",
+      "en": "Shields",
+      "group": "함선·전투",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Shields"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.23",
+          "Damage Ships / Shields"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-09",
+      "ko": "과학 모듈 구매",
+      "en": "Science Module",
+      "group": "모듈·위성",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Science Module"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.16",
+          "Modules / Buying or Acquiring Modules / Slotting Moons into Modules / Moon Half Slots"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-10",
+      "ko": "무료 과학 모듈 획득",
+      "en": "Any Module",
+      "group": "모듈·위성",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Any Module"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.16",
+          "Modules / Buying or Acquiring Modules / Slotting Moons into Modules / Moon Half Slots"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-11",
+      "ko": "과학 트랙 전진",
+      "en": "Science Track",
+      "group": "진보·점수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Science Track"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.19",
+          "Progress Tracks / Development Spaces / Event Spaces / Track Specific Spaces"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-12",
+      "ko": "진보트랙 전진",
+      "en": "Progress Track",
+      "group": "진보·점수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Progress Track"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.19",
+          "Progress Tracks / Development Spaces / Event Spaces / Track Specific Spaces"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-13",
+      "ko": "이벤트트랙 전진",
+      "en": "Event Track",
+      "group": "이벤트·특수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Event Track"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.10,14,19–20,25",
+          "Alliance Base Actions / Event Cards / Event Spaces / The Event Track / Game End"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-14",
+      "ko": "이벤트 카드",
+      "en": "Event Card",
+      "group": "이벤트·특수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Event Card"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.10,14,19–20,25",
+          "Alliance Base Actions / Event Cards / Event Spaces / The Event Track / Game End"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-15",
+      "ko": "이벤트 카드 확인",
+      "en": "Look at Event Cards",
+      "group": "이벤트·특수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Look at Event Cards"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.10,14,19–20,25",
+          "Alliance Base Actions / Event Cards / Event Spaces / The Event Track / Game End"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-16",
+      "ko": "함선 건조 / 함선",
+      "en": "Build a Ship",
+      "group": "함선·전투",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Build a Ship"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.15",
+          "Starships / Building Your Fleet / Ship Types / Ship Specs / Ship Abilities / Ship Upgrades"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-17",
+      "ko": "수리",
+      "en": "Repair",
+      "group": "함선·전투",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Repair"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.12–13,23",
+          "Activate Modules / Return All Ships / Repair"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-18",
+      "ko": "개발",
+      "en": "Development",
+      "group": "개발·지도자",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Development"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.17–18",
+          "Developments / Building a Development / Assigning Leaders / Populating Developments / Development Card Benefits / Development Abilities / Development Scoring"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-19",
+      "ko": "진입 금지",
+      "en": "No Entry",
+      "group": "이벤트·특수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "No Entry"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.15",
+          "Starships / Building Your Fleet / Ship Types / Ship Specs / Ship Abilities / Ship Upgrades"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-20",
+      "ko": "관측소",
+      "en": "Observatory",
+      "group": "개발·지도자",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기존 원본 심볼 원장 · 관련 규칙 원문 위치 참조",
+          "Observatory"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.17–18",
+          "Developments / Building a Development / Assigning Leaders / Populating Developments / Development Card Benefits / Development Abilities / Development Scoring"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-21",
+      "ko": "공장",
+      "en": "Factory",
+      "group": "개발·지도자",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기존 원본 심볼 원장 · 관련 규칙 원문 위치 참조",
+          "Factory"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.17–18",
+          "Developments / Building a Development / Assigning Leaders / Populating Developments / Development Card Benefits / Development Abilities / Development Scoring"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-22",
+      "ko": "우주항",
+      "en": "Spaceport",
+      "group": "개발·지도자",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Spaceport"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.17–18",
+          "Developments / Building a Development / Assigning Leaders / Populating Developments / Development Card Benefits / Development Abilities / Development Scoring"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-23",
+      "ko": "발견 토큰",
+      "en": "Discovery Token",
+      "group": "진보·점수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Discovery Token"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.19",
+          "Progress Tracks / Development Spaces / Event Spaces / Track Specific Spaces"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-24",
+      "ko": "패권 토큰",
+      "en": "Supremacy Token",
+      "group": "진보·점수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Supremacy Token"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.19",
+          "Progress Tracks / Development Spaces / Event Spaces / Track Specific Spaces"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-25",
+      "ko": "유물",
+      "en": "Relic",
+      "group": "진보·점수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "에스컬레이션 최종 영문 규칙서 p.12 · Icon Reference",
+          "Relic"
+        ],
+        [
+          "에스컬레이션 최종 영문 규칙서",
+          "p.5",
+          "Ancient Moons & Relic Modules"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-26",
+      "ko": "발견 토큰 칸",
+      "en": "Discovery Token Space",
+      "group": "진보·점수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Discovery Token Space"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.19",
+          "Progress Tracks / Development Spaces / Event Spaces / Track Specific Spaces"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-27",
+      "ko": "함선 업그레이드",
+      "en": "Ship Upgrade",
+      "group": "함선·전투",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Ship Upgrade"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.15",
+          "Starships / Building Your Fleet / Ship Types / Ship Specs / Ship Abilities / Ship Upgrades"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-28",
+      "ko": "승점 1점",
+      "en": "VP",
+      "group": "진보·점수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "VP"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.8,25",
+          "Game Overview / Game End"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-29",
+      "ko": "금고 보너스",
+      "en": "Vault Bonus",
+      "group": "진보·점수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Vault Bonus"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.19",
+          "Progress Tracks / Development Spaces / Event Spaces / Track Specific Spaces"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-30",
+      "ko": "전술 카드 한도 증가",
+      "en": "Hand Limit",
+      "group": "진보·점수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Hand Limit"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.19",
+          "Progress Tracks / Development Spaces / Event Spaces / Track Specific Spaces"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-31",
+      "ko": "개발 카드 앞면",
+      "en": "Flip Development Face Up",
+      "group": "개발·지도자",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Flip Development Face Up"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.17–18",
+          "Developments / Building a Development / Assigning Leaders / Populating Developments / Development Card Benefits / Development Abilities / Development Scoring"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-32",
+      "ko": "개발 카드 뒷면",
+      "en": "Flip Development Face Down",
+      "group": "개발·지도자",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Flip Development Face Down"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.17–18",
+          "Developments / Building a Development / Assigning Leaders / Populating Developments / Development Card Benefits / Development Abilities / Development Scoring"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-33",
+      "ko": "위성 장착 승점",
+      "en": "Moon Slot VP",
+      "group": "모듈·위성",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Moon Slot VP"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.13,16",
+          "Slot a Moon Token / Slotting Moons into Modules"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-34",
+      "ko": "반쪽 위성 칸",
+      "en": "Half Moon Slot",
+      "group": "모듈·위성",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Half Moon Slot"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.16",
+          "Modules / Buying or Acquiring Modules / Slotting Moons into Modules / Moon Half Slots"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-35",
+      "ko": "위성 토큰",
+      "en": "Moon Token",
+      "group": "모듈·위성",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Moon Token"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.9–11",
+          "Launch Steps / Activate Region"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-36",
+      "ko": "성운 위성 토큰",
+      "en": "Nebula Moon Token",
+      "group": "모듈·위성",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "에스컬레이션 최종 영문 규칙서 p.12 · Icon Reference",
+          "Nebula Moon Token"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.10",
+          "Activating a Planet"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-37",
+      "ko": "비용 없음",
+      "en": "Null",
+      "group": "효과·자원",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "에스컬레이션 최종 영문 규칙서 p.12 · Icon Reference",
+          "Null"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.13,16",
+          "Slot a Moon Token / Slotting Moons into Modules"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-38",
+      "ko": "지도자",
+      "en": "Leader",
+      "group": "개발·지도자",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Leader"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.9–11",
+          "Launch Steps / Activate Region"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-39",
+      "ko": "개발시설 전투 보너스",
+      "en": "Development Battle Die",
+      "group": "함선·전투",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Development Battle Die"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.21–22,27",
+          "Battle Preparations / Targeting Value / 2v2 Mode"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-40",
+      "ko": "특수 지역 개발 점수",
+      "en": "Quasar/Vortex Scoring",
+      "group": "진보·점수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Quasar/Vortex Scoring"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.26,28",
+          "Special Regions / Setup / Quasars / Vortexes / Scoring / Icon Reference"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-41",
+      "ko": "조준 +2",
+      "en": "Targeting +2",
+      "group": "함선·전투",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기존 원본 심볼 원장 · 관련 규칙 원문 위치 참조",
+          "Targeting +2"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.21–22,27",
+          "Battle Preparations / Targeting Value / 2v2 Mode"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-42",
+      "ko": "전투 주사위 +1",
+      "en": "Battle Die",
+      "group": "함선·전투",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기존 원본 심볼 원장 · 관련 규칙 원문 위치 참조",
+          "Battle Die"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.21–22,27",
+          "Battle Preparations / Targeting Value / 2v2 Mode"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-43",
+      "ko": "오벨리스크",
+      "en": "Obelisk",
+      "group": "개발·지도자",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기존 원본 심볼 원장 · 관련 규칙 원문 위치 참조",
+          "Obelisk"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.17–18",
+          "Developments / Building a Development / Assigning Leaders / Populating Developments / Development Card Benefits / Development Abilities / Development Scoring"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-44",
+      "ko": "도시",
+      "en": "City",
+      "group": "개발·지도자",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기존 원본 심볼 원장 · 관련 규칙 원문 위치 참조",
+          "City"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.17–18",
+          "Developments / Building a Development / Assigning Leaders / Populating Developments / Development Card Benefits / Development Abilities / Development Scoring"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-45",
+      "ko": "획득 위성 보관 칸",
+      "en": "Claimed Moon Space",
+      "group": "모듈·위성",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Claimed Moon Space"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.7,9,14,20,25",
+          "Resources / Taking Your Turn / Tactics Card Limit / Resolve Event Card / Game End"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-46",
+      "ko": "위성 장착 슬롯",
+      "en": "Moon Slot",
+      "group": "모듈·위성",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Moon Slot"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.13,16",
+          "Slot a Moon Token / Slotting Moons into Modules"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-47",
+      "ko": "주사위 눈 / 등장 위치",
+      "en": "Die Result / Raider Placement",
+      "group": "함선·전투",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "기본판 최종 영문 규칙서 p.28 · Icon Reference",
+          "Die Result / Raider Placement"
+        ],
+        [
+          "기본판 최종 영문 규칙서",
+          "p.11",
+          "Placing New Raiders"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-48",
+      "ko": "네더보이드",
+      "en": "Nethervoid",
+      "group": "이벤트·특수",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "에스컬레이션 최종 영문 규칙서 p.12 · Icon Reference",
+          "Nethervoid"
+        ],
+        [
+          "에스컬레이션 최종 영문 규칙서",
+          "p.4",
+          "Shadows of the Void / Setup"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-49",
+      "ko": "유니티",
+      "en": "Unity",
+      "group": "유니티",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "에스컬레이션 최종 영문 규칙서 p.12 · Icon Reference",
+          "Unity"
+        ],
+        [
+          "에스컬레이션 최종 영문 규칙서",
+          "p.6",
+          "The Struggle Against Unity / Setup / Unity Station and Commander / Unity Setup"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-50",
+      "ko": "탐사선 위치",
+      "en": "Location of Probe",
+      "group": "유니티",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "에스컬레이션 최종 영문 규칙서 p.12 · Icon Reference",
+          "Location of Probe"
+        ],
+        [
+          "에스컬레이션 최종 영문 규칙서",
+          "p.9–10",
+          "Unity Turn Sequence / Unity Probe / Unity Launch / Unity Return to Station"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-51",
+      "ko": "유니티 함선 발사",
+      "en": "Launch Unity Ship Here",
+      "group": "유니티",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "에스컬레이션 최종 영문 규칙서 p.12 · Icon Reference",
+          "Launch Unity Ship Here"
+        ],
+        [
+          "에스컬레이션 최종 영문 규칙서",
+          "p.8–9",
+          "Launching and Moving Starships / Unity Launch Steps 1–3"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    },
+    {
+      "id": "I01-52",
+      "ko": "유니티 왼쪽 미개발 행성 발사",
+      "en": "Unity Launch to Leftmost Undeveloped Planet",
+      "group": "유니티",
+      "refs": [
+        [
+          "아이콘 원본 근거",
+          "에스컬레이션 최종 영문 규칙서 p.12 · Icon Reference",
+          "Unity Launch to Leftmost Undeveloped Planet"
+        ],
+        [
+          "에스컬레이션 최종 영문 규칙서",
+          "p.8–9",
+          "Launching and Moving Starships / Unity Launch Steps 1–3"
+        ]
+      ],
+      "status": "needs-source-semantic-and-shape-review"
+    }
+  ],
+  "supplementalFamilies": [
+    "repair",
+    "progress-commerce",
+    "progress-civilization",
+    "progress-industry",
+    "progress-science",
+    "progress-supremacy",
+    "paid-module-vs-free-module",
+    "track-marker-vs-module-vs-discovery-token",
+    "resource-6-types",
+    "shockwave",
+    "Unity-command-wheel",
+    "Genesis-exotech-and-memory",
+    "corrupted-restored-star",
+    "composite-cost-and-reward"
+  ],
+  "categories": [
+    {
+      "id": "board-main",
+      "name": "메인 보드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "4–5"
+    },
+    {
+      "id": "board-event",
+      "name": "이벤트 보드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2"
+    },
+    {
+      "id": "board-scrap",
+      "name": "폐기장 보드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2"
+    },
+    {
+      "id": "region-planet",
+      "name": "행성 지역 타일",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2"
+    },
+    {
+      "id": "region-base",
+      "name": "동맹 기지 지역 타일",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2"
+    },
+    {
+      "id": "region-special",
+      "name": "특수 지역 타일",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "station",
+      "name": "플레이어 정거장 매트",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "energy",
+      "name": "에너지",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2"
+    },
+    {
+      "id": "credit",
+      "name": "크레딧",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2"
+    },
+    {
+      "id": "ice",
+      "name": "얼음",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2"
+    },
+    {
+      "id": "nanocarbon",
+      "name": "나노카본",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2"
+    },
+    {
+      "id": "titanium",
+      "name": "티타늄",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2"
+    },
+    {
+      "id": "event-marker",
+      "name": "이벤트 표식",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2"
+    },
+    {
+      "id": "terminus",
+      "name": "종료 표식",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "moon-planet",
+      "name": "행성 위성",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "moon-nebula",
+      "name": "고아 성운 위성",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "discovery",
+      "name": "발견 토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "supremacy",
+      "name": "패권 토큰",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "damage",
+      "name": "피해 표식",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "leader",
+      "name": "지도자",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2"
+    },
+    {
+      "id": "transport",
+      "name": "수송선",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "fighter",
+      "name": "전투기",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "science",
+      "name": "과학선",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "cruiser",
+      "name": "중순양함",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "track-marker",
+      "name": "발전 트랙 표식",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "vp-marker",
+      "name": "승점 표식",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "dice-player",
+      "name": "플레이어 주사위",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "dice-raider",
+      "name": "약탈자 주사위",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "obs",
+      "name": "천문대",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "factory",
+      "name": "공장",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "spaceport",
+      "name": "우주항",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "city",
+      "name": "도시",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "obelisk",
+      "name": "오벨리스크",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "raider-standees",
+      "name": "약탈자 스탠디 / 미니어처",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "3"
+    },
+    {
+      "id": "faction",
+      "name": "진영 카드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "raider-card",
+      "name": "약탈자 카드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "event",
+      "name": "이벤트 카드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "module",
+      "name": "모듈 카드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "tactics",
+      "name": "전술 카드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "destiny",
+      "name": "운명 카드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "development-card",
+      "name": "개발 능력 카드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "upgrade-neutral",
+      "name": "중립 함선 업그레이드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "upgrade-faction",
+      "name": "진영 함선 업그레이드",
+      "source": "AE_rulebook_main_final_part1.pdf",
+      "page": "2–3"
+    },
+    {
+      "id": "e-nethervoid",
+      "name": "네더보이드",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "2"
+    },
+    {
+      "id": "e-drake",
+      "name": "보이드 드레이크",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "2"
+    },
+    {
+      "id": "e-moon",
+      "name": "고대 성운 위성",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "2"
+    },
+    {
+      "id": "e-ship",
+      "name": "추가 색상 함선",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3"
+    },
+    {
+      "id": "e-station",
+      "name": "추가 정거장 매트",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "2"
+    },
+    {
+      "id": "e-unity-station",
+      "name": "유니티 정거장 매트",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3"
+    },
+    {
+      "id": "e-unity-conn",
+      "name": "지휘권 토큰",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3"
+    },
+    {
+      "id": "e-probe",
+      "name": "유니티 탐사선",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3"
+    },
+    {
+      "id": "e-commander",
+      "name": "유니티 지휘관 카드",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3"
+    },
+    {
+      "id": "e-action",
+      "name": "유니티 행동 카드",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3"
+    },
+    {
+      "id": "e-conflict",
+      "name": "유니티 충돌 카드",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3"
+    },
+    {
+      "id": "e-upgrades",
+      "name": "유니티 업그레이드 토큰",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3"
+    },
+    {
+      "id": "e-event",
+      "name": "공허의 그림자 이벤트",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "2"
+    },
+    {
+      "id": "e-solo-event",
+      "name": "솔로 대체 이벤트 카드",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3"
+    },
+    {
+      "id": "e-solo-dev",
+      "name": "솔로 대체 개발 카드",
+      "source": "AE_rulebook_escalation_final.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-exotech",
+      "name": "엑소테크 카드",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-faction",
+      "name": "신규 진영 카드",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-event",
+      "name": "기억의 지속 이벤트",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-dev",
+      "name": "개발 능력 카드",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-upgrade",
+      "name": "진영 함선 업그레이드",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-raider",
+      "name": "신규 약탈자",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-leader",
+      "name": "추가 지도자",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-star",
+      "name": "오염된 별",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-shrine",
+      "name": "신전",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-swamp",
+      "name": "우주 늪",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-lock",
+      "name": "지배 잠금 장치",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3"
+    },
+    {
+      "id": "g-hab",
+      "name": "화성 거주 돔",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "3,7"
+    },
+    {
+      "id": "g-innovation",
+      "name": "혁신 기지",
+      "source": "AE_Genesis_Rulebook_sm.pdf",
+      "page": "8"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/games/andromedas-edge/art/ancient-moon-back-v1.svg",
+      "blob": "33bec9b94ce8b08633cd4ead6544d504b3744193",
+      "bytes": 27252,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ancient-moon-back-v2.svg",
+      "blob": "c71b171e026cb2c69b802938c2ad3d7958624e89",
+      "bytes": 49998,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ancient-moon-back-v3.svg",
+      "blob": "16cbdf5f55f5c4add0bcc17c7f5e65019eeb7c0d",
+      "bytes": 8083,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ancient-moon-back-v4.svg",
+      "blob": "bf2a734394616c31c817429051e2ae7ed3e467aa",
+      "bytes": 32509,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ancient-moon-blank-v1.svg",
+      "blob": "d952d0b79657460472be273e70819fb43b7a04b8",
+      "bytes": 15859,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ancient-moon-credit-v1.svg",
+      "blob": "e786e05f35b7ad36a52884a871a0d334175b508d",
+      "bytes": 16000,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ancient-moon-repair-v1.svg",
+      "blob": "41c705d89a4cf07369f6b7da05091c14709124b6",
+      "bytes": 16414,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [
+        "repair"
+      ],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ancient-moon-tactics-carbon-v1.svg",
+      "blob": "e9f023028729ca8d6e6f730b5a0695d4722f1db1",
+      "bytes": 27619,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ancient-moon-tactics-carbon-v2.svg",
+      "blob": "e8fc71a0dc64b7e0874c529f98c57f204019c456",
+      "bytes": 50480,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/base-development-v1.svg",
+      "blob": "9611c24a156284920753a6b9ec1bb6e23539a249",
+      "bytes": 30642,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/base-development-v2.svg",
+      "blob": "ad87066597867a0f8013100bc8db0c161319b0af",
+      "bytes": 32018,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/base-innovation-v2.svg",
+      "blob": "dca3aa383b003e2892f3a56adcf5a76907758f38",
+      "bytes": 21720,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [
+        "repair"
+      ],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/base-obelisk-development-card-v1.svg",
+      "blob": "be2d775600e3ef11090b6d2050e9b08f69f17bcb",
+      "bytes": 6006,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/base-odessa-v2.svg",
+      "blob": "56db5851941fd9fae7c7f62946650b96e1a84082",
+      "bytes": 34466,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/base-shipyard-v1.svg",
+      "blob": "07f7d15be262386d9cb7193ceb70eef6a4a68f83",
+      "bytes": 47698,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [
+        "repair"
+      ],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/batch-first-pass.svg",
+      "blob": "0d9164a98960ae0ef4796d1b3e7da89a5f9f983f",
+      "bytes": 353246,
+      "queue": "P3",
+      "sourceMapping": [
+        "faction",
+        "raider-card",
+        "event",
+        "module",
+        "tactics",
+        "destiny",
+        "development-card",
+        "upgrade-neutral",
+        "upgrade-faction",
+        "e-nethervoid",
+        "e-moon",
+        "e-unity-station",
+        "e-unity-conn",
+        "e-probe",
+        "e-commander",
+        "e-action",
+        "e-conflict",
+        "e-upgrades",
+        "e-event",
+        "e-solo-event",
+        "e-solo-dev",
+        "g-exotech",
+        "g-faction",
+        "g-event",
+        "g-dev",
+        "g-upgrade",
+        "g-raider",
+        "g-star",
+        "g-shrine",
+        "g-swamp",
+        "g-lock"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ceti-alpha-corrupted-v1.svg",
+      "blob": "24ae6b0ed11f973dfc0a7c92be2848e804955312",
+      "bytes": 49031,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ceti-alpha-restored-v1.svg",
+      "blob": "c6d48cca63eeabaa5a9d4ce5fc4a3b021b0b6f80",
+      "bytes": 43100,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/city-mini-v1.svg",
+      "blob": "613162e054d5e9a85be4e99140692669cba57247",
+      "bytes": 7703,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/city-mini-v2.svg",
+      "blob": "abc72d944f212e870e5dce67089fb3ebbd5e3315",
+      "bytes": 8786,
+      "queue": "P3",
+      "sourceMapping": [
+        "city"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/city-relief-v1.svg",
+      "blob": "77ea72f72e1ba9ae0ec3474d0dc0800ec4a46820",
+      "bytes": 10349,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/control-lock-yellow-candidate-v1.svg",
+      "blob": "822096bee1a2c95a485753b877562ebc912be69c",
+      "bytes": 2211,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/control-lock-yellow-candidate-v2.svg",
+      "blob": "f3279d14b31df3966668a970abeb740c4566f919",
+      "bytes": 3246,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/cosmic-frog-standee-candidate-v1.svg",
+      "blob": "1b7b1495bef0d77258f23b1a6c2aa80624ab8b2c",
+      "bytes": 9106,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/cosmic-swamp-v1.svg",
+      "blob": "301d0268242698cbce1ed8ea82ff7c2f5e88b6cb",
+      "bytes": 30839,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/cosmic-swamp-v2.svg",
+      "blob": "a82746daa32a319ef53d33d8377b1b790aa00f4a",
+      "bytes": 30841,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/destiny-card-back-v1.svg",
+      "blob": "8d289345f539758e488758dde29341b46ce939e5",
+      "bytes": 5428,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/dice-supply-masters.svg",
+      "blob": "2fc4065129be228f1d03fe50da44c649591c7255",
+      "bytes": 375112,
+      "queue": "P3",
+      "sourceMapping": [
+        "dice-player",
+        "dice-raider"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/dice-supply-tray.svg",
+      "blob": "88ebd8feac28767eddc27a077808a003197a213c",
+      "bytes": 2244,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/energy-tray-floor-v2.svg",
+      "blob": "b96df97fb7e50af2a336506a76a99041ae06d470",
+      "bytes": 1215,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/energy-tray-v1.svg",
+      "blob": "ecd0e67e025b2765f18b869145f745f760bca425",
+      "bytes": 2222,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/event-board.svg",
+      "blob": "2ce5aad3b38f9611f9de0e761e16f835c73c68b7",
+      "bytes": 32390,
+      "queue": "P1",
+      "sourceMapping": [
+        "board-event"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/event-call-obelisk-front-v1.svg",
+      "blob": "225fb372d9ef33793ce99bcc36c0a085705213ab",
+      "bytes": 7129,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/event-token-masters.svg",
+      "blob": "2bfb5d220dfb87614321c40c0101e464eebe75c9",
+      "bytes": 18652,
+      "queue": "P1",
+      "sourceMapping": [
+        "event-marker",
+        "terminus",
+        "discovery",
+        "supremacy",
+        "damage"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/exotech-card-back-v1.svg",
+      "blob": "9765e3c4c0d1e28b42f7c39cb2574cd6544112dd",
+      "bytes": 4373,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/factory-mini-v1.svg",
+      "blob": "970a9cb4f1a69a05b728bc82aabcc5b5361253ba",
+      "bytes": 6689,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/factory-mini-v2.svg",
+      "blob": "17999370aa9f247e534196c8aa6430b2720523a6",
+      "bytes": 7738,
+      "queue": "P3",
+      "sourceMapping": [
+        "factory"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/factory-relief-v1.svg",
+      "blob": "11c2c0cffead46732bba2f558b6d00c04a8d5a8c",
+      "bytes": 9209,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/genesis-martian-faction-candidate-v1.svg",
+      "blob": "3e1032a60efe8c985bd0d8597272b99240b63742",
+      "bytes": 8078,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/genesis-obelisk-card-front-candidate-v1.svg",
+      "blob": "f5c45845846e99824da2d2fb6bf51584ca516fe0",
+      "bytes": 6108,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/genesis-untethered-owl-upgrade-candidate-v1.svg",
+      "blob": "5a535aa073d447bcfc0b418ca3414d055afc4737",
+      "bytes": 5188,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/leader-masters.svg",
+      "blob": "5f48e1c9ff8c93fc583731a8c00c41501a43ee0a",
+      "bytes": 62808,
+      "queue": "P3",
+      "sourceMapping": [
+        "leader",
+        "g-leader"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/leader-supply-tray.svg",
+      "blob": "6f8a2033fea387444186bb15137e0bf0d94b92d2",
+      "bytes": 2025,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/main-board.svg",
+      "blob": "033c9a9ff6e96ff5338a289a033747bc5524b723",
+      "bytes": 117428,
+      "queue": "P1",
+      "sourceMapping": [
+        "board-main"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/martian-hab-candidate-v1.svg",
+      "blob": "50a22734bd0cbb93c4030ed0d14fa6953fea697c",
+      "bytes": 3491,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/maximus-v3.svg",
+      "blob": "ffb83163aed79266fe563b89714b26ffd19bdf02",
+      "bytes": 8409,
+      "queue": "P3",
+      "sourceMapping": [
+        "region-base"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/mechaphage-token-candidate.svg",
+      "blob": "4659f585101112062e7f50a589f545193b6f12b8",
+      "bytes": 1287,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/mecharon-upgrade-back-v1.svg",
+      "blob": "93e2554a43ae159956999f45fa26fb0f4ba885d9",
+      "bytes": 8677,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/module-commerce-back-v1.svg",
+      "blob": "75a6dd9625c574ef78488126e353499fe5c0a303",
+      "bytes": 2376,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/monolith-v2.svg",
+      "blob": "5efc3f17d54c633bf937e7669c7f6f6b60123ee0",
+      "bytes": 11714,
+      "queue": "P3",
+      "sourceMapping": [
+        "region-base"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-back-v4-blue.svg",
+      "blob": "11acad00220db36458dd9b25b0d579a36295c897",
+      "bytes": 32502,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-back-v4-brown.svg",
+      "blob": "230de573bb8475801fb9ca5c9fdb35df93ad4593",
+      "bytes": 32502,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-back-v4-green.svg",
+      "blob": "976a87f37a17cf27309ba09296d4eb1aab90db33",
+      "bytes": 32502,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-back-v4-nebula.svg",
+      "blob": "4692ad4f72bf48ee0ee0e57e536f2af158faabad",
+      "bytes": 32509,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-back-v4-red.svg",
+      "blob": "c7626c7f618776b5c51a03c901cc2cafcf8f696e",
+      "bytes": 32502,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-back-v4-yellow.svg",
+      "blob": "cae5055410d7620d00b368d946e42171644e294d",
+      "bytes": 32502,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-disc-v1-ancient.svg",
+      "blob": "b977ebb30c3011e4a60b5b73779bfeb6fb2675e6",
+      "bytes": 33403,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-disc-v1-blue.svg",
+      "blob": "a17f54d634dff865f6248849fad9023dc9240c0b",
+      "bytes": 33396,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-disc-v1-brown.svg",
+      "blob": "722793fbe22cb1c78921a73e59208eb1c141fa95",
+      "bytes": 33396,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-disc-v1-green.svg",
+      "blob": "04724ee1ca255f7885726a59b0c95a7b0497e092",
+      "bytes": 33396,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-disc-v1-nebula.svg",
+      "blob": "e43a6c4a3814bbdaa7766b5a21311c1e36de704d",
+      "bytes": 33403,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-disc-v1-red.svg",
+      "blob": "45d387ac44af52333dfb8a9b2f5d5373559200e5",
+      "bytes": 33396,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-disc-v1-yellow.svg",
+      "blob": "ac62be0627b93e8fac071da6247641e615151f17",
+      "bytes": 33396,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-masters-candidate.svg",
+      "blob": "98e3ceff076729eed30563f03536d3933e90a492",
+      "bytes": 87169,
+      "queue": "P1",
+      "sourceMapping": [
+        "moon-planet",
+        "moon-nebula"
+      ],
+      "knownMasterGeometry": [
+        "repair"
+      ],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-supply-tray-v1.svg",
+      "blob": "593404eeee3e27e6f85ee2d9501a47e14b43f6bc",
+      "bytes": 6792,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/moon-supply-tray-v2.svg",
+      "blob": "95904ae45aec078979fd4f8c3a4708d08972c048",
+      "bytes": 7058,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/nethervoid-v1.svg",
+      "blob": "a46bcfcb4ede71dcac27429ae7d515453d403350",
+      "bytes": 59990,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/obelisk-mini-v1.svg",
+      "blob": "b3d71b1eb82fa1bad876db17b750182f7902befd",
+      "bytes": 6339,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/obelisk-mini-v2.svg",
+      "blob": "6effc94010b6bdb42c12941af268dea12705ee21",
+      "bytes": 7517,
+      "queue": "P3",
+      "sourceMapping": [
+        "obelisk"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/obelisk-relief-v1.svg",
+      "blob": "bca15152d5e91e7368a3792757668bda5e637679",
+      "bytes": 9242,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v1.svg",
+      "blob": "b08aefef7cabe65b0e2cd8fe5b1f8b7d96b48fab",
+      "bytes": 7398,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v2.svg",
+      "blob": "f10929601632c741727d4a22955f785a75f17519",
+      "bytes": 8148,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v3.svg",
+      "blob": "7d35e5fe63539a697a5d75a3e7b3914ab118f370",
+      "bytes": 15695,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v4.svg",
+      "blob": "f39e39af8929074d81f6d3e01e76caa1aaaeb7b6",
+      "bytes": 15926,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v5.svg",
+      "blob": "af4ef072bff3abad7f856c1b8c3a5e5ca5df72ef",
+      "bytes": 15860,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-mini-v6.svg",
+      "blob": "373fd89dc46cb3dcde334f6676a324e0517c4b5b",
+      "bytes": 17633,
+      "queue": "P3",
+      "sourceMapping": [
+        "obs"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/observatory-relief-v1.svg",
+      "blob": "0f3e54f443f7d82c5aefc6b05c4705eb027b6aae",
+      "bytes": 19242,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/persistence-memory-card-back-v1.svg",
+      "blob": "1496cd9466bcc552d76a34fcca6f9548cde87886",
+      "bytes": 5939,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-civilization-v1.svg",
+      "blob": "cb2df0a8e22d293f0e2ee1992bfaf990575df056",
+      "bytes": 43404,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-civilization-v2.svg",
+      "blob": "47d942ae354a4e0a69ded7859093367697ea5b42",
+      "bytes": 71780,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v1.svg",
+      "blob": "ddbbaa04600d96d351b8ea56e757d006f9b3e00e",
+      "bytes": 326581,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v2.svg",
+      "blob": "98a19dc0d8129b495032f563fb745e4bb49e24f5",
+      "bytes": 680035,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-commerce-v4.svg",
+      "blob": "56c400084880192d385c99c59f9e11375a9787b6",
+      "bytes": 301832,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-industry-v1.svg",
+      "blob": "e42be1e8b48b40da2129ca602a1f674da3db5953",
+      "bytes": 31707,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-industry-v2.svg",
+      "blob": "186b9730c8396eb446eb88cce3bcadebc90f225f",
+      "bytes": 132016,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-science-v2.svg",
+      "blob": "10e772033df1670cb7978f6d603fa6be59087e17",
+      "bytes": 122772,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-supremacy-v3-candidate.svg",
+      "blob": "f9900f41322a21cd382d0970d762682b6516d1fa",
+      "bytes": 32083,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-supremacy-v4.svg",
+      "blob": "9f6586e0bf2b2c726b0d503fc448d256013416a6",
+      "bytes": 327113,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/planet-supremacy-v6.svg",
+      "blob": "b3a2b8060ae5f37345ca2e1531ca7590f6645088",
+      "bytes": 368428,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/quasar-1-v2.svg",
+      "blob": "a80c9d29fa53056eabad7b93018391a7dbe94b46",
+      "bytes": 26298,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/quasar-2-v2.svg",
+      "blob": "b83044d2a25094f3d921f47765790fd89cc9c299",
+      "bytes": 35432,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/ancient-brain.svg",
+      "blob": "6cbe90df4ca220b47a9d7db8938672e2dae63e1e",
+      "bytes": 39020,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/chupa-vampra.svg",
+      "blob": "d6caa4a613b4e03c801eb4238a108eb4ca515998",
+      "bytes": 24814,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/galactic-kraken.svg",
+      "blob": "d536676df9d7787b94d55de0225d19e2945f0198",
+      "bytes": 21110,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/hive.svg",
+      "blob": "c56d9c49512dead276766371304ec3ad0fc48bb1",
+      "bytes": 81724,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/hornet.svg",
+      "blob": "552ef256344d8c75dcd3d9fbd3e699eda6acdc48",
+      "bytes": 27755,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/ice-pirates.svg",
+      "blob": "9c577a432bb82019d5feaf03e5054df24408f5b8",
+      "bytes": 43207,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/ion-storm.svg",
+      "blob": "ca5626f3e5dbbde1b4e1bb8f3d2868155f61fb0b",
+      "bytes": 37491,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/korrugan-smugglers.svg",
+      "blob": "8afcc6344c1d5951ff05b8db102ca7fac3ebcea0",
+      "bytes": 32759,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/mortality-sphere.svg",
+      "blob": "4756aea8f62517ee35763a000ae518ef12258e2f",
+      "bytes": 29921,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/perilon-rifler.svg",
+      "blob": "8b7badc817a338cbe94a8da70a6430021a34fd22",
+      "bytes": 33342,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/saucerian-abductor-v16-approved.svg",
+      "blob": "ef9c71ab1117bcb9c1a2e8c086e80327690a6ddd",
+      "bytes": 79866,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/slasher.svg",
+      "blob": "df1f4ea429400c791b98b3f75c54de7357bb539d",
+      "bytes": 23394,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/void-drake.svg",
+      "blob": "8904c8450ee7ee9fd0aaa3f3798019ac3a83df74",
+      "bytes": 33764,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-batch-20261205/vorticon-striker.svg",
+      "blob": "429c2a0b3d91dc6cd18882d2abe5e33739a4860f",
+      "bytes": 26989,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-card-back-v1.svg",
+      "blob": "22fa0ebc6d65eabeb17eb4c961c3b574756bc2af",
+      "bytes": 7085,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v10.svg",
+      "blob": "04a28f325b3e0b07e99c5194f717ce325004734d",
+      "bytes": 51442,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v11.svg",
+      "blob": "9058917d7fa3f4eb18f18571631c9941d9ff4f76",
+      "bytes": 100316,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v12.svg",
+      "blob": "c97fbaa77d38dd27723185051b79aa88f31dbbce",
+      "bytes": 116176,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v13.svg",
+      "blob": "b44a426d3aa912aeb51cc78dc7c7af9239224fc1",
+      "bytes": 118385,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v14.svg",
+      "blob": "970042afe3170ad50fea3765619a59a24e2b6783",
+      "bytes": 77148,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v15.svg",
+      "blob": "94dcaa87abba64dd8b38065112c5530d9feed947",
+      "bytes": 78738,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v16.svg",
+      "blob": "c8e87e519afc09329bbd5d08e6fb1b3608fd46f6",
+      "bytes": 95193,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v17-stand.svg",
+      "blob": "979d1ac25d1cafbdc2d9535e0b5d860bca8a35dc",
+      "bytes": 119058,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v17-trace.svg",
+      "blob": "8628a3a526b60aa92b4489ca535c9c389f8605bd",
+      "bytes": 71832,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v17.svg",
+      "blob": "cb469905363e2e37f41274cdf354cd080316f15b",
+      "bytes": 118971,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v18-trace.svg",
+      "blob": "5015e7b7255704a8cfac51ad75f00943bd1c1b75",
+      "bytes": 92192,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v19-trace.svg",
+      "blob": "ca0fcb4d788077a59752e2a9e352937e0ed915e7",
+      "bytes": 112996,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v2.svg",
+      "blob": "09b5d5c067b054fba2ce78d9fd2eae4dac2723fe",
+      "bytes": 7139,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v4.svg",
+      "blob": "11065fb4c941b38ca04b07b7ca1f08c2efd232be",
+      "bytes": 9793,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v5.svg",
+      "blob": "965721c11556b73ca8e4d0f7709dbbdb16c0d384",
+      "bytes": 18139,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v6.svg",
+      "blob": "01f629ebb360e2ac16e3922858bf4250e1f4a857",
+      "bytes": 39763,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v7.svg",
+      "blob": "15936856cc290558a5d6dbece949cd4fabafe9b9",
+      "bytes": 48022,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v8.svg",
+      "blob": "faf0d704d73493a7e38bfbffcac5ebb7d630f037",
+      "bytes": 59230,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/raider-saucer-v9.svg",
+      "blob": "77549ab2b563538479a3135062a45b5d09e6e65d",
+      "bytes": 46753,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/region-masters-ko.svg",
+      "blob": "217b1ab3f82bd465aa75b04b8131c11ac9fcab6f",
+      "bytes": 464679,
+      "queue": "P1",
+      "sourceMapping": [
+        "region-planet",
+        "region-base",
+        "region-special"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/region-masters.svg",
+      "blob": "df6e2895b68855397c28829a20fe7a45234dc8bc",
+      "bytes": 199053,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-masters.svg",
+      "blob": "aec65c259f1d9d13f60307db830fae44584cd1d4",
+      "bytes": 5412,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/resource-relief-v2.svg",
+      "blob": "646f8e93d4addb7406531e81eba08de64254872e",
+      "bytes": 8045,
+      "queue": "P3",
+      "sourceMapping": [
+        "energy",
+        "credit",
+        "ice",
+        "nanocarbon",
+        "titanium"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/reward-token-faces.svg",
+      "blob": "f37b6db8607f72f9edf15b3e377e892109aca036",
+      "bytes": 9654,
+      "queue": "P1",
+      "sourceMapping": [
+        "discovery",
+        "supremacy"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/rule-symbol-masters.svg",
+      "blob": "78e9494df172cc0c706e181f454e7850eda60a05",
+      "bytes": 3015,
+      "queue": "master",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": "Shared reference, not a component; existing paths locked."
+    },
+    {
+      "path": "src/games/andromedas-edge/art/science-upgrade-back-v1.svg",
+      "blob": "42f39ebc4c9c5eb17e865d94573b7f8b44335269",
+      "bytes": 8094,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/scrapyard-board.svg",
+      "blob": "bff4bd2f8d52366617aa2665a4dcf1d6db5c418d",
+      "bytes": 36834,
+      "queue": "P1",
+      "sourceMapping": [
+        "board-scrap"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/shadow-of-void-event-back-v1.svg",
+      "blob": "d3a67344cc4eaf11b5a9b0390f33731582513376",
+      "bytes": 7143,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-blue-first-pass.svg",
+      "blob": "85415151c40720b276dcc103a1407fdd56c706f9",
+      "bytes": 412018,
+      "queue": "P3",
+      "sourceMapping": [
+        "transport",
+        "fighter",
+        "science",
+        "cruiser"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-hulls-v1.svg",
+      "blob": "2dbc064c915dbe71661c625dae24d9b3afde0ce5",
+      "bytes": 97116,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-masters.svg",
+      "blob": "b2065bf52980355aa22b764c4ff13ce7f89eca02",
+      "bytes": 25330,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-purple-first-pass.svg",
+      "blob": "9f305832cdcaf80285866a423ec1929462504abe",
+      "bytes": 412018,
+      "queue": "P3",
+      "sourceMapping": [
+        "transport",
+        "fighter",
+        "science",
+        "cruiser"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-relief-v2.svg",
+      "blob": "b5cc5eb074a55bed737be87fc92329fa687cff3a",
+      "bytes": 412018,
+      "queue": "P3",
+      "sourceMapping": [
+        "transport",
+        "fighter",
+        "science",
+        "cruiser"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-white-first-pass.svg",
+      "blob": "e30e52f44eb27b35607366e873e1852bf51ac39f",
+      "bytes": 412018,
+      "queue": "P3",
+      "sourceMapping": [
+        "transport",
+        "fighter",
+        "science",
+        "cruiser",
+        "e-ship"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/ship-yellow-first-pass.svg",
+      "blob": "283e225d1b403512c1a30ffb6d61d013730a21e9",
+      "bytes": 412018,
+      "queue": "P3",
+      "sourceMapping": [
+        "transport",
+        "fighter",
+        "science",
+        "cruiser"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/shrine-civilization-unrestored-v1.svg",
+      "blob": "988b477bb3fd08f16de32c74765184fb7efb6703",
+      "bytes": 97819,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [
+        "progress-civilization"
+      ],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/shrine-commerce-restored-v1.svg",
+      "blob": "b63f0b5e74c516cea41b07eb99428ca894ac7d7c",
+      "bytes": 12132,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/shrine-commerce-unrestored-v1.svg",
+      "blob": "f130d0c7de63ec3296fc47d108a611f219c8cbf9",
+      "bytes": 98399,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [
+        "progress-commerce"
+      ],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/shrine-industry-unrestored-v1.svg",
+      "blob": "5d17d0e559c0a24fe465be8b726537cb6b43787a",
+      "bytes": 98260,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [
+        "progress-industry"
+      ],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/shrine-multitrack-unrestored-v1.svg",
+      "blob": "cab5f2bd9ba2f7b947fe02f0d6a6fc46e6a55cb2",
+      "bytes": 97786,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/shrine-science-unrestored-v1.svg",
+      "blob": "930dbad2930a44f09832ea35293b6397ce4496f3",
+      "bytes": 97773,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [
+        "progress-science"
+      ],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/shrine-supremacy-unrestored-v1.svg",
+      "blob": "e621373ac9529e73bcb545eda192f34a412e38f7",
+      "bytes": 97944,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/sia-corrupted-v1.svg",
+      "blob": "14c7f6c802a4742a078bb38b305de0bf1760d2ff",
+      "bytes": 59774,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/sia-restored-v1.svg",
+      "blob": "f40b40b8ba2ee877033059940dd1c82f0347f61e",
+      "bytes": 54143,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/solo-welcome-fleet-event-front-v1.svg",
+      "blob": "f8d26bbf75a9faa9d2ccf734eca115720cf5b154",
+      "bytes": 8720,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/spaceport-mini-v1.svg",
+      "blob": "f09ea653b7255e9fd2aa139858d578aa79be74e6",
+      "bytes": 6683,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/spaceport-mini-v2.svg",
+      "blob": "880e4559b0f4c431552b8dd6094f2ecb134eda84",
+      "bytes": 7796,
+      "queue": "P3",
+      "sourceMapping": [
+        "spaceport"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/spaceport-relief-v1.svg",
+      "blob": "9afda845907d860293ba61c542a3405e0bf4804d",
+      "bytes": 9715,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/stack-pad.svg",
+      "blob": "e3813c9c012047175978ca9ca2df92a8c88b5e99",
+      "bytes": 293,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/station-blue-first-pass.svg",
+      "blob": "125b820f4c00efdfd4b10c26525da6d886a8ca40",
+      "bytes": 28702,
+      "queue": "P1",
+      "sourceMapping": [
+        "station"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/station-green-first-pass.svg",
+      "blob": "bc813b0190cecb8f3354325b2da56a7c12feb6f7",
+      "bytes": 28702,
+      "queue": "P1",
+      "sourceMapping": [
+        "station"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/station-purple.svg",
+      "blob": "bff63e9c9817e818ad412aa28120687ea8ab64a2",
+      "bytes": 28702,
+      "queue": "P1",
+      "sourceMapping": [
+        "station"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/station-white-first-pass.svg",
+      "blob": "fa1ae0a36283847c384ffea18d0542960b4b1b4e",
+      "bytes": 28702,
+      "queue": "P1",
+      "sourceMapping": [
+        "station",
+        "e-station"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/station-yellow-first-pass.svg",
+      "blob": "efdaa3c8dfc650934fcfaf64ae62e2364adb469f",
+      "bytes": 28702,
+      "queue": "P1",
+      "sourceMapping": [
+        "station"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/tactics-card-back-v1.svg",
+      "blob": "2d9bbc0b1b98b2a21dad4177fe651a3cd8e1c01a",
+      "bytes": 3374,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/the-cube-standee-candidate-v1.svg",
+      "blob": "a6dbc4a01e309d3e9981f7abf3f4c38db8d37d8f",
+      "bytes": 6421,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/track-marker-blue.svg",
+      "blob": "9eac93365784ae062c0694945eca04c85988e167",
+      "bytes": 1518,
+      "queue": "P3",
+      "sourceMapping": [
+        "track-marker",
+        "vp-marker"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/track-marker-green.svg",
+      "blob": "56e3a7133255536c1110d2043589edab402670eb",
+      "bytes": 1521,
+      "queue": "P3",
+      "sourceMapping": [
+        "track-marker",
+        "vp-marker"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/track-marker-purple.svg",
+      "blob": "fcc21bbd7890e4543b47b1c36cbd0dc455bd593f",
+      "bytes": 1524,
+      "queue": "P3",
+      "sourceMapping": [
+        "track-marker",
+        "vp-marker"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/track-marker-white-first-pass.svg",
+      "blob": "ff8a82b1556b4c709fe53b30bbe4fe8a249c0856",
+      "bytes": 1521,
+      "queue": "P3",
+      "sourceMapping": [
+        "track-marker",
+        "vp-marker"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/track-marker-white-v2.svg",
+      "blob": "baa112bb8a24af902c43079e269691c07af4aebf",
+      "bytes": 1521,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/track-marker-yellow.svg",
+      "blob": "ce0bfab6433df65e603d47c8a8cb70c078d6dcca",
+      "bytes": 1524,
+      "queue": "P3",
+      "sourceMapping": [
+        "track-marker",
+        "vp-marker"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/trade-hub-v2.svg",
+      "blob": "1908907b78c1bfc72e62b8d9f3b49860644ccbf9",
+      "bytes": 11038,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/trade-hub-v3.svg",
+      "blob": "692b3312b51bc3a52713204364dcd40f72f50d2e",
+      "bytes": 16515,
+      "queue": "P1",
+      "sourceMapping": [
+        "region-base"
+      ],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/unity-action-I-back-v1.svg",
+      "blob": "3198c511843c3a3ad2bde24697c658830e1c01ba",
+      "bytes": 4281,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/unity-captain-sky-front-v1.svg",
+      "blob": "67c71499e36764299c1c4029fbf1d41b2ebe90c9",
+      "bytes": 16692,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [
+        "repair",
+        "progress-commerce",
+        "progress-civilization",
+        "progress-industry",
+        "progress-science"
+      ],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/unity-conflict-back-v1.svg",
+      "blob": "8834b31e9ec9edfe1a8577d5bf82729fd86f4ecb",
+      "bytes": 3349,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/unity-conn-v2.svg",
+      "blob": "d19a5ed595e003a3ed8ba2214baca6c070113641",
+      "bytes": 5823,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/unity-observatory-development-front-v1.svg",
+      "blob": "5b959ded6d46d67d378afdae8e8af21edc3a1f1b",
+      "bytes": 7467,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/unity-probe-v2.svg",
+      "blob": "a7af760197c7eddcb024a80a2361b7be84b841dc",
+      "bytes": 4912,
+      "queue": "P3",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/unity-station-mat-v1.svg",
+      "blob": "2a7e6838e0dd8fd555a182bf4f9455adb8596920",
+      "bytes": 13272,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [
+        "progress-commerce",
+        "progress-civilization",
+        "progress-industry",
+        "progress-science"
+      ],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/unity-upgrade-bonus-v1.svg",
+      "blob": "f40b1bb9dab7ada72c0134b31336c2dc15459bbf",
+      "bytes": 1639,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/unity-upgrade-modules-v1.svg",
+      "blob": "91804b6e7039043b76f4a63f931aa32b27f3ae20",
+      "bytes": 2610,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/unity-upgrade-unknown-v1.svg",
+      "blob": "b0ec9bac6fae007e75747b4da0fd34a561ca6f5b",
+      "bytes": 1082,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/vortex-brilliance-v2.svg",
+      "blob": "02d1253add37e69a746820f0ae6d26271d8391ab",
+      "bytes": 65016,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/vortex-power-v2.svg",
+      "blob": "08df113a3a5a001babf3840f43c16bcc38f9ec93",
+      "bytes": 69704,
+      "queue": "P1",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    },
+    {
+      "path": "src/games/andromedas-edge/art/zodian-faction-front-v1.svg",
+      "blob": "8791b16bbca4d091c1f752c7bd8537bf07d4b505",
+      "bytes": 7323,
+      "queue": "P2",
+      "sourceMapping": [],
+      "knownMasterGeometry": [],
+      "status": "pending-full-source-review",
+      "occurrences": [],
+      "activeUsage": "pending-runtime-reference-check",
+      "note": null
+    }
+  ],
+  "releaseGate": [
+    "Record current source and dependency graph including SVG-derived WebP/bakes; protect prior commits.",
+    "Directly compare each symbol with source at normalized scale; separate semantics/wrapper/context.",
+    "Master or intentional variant; same source geometry via internal use; no external resources; preserve outside allowed bounds.",
+    "Verify exact shared path, unique IDs and resolved local refs; check glyph count, neighbor relationships, color and placement.",
+    "Full SVG and actual display size visual comparison, outside-mask pixel diff, desktop/mobile board and affected bakes; deployment only after checks."
+  ]
+}
