@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 const art=resolve(process.cwd(),"src/games/andromedas-edge/art");
 const paths={
+  "unity-station-mat-v1.svg": ["progress-commerce","progress-civilization","progress-industry","progress-science"],
   "unity-captain-sky-front-v1.svg": [
     "repair",
     "progress-commerce",
