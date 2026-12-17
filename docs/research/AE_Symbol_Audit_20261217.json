@@ -2,7 +2,7 @@
   "schema": "ae-symbol-source-audit-v1",
   "date": "2026-12-17",
   "baseline": "d30ebc33920bffa66c1fd13027f341ce3604836d",
-  "phase": "prepared; no artwork changes in this revision",
+  "phase": "Five approved shared glyphs locked; full source audit remains pending.",
   "sourceDocs": [
     {
       "file": "AE_rulebook_main_final_part1.pdf",
@@ -3907,5 +3907,46 @@
     "Master or intentional variant; same source geometry via internal use; no external resources; preserve outside allowed bounds.",
     "Verify exact shared path, unique IDs and resolved local refs; check glyph count, neighbor relationships, color and placement.",
     "Full SVG and actual display size visual comparison, outside-mask pixel diff, desktop/mobile board and affected bakes; deployment only after checks."
-  ]
+  ],
+  "approvedMaster": {
+    "date": "2026-12-17",
+    "userApproved": true,
+    "revision": "V3",
+    "blob": "081065e3885f640e10428d0856b0e4a4ef80e92e",
+    "commit": "f76c78c774a5d70e08e50c9befedb3ceb4f6b57a",
+    "glyphs": [
+      "repair",
+      "commerce",
+      "civilization",
+      "industry",
+      "science"
+    ],
+    "wrapper": "ae-module-square-frame",
+    "rule": "Preserve approved geometry. Commerce is one path and 180-degree use. Show official reference crop, prior and candidate actual SVG renders before approving any new glyph. Existing progress-* IDs are geometry compatibility IDs, not semantic equivalence.",
+    "updatedExistingFiles": [
+      {
+        "file": "unity-captain-sky-front-v1.svg",
+        "blob": "46be2939e906985d1fa6b427f227da8c9c309012"
+      },
+      {
+        "file": "unity-station-mat-v1.svg",
+        "blob": "52edc2b15a48833fe556f04b514ee6d497037ab9"
+      },
+      {
+        "file": "shrine-commerce-unrestored-v1.svg",
+        "blob": "1c452f1dc7d758e8c3a861b131d74525f30c88d8"
+      }
+    ],
+    "checks": {
+      "exactCandidateBlob": true,
+      "sharedComparisons": 18,
+      "files": 10,
+      "checkerCommit": "a59bf5a72248fac43b650cdaf7040d42250cb09e",
+      "masterSkyStationXmlAndLocalHash": true,
+      "fullSourceAudit": false,
+      "boardRender": false,
+      "deploy": false
+    },
+    "guidanceCommit": "4a32665b92e43d9992b814fa67018295a0b7d116"
+  }
 }
