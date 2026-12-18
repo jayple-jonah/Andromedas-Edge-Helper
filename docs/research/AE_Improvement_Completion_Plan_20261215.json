@@ -179,9 +179,9 @@
       "evidence": "docs/research/AE_Recall_Causal_Glow_20261215.json",
       "visualVerified": false,
       "latestUpdate": {
-        "date": "2026-12-17",
-        "change": "운영 PC·390px 모바일에서 세관 지불·빛·표식 이동·완료 확인. 320px 세로와 844px 가로는 시험판에서 확인.",
-        "remaining": "원본 v99 전체 타임라인 및 시각 대조, 회수 전체 장면 최종 검수"
+        "date": "2026-12-18",
+        "change": "원본 v99 해당 장면 코드 대조 및 PC·390px Chromium에서 6개 경로 종료 상태 확인.",
+        "remaining": "모바일 전체 구도에서 기물·문구가 작음. v99 양방향 빛·읽기 시간·시각 일치 전수 합격 전."
       }
     },
     {
@@ -193,9 +193,9 @@
       "evidence": "docs/research/AE_Setup_Readability_Practice_Compatibility_20261215.json",
       "visualVerified": false,
       "latestUpdate": {
-        "date": "2026-12-17",
-        "change": "운영에서 준비 17단계 직접 선택·체크, 새로고침 후 저장 복원 및 최근 흐름 재개 확인.",
-        "remaining": "확장판별 준비 경로와 실기기 검수"
+        "date": "2026-12-18",
+        "change": "공식 확장 규칙서 기반 선택형 준비 안내, 설정 검증과 확인 저장 추가. 4개 화면 크기에서 확인 저장·재로딩 확인.",
+        "remaining": "기본판 실물 배치와 확장 구성물 인스턴스 연결 및 실제 기기 검수 미완료."
       }
     },
     {
@@ -219,16 +219,26 @@
       "accept": "승인된 원본, 정확한 인스턴스·공개·소유·수량; 미확인은 blocked",
       "state": "in-progress",
       "evidence": "docs/research/AE_Recall_Physical_Marker_Integration_20261215.json",
-      "visualVerified": false
+      "visualVerified": false,
+      "latestUpdate": {
+        "date": "2026-12-18",
+        "change": "설계자·회수의 예시 카드 ID, 소유별 공개, 덱/손패/지속/버림 상태와 시간 연결. 카드 뒷면 및 부록 텍스트 참조 표시.",
+        "remaining": "전체 실제 카드 앞면·모듈·슬롯 인스턴스 및 보드상 이동 연결 미완료. 예시 카드는 실물 인쇄 검수 미완료."
+      }
     },
     {
       "id": "I21",
       "parent": "E07–E12",
       "title": "확장판 및 특수 판정",
       "accept": "Escalation/Genesis 근거별 예외, 실제 확인된 데이터만 반영",
-      "state": "planned",
+      "state": "in-progress",
       "evidence": null,
-      "visualVerified": false
+      "visualVerified": false,
+      "latestUpdate": {
+        "date": "2026-12-18",
+        "change": "공식 에스컬레이션·제네시스 규칙서 기준 네더보이드·우주 늪·오염된 별·신전 판정과 조건 입력 UI 추가.",
+        "remaining": "특수 지역 실물 인스턴스 및 전체 확장 예외·실제 시연 검수 미완료."
+      }
     },
     {
       "id": "I22",
@@ -253,9 +263,9 @@
       "evidence": "docs/research/AE_Flow_Resume_Startup_Repair_20261215.json",
       "visualVerified": false,
       "latestUpdate": {
-        "date": "2026-12-17",
-        "change": "고정 공통 엔진 및 실물 자산을 동일 배포에 제공. 운영에서 로딩 후 오프라인 새로고침까지 검증.",
-        "remaining": "실기기 성능 실측, 이전 저장본 이관과 숨은 정보 처리 전수 확인"
+        "date": "2026-12-18",
+        "change": "기본/상세 메모리 예산 검사를 런타임의 분리 예산과 일치시킴. 기존 저장 회귀 검사 실행.",
+        "remaining": "실제 기기 성능·이전 저장본 실사용·숨은 정보 전체 검수 미완료."
       }
     },
     {
@@ -267,9 +277,9 @@
       "evidence": null,
       "visualVerified": false,
       "latestUpdate": {
-        "date": "2026-12-17",
-        "change": "복구판 운영 전환, 241개 배포 자산 및 주요 운영 경로 확인.",
-        "remaining": "후속 완성판 전체 검수와 롤백 실연"
+        "date": "2026-12-18",
+        "change": "246개 자산 로컬 빌드. 이전/후보/이전 버전 전환과 기존 배치·확장 준비 저장 보존을 로컬 브라우저에서 실연.",
+        "remaining": "최종 품질 게이트와 운영 롤백 실연 미완료. 운영판 유지."
       }
     }
   ],
@@ -281,7 +291,7 @@
     "implementationRate": 75.0,
     "verificationRate": 4.166666666666666,
     "preview": "https://3755772d.andromedas-edge-helper.pages.dev/",
-    "latestEvidence": "2026-12-17 업데이트 · I17/I18/I19/I22/I23/I24",
+    "latestEvidence": "2026-12-18 · 확장 준비·특수 판정·예시 카드 상태·회귀 검수",
     "production": "https://andromedas-edge-helper.pages.dev/",
     "productionDeployment": "00cb6947-0e63-459a-85db-4e50cf1f19d0"
   }

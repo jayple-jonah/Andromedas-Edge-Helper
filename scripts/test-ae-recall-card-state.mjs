@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {recallCardView as view} from '../src/games/andromedas-edge/recall-card-state.mjs';
+assert.deepEqual(view('architect',0,'other'),[{id:'example-drawn',zone:'deck',face:'back'}]);
+assert.equal(view('architect',5399)[0].zone,'deck');
+assert.equal(view('architect',5400)[0].zone,'hand');
+assert.equal(view('architect',5400,'other')[0].face,'back');
+assert.equal(view('return',5549)[0].zone,'sustain');
+assert.equal(view('return',5550)[0].zone,'discard');
+assert.equal(view('return',5550)[1].zone,'hand');
+assert.equal(view('return',0,'other')[1].title,undefined);
+assert.deepEqual(view('return',0),view('return',0));
+console.log('Recall card identity, timing, visibility and reverse seek passed');

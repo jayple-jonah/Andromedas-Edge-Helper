@@ -14,5 +14,8 @@ for(const [id,info] of Object.entries(developmentSources)){
  assert.ok(pieces.every(r=>r.w===m.w&&r.h===m.h));
 }
 assertPhysicalInventory(list,physicalArt);
-assert.ok(Object.values(physicalArt).reduce((n,a)=>n+a.width*a.height*4,0)<=32*1024*1024);
+// Match preparePhysicalArt: base and fixed-detail have separate budgets.
+const artBytes=(detail)=>Object.values(physicalArt).filter(a=>(a.cacheTier==='detail-resident')===detail).reduce((n,a)=>n+a.width*a.height*4,0);
+assert.ok(artBytes(false)<=32*1024*1024);
+assert.ok(artBytes(true)<=512*1024);
 console.log('5 development sculpts: source geometry, deterministic vectors, projected dimensions, 15 placements, asset budget passed');
