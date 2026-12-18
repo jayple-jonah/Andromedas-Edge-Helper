@@ -278,7 +278,7 @@
       "visualVerified": false,
       "latestUpdate": {
         "date": "2026-12-18",
-        "change": "246개 자산 로컬 빌드. 이전/후보/이전 버전 전환과 기존 배치·확장 준비 저장 보존을 로컬 브라우저에서 실연.",
+        "change": "Cloudflare 미리보기에서 이전 버전 전환 후 후보 복원 성공. 로컬 브라우저 저장본 보존 및 미리보기 별칭 확인.",
         "remaining": "최종 품질 게이트와 운영 롤백 실연 미완료. 운영판 유지."
       }
     }
@@ -290,8 +290,8 @@
     "total": 24,
     "implementationRate": 75.0,
     "verificationRate": 4.166666666666666,
-    "preview": "https://3755772d.andromedas-edge-helper.pages.dev/",
-    "latestEvidence": "2026-12-18 · 확장 준비·특수 판정·예시 카드 상태·회귀 검수",
+    "preview": "https://2e241084.andromedas-edge-helper.pages.dev/",
+    "latestEvidence": "2026-12-18 · docs/research/AE_Expansion_Recall_Rollback_20261218.json",
     "production": "https://andromedas-edge-helper.pages.dev/",
     "productionDeployment": "00cb6947-0e63-459a-85db-4e50cf1f19d0"
   }

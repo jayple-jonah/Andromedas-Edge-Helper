@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-18",
+  "base": "e2a9f8988e8a7d92c6208e1715e91170b91c5383",
+  "implementation": "2e58897caf90badd329759441564171f86e6162e",
+  "sources": [
+    "https://cardboardalchemy.com/downloads/AESolo_Escalation_Rulebook.pdf#page=4",
+    "https://cardboardalchemy.com/downloads/AESolo_Escalation_Rulebook.pdf#page=6",
+    "https://cardboardalchemy.com/downloads/AE_Genesis_Rulebook_sm.pdf#page=9",
+    "https://cardboardalchemy.com/downloads/AE_Genesis_Rulebook_sm.pdf#page=10"
+  ],
+  "checks": {
+    "automated": "68 test/check scripts passed before concurrent V5 glyph merge; 52 glyph checks and new tests passed after merge",
+    "browser": "Local Chromium PC 1280x800 and 390x844 six recall routes reached end or blocked result; preview setup and special decisions checked on both. Setup at 320x568 and 844x390 locally.",
+    "visual": "Mobile board appears small in wide fixed recall framing. Full v99 visual equivalence and actual device not verified.",
+    "rollback": "Local same-origin checkpoint preserved across old/new/old. Cloudflare preview branch deployed candidate, prior revision, candidate; alias served prior table during rollback.",
+    "physical": "Card examples have stable IDs, ownership-aware visibility, text reference faces only. Real card/module/slot completeness not verified."
+  },
+  "deployments": {
+    "preview": "2e241084-3e87-44f2-9dd7-0f3cecbc891d",
+    "previewUrl": "https://2e241084.andromedas-edge-helper.pages.dev/",
+    "rollbackPreview": "3a09a2ff-60c1-4d87-b19b-62ee2b2b9677",
+    "productionUnchanged": "00cb6947-0e63-459a-85db-4e50cf1f19d0"
+  },
+  "progress": {
+    "implemented": 18,
+    "verified": 1,
+    "total": 24
+  }
+}
