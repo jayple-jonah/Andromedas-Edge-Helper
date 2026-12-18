@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 163 242.5" width="489" height="728" role="img" aria-label="솔로 교체용 관측소 개발 능력 카드, 유니티는 무작위 발견 토큰 2개 획득">
 <defs>
+<g id="ae-rule-progress-science"><path d="M-9-26H9V-17H6V-1L21 22Q25 30 15 30H-15Q-25 30-21 22L-6-1V-17H-9Z" fill="#273b2d"/><path d="M-2-17H2V1L9 14H-9L-2 1Z" fill="#69b65d"/><circle cx="-6" cy="21" r="3" fill="#70b768"/><circle cx="6" cy="25" r="3" fill="#70b768"/></g>
+
 <clipPath id="cut"><rect width="163" height="242.5" rx="7"/></clipPath>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102542"/><stop offset=".58" stop-color="#4a7098"/><stop offset=".83" stop-color="#a1b2bf"/><stop offset="1" stop-color="#252827"/></linearGradient>
 <linearGradient id="hull" x2="1" y2=".2"><stop stop-color="#15231d"/><stop offset=".18" stop-color="#3b4c40"/><stop offset=".46" stop-color="#63675a"/><stop offset=".68" stop-color="#343d32"/><stop offset="1" stop-color="#111b16"/></linearGradient>
@@ -8,7 +10,7 @@
 <linearGradient id="green" x2=".2" y2="1"><stop stop-color="#8cc681"/><stop offset=".5" stop-color="#77b96f"/><stop offset="1" stop-color="#487d4a"/></linearGradient>
 <linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#aeb2b2"/><stop offset=".46" stop-color="#737775"/><stop offset="1" stop-color="#222822"/></linearGradient>
 <g id="edge" stroke="#f0f2de" stroke-width=".85" stroke-linejoin="round"><path d="M0 0H24V15L39 28H56L64 36 45 50H18L8 58V99L0 105Z" fill="url(#green)"/><path d="M4 0V9L10 15V27L3 33M0 38L9 43 17 37M3 51V73L10 80V96M20 0V15L33 26" fill="none"/><path d="M0 137L7 132 13 140V153L7 160V178L14 184V202L6 208 0 205Z M0 212L8 217 13 227V242.5H0Z" fill="#303a31" stroke="#83b476"/><path d="M0 147L7 152V172L1 178M0 192H8L12 198M0 222L5 226V238" fill="none" stroke="#83b476"/></g>
-<g id="flask"><path d="M-2.4-6H2.4M-1.4-6V-1L-5 4Q-5.8 6-3 6H3Q5.8 6 5 4L1.4-1V-6" fill="#172c20" stroke="#86b97e" stroke-width=".8" stroke-linejoin="round"/><path d="M-2.7 2H2.7L4 4.6H-4Z" fill="#659f5a"/><circle cx="1" cy=".5" r=".6" fill="#b4ce9c"/></g>
+<g id="flask"><use href="#ae-rule-progress-science" transform="translate(0 -.4) scale(.21)"/></g>
 <g id="discovery"><path d="M-12-8L-8-12H8L12-8V8L8 12H-8L-12 8Z" fill="#141818" stroke="#777f73" stroke-width=".5"/><path d="M-11-6L-6-11M6-11L11-6M11 6L6 11M-6 11L-11 6" stroke="#e9ecdd" stroke-width="1.2" fill="none"/><use href="#flask" transform="scale(.68)"/></g>
 <g id="unity" stroke="#e9eeea" fill="none" stroke-width=".8" stroke-linejoin="round"><path d="M0-3L-4-8-7-9-10-4-11 3-7 8-4 9 0 15 4 9 7 8 11 3 10-4 7-9 4-8Z"/><path d="M-6-6L-9-2-9 3-5 7-3 6-4 2-6 0-5-3M6-6L9-2 9 3 5 7 3 6 4 2 6 0 5-3M-3-3L-1 4 0 11 1 4 3-3"/><path d="M-7 8L-4 12 0 15 4 12 7 8"/></g>
 </defs>
