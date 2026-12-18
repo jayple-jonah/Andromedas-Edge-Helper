@@ -260,12 +260,12 @@
       "title": "성능·오프라인·복구",
       "accept": "실측 성능·캐시·저장 이관·복구·숨은 정보 보호",
       "state": "in-progress",
-      "evidence": "docs/research/AE_Flow_Resume_Startup_Repair_20261215.json",
+      "evidence": "docs/research/AE_Expansion_Recall_Rollback_20261218.json",
       "visualVerified": false,
       "latestUpdate": {
         "date": "2026-12-18",
-        "change": "기본/상세 메모리 예산 검사를 런타임의 분리 예산과 일치시킴. 기존 저장 회귀 검사 실행.",
-        "remaining": "실제 기기 성능·이전 저장본 실사용·숨은 정보 전체 검수 미완료."
+        "change": "Chromium 4개 화면에서 10초 대기 후 회수 시연 120프레임 측정. 모바일 세로 중앙값 66.7ms, 가로 83.3ms. 저장 회귀 및 미리보기 복구 확인.",
+        "remaining": "실기기 성능 및 이전 저장본 실사용 검수 미완료. 에뮬레이션 프레임 지연 개선과 숨은 정보 전체 검수 필요."
       }
     },
     {

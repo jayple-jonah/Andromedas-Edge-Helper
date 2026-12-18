@@ -25,5 +25,52 @@
     "implemented": 18,
     "verified": 1,
     "total": 24
+  },
+  "performance": {
+    "environment": "Headless Chromium, emulated viewport, local release, software rendering possible. No physical device tested.",
+    "method": "Wait 10s after navigation, start module activation recall playback, sample 120 requestAnimationFrame intervals. Times in ms. Heap is CDP JSHeapUsedSize, not total memory. Single run per viewport.",
+    "samples": [
+      {
+        "width": 1280,
+        "height": 800,
+        "frames": 120,
+        "median": 16.8,
+        "p95": 283.3,
+        "max": 416.7,
+        "over50": 59,
+        "jsHeapUsedBytes": 9624788
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "frames": 120,
+        "median": 66.7,
+        "p95": 116.6,
+        "max": 500,
+        "over50": 103,
+        "jsHeapUsedBytes": 10547460
+      },
+      {
+        "width": 320,
+        "height": 568,
+        "frames": 120,
+        "median": 49.9,
+        "p95": 66.7,
+        "max": 283.4,
+        "over50": 24,
+        "jsHeapUsedBytes": 9823044
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "frames": 120,
+        "median": 83.3,
+        "p95": 166.6,
+        "max": 550,
+        "over50": 108,
+        "jsHeapUsedBytes": 11500828
+      }
+    ],
+    "assessment": "Frame intervals exceed 50ms frequently, especially mobile landscape. Performance gate remains open. Browser emulation cannot establish physical device performance."
   }
 }
